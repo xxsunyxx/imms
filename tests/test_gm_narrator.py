@@ -140,11 +140,14 @@ class TestPrompts(unittest.TestCase):
             self.assertIn("本阶段特别指引", p)
             self.assertNotIn("真凶是", p)
 
-    def test_redirect_prompt_has_craft(self):
-        p = gn.build_redirect_prompt(
-            self.conn, "s", 2, {"cold": {"desc": "冷场", "evidence": "无人被点名"}})
-        self.assertIn("拉回指引", p)
-        self.assertIn("真人讲述技法", p)
+    def test_drift_guidance_stays_inside_narration(self):
+        lines = gn.drift_guidance(
+            {"cold": {"desc": "冷场", "evidence": "无人被点名"}}, {})
+        text = "\n".join(lines)
+        self.assertIn("冷场", text)
+        self.assertIn("写在本轮叙述里", text)
+        self.assertIn("另起", text)  # 明确禁止第二个主持词
+        self.assertFalse(hasattr(gn, "build_redirect_prompt"))
 
     def test_stage_guides_are_wording_only(self):
         guides = gn.build_stage_guides(self.conn, "s", 1, 5)

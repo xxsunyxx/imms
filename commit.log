@@ -510,3 +510,14 @@
 - 新增 `degradation.audit()`：§14.3 九类风险逐项给 `ok/warn/no_data` + 证据，只读 ledger/state/统计/事件；replay 第 16 节与 retro 看板可见。
 - 修正 `docs/GAP_AUDIT.md` 里 10 项「已做但标未完成」的公式状态与 8 处逐章描述；新增「仍未覆盖的设定项」表，把三元组真相图、线索属性、小模型分类、参数配置表、G16 的理由写明。
 - 新增 `tests/test_rules_closure.py`（6 项）；全量 342 unittest 通过。
+
+## 2026-11-28 · #134–#139 引擎→Prompt 注入盘点与半到位修复
+
+- 盘点 GM 与演员两套装配管线：GM 是三个独立 prompt（narrate/vote/phase）+ 尾部注入，演员是 prompt_engine 14 数据块 + `frame` 注册块 + 尾部注入；两者数据边界不同，只统一「尾部私有段」的拼装动作，不合并 prompt。
+- `ips.micro_perturb` 采样从发言落库前移到 prompt 构造前：首轮风格/参数指引不再慢一拍（原来第 1 轮 delivery=None，第 N 轮读到的是第 N-1 轮的值）。
+- `known_fact_lines` 与 `allowed_facts` 统一走 `infoguard.display_text`：私有事实正文不再把 fact id 与 `|logLR:` 权重带进席位 prompt；claim 校验仍用原始键，作用域未放宽。
+- 删除 `gm_narrator.build_redirect_prompt` 死代码（仅测试引用，且与「拉回写进本轮叙述、不另起主持词」的设计冲突）；测试改为验证 `drift_guidance` 的边界。
+- G10 矛盾优先：pending 冲突原有的强制话语在 LLM 路径被生成文本覆盖；现在把「优先向对象指出已记录矛盾」作为措辞指引进 guides，`mark_expressed` 延后到话语定稿之后，模板/LLM 两条路径都不丢。
+- `gm_direction.inject()` 抽成共享尾部注入原语；`inject_gm` / `inject_seat` / `gm_narrator.inject_voice` 全部复用，行为等价。
+- facets 核实为「链路已通、无需改代码」：CLI 显式切换 → L2 → runtime 加载 → prompt 块，现有测试已覆盖；剧本无 facet 数据，自动切换触发点属编造，按「缺证据不编造」保持。
+- 新增 `tests/test_ips.py` 三项回归（首轮 delivery、席位 prompt 清洗、原有落库不变）；全量 344 unittest 通过。

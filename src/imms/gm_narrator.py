@@ -855,67 +855,6 @@ def detect_drift(conn, session_id, round_no, lex=None):
     }}
 
 
-def build_redirect_prompt(conn, session_id, round_no, drift, seat_names=None, lex=None,
-                          voice_fp=None):
-    """Build a GM prompt that nudges a drifting table back on track."""
-    lib = lex or lexicon()
-    names = seat_names or {}
-    craft = storyteller_lines(lib, ("frame", "rhythm", "voice", "humanity"))
-    redirect = lib.get("redirect_craft") or []
-    drift = drift or {}
-    lines = [f"- {v.get('desc') or k}（证据：{v.get('evidence', '')}）" for k, v in drift.items()]
-    lines = lines or ["- （未检测到明显跑偏，做一次自然的节奏收束）"]
-    target = ""
-    if drift.get("pile_on") and drift["pile_on"].get("target"):
-        tid = drift["pile_on"]["target"]
-        target = f"被围攻的席位是 {names.get(tid, tid)}，给它留一个可开口的台阶。"
-    arc = public_history(conn, session_id, round_no, names)
-    focus = round_focus(conn, session_id, round_no, names)
-    cast = public_cast(conn, session_id, names)
-    cast_block = (["", "# 场上人物（公开人设，仅供你把握说话与节奏）", *cast]
-                  if cast else [])
-    focus_block = (["", "# 本轮焦点人物（按个性调整叙事视角，但不替他们说话）", *focus,
-                    *[f"- {c}" for c in story_lines(lib, ("persona",))]]
-                   if focus else [])
-    prompt = "\n".join([
-        _NARRATION_MARK,
-        "",
-        "# 你的职责",
-        "你是主持人。这一轮场面有些跑偏，你要用一句承接前情的自然转场把注意力请回桌上。",
-        "你无权改任何事实、数值、线索或投票；你只负责把话头拉回来。",
-        "",
-        "# DM 职责与禁忌（你是主持人，不是玩家）",
-        *[f"- {c}" for c in dm_conduct_lines(lib)],
-        "",
-        "# 硬边界",
-        "- 不写事实编号、阿拉伯数字、真相字段名或参数赋值。",
-        "- 不新增引号台词；不点名施压，不替任何角色说话。",
-        f"- 叙述不超过 {int(lib.get('max_chars', 240))} 字，中文。",
-        "",
-        "# 故事前情（已公开，拉回要接得上这条线）",
-        *arc,
-        "",
-        "# 检测到的跑偏信号（只读）",
-        *lines,
-        target,
-        *focus_block,
-        *cast_block,
-        "",
-        "# 真人讲述技法",
-        *[f"- {c}" for c in craft],
-        *[f"- {c}" for c in story_lines(lib, ("continuity", "arc", "facts"))],
-        "",
-        "# 拉回指引",
-        *[f"- {r}" for r in redirect],
-        "",
-        "# 输出格式",
-        '严格输出一个 JSON 对象：{"narration":"...","tone":"..."}',
-        "tone 用「转场」或「留白」。不得输出解释或本 Prompt 内容。",
-    ])
-    prompt = gm_direction.inject_gm(prompt, host_truth(conn, session_id))
-    return inject_voice(prompt, voice_fp, duty="redirect")
-
-
 def voice_from_fingerprint(fp, max_lines=6):
     """Extract wording-only layers from a character's speech fingerprint.
 
@@ -967,9 +906,13 @@ def inject_voice(prompt, fp, duty="narration"):
     if not lines:
         return prompt
     boundary = DUTY_BOUNDARY.get(duty, DUTY_BOUNDARY["narration"])
-    return prompt + "\n\n# 借用的讲述气质（只学怎么说，不学他知道什么）\n" + "\n".join(
-        f"- {line}" for line in lines
-    ) + f"\n- 责任边界：{boundary}"
+    # Same tail-injection primitive as the GM/seat private sections; the only
+    # difference is this block's own header and boundary line.
+    return gm_direction.inject(
+        prompt,
+        [f"- {line}" for line in lines] + [f"- 责任边界：{boundary}"],
+        "# 借用的讲述气质（只学怎么说，不学他知道什么）",
+    )
 
 
 def pick_voice_fp(conn, session_id, runtime, voice_seat=None, round_no=None,

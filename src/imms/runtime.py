@@ -893,8 +893,14 @@ def run_session(conn, session_id, rounds=3, scripted=None, seed=42, llm_name=Non
             # it after appraisal so current stress is reflected, and store it
             # in state so the projection layer reads the same number.
             state["tension"] = variables.tension_snapshot(state).get("tension", 0.0)
+            # IPS P0: sample expression-only delivery before the prompt is built
+            # so this round's style/variants/guides read the current sample.
+            # It never feeds intent selection, claims, beliefs or TruthGraph.
+            delivery = ips.micro_perturb(state, session_id, round_no, seed=seed)
+            state["delivery"] = delivery
             recalled = []
             pending = contradiction.pending_for_round(state, round_no)
+            raised_conflict = None
             if state["is_human"]:
                 raw = _user_act(scripted, user_index, names.get(state["character_id"], state["character_id"]))
                 user_index += 1
@@ -928,10 +934,10 @@ def run_session(conn, session_id, rounds=3, scripted=None, seed=42, llm_name=Non
                     "lie_id": None,
                 }
                 if pending and pending.get("subject") in state["suspicion"]:
+                    raised_conflict = pending
                     act["utterance"] = f"{target_name}，你前后的说法有矛盾。"
                     act["claimed_facts"] = []
                     act["inner_intent"] = "优先抛出已记录的矛盾"
-                    contradiction.mark_expressed(state, pending)
                 if lie.should_lie(state, intent):
                     entry = lie.create(
                         state, round_no, act["utterance"],
@@ -997,14 +1003,27 @@ def run_session(conn, session_id, rounds=3, scripted=None, seed=42, llm_name=Non
                     state.pop("frame_guide", None)
                 if speaker.name != "template":
                     scope = guard_engine.scope_for(state["character_id"])
+                    # Display-only: strip fact ids and `|logLR:` weights just
+                    # like allowed_facts.  Claim validation still uses the raw
+                    # keys in `allowed`, so cleaning cannot widen a scope.
                     known_lines = (
-                        [f"{fid}: {guard_engine.fact_text(fid)}" for fid in sorted(scope.known_fact_ids)]
+                        [infoguard.display_text(guard_engine.fact_text(fid))
+                         for fid in sorted(scope.known_fact_ids)]
                         if scope else []
                     )
                     # Performance guides: the bridge from formula-owned intent,
                     # suspicion and emotion to wording only.  Never touches
                     # facts, targets or numbers; sanitised twice (here + block).
                     guides = performance_guide.build(state, intent, target_id)
+                    # G10: a pending contradiction must survive the LLM path.
+                    # The deterministic template spoke it verbatim; the LLM
+                    # only receives a wording guide so it raises the same
+                    # already-recorded conflict without adding a new fact.
+                    if raised_conflict:
+                        guides.append(
+                            f"本轮优先向{target_name}指出已记录的前后矛盾；"
+                            "只针对说过的话，不新增事实、时间或物证。"
+                        )
                     # GM input side: stage/atmosphere guides from the host's
                     # read of the room.  Wording only, never facts or numbers.
                     if gm_agent is not None:
@@ -1054,6 +1073,10 @@ def run_session(conn, session_id, rounds=3, scripted=None, seed=42, llm_name=Non
                         llm_stats["fallback"] += 1
                         log.append({"round": round_no, "actor": seat_id, "act": "llm_fallback", "reason": str(exc)})
             act = _guard(state, act, public_facts)
+            # G10: retire the queued conflict only after the final utterance is
+            # settled (template or LLM), so the priority is not lost on rewrite.
+            if raised_conflict:
+                contradiction.mark_expressed(state, raised_conflict)
             # The human player may claim anything; guarding their speech would
             # break legitimate gameplay. Only generated AI speech is checked.
             findings = [] if state["is_human"] else guard_engine.check_output(state["character_id"], act["utterance"])
@@ -1133,10 +1156,9 @@ def run_session(conn, session_id, rounds=3, scripted=None, seed=42, llm_name=Non
                 log.append({"round": round_no, "actor": seat_id, "act": "challenge_token",
                             "action": challenge["action"], "before": challenge["before"],
                             "after": challenge["after"]})
-            # IPS P0: expression only.  Delivery never feeds intent selection,
-            # claimed facts, beliefs or TruthGraph (IR1).
-            delivery = ips.micro_perturb(state, session_id, round_no, seed=seed)
-            state["delivery"] = delivery
+            # IPS P0: expression only.  ``delivery`` was sampled before the
+            # prompt was built so this round's wording can use it; it never
+            # feeds intent selection, claims, beliefs or TruthGraph (IR1).
             payload = {
                 "utterance": act["utterance"],
                 "inner_intent": act["inner_intent"],

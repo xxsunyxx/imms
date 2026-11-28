@@ -4,9 +4,21 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 from _fixture import ROOT, make_session_db
 from imms import db, ips, runtime
+
+
+class _RecordingProvider:
+    """LLM-shaped provider that returns a valid minimal speech JSON."""
+    name = "http"
+
+    def generate(self, prompt):
+        return '{"utterance":"我这里没有新的情况。","emotion_shown":"平静","claimed_facts":[]}'
+
+    def bind(self, round_no, seat_id, intent):
+        pass
 
 
 def _state(traits=None, **overrides):
@@ -141,6 +153,50 @@ class DeliveryTest(unittest.TestCase):
                 self.assertIsNotNone(seat_state["delivery"])
             else:
                 self.assertIsNone(seat_state["accumulator"])
+
+    def test_seat_prompt_known_lines_are_display_cleaned(self):
+        """known_fact_lines reach the prompt without ids or logLR weights."""
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        conn, session = make_session_db(Path(tmp.name) / "k.db")
+        self.addCleanup(conn.close)
+        sid = session["session_id"]
+        scripted = json.loads((ROOT / "examples" / "scripts" / "user_script.json").read_text(encoding="utf-8"))
+        prompts = []
+        original = runtime.llm.build_prompt
+        def capture(*args, **kwargs):
+            text = original(*args, **kwargs)
+            prompts.append(text)
+            return text
+        # force the LLM path so prompt construction actually runs
+        provider = _RecordingProvider()
+        with mock.patch.object(runtime.llm, "build_provider", return_value=provider), \
+             mock.patch.object(runtime.llm, "build_prompt", side_effect=capture):
+            runtime.run_session(conn, sid, 1, scripted, 42, "http")
+        self.assertTrue(prompts)
+        for text in prompts:
+            self.assertNotIn("logLR", text)
+            self.assertNotIn("|logLR:", text)
+
+    def test_first_round_style_sees_current_round_delivery(self):
+        """The style prompt must read this round's delivery, not the previous one."""
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        conn, session = make_session_db(Path(tmp.name) / "d.db")
+        self.addCleanup(conn.close)
+        sid = session["session_id"]
+        scripted = json.loads((ROOT / "examples" / "scripts" / "user_script.json").read_text(encoding="utf-8"))
+        seen = []
+        original = runtime.speech_style.render
+        def capture(view, ctx):
+            seen.append((view.get("seat_id"), dict(view.get("delivery") or {})))
+            return original(view, ctx)
+        with mock.patch.object(runtime.speech_style, "render", side_effect=capture):
+            runtime.run_session(conn, sid, 1, scripted, 42, "template")
+        ai_seen = {seat: d for seat, d in seen if seat and seat.startswith("ai:") and d}
+        self.assertTrue(ai_seen, "first round must have captured a sampled delivery")
+        for seat, delivery in ai_seen.items():
+            self.assertEqual(delivery["source"], "ips:micro", seat)
 
     def test_two_runs_with_same_seed_reproduce_delivery(self):
         deliveries = []

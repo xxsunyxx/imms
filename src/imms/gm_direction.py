@@ -168,20 +168,28 @@ _SEAT_HEADER = "# 私人目标与暗线（GM 导演·仅你自知，不得原样
 _GM_HEADER = "# 导演视角（GM 独知；只用来把握节奏与焦点，绝不写进叙述）"
 
 
-def inject_seat(prompt, lines):
-    """Append private direction to a seat prompt; no-op when there is none."""
-    lines = [x for x in (lines or []) if x]
+def inject(prompt, lines, header):
+    """One shared tail-injection primitive for both GM and seat prompts.
+
+    The two callers differ only in the header they own; the shape of the
+    append (blank line, header, one line per directive) is identical.  Keeping
+    a single primitive makes the "private tail" contract reviewable in one
+    place.  It never changes facts, numbers or the caller's information scope.
+    """
+    lines = [str(x) for x in (lines or []) if x]
     if not lines:
         return prompt
-    return "\n".join([str(prompt or ""), "", _SEAT_HEADER, *lines])
+    return "\n".join([str(prompt or ""), "", header, *lines])
+
+
+def inject_seat(prompt, lines):
+    """Append private direction to a seat prompt; no-op when there is none."""
+    return inject(prompt, lines, _SEAT_HEADER)
 
 
 def inject_gm(prompt, lines):
     """Append the host-only truth brief to a GM prompt."""
-    lines = [x for x in (lines or []) if x]
-    if not lines:
-        return prompt
-    return "\n".join([str(prompt or ""), "", _GM_HEADER, *lines])
+    return inject(prompt, lines, _GM_HEADER)
 
 
 def hidden_truth_terms(onto, revealed_clue_ids=()):
