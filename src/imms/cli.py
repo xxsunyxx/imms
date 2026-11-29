@@ -16,6 +16,7 @@ from . import db as db_mod
 from . import derive as derive_mod
 from . import director as director_mod
 from . import driver as driver_mod
+from . import engine as engine_mod
 from . import events as events_mod
 from . import facets as facets_mod
 from . import gm as gm_mod
@@ -454,6 +455,23 @@ def build_parser():
     gsel.add_argument("--session", default="")
     gsel.add_argument("--seat", default="")
     gsel.add_argument("--round", type=int, default=0)
+
+    eng_p = sub.add_parser("engine", help="Agent-facing read-only engine facade")
+    eng_sp = eng_p.add_subparsers(dest="engine_action", required=True)
+    eng_m = eng_sp.add_parser("manifest", help="List views available to one role")
+    eng_m.add_argument("--as", dest="as_role", required=True,
+                       help="gm | seat:<seat_id> | qc | debrief")
+    eng_q = eng_sp.add_parser("query", help="Fetch several views in one role-gated call")
+    eng_q.add_argument("--as", dest="as_role", required=True,
+                       help="gm | seat:<seat_id> | qc | debrief")
+    eng_q.add_argument("--views", default="", help="Comma-separated view names")
+    eng_q.add_argument("--all", action="store_true",
+                       help="Query every view allowed for this role")
+    eng_q.add_argument("--session", default=None)
+    eng_q.add_argument("--seat", default=None, help="GM-only: target seat id")
+    eng_q.add_argument("--script", default=None, help="QC: script id override")
+    eng_q.add_argument("--since-round", type=int, default=None,
+                       help="Skip views whose round is older than this")
     return p
 
 
@@ -1069,6 +1087,20 @@ def main(argv=None):
                     session_id=args.session, seat_id=args.seat,
                     round_no=args.round,
                 )})
+        elif args.cmd == "engine":
+            if args.engine_action == "manifest":
+                print_json(engine_mod.manifest(args.as_role))
+            elif args.engine_action == "query":
+                if args.all:
+                    names = [v["name"] for v in
+                             engine_mod.manifest(args.as_role)["views"]]
+                else:
+                    names = [x.strip() for x in args.views.split(",") if x.strip()]
+                print_json(engine_mod.query(
+                    conn, args.as_role, names, session_id=args.session,
+                    seat=args.seat, script=args.script,
+                    since_round=args.since_round,
+                ))
         return 0
     except ValueError as exc:
         print_json({"error": str(exc)})

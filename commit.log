@@ -521,3 +521,14 @@
 - `gm_direction.inject()` 抽成共享尾部注入原语；`inject_gm` / `inject_seat` / `gm_narrator.inject_voice` 全部复用，行为等价。
 - facets 核实为「链路已通、无需改代码」：CLI 显式切换 → L2 → runtime 加载 → prompt 块，现有测试已覆盖；剧本无 facet 数据，自动切换触发点属编造，按「缺证据不编造」保持。
 - 新增 `tests/test_ips.py` 三项回归（首轮 delivery、席位 prompt 清洗、原有落库不变）；全量 344 unittest 通过。
+
+## 2026-11-29 · #140–#143 批量查询与数据缺口：agent-facing Engine CLI
+
+- 新增 `src/imms/engine.py`：只读 facade，`manifest(role)` 按角色过滤视图清单（可注入 agent system prompt），`query()` 一次批量取多视图。11 个视图覆盖盘点中 B 档「只落库」数据：局势、时间线、结局判据、硬锁、退化、复盘、阵营、栽赃、信息边界、剧本质检、缺口总览。
+- 四档角色 `gm` / `seat:<id>` / `qc` / `debrief`；席位 ID 对 roster 校验，越权视图返回 `rejected.role_not_allowed` 而非静默丢弃；席位只能读本人阵营/边界，栽赃指引只对真凶本人，且只给显示层文本不给评分。
+- 「数据缺口」两层都落进统一契约：视图级 `gaps`（无审计/非真凶/越权/脚本缺失/未变更）+ 集中 `gaps` 视图（剧本证据缺口 + 运行时缺失 state key；席位版只给计数不给 fact id）。
+- `--since-round N` 增量游标：视图 round 早于游标时 `data=null, gaps=[unchanged_since]`，避免多专家反复取同一份数据。
+- 每次查询写一条 `engine_query` 审计事件（actor `gm:host`、witness `agent:<role>`、visibility `["gm:host"]`），只记视图名/拒绝项/缺口，不重复写正文。
+- CLI 接入 `engine manifest` / `engine query`（`--as` / `--views` / `--all` / `--session` / `--seat` / `--script` / `--since-round`）；文档 `docs/ENGINE_CLI.md`，README 增节与索引。
+- 新增 `tests/test_engine.py` 14 项；全量 358 unittest 通过。
+- 踩坑：`db.state_snapshot` 不存在（应用 `journal.state_snapshot`）；roster 席位键是 `participants[].id` 而非 `seat_id`；`timeline.update_session`/`script_locks.audit`/`scoring.settle`/`frame.build_guide` 名为查询实为写入，facade 一律只读已落 state。

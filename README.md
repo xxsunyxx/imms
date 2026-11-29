@@ -155,6 +155,16 @@ uv run imms --db imms.db vote config --session snow-night-villa-s001
 
 `degradation.audit()` 覆盖原设定 §14.3 的九类风险（人格漂移、关系爆炸、数值抖动、幻觉造事实、记忆爆炸、逻辑死锁、并发竞态、提示注入、全员理性），只读 drift ledger、席位状态、护栏统计与事件流。每条检查给 `ok` / `warn` / `no_data` 和证据；无数据不冒充通过。replay 第 16 节与 retro 看板显示结果。
 
+## Agent 可调用的 Engine CLI
+
+引擎分两种注入方式：每轮必用的（情绪、谎言、记忆召回、风格、栽赃指引、真相尾部段）在进程内直接装配进 prompt；不适合塞 prompt 的（局势、时间线、结局判据、硬锁、阵营、质检、退化巡检、复盘）走统一的只读 CLI 查询面。`engine manifest --as <role>` 按角色过滤后的清单可以直接贴进 agent prompt，`engine query --as <role> --views a,b --session <sid>` 一次批量拉取数据。`gm` / `seat:<id>` / `qc` / `debrief` 四档角色视图，越权返回 `role_not_allowed`；席位视图经 InfoGuard 清洗，真凶栽赃指引只对真凶本人开放。缺证据一律标 `gaps`，不猜值。详见 `docs/ENGINE_CLI.md`。
+
+```bash
+uv run imms engine manifest --as gm
+uv run imms engine query --as gm --views situation,timeline,gaps --session <sid> --since-round 3
+uv run imms engine query --as qc --all --script <script_id>
+```
+
 ## 统一摄入：先骨架，再归一化
 
 ```bash
@@ -215,6 +225,7 @@ uv run python -m unittest discover -s tests
 - `docs/IPS_FUSION.md` — IPS 九段流水线对照、可融入性结论与已定案边界；区分急性越界态（疯批）与长期人格面（黑化/病娇/DID，按记忆作用域分族），含跨局体验记忆，分期 G17–G25
 - `docs/EVENTS.md` — GM 事件注入库：七类外部扰动与多变量触发
 - `docs/JUBENSHA_RULES_AND_GM_PLAN.md` — 剧本杀通用玩法/DM 职责调研（带来源）与 IMMS GM 工作安排（已确认：阶段化 + 搜证私聊第一轮 + replay 内 DM 复盘）
+- `docs/ENGINE_CLI.md` — agent 可调用的只读查询面：角色可见性矩阵、批量/增量查询、缺口语义与审计边界
 
 ## 已踩过的坑
 
