@@ -576,3 +576,4 @@
 - 中等：`repo migrate --limit` 只截断报告、实际全量迁移，help 文本明确说明。L1 只读触发器决定 `repo sync` 只能补缺行，文档写清。
 - 文档与死代码：GM 计划 P5 标已完成；BOXED/CORPUS 指向 YAML 外挂为运行时权威；SCRIPT_REPO 增 backfill 说明；删 `engine._reject` 死代码。
 - 新增 5 项回归测试（scriptrepo 4、phases 1，guides 扩样例）；全量 386 unittest 通过。
+- 收尾：`scriptstore.write_script` 显式以 LF 写 YAML（原在 Windows 下由 `write_text` 转成 CRLF，每次 `git add` 都刷行尾警告），scriptrepo 17 项复测通过。
