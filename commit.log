@@ -577,3 +577,12 @@
 - 文档与死代码：GM 计划 P5 标已完成；BOXED/CORPUS 指向 YAML 外挂为运行时权威；SCRIPT_REPO 增 backfill 说明；删 `engine._reject` 死代码。
 - 新增 5 项回归测试（scriptrepo 4、phases 1，guides 扩样例）；全量 386 unittest 通过。
 - 收尾：`scriptstore.write_script` 显式以 LF 写 YAML（原在 Windows 下由 `write_text` 转成 CRLF，每次 `git add` 都刷行尾警告），scriptrepo 17 项复测通过。
+
+## 2026-11-29 · 全 null 盒装本补人格（原型卡赋予主路径）
+
+- 核对用户提到的「从网上获取虚拟人格归一化赋予 agent」：`config/archetypes.json` 的 9 张卡是一次性从公开资料人工抽取并匿名化的静态 JSON，代码没有联网抓取；原来「赋给 agent」只有 gitignore 的一次性 harness `output/random4_cast.py`。用户拍板把这条产品化为主路径。
+- 新增 `persona_cast.cast()` + CLI `persona-cast`：按 `random_source.derive_seed` 或显式 `--mapping` 把匿名卡 L1 以更高 `extraction_version` 追加到剧本席位；席位名仍是剧本角色名，借来的只有行为锚点与 verbatim 习惯用语（`source=archetype_card`）；`--dry-run` 可预演；写后把新版本同步回 YAML 信封，文件与 DB 一致。
+- 坑：`archetypes.build_persona_doc` 会在 `validate_cards` 里拒绝重复 card id；「两个席位共用一张人格卡」是合法的，改为对来源整库校验一次、构建时 `dict.fromkeys` 去重，再按 card id 复用属性。
+- 备用路径 `l1_extract.apply()` + CLI `persona-evidence`：agent 从剧本原文提出 `character_id/key/raw_e/quote/locator`，引擎强制引文逐字命中该角色字段（只忽略 markdown 装饰与空白）、键与五档锚点白名单、拒绝内部 id / `logLR` / 诊断标签；被拒条目进报告不静默丢弃。只有被接受的证据才进 normalize 生成新版本。
+- C01 实跑：dry-run 给出 `c01_r01→arch_03`、`c01_r02→arch_08`（确定性 seed），正式写入 extraction_version=2，两人 OCEAN.C=0.8/0.9、honesty=0.5/0.4，personality 槽为卡原文且 `source=archetype_card`，无原型卡姓名进角色卡。
+- 新增 11 项测试（persona_cast 6、l1_extract 5）；全量 397 unittest 通过。文档 README / NORMALIZATION 记录两条路径与命令。

@@ -145,3 +145,16 @@ uv run imms --db imms.db compare --script-id snow-night-villa --a lin_wanqiu --b
 ```
 
 该剧本不含行为证据句，归一化报告列出 `missing_evidence`，标准键产出 `value=null`，派生值走中性默认。**没有证据就不给分**——跨来源等效的前提是差异来自可比数值，而不是题材标签或臆测。补入 `canon_evidence` 后重跑 `normalize` 生成新 `extraction_version`，再比较才会出现角色差异。
+
+## 6. 全 null 剧本的两条补人格路径
+
+盒装本导入时 `canon_evidence` 为空，L1 全 null。两条路径都只追加新版本，不改 YAML 本体、不覆盖旧版本（L1 表有禁 UPDATE/DELETE 触发器）：
+
+| 路径 | 命令 | 人格来源 | 适用 |
+|---|---|---|---|
+| 原型卡赋予（主推） | `imms persona-cast --script-id C01 --seed <s>` | `config/archetypes.json` 的 9 张匿名卡，本身带公开行为摘要与五档锚点 | 需要快速给每个席位一个稳定、可区分的人格锚点，不要求人格来自角色原文 |
+| 剧本证据提取（备用） | `imms persona-evidence --script-id C01 --file ev.json` | agent 读剧本提出的 `key/raw_e/quote/locator`，引擎逐条校验 | 角色原文确有行为句，希望人格忠于角色设定 |
+
+`persona-cast` 的 seed 走 `random_source.derive_seed`，同 seed 同映射，可复现；`--mapping '{"c01_r01":"arch_03"}'` 可显式指定；`--dry-run` 只看分配不写库。名字、剧情事实和来源身份不随卡进入角色卡——席位姓名始终是剧本角色名，借来的只有行为锚点（`source=canon_extract`，locator 标 `archetype:<id>`）与 verbatim 习惯用语（`source=archetype_card`）。
+
+`persona-evidence` 的 JSON 形如 `{"evidence": [{"character_id":"c01_r01","key":"OCEAN.C","raw_e":0.7,"quote":"誓死维护年会流程公正","locator":"stance"}]}`。`locator` 必须是角色文本字段；`quote` 必须逐字命中该字段（只忽略 markdown 装饰和空白）；`key` 必须在标准 L1 键内，`raw_e` 必须是 `anchors.json` 五档之一；内部事实 id、`logLR`、诊断标签一律拒绝。被拒条目进 `rejected` 报告，不静默丢弃。两条路径都把新版本同步回 YAML 信封，保持文件与 DB 一致。

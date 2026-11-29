@@ -9,6 +9,7 @@ from . import assemble as assemble_mod
 from . import boxed as boxed_mod
 from . import branch as branch_mod
 from . import corpus as corpus_mod
+from . import persona_cast as persona_cast_mod
 from . import profile as profile_mod
 from . import prompt_engine as prompt_mod
 from . import random_source as random_mod
@@ -24,6 +25,7 @@ from . import guides as guides_mod
 from . import infoguard as infoguard_mod
 from . import ingest as ingest_mod
 from . import journal as journal_mod
+from . import l1_extract as l1_extract_mod
 from . import l4 as l4_mod
 from . import memory as memory_mod
 from . import longterm as longterm_mod
@@ -91,6 +93,26 @@ def build_parser():
     show_p.add_argument("action", choices=["show"])
     show_p.add_argument("--script-id", required=True)
     show_p.add_argument("--char", required=True)
+
+    ev_p = sub.add_parser(
+        "persona-evidence",
+        help="Generate versioned L1 from source-verified evidence proposals",
+    )
+    ev_p.add_argument("--script-id", required=True)
+    ev_p.add_argument("--file", required=True, help="JSON with an evidence[] list")
+    ev_p.add_argument("--replace", action="store_true",
+                      help="Replace existing canon_evidence instead of appending")
+    ev_p.add_argument("--dry-run", action="store_true")
+
+    cast_p = sub.add_parser(
+        "persona-cast",
+        help="Assign anonymized archetype personas to a script's seats",
+    )
+    cast_p.add_argument("--script-id", required=True)
+    cast_p.add_argument("--seed", help="Base seed for the deterministic card draw")
+    cast_p.add_argument("--mapping", help="JSON {character_id: archetype_id} override")
+    cast_p.add_argument("--include-victim", action="store_true")
+    cast_p.add_argument("--dry-run", action="store_true")
 
     der_p = sub.add_parser("derive", help="Compute a derived ability without persisting it")
     der_p.add_argument("--script-id", required=True)
@@ -563,6 +585,21 @@ def main(argv=None):
             if not found:
                 raise ValueError("ERR_CHAR_NOT_FOUND")
             print_json(found[0]["attributes"])
+
+        elif args.cmd == "persona-evidence":
+            payload = json.loads(Path(args.file).read_text(encoding="utf-8"))
+            entries = payload.get("evidence", []) if isinstance(payload, dict) else payload
+            print_json(l1_extract_mod.apply(
+                conn, args.script_id, entries, CONFIG,
+                replace=args.replace, dry_run=args.dry_run,
+            ))
+
+        elif args.cmd == "persona-cast":
+            mapping = json.loads(args.mapping) if args.mapping else None
+            print_json(persona_cast_mod.cast(
+                conn, args.script_id, CONFIG, seed=args.seed, mapping=mapping,
+                include_victim=args.include_victim, dry_run=args.dry_run,
+            ))
 
         elif args.cmd == "derive":
             value = derive_mod.derive_from_db(conn, args.script_id, args.char, args.key)

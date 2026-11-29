@@ -218,6 +218,16 @@ uv run python -m unittest discover -s tests
 
 真实剧本通常不含行为证据句。归一化对无 `canon_evidence` 的角色产出 `value=null` 并在报告的 `missing_evidence` 中列名，不编造分值；对局用中性默认值，属性补齐后重跑 `normalize` 生成新版本。
 
+盒装本这类全 null 的剧本有两条补人格路径，都以更高 `extraction_version` 追加、不改原文、不复用原型卡姓名：
+
+```bash
+uv run imms --db imms.db persona-cast --script-id C01 --seed c01-v1 --dry-run
+uv run imms --db imms.db persona-cast --script-id C01 --seed c01-v1
+uv run imms --db imms.db persona-cast --script-id C01 --mapping '{"c01_r01":"arch_03"}'
+```
+
+`persona-cast` 把 `config/archetypes.json` 的匿名人格卡（本身带公开行为摘要证据与 F29 锚点）按确定性 seed 或显式映射赋给剧本席位；席位姓名仍是剧本角色，借来的只是行为锚点与verbatim 习惯用语（`source=archetype_card`）。可选备用路径 `persona-evidence --script-id C01 --file evidence.json` 让 agent 从剧本原文提出带引文的锚点证据，引擎校验引文必须逐字命中该角色字段后才生成 L1；引文对不上、键或锚点越界一律拒绝，不生成分值。详见 `docs/NORMALIZATION.md`。
+
 ## 文档
 
 - `docs/ASSEMBLY.md` — 建局装配

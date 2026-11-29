@@ -1,8 +1,8 @@
 envelope_version: '1.0'
 script_id: C01
 title: 年会锦鲤，但奖品是老板
-created_at: ''
-source_files: &id001
+created_at: '2026-11-29T03:02:55+00:00'
+source_files:
 - refer\mystery-scripts-100\盒装本\C01_年会锦鲤，但奖品是老板\本盒完整内容.md
 - refer\mystery-scripts-100\盒装本\C01_年会锦鲤，但奖品是老板\封面.png
 - refer\mystery-scripts-100\盒装本\C01_年会锦鲤，但奖品是老板\线索卡.png
@@ -241,7 +241,12 @@ ontology:
     culprit_basis: truth_text_name_frequency
     role_kind: core_truth_bearer
     has_murder: false
-  source_files: *id001
+  source_files:
+  - refer\mystery-scripts-100\盒装本\C01_年会锦鲤，但奖品是老板\本盒完整内容.md
+  - refer\mystery-scripts-100\盒装本\C01_年会锦鲤，但奖品是老板\封面.png
+  - refer\mystery-scripts-100\盒装本\C01_年会锦鲤，但奖品是老板\线索卡.png
+  - refer\mystery-scripts-100\盒装本\C01_年会锦鲤，但奖品是老板\角色卡\摸鱼·甄划水.png
+  - refer\mystery-scripts-100\盒装本\C01_年会锦鲤，但奖品是老板\角色卡\锦鲤·郝运来.png
 persona_l1:
 - script_id: C01
   character_id: c01_r01
@@ -251,10 +256,22 @@ persona_l1:
   created_at: '2026-11-25T04:03:32+00:00'
 - script_id: C01
   character_id: c01_r01
+  key: OCEAN.A
+  extraction_version: 2
+  data_json: '{"key": "OCEAN.A", "value": 0.2, "layer": "L1", "scope": "self", "domain": [0, 1], "visibility": "self", "confidence": 0.3333, "source": "canon_extract", "evidence": [{"source_id": "ev_arch_03_OCEAN.A_01", "quote": "把他人当作理念验证的样本", "locator": "web_public_profile:arch_03:1", "weight": 1.0, "anchor_bin": 0.1}, {"source_id": "ev_arch_03_OCEAN.A_02", "quote": "缺乏稳定的共情承诺", "locator": "web_public_profile:arch_03:2", "weight": 1.0, "anchor_bin": 0.3}], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": null}'
+  created_at: '2026-11-29T03:49:28+00:00'
+- script_id: C01
+  character_id: c01_r01
   key: OCEAN.C
   extraction_version: 1
   data_json: '{"key": "OCEAN.C", "value": null, "layer": "L1", "scope": "self", "domain": [0, 1], "visibility": "self", "confidence": 0.0, "source": "canon_extract", "evidence": [], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": "missing_evidence"}'
   created_at: '2026-11-25T04:03:32+00:00'
+- script_id: C01
+  character_id: c01_r01
+  key: OCEAN.C
+  extraction_version: 2
+  data_json: '{"key": "OCEAN.C", "value": 0.8, "layer": "L1", "scope": "self", "domain": [0, 1], "visibility": "self", "confidence": 0.3333, "source": "canon_extract", "evidence": [{"source_id": "ev_arch_03_OCEAN.C_01", "quote": "先观察再布置长线影响", "locator": "web_public_profile:arch_03:1", "weight": 1.0, "anchor_bin": 0.7}, {"source_id": "ev_arch_03_OCEAN.C_02", "quote": "言语与行动顺序经过设计", "locator": "web_public_profile:arch_03:2", "weight": 1.0, "anchor_bin": 0.9}], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": null}'
+  created_at: '2026-11-29T03:49:28+00:00'
 - script_id: C01
   character_id: c01_r01
   key: OCEAN.E
@@ -263,10 +280,22 @@ persona_l1:
   created_at: '2026-11-25T04:03:32+00:00'
 - script_id: C01
   character_id: c01_r01
+  key: OCEAN.E
+  extraction_version: 2
+  data_json: '{"key": "OCEAN.E", "value": 0.6, "layer": "L1", "scope": "self", "domain": [0, 1], "visibility": "self", "confidence": 0.3333, "source": "canon_extract", "evidence": [{"source_id": "ev_arch_03_OCEAN.E_01", "quote": "以交谈主导场面而非喧哗", "locator": "web_public_profile:arch_03:1", "weight": 1.0, "anchor_bin": 0.5}, {"source_id": "ev_arch_03_OCEAN.E_02", "quote": "在小范围内成为焦点", "locator": "web_public_profile:arch_03:2", "weight": 1.0, "anchor_bin": 0.7}], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": null}'
+  created_at: '2026-11-29T03:49:28+00:00'
+- script_id: C01
+  character_id: c01_r01
   key: OCEAN.N
   extraction_version: 1
   data_json: '{"key": "OCEAN.N", "value": null, "layer": "L1", "scope": "self", "domain": [0, 1], "visibility": "self", "confidence": 0.0, "source": "canon_extract", "evidence": [], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": "missing_evidence"}'
   created_at: '2026-11-25T04:03:32+00:00'
+- script_id: C01
+  character_id: c01_r01
+  key: OCEAN.N
+  extraction_version: 2
+  data_json: '{"key": "OCEAN.N", "value": 0.2, "layer": "L1", "scope": "self", "domain": [0, 1], "visibility": "self", "confidence": 0.3333, "source": "canon_extract", "evidence": [{"source_id": "ev_arch_03_OCEAN.N_01", "quote": "争执中仍能保持平静", "locator": "web_public_profile:arch_03:1", "weight": 1.0, "anchor_bin": 0.1}, {"source_id": "ev_arch_03_OCEAN.N_02", "quote": "危险场景里语速稳定", "locator": "web_public_profile:arch_03:2", "weight": 1.0, "anchor_bin": 0.3}], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": null}'
+  created_at: '2026-11-29T03:49:28+00:00'
 - script_id: C01
   character_id: c01_r01
   key: OCEAN.O
@@ -275,10 +304,46 @@ persona_l1:
   created_at: '2026-11-25T04:03:32+00:00'
 - script_id: C01
   character_id: c01_r01
+  key: OCEAN.O
+  extraction_version: 2
+  data_json: '{"key": "OCEAN.O", "value": 0.9, "layer": "L1", "scope": "self", "domain": [0, 1], "visibility": "self", "confidence": 0.5, "source": "canon_extract", "evidence": [{"source_id": "ev_arch_03_OCEAN.O_01", "quote": "把日常争论上升为抽象命题", "locator": "web_public_profile:arch_03:1", "weight": 1.0, "anchor_bin": 0.9}, {"source_id": "ev_arch_03_OCEAN.O_02", "quote": "习惯引用书籍与思想实验", "locator": "web_public_profile:arch_03:2", "weight": 1.0, "anchor_bin": 0.9}], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": null}'
+  created_at: '2026-11-29T03:49:28+00:00'
+- script_id: C01
+  character_id: c01_r01
   key: health
   extraction_version: 1
   data_json: '{"key": "health", "value": null, "layer": "L1", "scope": "self", "domain": [0, 1], "visibility": "self", "confidence": 0.0, "source": "canon_extract", "evidence": [], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": "missing_evidence"}'
   created_at: '2026-11-25T04:03:32+00:00'
+- script_id: C01
+  character_id: c01_r01
+  key: health
+  extraction_version: 2
+  data_json: '{"key": "health", "value": null, "layer": "L1", "scope": "self", "domain": [0, 1], "visibility": "self", "confidence": 0.0, "source": "canon_extract", "evidence": [], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": "missing_evidence"}'
+  created_at: '2026-11-29T03:49:28+00:00'
+- script_id: C01
+  character_id: c01_r01
+  key: identity.name
+  extraction_version: 2
+  data_json: '{"key": "identity.name", "value": "苏疏影", "layer": "L1", "scope": "self", "domain": "text", "visibility": "self", "confidence": 1.0, "source": "canon_extract", "evidence": [{"source_id": "ev_arch_03_identity.name_01", "quote": "苏疏影", "locator": "archetype_card:arch_03", "weight": 1.0}], "updated_at_round": 0, "updated_by": "pipeline:archetypes", "locked": true, "extraction_version": 1}'
+  created_at: '2026-11-29T03:49:28+00:00'
+- script_id: C01
+  character_id: c01_r01
+  key: identity.role
+  extraction_version: 2
+  data_json: '{"key": "identity.role", "value": "思辨型煽动者", "layer": "L1", "scope": "self", "domain": "text", "visibility": "self", "confidence": 1.0, "source": "canon_extract", "evidence": [{"source_id": "ev_arch_03_identity.role_01", "quote": "思辨型煽动者", "locator": "archetype_card:arch_03", "weight": 1.0}], "updated_at_round": 0, "updated_by": "pipeline:archetypes", "locked": true, "extraction_version": 1}'
+  created_at: '2026-11-29T03:49:28+00:00'
+- script_id: C01
+  character_id: c01_r01
+  key: lexicon
+  extraction_version: 2
+  data_json: '{"key": "lexicon", "value": "爱的反面不是恨，是冷漠。。我喜欢看人如何做选择。。审判不是我的爱好。。让我们把话说清楚。", "layer": "L1", "scope": "self", "domain": null, "visibility": "self", "confidence": 1.0, "source": "archetype_card", "evidence": [{"source_id": "arc_arch_03_lexicon", "quote": "爱的反面不是恨，是冷漠。。我喜欢看人如何做选择。。审判不是我的爱好。。让我们把话说清楚。", "locator": "archetype:arch_03.speech_habits", "weight": 1.0}], "updated_at_round": 0, "updated_by": "pipeline:persona_cast", "locked": true, "extraction_version": 1, "reason": null}'
+  created_at: '2026-11-29T03:49:28+00:00'
+- script_id: C01
+  character_id: c01_r01
+  key: personality
+  extraction_version: 2
+  data_json: '{"key": "personality", "value": "雄辩，冷静观察，孤独疏离，理念实验，阅读成癖，厌恶重复劳动", "layer": "L1", "scope": "self", "domain": null, "visibility": "self", "confidence": 1.0, "source": "archetype_card", "evidence": [{"source_id": "arc_arch_03_personality", "quote": "雄辩，冷静观察，孤独疏离，理念实验，阅读成癖，厌恶重复劳动", "locator": "archetype:arch_03.traits", "weight": 1.0}], "updated_at_round": 0, "updated_by": "pipeline:persona_cast", "locked": true, "extraction_version": 1, "reason": null}'
+  created_at: '2026-11-29T03:49:28+00:00'
 - script_id: C01
   character_id: c01_r01
   key: physique
@@ -287,10 +352,22 @@ persona_l1:
   created_at: '2026-11-25T04:03:32+00:00'
 - script_id: C01
   character_id: c01_r01
+  key: physique
+  extraction_version: 2
+  data_json: '{"key": "physique", "value": null, "layer": "L1", "scope": "self", "domain": [0, 1], "visibility": "self", "confidence": 0.0, "source": "canon_extract", "evidence": [], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": "missing_evidence"}'
+  created_at: '2026-11-29T03:49:28+00:00'
+- script_id: C01
+  character_id: c01_r01
   key: skill_set.observation
   extraction_version: 1
   data_json: '{"key": "skill_set.observation", "value": null, "layer": "L1", "scope": "self", "domain": [0, 10], "visibility": "self", "confidence": 0.0, "source": "canon_extract", "evidence": [], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": "missing_evidence"}'
   created_at: '2026-11-25T04:03:32+00:00'
+- script_id: C01
+  character_id: c01_r01
+  key: skill_set.observation
+  extraction_version: 2
+  data_json: '{"key": "skill_set.observation", "value": 9.0, "layer": "L1", "scope": "self", "domain": [0, 10], "visibility": "self", "confidence": 0.5, "source": "canon_extract", "evidence": [{"source_id": "ev_arch_03_skill_set.observation_01", "quote": "从微表情判断对方立场", "locator": "web_public_profile:arch_03:1", "weight": 1.0, "anchor_bin": 0.9}, {"source_id": "ev_arch_03_skill_set.observation_02", "quote": "先读环境再决定话题", "locator": "web_public_profile:arch_03:2", "weight": 1.0, "anchor_bin": 0.9}], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": null}'
+  created_at: '2026-11-29T03:49:28+00:00'
 - script_id: C01
   character_id: c01_r01
   key: skill_set.reasoning
@@ -299,10 +376,58 @@ persona_l1:
   created_at: '2026-11-25T04:03:32+00:00'
 - script_id: C01
   character_id: c01_r01
+  key: skill_set.reasoning
+  extraction_version: 2
+  data_json: '{"key": "skill_set.reasoning", "value": 9.0, "layer": "L1", "scope": "self", "domain": [0, 10], "visibility": "self", "confidence": 0.5, "source": "canon_extract", "evidence": [{"source_id": "ev_arch_03_skill_set.reasoning_01", "quote": "长链条逻辑推演少有漏洞", "locator": "web_public_profile:arch_03:1", "weight": 1.0, "anchor_bin": 0.9}, {"source_id": "ev_arch_03_skill_set.reasoning_02", "quote": "擅长把对方前提纳入自己的论证", "locator": "web_public_profile:arch_03:2", "weight": 1.0, "anchor_bin": 0.9}], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": null}'
+  created_at: '2026-11-29T03:49:28+00:00'
+- script_id: C01
+  character_id: c01_r01
+  key: speaking_style
+  extraction_version: 2
+  data_json: '{"key": "speaking_style", "value": "爱的反面不是恨，是冷漠。；我喜欢看人如何做选择。；审判不是我的爱好。；让我们把话说清楚。", "layer": "L1", "scope": "self", "domain": null, "visibility": "self", "confidence": 1.0, "source": "archetype_card", "evidence": [{"source_id": "arc_arch_03_speaking_style", "quote": "爱的反面不是恨，是冷漠。；我喜欢看人如何做选择。；审判不是我的爱好。；让我们把话说清楚。", "locator": "archetype:arch_03.speech_habits", "weight": 1.0}], "updated_at_round": 0, "updated_by": "pipeline:persona_cast", "locked": true, "extraction_version": 1, "reason": null}'
+  created_at: '2026-11-29T03:49:28+00:00'
+- script_id: C01
+  character_id: c01_r01
+  key: speech.habit_phrases
+  extraction_version: 2
+  data_json: '{"key": "speech.habit_phrases", "value": ["爱的反面不是恨，是冷漠。", "我喜欢看人如何做选择。", "审判不是我的爱好。", "让我们把话说清楚。"], "layer": "L1", "scope": "self", "domain": "list", "visibility": "self", "confidence": 0.7, "source": "canon_extract", "evidence": [{"source_id": "ev_arch_03_speech.habit_phrases_01", "quote": "爱的反面不是恨，是冷漠。", "locator": "web_public_profile:arch_03:habits", "weight": 1.0}, {"source_id": "ev_arch_03_speech.habit_phrases_02", "quote": "我喜欢看人如何做选择。", "locator": "web_public_profile:arch_03:habits", "weight": 1.0}, {"source_id": "ev_arch_03_speech.habit_phrases_03", "quote": "审判不是我的爱好。", "locator": "web_public_profile:arch_03:habits", "weight": 1.0}, {"source_id": "ev_arch_03_speech.habit_phrases_04", "quote": "让我们把话说清楚。", "locator": "web_public_profile:arch_03:habits", "weight": 1.0}], "updated_at_round": 0, "updated_by": "pipeline:archetypes", "locked": true, "extraction_version": 1}'
+  created_at: '2026-11-29T03:49:28+00:00'
+- script_id: C01
+  character_id: c01_r01
+  key: trait.tags
+  extraction_version: 2
+  data_json: '{"key": "trait.tags", "value": ["雄辩", "冷静观察", "孤独疏离", "理念实验", "阅读成癖", "厌恶重复劳动"], "layer": "L1", "scope": "self", "domain": "list", "visibility": "self", "confidence": 0.7, "source": "canon_extract", "evidence": [{"source_id": "ev_arch_03_trait.tags_01", "quote": "雄辩", "locator": "web_public_profile:arch_03:habits", "weight": 1.0}, {"source_id": "ev_arch_03_trait.tags_02", "quote": "冷静观察", "locator": "web_public_profile:arch_03:habits", "weight": 1.0}, {"source_id": "ev_arch_03_trait.tags_03", "quote": "孤独疏离", "locator": "web_public_profile:arch_03:habits", "weight": 1.0}, {"source_id": "ev_arch_03_trait.tags_04", "quote": "理念实验", "locator": "web_public_profile:arch_03:habits", "weight": 1.0}, {"source_id": "ev_arch_03_trait.tags_05", "quote": "阅读成癖", "locator": "web_public_profile:arch_03:habits", "weight": 1.0}, {"source_id": "ev_arch_03_trait.tags_06", "quote": "厌恶重复劳动", "locator": "web_public_profile:arch_03:habits", "weight": 1.0}], "updated_at_round": 0, "updated_by": "pipeline:archetypes", "locked": true, "extraction_version": 1}'
+  created_at: '2026-11-29T03:49:28+00:00'
+- script_id: C01
+  character_id: c01_r01
+  key: values.ambition
+  extraction_version: 2
+  data_json: '{"key": "values.ambition", "value": 0.6, "layer": "L1", "scope": "self", "domain": [0, 1], "visibility": "self", "confidence": 0.3333, "source": "canon_extract", "evidence": [{"source_id": "ev_arch_03_values.ambition_01", "quote": "追求改变他人判断的规则", "locator": "web_public_profile:arch_03:1", "weight": 1.0, "anchor_bin": 0.5}, {"source_id": "ev_arch_03_values.ambition_02", "quote": "不满足于局部小胜", "locator": "web_public_profile:arch_03:2", "weight": 1.0, "anchor_bin": 0.7}], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": null}'
+  created_at: '2026-11-29T03:49:28+00:00'
+- script_id: C01
+  character_id: c01_r01
   key: values.honesty
   extraction_version: 1
   data_json: '{"key": "values.honesty", "value": null, "layer": "L1", "scope": "self", "domain": [0, 1], "visibility": "self", "confidence": 0.0, "source": "canon_extract", "evidence": [], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": "missing_evidence"}'
   created_at: '2026-11-25T04:03:32+00:00'
+- script_id: C01
+  character_id: c01_r01
+  key: values.honesty
+  extraction_version: 2
+  data_json: '{"key": "values.honesty", "value": 0.5, "layer": "L1", "scope": "self", "domain": [0, 1], "visibility": "self", "confidence": 0.5, "source": "canon_extract", "evidence": [{"source_id": "ev_arch_03_values.honesty_01", "quote": "观点直说但不承诺兑现", "locator": "web_public_profile:arch_03:1", "weight": 1.0, "anchor_bin": 0.5}, {"source_id": "ev_arch_03_values.honesty_02", "quote": "真诚与挑衅难以区分", "locator": "web_public_profile:arch_03:2", "weight": 1.0, "anchor_bin": 0.5}], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": null}'
+  created_at: '2026-11-29T03:49:28+00:00'
+- script_id: C01
+  character_id: c01_r01
+  key: values.justice
+  extraction_version: 2
+  data_json: '{"key": "values.justice", "value": 0.2, "layer": "L1", "scope": "self", "domain": [0, 1], "visibility": "self", "confidence": 0.3333, "source": "canon_extract", "evidence": [{"source_id": "ev_arch_03_values.justice_01", "quote": "拒绝既有制度的裁决权", "locator": "web_public_profile:arch_03:1", "weight": 1.0, "anchor_bin": 0.1}, {"source_id": "ev_arch_03_values.justice_02", "quote": "以个人理念替代公共规范", "locator": "web_public_profile:arch_03:2", "weight": 1.0, "anchor_bin": 0.3}], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": null}'
+  created_at: '2026-11-29T03:49:28+00:00'
+- script_id: C01
+  character_id: c01_r01
+  key: values.loyalty
+  extraction_version: 2
+  data_json: '{"key": "values.loyalty", "value": 0.3, "layer": "L1", "scope": "self", "domain": [0, 1], "visibility": "self", "confidence": 0.5, "source": "canon_extract", "evidence": [{"source_id": "ev_arch_03_values.loyalty_01", "quote": "对合作者兴趣消退即抽身", "locator": "web_public_profile:arch_03:1", "weight": 1.0, "anchor_bin": 0.3}, {"source_id": "ev_arch_03_values.loyalty_02", "quote": "不建立长期归属", "locator": "web_public_profile:arch_03:2", "weight": 1.0, "anchor_bin": 0.3}], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": null}'
+  created_at: '2026-11-29T03:49:28+00:00'
 - script_id: C01
   character_id: c01_r02
   key: OCEAN.A
@@ -311,10 +436,22 @@ persona_l1:
   created_at: '2026-11-25T04:03:32+00:00'
 - script_id: C01
   character_id: c01_r02
+  key: OCEAN.A
+  extraction_version: 2
+  data_json: '{"key": "OCEAN.A", "value": 0.2, "layer": "L1", "scope": "self", "domain": [0, 1], "visibility": "self", "confidence": 0.3333, "source": "canon_extract", "evidence": [{"source_id": "ev_arch_08_OCEAN.A_01", "quote": "对外人缺少道德顾忌", "locator": "web_public_profile:arch_08:1", "weight": 1.0, "anchor_bin": 0.1}, {"source_id": "ev_arch_08_OCEAN.A_02", "quote": "对内同伴则细致体贴", "locator": "web_public_profile:arch_08:2", "weight": 1.0, "anchor_bin": 0.3}], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": null}'
+  created_at: '2026-11-29T03:49:28+00:00'
+- script_id: C01
+  character_id: c01_r02
   key: OCEAN.C
   extraction_version: 1
   data_json: '{"key": "OCEAN.C", "value": null, "layer": "L1", "scope": "self", "domain": [0, 1], "visibility": "self", "confidence": 0.0, "source": "canon_extract", "evidence": [], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": "missing_evidence"}'
   created_at: '2026-11-25T04:03:32+00:00'
+- script_id: C01
+  character_id: c01_r02
+  key: OCEAN.C
+  extraction_version: 2
+  data_json: '{"key": "OCEAN.C", "value": 0.9, "layer": "L1", "scope": "self", "domain": [0, 1], "visibility": "self", "confidence": 0.5, "source": "canon_extract", "evidence": [{"source_id": "ev_arch_08_OCEAN.C_01", "quote": "对行动计划反复推演", "locator": "web_public_profile:arch_08:1", "weight": 1.0, "anchor_bin": 0.9}, {"source_id": "ev_arch_08_OCEAN.C_02", "quote": "执行时礼节与步骤都不省略", "locator": "web_public_profile:arch_08:2", "weight": 1.0, "anchor_bin": 0.9}], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": null}'
+  created_at: '2026-11-29T03:49:28+00:00'
 - script_id: C01
   character_id: c01_r02
   key: OCEAN.E
@@ -323,10 +460,22 @@ persona_l1:
   created_at: '2026-11-25T04:03:32+00:00'
 - script_id: C01
   character_id: c01_r02
+  key: OCEAN.E
+  extraction_version: 2
+  data_json: '{"key": "OCEAN.E", "value": 0.5, "layer": "L1", "scope": "self", "domain": [0, 1], "visibility": "self", "confidence": 0.5, "source": "canon_extract", "evidence": [{"source_id": "ev_arch_08_OCEAN.E_01", "quote": "发言克制而条理清晰", "locator": "web_public_profile:arch_08:1", "weight": 1.0, "anchor_bin": 0.5}, {"source_id": "ev_arch_08_OCEAN.E_02", "quote": "不争夺非正式场合的焦点", "locator": "web_public_profile:arch_08:2", "weight": 1.0, "anchor_bin": 0.5}], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": null}'
+  created_at: '2026-11-29T03:49:28+00:00'
+- script_id: C01
+  character_id: c01_r02
   key: OCEAN.N
   extraction_version: 1
   data_json: '{"key": "OCEAN.N", "value": null, "layer": "L1", "scope": "self", "domain": [0, 1], "visibility": "self", "confidence": 0.0, "source": "canon_extract", "evidence": [], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": "missing_evidence"}'
   created_at: '2026-11-25T04:03:32+00:00'
+- script_id: C01
+  character_id: c01_r02
+  key: OCEAN.N
+  extraction_version: 2
+  data_json: '{"key": "OCEAN.N", "value": 0.2, "layer": "L1", "scope": "self", "domain": [0, 1], "visibility": "self", "confidence": 0.3333, "source": "canon_extract", "evidence": [{"source_id": "ev_arch_08_OCEAN.N_01", "quote": "面对反对与危险仍保持礼貌", "locator": "web_public_profile:arch_08:1", "weight": 1.0, "anchor_bin": 0.1}, {"source_id": "ev_arch_08_OCEAN.N_02", "quote": "情绪极少外露", "locator": "web_public_profile:arch_08:2", "weight": 1.0, "anchor_bin": 0.3}], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": null}'
+  created_at: '2026-11-29T03:49:28+00:00'
 - script_id: C01
   character_id: c01_r02
   key: OCEAN.O
@@ -335,10 +484,46 @@ persona_l1:
   created_at: '2026-11-25T04:03:32+00:00'
 - script_id: C01
   character_id: c01_r02
+  key: OCEAN.O
+  extraction_version: 2
+  data_json: '{"key": "OCEAN.O", "value": 0.8, "layer": "L1", "scope": "self", "domain": [0, 1], "visibility": "self", "confidence": 0.3333, "source": "canon_extract", "evidence": [{"source_id": "ev_arch_08_OCEAN.O_01", "quote": "把随口之言扩展为完整战略", "locator": "web_public_profile:arch_08:1", "weight": 1.0, "anchor_bin": 0.7}, {"source_id": "ev_arch_08_OCEAN.O_02", "quote": "习惯用长链条解释他人的意图", "locator": "web_public_profile:arch_08:2", "weight": 1.0, "anchor_bin": 0.9}], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": null}'
+  created_at: '2026-11-29T03:49:28+00:00'
+- script_id: C01
+  character_id: c01_r02
   key: health
   extraction_version: 1
   data_json: '{"key": "health", "value": null, "layer": "L1", "scope": "self", "domain": [0, 1], "visibility": "self", "confidence": 0.0, "source": "canon_extract", "evidence": [], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": "missing_evidence"}'
   created_at: '2026-11-25T04:03:32+00:00'
+- script_id: C01
+  character_id: c01_r02
+  key: health
+  extraction_version: 2
+  data_json: '{"key": "health", "value": null, "layer": "L1", "scope": "self", "domain": [0, 1], "visibility": "self", "confidence": 0.0, "source": "canon_extract", "evidence": [], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": "missing_evidence"}'
+  created_at: '2026-11-29T03:49:28+00:00'
+- script_id: C01
+  character_id: c01_r02
+  key: identity.name
+  extraction_version: 2
+  data_json: '{"key": "identity.name", "value": "卫南枝", "layer": "L1", "scope": "self", "domain": "text", "visibility": "self", "confidence": 1.0, "source": "canon_extract", "evidence": [{"source_id": "ev_arch_08_identity.name_01", "quote": "卫南枝", "locator": "archetype_card:arch_08", "weight": 1.0}], "updated_at_round": 0, "updated_by": "pipeline:archetypes", "locked": true, "extraction_version": 1}'
+  created_at: '2026-11-29T03:49:28+00:00'
+- script_id: C01
+  character_id: c01_r02
+  key: identity.role
+  extraction_version: 2
+  data_json: '{"key": "identity.role", "value": "礼仪式极恶参谋", "layer": "L1", "scope": "self", "domain": "text", "visibility": "self", "confidence": 1.0, "source": "canon_extract", "evidence": [{"source_id": "ev_arch_08_identity.role_01", "quote": "礼仪式极恶参谋", "locator": "archetype_card:arch_08", "weight": 1.0}], "updated_at_round": 0, "updated_by": "pipeline:archetypes", "locked": true, "extraction_version": 1}'
+  created_at: '2026-11-29T03:49:28+00:00'
+- script_id: C01
+  character_id: c01_r02
+  key: lexicon
+  extraction_version: 2
+  data_json: '{"key": "lexicon", "value": "请允许我为您补全推演。。一切都在您的布局之中。。这是我的一点拙见。。对客人要以礼相待。", "layer": "L1", "scope": "self", "domain": null, "visibility": "self", "confidence": 1.0, "source": "archetype_card", "evidence": [{"source_id": "arc_arch_08_lexicon", "quote": "请允许我为您补全推演。。一切都在您的布局之中。。这是我的一点拙见。。对客人要以礼相待。", "locator": "archetype:arch_08.speech_habits", "weight": 1.0}], "updated_at_round": 0, "updated_by": "pipeline:persona_cast", "locked": true, "extraction_version": 1, "reason": null}'
+  created_at: '2026-11-29T03:49:28+00:00'
+- script_id: C01
+  character_id: c01_r02
+  key: personality
+  extraction_version: 2
+  data_json: '{"key": "personality", "value": "彬彬有礼，极端残酷，绝对忠诚，过度解读，谋略家，对内温柔", "layer": "L1", "scope": "self", "domain": null, "visibility": "self", "confidence": 1.0, "source": "archetype_card", "evidence": [{"source_id": "arc_arch_08_personality", "quote": "彬彬有礼，极端残酷，绝对忠诚，过度解读，谋略家，对内温柔", "locator": "archetype:arch_08.traits", "weight": 1.0}], "updated_at_round": 0, "updated_by": "pipeline:persona_cast", "locked": true, "extraction_version": 1, "reason": null}'
+  created_at: '2026-11-29T03:49:28+00:00'
 - script_id: C01
   character_id: c01_r02
   key: physique
@@ -347,10 +532,22 @@ persona_l1:
   created_at: '2026-11-25T04:03:32+00:00'
 - script_id: C01
   character_id: c01_r02
+  key: physique
+  extraction_version: 2
+  data_json: '{"key": "physique", "value": null, "layer": "L1", "scope": "self", "domain": [0, 1], "visibility": "self", "confidence": 0.0, "source": "canon_extract", "evidence": [], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": "missing_evidence"}'
+  created_at: '2026-11-29T03:49:28+00:00'
+- script_id: C01
+  character_id: c01_r02
   key: skill_set.observation
   extraction_version: 1
   data_json: '{"key": "skill_set.observation", "value": null, "layer": "L1", "scope": "self", "domain": [0, 10], "visibility": "self", "confidence": 0.0, "source": "canon_extract", "evidence": [], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": "missing_evidence"}'
   created_at: '2026-11-25T04:03:32+00:00'
+- script_id: C01
+  character_id: c01_r02
+  key: skill_set.observation
+  extraction_version: 2
+  data_json: '{"key": "skill_set.observation", "value": 9.0, "layer": "L1", "scope": "self", "domain": [0, 10], "visibility": "self", "confidence": 0.5, "source": "canon_extract", "evidence": [{"source_id": "ev_arch_08_skill_set.observation_01", "quote": "从细微举动推测上级真意", "locator": "web_public_profile:arch_08:1", "weight": 1.0, "anchor_bin": 0.9}, {"source_id": "ev_arch_08_skill_set.observation_02", "quote": "对局势变化反应极快", "locator": "web_public_profile:arch_08:2", "weight": 1.0, "anchor_bin": 0.9}], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": null}'
+  created_at: '2026-11-29T03:49:28+00:00'
 - script_id: C01
   character_id: c01_r02
   key: skill_set.reasoning
@@ -359,10 +556,58 @@ persona_l1:
   created_at: '2026-11-25T04:03:32+00:00'
 - script_id: C01
   character_id: c01_r02
+  key: skill_set.reasoning
+  extraction_version: 2
+  data_json: '{"key": "skill_set.reasoning", "value": 9.0, "layer": "L1", "scope": "self", "domain": [0, 10], "visibility": "self", "confidence": 0.5, "source": "canon_extract", "evidence": [{"source_id": "ev_arch_08_skill_set.reasoning_01", "quote": "把模糊指令转成可执行方案", "locator": "web_public_profile:arch_08:1", "weight": 1.0, "anchor_bin": 0.9}, {"source_id": "ev_arch_08_skill_set.reasoning_02", "quote": "擅长预先布置多层后手", "locator": "web_public_profile:arch_08:2", "weight": 1.0, "anchor_bin": 0.9}], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": null}'
+  created_at: '2026-11-29T03:49:28+00:00'
+- script_id: C01
+  character_id: c01_r02
+  key: speaking_style
+  extraction_version: 2
+  data_json: '{"key": "speaking_style", "value": "请允许我为您补全推演。；一切都在您的布局之中。；这是我的一点拙见。；对客人要以礼相待。", "layer": "L1", "scope": "self", "domain": null, "visibility": "self", "confidence": 1.0, "source": "archetype_card", "evidence": [{"source_id": "arc_arch_08_speaking_style", "quote": "请允许我为您补全推演。；一切都在您的布局之中。；这是我的一点拙见。；对客人要以礼相待。", "locator": "archetype:arch_08.speech_habits", "weight": 1.0}], "updated_at_round": 0, "updated_by": "pipeline:persona_cast", "locked": true, "extraction_version": 1, "reason": null}'
+  created_at: '2026-11-29T03:49:28+00:00'
+- script_id: C01
+  character_id: c01_r02
+  key: speech.habit_phrases
+  extraction_version: 2
+  data_json: '{"key": "speech.habit_phrases", "value": ["请允许我为您补全推演。", "一切都在您的布局之中。", "这是我的一点拙见。", "对客人要以礼相待。"], "layer": "L1", "scope": "self", "domain": "list", "visibility": "self", "confidence": 0.7, "source": "canon_extract", "evidence": [{"source_id": "ev_arch_08_speech.habit_phrases_01", "quote": "请允许我为您补全推演。", "locator": "web_public_profile:arch_08:habits", "weight": 1.0}, {"source_id": "ev_arch_08_speech.habit_phrases_02", "quote": "一切都在您的布局之中。", "locator": "web_public_profile:arch_08:habits", "weight": 1.0}, {"source_id": "ev_arch_08_speech.habit_phrases_03", "quote": "这是我的一点拙见。", "locator": "web_public_profile:arch_08:habits", "weight": 1.0}, {"source_id": "ev_arch_08_speech.habit_phrases_04", "quote": "对客人要以礼相待。", "locator": "web_public_profile:arch_08:habits", "weight": 1.0}], "updated_at_round": 0, "updated_by": "pipeline:archetypes", "locked": true, "extraction_version": 1}'
+  created_at: '2026-11-29T03:49:28+00:00'
+- script_id: C01
+  character_id: c01_r02
+  key: trait.tags
+  extraction_version: 2
+  data_json: '{"key": "trait.tags", "value": ["彬彬有礼", "极端残酷", "绝对忠诚", "过度解读", "谋略家", "对内温柔"], "layer": "L1", "scope": "self", "domain": "list", "visibility": "self", "confidence": 0.7, "source": "canon_extract", "evidence": [{"source_id": "ev_arch_08_trait.tags_01", "quote": "彬彬有礼", "locator": "web_public_profile:arch_08:habits", "weight": 1.0}, {"source_id": "ev_arch_08_trait.tags_02", "quote": "极端残酷", "locator": "web_public_profile:arch_08:habits", "weight": 1.0}, {"source_id": "ev_arch_08_trait.tags_03", "quote": "绝对忠诚", "locator": "web_public_profile:arch_08:habits", "weight": 1.0}, {"source_id": "ev_arch_08_trait.tags_04", "quote": "过度解读", "locator": "web_public_profile:arch_08:habits", "weight": 1.0}, {"source_id": "ev_arch_08_trait.tags_05", "quote": "谋略家", "locator": "web_public_profile:arch_08:habits", "weight": 1.0}, {"source_id": "ev_arch_08_trait.tags_06", "quote": "对内温柔", "locator": "web_public_profile:arch_08:habits", "weight": 1.0}], "updated_at_round": 0, "updated_by": "pipeline:archetypes", "locked": true, "extraction_version": 1}'
+  created_at: '2026-11-29T03:49:28+00:00'
+- script_id: C01
+  character_id: c01_r02
+  key: values.ambition
+  extraction_version: 2
+  data_json: '{"key": "values.ambition", "value": 0.9, "layer": "L1", "scope": "self", "domain": [0, 1], "visibility": "self", "confidence": 0.5, "source": "canon_extract", "evidence": [{"source_id": "ev_arch_08_values.ambition_01", "quote": "主动推进宏大战略", "locator": "web_public_profile:arch_08:1", "weight": 1.0, "anchor_bin": 0.9}, {"source_id": "ev_arch_08_values.ambition_02", "quote": "以规模化布局证明忠诚", "locator": "web_public_profile:arch_08:2", "weight": 1.0, "anchor_bin": 0.9}], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": null}'
+  created_at: '2026-11-29T03:49:28+00:00'
+- script_id: C01
+  character_id: c01_r02
   key: values.honesty
   extraction_version: 1
   data_json: '{"key": "values.honesty", "value": null, "layer": "L1", "scope": "self", "domain": [0, 1], "visibility": "self", "confidence": 0.0, "source": "canon_extract", "evidence": [], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": "missing_evidence"}'
   created_at: '2026-11-25T04:03:32+00:00'
+- script_id: C01
+  character_id: c01_r02
+  key: values.honesty
+  extraction_version: 2
+  data_json: '{"key": "values.honesty", "value": 0.4, "layer": "L1", "scope": "self", "domain": [0, 1], "visibility": "self", "confidence": 0.3333, "source": "canon_extract", "evidence": [{"source_id": "ev_arch_08_values.honesty_01", "quote": "措辞诚实但会替上级补全意图", "locator": "web_public_profile:arch_08:1", "weight": 1.0, "anchor_bin": 0.3}, {"source_id": "ev_arch_08_values.honesty_02", "quote": "对外部对象不承诺真实", "locator": "web_public_profile:arch_08:2", "weight": 1.0, "anchor_bin": 0.5}], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": null}'
+  created_at: '2026-11-29T03:49:28+00:00'
+- script_id: C01
+  character_id: c01_r02
+  key: values.justice
+  extraction_version: 2
+  data_json: '{"key": "values.justice", "value": 0.1, "layer": "L1", "scope": "self", "domain": [0, 1], "visibility": "self", "confidence": 0.5, "source": "canon_extract", "evidence": [{"source_id": "ev_arch_08_values.justice_01", "quote": "不承认外部群体的道德地位", "locator": "web_public_profile:arch_08:1", "weight": 1.0, "anchor_bin": 0.1}, {"source_id": "ev_arch_08_values.justice_02", "quote": "残酷手段被视为合理工具", "locator": "web_public_profile:arch_08:2", "weight": 1.0, "anchor_bin": 0.1}], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": null}'
+  created_at: '2026-11-29T03:49:28+00:00'
+- script_id: C01
+  character_id: c01_r02
+  key: values.loyalty
+  extraction_version: 2
+  data_json: '{"key": "values.loyalty", "value": 0.9, "layer": "L1", "scope": "self", "domain": [0, 1], "visibility": "self", "confidence": 0.5, "source": "canon_extract", "evidence": [{"source_id": "ev_arch_08_values.loyalty_01", "quote": "把保护上级置于自身安危之上", "locator": "web_public_profile:arch_08:1", "weight": 1.0, "anchor_bin": 0.9}, {"source_id": "ev_arch_08_values.loyalty_02", "quote": "即使口头命令冲突也先考虑上级利益", "locator": "web_public_profile:arch_08:2", "weight": 1.0, "anchor_bin": 0.9}], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": null}'
+  created_at: '2026-11-29T03:49:28+00:00'
 registry: null
 skeletons: []
 script_events: []
