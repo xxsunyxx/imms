@@ -1,0 +1,293 @@
+envelope_version: '1.0'
+script_id: H04
+title: 回魂夜·灰上脚印
+created_at: ''
+source_files: &id001
+- refer\mystery-scripts-100\盒装本\H04_回魂夜·灰上脚印\本盒完整内容.md
+- refer\mystery-scripts-100\盒装本\H04_回魂夜·灰上脚印\封面.png
+- refer\mystery-scripts-100\盒装本\H04_回魂夜·灰上脚印\线索卡.png
+- refer\mystery-scripts-100\盒装本\H04_回魂夜·灰上脚印\角色卡\回魂·芸娘.png
+- refer\mystery-scripts-100\盒装本\H04_回魂夜·灰上脚印\角色卡\回魂·阿宝.png
+- refer\mystery-scripts-100\盒装本\H04_回魂夜·灰上脚印\角色卡\回魂·鹤龄.png
+ontology:
+  schema_version: '0.3'
+  script_id: H04
+  title: 回魂夜·灰上脚印
+  brief: 恐怖本 · 民俗怪谈·回魂夜｜3人｜进阶
+  world:
+    mode: truth_reconstruction
+    genre: 恐怖本
+    theme: 民俗怪谈·回魂夜
+    writer: 夜枭
+    players: 3
+    duration: 90 分钟
+    difficulty: 进阶
+    player_selectable: h04_r01,h04_r02,h04_r03
+  truth_graph:
+  - 皖南一户人家，老太爷咽气恰在子时。按老例，头七「回魂夜」要撒一层细筛糠灰在灵前，关门闭户、全家回避，天亮看灰上有没有脚印，便知亡魂回没回来、回的是哪一道煞。道士鹤龄掐指算出「回魂」在丑时三刻、从东南来。可五更开门，灰上果然印着一双鞋底带缺角的布鞋印，长媳芸娘当场哭晕，幼弟阿宝却盯着那灰发抖——那双缺角鞋，分明还穿在活人脚上。香灰未冷，门闩却是从里头插上的。
+  - 她趁「回魂」旧例把一份改过的分家契藏进棺枕
+  - 操持丧事的长媳
+  - 他收了芸娘银子，故意把「回魂」时辰报在全家回避的空档
+  - 被请来做头的游方道士
+  - 他没回避，躲在屏门后亲眼见有人穿缺角鞋踩了灰
+  - 懂事又胆小的幼弟
+  facts:
+  - id: f_h04_pub
+    type: background
+    content: 皖南一户人家，老太爷咽气恰在子时。按老例，头七「回魂夜」要撒一层细筛糠灰在灵前，关门闭户、全家回避，天亮看灰上有没有脚印，便知亡魂回没回来、回的是哪一道煞。道士鹤龄掐指算出「回魂」在丑时三刻、从东南来。可五更开门，灰上果然印着一双鞋底带缺角的布鞋印，长媳芸娘当场哭晕，幼弟阿宝却盯着那灰发抖——那双缺角鞋，分明还穿在活人脚上。香灰未冷，门闩却是从里头插上的。
+    visibility: public
+    core: true
+    keywords:
+    - 回魂夜
+    - 回魂
+    - 皖南一户人家
+    - 老太爷咽气恰在子时
+    - 按老例
+    - 关门闭户
+    - 全家回避
+    - 天亮看灰上有没有脚印
+    - 便知亡魂回没回来
+    - 回的是哪一道煞
+  - id: f_h04_s01
+    type: secret
+    content: 她趁「回魂」旧例把一份改过的分家契藏进棺枕
+    visibility: private
+    core: true
+    keywords:
+    - 回魂
+    - 回魂
+    - 芸娘
+    owner: h04_r01
+  - id: f_h04_role01
+    type: identity
+    content: 操持丧事的长媳
+    visibility: public
+    keywords:
+    - 操持丧事的长媳
+    owner: h04_r01
+  - id: f_h04_s02
+    type: secret
+    content: 他收了芸娘银子，故意把「回魂」时辰报在全家回避的空档
+    visibility: private
+    core: true
+    keywords:
+    - 回魂
+    - 他收了芸娘银子
+    - 回魂
+    - 鹤龄
+    owner: h04_r02
+  - id: f_h04_role02
+    type: identity
+    content: 被请来做头的游方道士
+    visibility: public
+    keywords:
+    - 被请来做头的游方道士
+    owner: h04_r02
+  - id: f_h04_s03
+    type: secret
+    content: 他没回避，躲在屏门后亲眼见有人穿缺角鞋踩了灰
+    visibility: private
+    core: true
+    keywords:
+    - 他没回避
+    - 回魂
+    - 阿宝
+    owner: h04_r03
+  - id: f_h04_role03
+    type: identity
+    content: 懂事又胆小的幼弟
+    visibility: public
+    keywords:
+    - 懂事又胆小的幼弟
+    owner: h04_r03
+  - id: f_h04_truth
+    type: truth
+    content: ''
+    visibility: truth
+    core: true
+    keywords: []
+  - id: f_h04_twist
+    type: twist
+    content: ''
+    visibility: truth
+    core: true
+    keywords: []
+  timeline_true: []
+  characters:
+  - id: h04_r01
+    name: 回魂·芸娘
+    role: 操持丧事的长媳
+    public_identity: 操持丧事的长媳
+    stance: 诚心守孝、盼公公魂魄平安归宅
+    secret: 她趁「回魂」旧例把一份改过的分家契藏进棺枕
+    goals:
+    - 让灰上脚印被认成「亡魂回煞」，好把改契坐实。
+    acts: '- 第一幕：五更开门见灰印，三人各执一词，第一轮搜灰、鞋、抄本。
+
+      - 第二幕：排时辰表、比鞋拓、验门闩，冲突升级。
+
+      - 第三幕：还原「报假时辰—空档踩灰—改契」，投票是否当众验棺枕。'
+    hide_hunt: '- 隐瞒：她趁「回魂」旧例把一份改过的分家契藏进棺枕 —— 用对话与搜证周旋，别一上来就摊牌。
+
+      - 追查：与「让灰上脚印被认成「亡魂回煞」，好把改契坐实。」相关的物证、他人证词里的矛盾、时间线缺口。'
+    intro: 「我是 回魂·芸娘，诚心守孝、盼公公魂魄平安归宅。」
+    personality: 诚心守孝、盼公公魂魄平安归宅
+    speaking_style: 「我是 回魂·芸娘，诚心守孝、盼公公魂魄平安归宅。」
+    lexicon: ''
+    canon_evidence: []
+    known_fact_ids:
+    - f_h04_s01
+    is_victim: false
+    is_killer: true
+  - id: h04_r02
+    name: 回魂·鹤龄
+    role: 被请来做头的游方道士
+    public_identity: 被请来做头的游方道士
+    stance: 按《回魂煞》推时辰方位、只管法事灵验
+    secret: 他收了芸娘银子，故意把「回魂」时辰报在全家回避的空档
+    goals:
+    - 法事一完就带着酬银离村，不留把柄。
+    acts: '- 第一幕：五更开门见灰印，三人各执一词，第一轮搜灰、鞋、抄本。
+
+      - 第二幕：排时辰表、比鞋拓、验门闩，冲突升级。
+
+      - 第三幕：还原「报假时辰—空档踩灰—改契」，投票是否当众验棺枕。'
+    hide_hunt: '- 隐瞒：他收了芸娘银子，故意把「回魂」时辰报在全家回避的空档 —— 用对话与搜证周旋，别一上来就摊牌。
+
+      - 追查：与「法事一完就带着酬银离村，不留把柄。」相关的物证、他人证词里的矛盾、时间线缺口。'
+    intro: 「我是 回魂·鹤龄，按《回魂煞》推时辰方位、只管法事灵验。」
+    personality: 按《回魂煞》推时辰方位、只管法事灵验
+    speaking_style: 「我是 回魂·鹤龄，按《回魂煞》推时辰方位、只管法事灵验。」
+    lexicon: ''
+    canon_evidence: []
+    known_fact_ids:
+    - f_h04_s02
+    is_victim: false
+    is_killer: false
+  - id: h04_r03
+    name: 回魂·阿宝
+    role: 懂事又胆小的幼弟
+    public_identity: 懂事又胆小的幼弟
+    stance: 被吓得不敢近灵堂、只说看见了鞋印
+    secret: 他没回避，躲在屏门后亲眼见有人穿缺角鞋踩了灰
+    goals:
+    - 说出真相，又怕被当成冲撞了回魂。
+    acts: '- 第一幕：五更开门见灰印，三人各执一词，第一轮搜灰、鞋、抄本。
+
+      - 第二幕：排时辰表、比鞋拓、验门闩，冲突升级。
+
+      - 第三幕：还原「报假时辰—空档踩灰—改契」，投票是否当众验棺枕。'
+    hide_hunt: '- 隐瞒：他没回避，躲在屏门后亲眼见有人穿缺角鞋踩了灰 —— 用对话与搜证周旋，别一上来就摊牌。
+
+      - 追查：与「说出真相，又怕被当成冲撞了回魂。」相关的物证、他人证词里的矛盾、时间线缺口。'
+    intro: 「我是 回魂·阿宝，被吓得不敢近灵堂、只说看见了鞋印。」
+    personality: 被吓得不敢近灵堂、只说看见了鞋印
+    speaking_style: 「我是 回魂·阿宝，被吓得不敢近灵堂、只说看见了鞋印。」
+    lexicon: ''
+    canon_evidence: []
+    known_fact_ids:
+    - f_h04_s03
+    is_victim: false
+    is_killer: false
+  clue_pool:
+  - h04_c01 灵前筛糠灰上一双布鞋印，右脚跟缺一角，与芸娘陪嫁箱里旧鞋底拓片吻合。|logLR:h04_r01=1.5
+  - h04_c02 道士的《回魂煞》抄本，丑时三刻被朱笔圈改过，墨色比其余字新。|logLR:h04_r01=2.0|logLR:h04_r02=2.0|logLR:h04_r03=2.0
+  - h04_c03 门臼内侧插着的门闩沾糠灰，说明门是从屋里闩上、非亡魂自外来。|logLR:h04_r01=2.0
+  - h04_c04 屏门后阿宝掉落的一小块糕，压在灰未扫到的角落，证他并未回避。|logLR:h04_r03=2.0
+  clues:
+  - id: h04_c01
+    title: 线索1
+    content: 灵前筛糠灰上一双布鞋印，右脚跟缺一角，与芸娘陪嫁箱里旧鞋底拓片吻合。
+    type: physical
+    truth_value: true
+    stage: 0
+    reveals_fact_ids:
+    - f_h04_s01
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  - id: h04_c02
+    title: 线索2
+    content: 道士的《回魂煞》抄本，丑时三刻被朱笔圈改过，墨色比其余字新。
+    type: physical
+    truth_value: true
+    stage: 1
+    reveals_fact_ids:
+    - f_h04_s01
+    - f_h04_s02
+    - f_h04_s03
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  - id: h04_c03
+    title: 线索3
+    content: 门臼内侧插着的门闩沾糠灰，说明门是从屋里闩上、非亡魂自外来。
+    type: physical
+    truth_value: true
+    stage: 2
+    reveals_fact_ids:
+    - f_h04_truth
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  - id: h04_c04
+    title: 线索4
+    content: 屏门后阿宝掉落的一小块糕，压在灰未扫到的角落，证他并未回避。
+    type: physical
+    truth_value: true
+    stage: 2
+    reveals_fact_ids:
+    - f_h04_s03
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  clue_fact_map:
+    h04_c01 灵前筛糠灰上一双布鞋印，右脚跟缺一角，与芸娘陪嫁箱里旧鞋底拓片吻合。|logLR:h04_r01=1.5:
+    - f_h04_s01
+    h04_c01:
+    - f_h04_s01
+    h04_c02 道士的《回魂煞》抄本，丑时三刻被朱笔圈改过，墨色比其余字新。|logLR:h04_r01=2.0|logLR:h04_r02=2.0|logLR:h04_r03=2.0:
+    - f_h04_s01
+    - f_h04_s02
+    - f_h04_s03
+    h04_c02:
+    - f_h04_s01
+    - f_h04_s02
+    - f_h04_s03
+    h04_c03 门臼内侧插着的门闩沾糠灰，说明门是从屋里闩上、非亡魂自外来。|logLR:h04_r01=2.0:
+    - f_h04_truth
+    h04_c03:
+    - f_h04_truth
+    h04_c04 屏门后阿宝掉落的一小块糕，压在灰未扫到的角落，证他并未回避。|logLR:h04_r03=2.0:
+    - f_h04_s03
+    h04_c04:
+    - f_h04_s03
+  plot_locks:
+  - 第一幕：五更开门见灰印，三人各执一词，第一轮搜灰、鞋、抄本。
+  - 第二幕：排时辰表、比鞋拓、验门闩，冲突升级。
+  - 第三幕：还原「报假时辰—空档踩灰—改契」，投票是否当众验棺枕。
+  - 第一幕：五更开门见灰印，三人各执一词，第一轮搜灰、鞋、抄本。
+  - 第二幕：排时辰表、比鞋拓、验门闩，冲突升级。
+  - 第三幕：还原「报假时辰—空档踩灰—改契」，投票是否当众验棺枕。
+  - 第一幕：五更开门见灰印，三人各执一词，第一轮搜灰、鞋、抄本。
+  - 第二幕：排时辰表、比鞋拓、验门闩，冲突升级。
+  - 第三幕：还原「报假时辰—空档踩灰—改契」，投票是否当众验棺枕。
+  endings:
+  - 主结局：芸娘想改分家遗命，买通道士把「回魂」报在全家回避的丑时三刻，自己穿缺角旧鞋踩灰造「亡魂归宅」，好让改了契的棺枕显得是亡者示意；阿宝躲在屏门后看全了，却怕被说冲撞。证据链：灰印缺角→旧鞋拓片→朱笔改时辰→门闩糠灰→屏门糕屑→棺枕改契。主结局：验棺枕、改契作废，芸娘与道士各认其责。分支：若投票「不验」，灰被扫净，来年分家仍按被改的契执行。
+  - 分支结局：按《结局卡》条件念读
+  evaluation:
+    killer_id: h04_r01
+    required_fact_ids:
+    - f_h04_s01
+    - f_h04_s02
+    - f_h04_s03
+    - f_h04_truth
+    - f_h04_twist
+    culprit_basis: truth_text_name_frequency
+    role_kind: core_truth_bearer
+    has_murder: false
+  source_files: *id001
+persona_l1: []
+registry: null
+skeletons: []
+script_events: []

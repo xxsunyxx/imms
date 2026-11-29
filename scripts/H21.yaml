@@ -1,0 +1,304 @@
+envelope_version: '1.0'
+script_id: H21
+title: 标本室·标签
+created_at: ''
+source_files: &id001
+- refer\mystery-scripts-100\盒装本\H21_标本室·标签\本盒完整内容.md
+- refer\mystery-scripts-100\盒装本\H21_标本室·标签\封面.png
+- refer\mystery-scripts-100\盒装本\H21_标本室·标签\线索卡.png
+- refer\mystery-scripts-100\盒装本\H21_标本室·标签\角色卡\标本·岑姐.png
+- refer\mystery-scripts-100\盒装本\H21_标本室·标签\角色卡\标本·窦伯.png
+- refer\mystery-scripts-100\盒装本\H21_标本室·标签\角色卡\标本·闵生.png
+ontology:
+  schema_version: '0.3'
+  script_id: H21
+  title: 标本室·标签
+  brief: 恐怖本 · 心理惊悚·标本室｜3人｜进阶
+  world:
+    mode: truth_reconstruction
+    genre: 恐怖本
+    theme: 心理惊悚·标本室
+    writer: 夜枭
+    players: 3
+    duration: 95 分钟
+    difficulty: 进阶
+    player_selectable: h21_r01,h21_r02,h21_r03
+  truth_graph:
+  - 旧医科楼地下那间标本室，福尔马林味三年没散。架上一排玻璃罐都挂着编号标签，唯独最里那只「7 号罐」的签子是新换的，字迹墨色发亮。馆员岑姐说，夜里常听玻璃罐轻碰，像谁在里头翻身；教具员闵生清点时数出罐子是单数，可登记簿写双数；校工窦伯则说，昨夜 7 号罐的液面，平白矮了一指。今晨开灯，三只罐的标签日期，竟都改成了同一天——而那天，正是三年前封楼的日子。灯管嗡地一闪，7 号罐里那团东西，好像比昨天沉了半寸。
+  - 她三年前把一份封楼前的值班记录塞进了 7 号罐夹层
+  - 管标本室的老馆员
+  - 他发现新标签用的是今年才发的签纸，故意把三只罐日期都改成封楼日逼人查
+  - 清点教具的年轻教员
+  - 他昨夜替人从 7 号罐抽走一指液体、好让夹层里的纸露出来
+  - 守楼的老校工
+  facts:
+  - id: f_h21_pub
+    type: background
+    content: 旧医科楼地下那间标本室，福尔马林味三年没散。架上一排玻璃罐都挂着编号标签，唯独最里那只「7 号罐」的签子是新换的，字迹墨色发亮。馆员岑姐说，夜里常听玻璃罐轻碰，像谁在里头翻身；教具员闵生清点时数出罐子是单数，可登记簿写双数；校工窦伯则说，昨夜 7 号罐的液面，平白矮了一指。今晨开灯，三只罐的标签日期，竟都改成了同一天——而那天，正是三年前封楼的日子。灯管嗡地一闪，7 号罐里那团东西，好像比昨天沉了半寸。
+    visibility: public
+    core: true
+    keywords:
+    - 7 号罐
+    - 旧医科楼地下那间标本室
+    - 福尔马林味三年没散
+    - 架上一排玻璃罐都挂着编号标签
+    - 唯独最里那只「7
+    - 号罐」的签子是新换的
+    - 字迹墨色发亮
+    - 馆员岑姐说
+    - 夜里常听玻璃罐轻碰
+    - 像谁在里头翻身
+  - id: f_h21_s01
+    type: secret
+    content: 她三年前把一份封楼前的值班记录塞进了 7 号罐夹层
+    visibility: private
+    core: true
+    keywords:
+    - 号罐夹层
+    - 标本
+    - 岑姐
+    owner: h21_r01
+  - id: f_h21_role01
+    type: identity
+    content: 管标本室的老馆员
+    visibility: public
+    keywords:
+    - 管标本室的老馆员
+    owner: h21_r01
+  - id: f_h21_s02
+    type: secret
+    content: 他发现新标签用的是今年才发的签纸，故意把三只罐日期都改成封楼日逼人查
+    visibility: private
+    core: true
+    keywords:
+    - 他发现新标签用的是今年才发的签纸
+    - 标本
+    - 闵生
+    owner: h21_r02
+  - id: f_h21_role02
+    type: identity
+    content: 清点教具的年轻教员
+    visibility: public
+    keywords:
+    - 清点教具的年轻教员
+    owner: h21_r02
+  - id: f_h21_s03
+    type: secret
+    content: 他昨夜替人从 7 号罐抽走一指液体、好让夹层里的纸露出来
+    visibility: private
+    core: true
+    keywords:
+    - 他昨夜替人从
+    - 号罐抽走一指液体
+    - 好让夹层里的纸露出来
+    - 标本
+    - 窦伯
+    owner: h21_r03
+  - id: f_h21_role03
+    type: identity
+    content: 守楼的老校工
+    visibility: public
+    keywords:
+    - 守楼的老校工
+    owner: h21_r03
+  - id: f_h21_truth
+    type: truth
+    content: ''
+    visibility: truth
+    core: true
+    keywords: []
+  - id: f_h21_twist
+    type: twist
+    content: ''
+    visibility: truth
+    core: true
+    keywords: []
+  timeline_true: []
+  characters:
+  - id: h21_r01
+    name: 标本·岑姐
+    role: 管标本室的老馆员
+    public_identity: 管标本室的老馆员
+    stance: 坚称罐子从没动过、标签是潮了重贴的
+    secret: 她三年前把一份封楼前的值班记录塞进了 7 号罐夹层
+    goals:
+    - 趁清点在即把记录取回、别牵出自己那晚离岗。
+    acts: '- 第一幕：开灯见三签同日，三人聚标本室，搜标签、罐、登记簿。
+
+      - 第二幕：比签纸批次、量液面水线、对单双，冲突升级。
+
+      - 第三幕：还原「藏记录入夹层—抽液露纸—改签逼查」，投票是否起出罐底纸。'
+    hide_hunt: '- 隐瞒：她三年前把一份封楼前的值班记录塞进了 7 号罐夹层 —— 用对话与搜证周旋，别一上来就摊牌。
+
+      - 追查：与「趁清点在即把记录取回、别牵出自己那晚离岗。」相关的物证、他人证词里的矛盾、时间线缺口。'
+    intro: 「我是 标本·岑姐，坚称罐子从没动过、标签是潮了重贴的。」
+    personality: 坚称罐子从没动过、标签是潮了重贴的
+    speaking_style: 「我是 标本·岑姐，坚称罐子从没动过、标签是潮了重贴的。」
+    lexicon: ''
+    canon_evidence: []
+    known_fact_ids:
+    - f_h21_s01
+    is_victim: false
+    is_killer: true
+  - id: h21_r02
+    name: 标本·闵生
+    role: 清点教具的年轻教员
+    public_identity: 清点教具的年轻教员
+    stance: 只说罐数单双对不上、怕盘点背锅
+    secret: 他发现新标签用的是今年才发的签纸，故意把三只罐日期都改成封楼日逼人查
+    goals:
+    - 把「标签被换」这件事坐实，好翻出封楼那晚的账。
+    acts: '- 第一幕：开灯见三签同日，三人聚标本室，搜标签、罐、登记簿。
+
+      - 第二幕：比签纸批次、量液面水线、对单双，冲突升级。
+
+      - 第三幕：还原「藏记录入夹层—抽液露纸—改签逼查」，投票是否起出罐底纸。'
+    hide_hunt: '- 隐瞒：他发现新标签用的是今年才发的签纸，故意把三只罐日期都改成封楼日逼人查 —— 用对话与搜证周旋，别一上来就摊牌。
+
+      - 追查：与「把「标签被换」这件事坐实，好翻出封楼那晚的账。」相关的物证、他人证词里的矛盾、时间线缺口。'
+    intro: 「我是 标本·闵生，只说罐数单双对不上、怕盘点背锅。」
+    personality: 只说罐数单双对不上、怕盘点背锅
+    speaking_style: 「我是 标本·闵生，只说罐数单双对不上、怕盘点背锅。」
+    lexicon: ''
+    canon_evidence: []
+    known_fact_ids:
+    - f_h21_s02
+    is_victim: false
+    is_killer: false
+  - id: h21_r03
+    name: 标本·窦伯
+    role: 守楼的老校工
+    public_identity: 守楼的老校工
+    stance: 说液面矮是挥发、玻璃碰响是楼沉
+    secret: 他昨夜替人从 7 号罐抽走一指液体、好让夹层里的纸露出来
+    goals:
+    - 等岑姐来取记录时，换对方一个缄口的承诺。
+    acts: '- 第一幕：开灯见三签同日，三人聚标本室，搜标签、罐、登记簿。
+
+      - 第二幕：比签纸批次、量液面水线、对单双，冲突升级。
+
+      - 第三幕：还原「藏记录入夹层—抽液露纸—改签逼查」，投票是否起出罐底纸。'
+    hide_hunt: '- 隐瞒：他昨夜替人从 7 号罐抽走一指液体、好让夹层里的纸露出来 —— 用对话与搜证周旋，别一上来就摊牌。
+
+      - 追查：与「等岑姐来取记录时，换对方一个缄口的承诺。」相关的物证、他人证词里的矛盾、时间线缺口。'
+    intro: 「我是 标本·窦伯，说液面矮是挥发、玻璃碰响是楼沉。」
+    personality: 说液面矮是挥发、玻璃碰响是楼沉
+    speaking_style: 「我是 标本·窦伯，说液面矮是挥发、玻璃碰响是楼沉。」
+    lexicon: ''
+    canon_evidence: []
+    known_fact_ids:
+    - f_h21_s03
+    is_victim: false
+    is_killer: false
+  clue_pool:
+  - h21_c01 7 号罐标签纸是今年新领的批次，其余罐签泛黄、纸边起毛。|logLR:h21_r01=1.5
+  - h21_c02 三只罐标签日期被统一改成封楼日，改字墨色发亮、压在原日期上。|logLR:h21_r01=2.0
+  - h21_c03 7 号罐液面比登记刻度矮一指，罐壁留一道新抽液的水线。|logLR:h21_r01=2.0
+  - h21_c04 登记簿写「罐双数」，实物清点却为单数，差的那只正是被并进 7 号的旧罐。|logLR:h21_r01=2.0
+  - h21_c05 罐底玻璃夹层里露出一角纸，写着「封楼夜值班：岑某离岗」。|logLR:h21_r01=2.0
+  clues:
+  - id: h21_c01
+    title: 线索1
+    content: 7 号罐标签纸是今年新领的批次，其余罐签泛黄、纸边起毛。
+    type: physical
+    truth_value: true
+    stage: 0
+    reveals_fact_ids:
+    - f_h21_truth
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  - id: h21_c02
+    title: 线索2
+    content: 三只罐标签日期被统一改成封楼日，改字墨色发亮、压在原日期上。
+    type: physical
+    truth_value: true
+    stage: 1
+    reveals_fact_ids:
+    - f_h21_truth
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  - id: h21_c03
+    title: 线索3
+    content: 7 号罐液面比登记刻度矮一指，罐壁留一道新抽液的水线。
+    type: physical
+    truth_value: true
+    stage: 2
+    reveals_fact_ids:
+    - f_h21_truth
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  - id: h21_c04
+    title: 线索4
+    content: 登记簿写「罐双数」，实物清点却为单数，差的那只正是被并进 7 号的旧罐。
+    type: physical
+    truth_value: true
+    stage: 2
+    reveals_fact_ids:
+    - f_h21_truth
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  - id: h21_c05
+    title: 线索5
+    content: 罐底玻璃夹层里露出一角纸，写着「封楼夜值班：岑某离岗」。
+    type: physical
+    truth_value: true
+    stage: 2
+    reveals_fact_ids:
+    - f_h21_truth
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  clue_fact_map:
+    h21_c01 7 号罐标签纸是今年新领的批次，其余罐签泛黄、纸边起毛。|logLR:h21_r01=1.5:
+    - f_h21_truth
+    h21_c01:
+    - f_h21_truth
+    h21_c02 三只罐标签日期被统一改成封楼日，改字墨色发亮、压在原日期上。|logLR:h21_r01=2.0:
+    - f_h21_truth
+    h21_c02:
+    - f_h21_truth
+    h21_c03 7 号罐液面比登记刻度矮一指，罐壁留一道新抽液的水线。|logLR:h21_r01=2.0:
+    - f_h21_truth
+    h21_c03:
+    - f_h21_truth
+    h21_c04 登记簿写「罐双数」，实物清点却为单数，差的那只正是被并进 7 号的旧罐。|logLR:h21_r01=2.0:
+    - f_h21_truth
+    h21_c04:
+    - f_h21_truth
+    h21_c05 罐底玻璃夹层里露出一角纸，写着「封楼夜值班：岑某离岗」。|logLR:h21_r01=2.0:
+    - f_h21_truth
+    h21_c05:
+    - f_h21_truth
+  plot_locks:
+  - 第一幕：开灯见三签同日，三人聚标本室，搜标签、罐、登记簿。
+  - 第二幕：比签纸批次、量液面水线、对单双，冲突升级。
+  - 第三幕：还原「藏记录入夹层—抽液露纸—改签逼查」，投票是否起出罐底纸。
+  - 第一幕：开灯见三签同日，三人聚标本室，搜标签、罐、登记簿。
+  - 第二幕：比签纸批次、量液面水线、对单双，冲突升级。
+  - 第三幕：还原「藏记录入夹层—抽液露纸—改签逼查」，投票是否起出罐底纸。
+  - 第一幕：开灯见三签同日，三人聚标本室，搜标签、罐、登记簿。
+  - 第二幕：比签纸批次、量液面水线、对单双，冲突升级。
+  - 第三幕：还原「藏记录入夹层—抽液露纸—改签逼查」，投票是否起出罐底纸。
+  endings:
+  - 主结局：岑姐三年前封楼夜擅自离岗，把值班记录塞进 7 号罐底夹层；窦伯昨夜抽液让纸露角、想换她缄口；闵生清点发现标签用的是今年新纸，索性把三罐日期都改成封楼日，把「换签」做成明账逼查。证据链：新签批次→统一改日亮墨→液面矮一指水线→单双差一罐→夹层「离岗」纸角。主结局：罐底纸起出，封楼夜旧账重见。分支：若投票「不起」，次晨 7 号罐液面回满，签子又换了一张新的。
+  - 分支结局：按《结局卡》条件念读
+  evaluation:
+    killer_id: h21_r01
+    required_fact_ids:
+    - f_h21_s01
+    - f_h21_s02
+    - f_h21_s03
+    - f_h21_truth
+    - f_h21_twist
+    culprit_basis: truth_text_name_frequency
+    role_kind: core_truth_bearer
+    has_murder: false
+  source_files: *id001
+persona_l1: []
+registry: null
+skeletons: []
+script_events: []

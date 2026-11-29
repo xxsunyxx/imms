@@ -1,0 +1,243 @@
+envelope_version: '1.0'
+script_id: T09
+title: 腕带内侧
+created_at: ''
+source_files: &id001
+- refer\mystery-scripts-100\盒装本\T09_腕带内侧\本盒完整内容.md
+- refer\mystery-scripts-100\盒装本\T09_腕带内侧\封面.png
+- refer\mystery-scripts-100\盒装本\T09_腕带内侧\线索卡.png
+- refer\mystery-scripts-100\盒装本\T09_腕带内侧\角色卡\护工·岑霜.png
+- refer\mystery-scripts-100\盒装本\T09_腕带内侧\角色卡\替角·祁临.png
+ontology:
+  schema_version: '0.3'
+  script_id: T09
+  title: 腕带内侧
+  brief: 反转本 · 叙诡·伪装失忆身份对调｜2人｜入门
+  world:
+    mode: truth_reconstruction
+    genre: 反转本
+    theme: 叙诡·伪装失忆身份对调
+    writer: 叙诡生
+    players: 2
+    duration: 建议 60–120 分钟
+    difficulty: 入门
+    player_selectable: t09_r01,t09_r02
+  truth_graph:
+  - 城郊康复院三楼只住着一位「失忆病人」和一名白班护工。半年前车祸后，病人被登记为推理小说家祁临，腕带是唯一身份凭证，姓名全靠护工每日提醒。护工岑霜命他做记忆训练、每晚写一页日记，从「今天又忘了」写起，半年未断，版税由代管律师按月划走。今夜交接，门禁多出一条凌晨三点十四分的刷卡，而排班表上岑霜只上白班；同日律师寄来署名祁临的新作清样，稿末写着乳名「阿屿」——病历从未记载、也没人教过。
+  - 我从未失忆，我是被雇来坐这张床的替身演员
+  - 躺在病床上、被登记为失忆小说家的男人
+  - 我才是真正的祁临，腕带、档案和人事表被人整套调换了
+  - 负责记忆训练与日记收发的白班护工
+  facts:
+  - id: f_t09_pub
+    type: background
+    content: 城郊康复院三楼只住着一位「失忆病人」和一名白班护工。半年前车祸后，病人被登记为推理小说家祁临，腕带是唯一身份凭证，姓名全靠护工每日提醒。护工岑霜命他做记忆训练、每晚写一页日记，从「今天又忘了」写起，半年未断，版税由代管律师按月划走。今夜交接，门禁多出一条凌晨三点十四分的刷卡，而排班表上岑霜只上白班；同日律师寄来署名祁临的新作清样，稿末写着乳名「阿屿」——病历从未记载、也没人教过。
+    visibility: public
+    core: true
+    keywords:
+    - 失忆病人
+    - 今天又忘了
+    - 阿屿
+    - 半年前车祸后
+    - 病人被登记为推理小说家祁临
+    - 腕带是唯一身份凭证
+    - 姓名全靠护工每日提醒
+    - 护工岑霜命他做记忆训练
+    - 每晚写一页日记
+    - 从「今天又忘了」写起
+  - id: f_t09_s01
+    type: secret
+    content: 我从未失忆，我是被雇来坐这张床的替身演员
+    visibility: private
+    core: true
+    keywords:
+    - 我从未失忆
+    - 我是被雇来坐这张床的替身演员
+    - 替角
+    - 祁临
+    owner: t09_r01
+  - id: f_t09_role01
+    type: identity
+    content: 躺在病床上、被登记为失忆小说家的男人
+    visibility: public
+    keywords:
+    - 躺在病床上
+    - 被登记为失忆小说家的男人
+    owner: t09_r01
+  - id: f_t09_s02
+    type: secret
+    content: 我才是真正的祁临，腕带、档案和人事表被人整套调换了
+    visibility: private
+    core: true
+    keywords:
+    - 我才是真正的祁临
+    - 档案和人事表被人整套调换了
+    - 护工
+    - 岑霜
+    owner: t09_r02
+  - id: f_t09_role02
+    type: identity
+    content: 负责记忆训练与日记收发的白班护工
+    visibility: public
+    keywords:
+    - 负责记忆训练与日记收发的白班护工
+    owner: t09_r02
+  - id: f_t09_truth
+    type: truth
+    content: ''
+    visibility: truth
+    core: true
+    keywords: []
+  - id: f_t09_twist
+    type: twist
+    content: ''
+    visibility: truth
+    core: true
+    keywords: []
+  timeline_true: []
+  characters:
+  - id: t09_r01
+    name: 替角·祁临
+    role: 躺在病床上、被登记为失忆小说家的男人
+    public_identity: 躺在病床上、被登记为失忆小说家的男人
+    stance: 我什么都不记得，只想安静养病
+    secret: 我从未失忆，我是被雇来坐这张床的替身演员
+    goals:
+    - 把「祁临」这个身份坐实到版税过户那天。
+    acts: '- 第一幕：两人分别拿到自己的角色本与病历摘要，互相问询「你是谁」，搜查病床、腕带、日记本与护工值班柜，形成「病人装失忆骗保」的共识。
+
+      - 第二幕：开放门禁记录、律师清样与排班表，要求两人解释凌晨三点十四分谁进了楼；伪解答在此成型并写进联合笔录。
+
+      - 第三幕：DM 投下「日记第一页日期」与「腕带旧勒痕」两张底牌，允许玩家推翻自己上一幕的笔录，重排身份对调的顺序。'
+    hide_hunt: '- 隐瞒：我从未失忆，我是被雇来坐这张床的替身演员 —— 用对话与搜证周旋，别一上来就摊牌。
+
+      - 追查：与「把「祁临」这个身份坐实到版税过户那天。」相关的物证、他人证词里的矛盾、时间线缺口。'
+    intro: 「我是 替角·祁临，我什么都不记得，只想安静养病。」
+    personality: 我什么都不记得，只想安静养病
+    speaking_style: 「我是 替角·祁临，我什么都不记得，只想安静养病。」
+    lexicon: ''
+    canon_evidence: []
+    known_fact_ids:
+    - f_t09_s01
+    is_victim: false
+    is_killer: true
+  - id: t09_r02
+    name: 护工·岑霜
+    role: 负责记忆训练与日记收发的白班护工
+    public_identity: 负责记忆训练与日记收发的白班护工
+    stance: 我只是一个照规矩办事的护工
+    secret: 我才是真正的祁临，腕带、档案和人事表被人整套调换了
+    goals:
+    - 在今晚拿到能证明「我写过那些书」的物证。
+    acts: '- 第一幕：两人分别拿到自己的角色本与病历摘要，互相问询「你是谁」，搜查病床、腕带、日记本与护工值班柜，形成「病人装失忆骗保」的共识。
+
+      - 第二幕：开放门禁记录、律师清样与排班表，要求两人解释凌晨三点十四分谁进了楼；伪解答在此成型并写进联合笔录。
+
+      - 第三幕：DM 投下「日记第一页日期」与「腕带旧勒痕」两张底牌，允许玩家推翻自己上一幕的笔录，重排身份对调的顺序。'
+    hide_hunt: '- 隐瞒：我才是真正的祁临，腕带、档案和人事表被人整套调换了 —— 用对话与搜证周旋，别一上来就摊牌。
+
+      - 追查：与「在今晚拿到能证明「我写过那些书」的物证。」相关的物证、他人证词里的矛盾、时间线缺口。'
+    intro: 「我是 护工·岑霜，我只是一个照规矩办事的护工。」
+    personality: 我只是一个照规矩办事的护工
+    speaking_style: 「我是 护工·岑霜，我只是一个照规矩办事的护工。」
+    lexicon: ''
+    canon_evidence: []
+    known_fact_ids:
+    - f_t09_s02
+    is_victim: false
+    is_killer: false
+  clue_pool:
+  - t09_c01 病人腕带内侧有一圈更旧更细的勒痕，尺寸比他现在的手腕小一号，说明这条腕带是从别人手上摘下来再戴上的。|logLR:t09_r01=1.5
+  - t09_c02 记忆训练日记第一页就写着「今天又忘了」，落款日期却是车祸前三天；且半年笔迹、用词、「把字写歪」的习惯一字未变——失忆者不|logLR:t09_r01=2.0
+  - t09_c03 岑霜不查档案便脱口说出祁临左肩的旧伤位置与儿时乳名「阿屿」，院方记录为「护工背熟了病历」。|logLR:t09_r01=2.0|logLR:t09_r02=2.0
+  - t09_c04 门禁记录：每天凌晨三点十四分有一次「护工卡」刷卡进入，而岑霜的排班表是白班；同日律师收到的新作清样，稿纸边角印着康复院夜|logLR:t09_r02=2.0
+  clues:
+  - id: t09_c01
+    title: 线索1
+    content: 病人腕带内侧有一圈更旧更细的勒痕，尺寸比他现在的手腕小一号，说明这条腕带是从别人手上摘下来再戴上的。
+    type: physical
+    truth_value: true
+    stage: 0
+    reveals_fact_ids:
+    - f_t09_truth
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  - id: t09_c02
+    title: 线索2
+    content: 记忆训练日记第一页就写着「今天又忘了」，落款日期却是车祸前三天；且半年笔迹、用词、「把字写歪」的习惯一字未变——失忆者不可能保持同一套书写肌肉。
+    type: physical
+    truth_value: true
+    stage: 1
+    reveals_fact_ids:
+    - f_t09_truth
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  - id: t09_c03
+    title: 线索3
+    content: 岑霜不查档案便脱口说出祁临左肩的旧伤位置与儿时乳名「阿屿」，院方记录为「护工背熟了病历」。
+    type: physical
+    truth_value: true
+    stage: 2
+    reveals_fact_ids:
+    - f_t09_s01
+    - f_t09_s02
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  - id: t09_c04
+    title: 线索4
+    content: 门禁记录：每天凌晨三点十四分有一次「护工卡」刷卡进入，而岑霜的排班表是白班；同日律师收到的新作清样，稿纸边角印着康复院夜间印刷间的编号。
+    type: physical
+    truth_value: true
+    stage: 2
+    reveals_fact_ids:
+    - f_t09_s02
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  clue_fact_map:
+    t09_c01 病人腕带内侧有一圈更旧更细的勒痕，尺寸比他现在的手腕小一号，说明这条腕带是从别人手上摘下来再戴上的。|logLR:t09_r01=1.5:
+    - f_t09_truth
+    t09_c01:
+    - f_t09_truth
+    t09_c02 记忆训练日记第一页就写着「今天又忘了」，落款日期却是车祸前三天；且半年笔迹、用词、「把字写歪」的习惯一字未变——失忆者不|logLR:t09_r01=2.0:
+    - f_t09_truth
+    t09_c02:
+    - f_t09_truth
+    t09_c03 岑霜不查档案便脱口说出祁临左肩的旧伤位置与儿时乳名「阿屿」，院方记录为「护工背熟了病历」。|logLR:t09_r01=2.0|logLR:t09_r02=2.0:
+    - f_t09_s01
+    - f_t09_s02
+    t09_c03:
+    - f_t09_s01
+    - f_t09_s02
+    t09_c04 门禁记录：每天凌晨三点十四分有一次「护工卡」刷卡进入，而岑霜的排班表是白班；同日律师收到的新作清样，稿纸边角印着康复院夜|logLR:t09_r02=2.0:
+    - f_t09_s02
+    t09_c04:
+    - f_t09_s02
+  plot_locks:
+  - 第一幕：两人分别拿到自己的角色本与病历摘要，互相问询「你是谁」，搜查病床、腕带、日记本与护工值班柜，形成「病人装失忆骗保」的共识。
+  - 第二幕：开放门禁记录、律师清样与排班表，要求两人解释凌晨三点十四分谁进了楼；伪解答在此成型并写进联合笔录。
+  - 第三幕：DM 投下「日记第一页日期」与「腕带旧勒痕」两张底牌，允许玩家推翻自己上一幕的笔录，重排身份对调的顺序。
+  - 第一幕：两人分别拿到自己的角色本与病历摘要，互相问询「你是谁」，搜查病床、腕带、日记本与护工值班柜，形成「病人装失忆骗保」的共识。
+  - 第二幕：开放门禁记录、律师清样与排班表，要求两人解释凌晨三点十四分谁进了楼；伪解答在此成型并写进联合笔录。
+  - 第三幕：DM 投下「日记第一页日期」与「腕带旧勒痕」两张底牌，允许玩家推翻自己上一幕的笔录，重排身份对调的顺序。
+  endings:
+  - 主结局：半年前的车祸是真，但被送进抢救室的祁临（岑霜）出院时，发现自己的腕带、证件、人事关系已全数转到病床上的男人名下，自己被改派为「护工岑霜」；她反复申辩，被院方记成职业性妄想。替角受代管律师之雇扮演失忆的祁临——他接的那个角色就叫祁临，连角色牌上的名字都是剧本给的，不是他的——以「记不得」回避一切笔迹与作品考核，夜里三点十四分刷卡去印刷间交接「祁临新作」清样；而那些稿子，其实是岑霜被没收后仍凭记忆写在日记背面的旧稿。她脱口而出的乳名、左肩旧伤、日记里从未变过的笔迹，都是「我就是本人」的回看式伏笔。主结局：岑霜以日记背面的原稿与清样逐句比对，夺回署名，替角与律师被移送；分支若玩家在第二幕就把伪解答写死、第三幕拒绝翻案，则进入「版税照划、护工继续替别人记日记」的冷结局，DM 当众重读日记第一页收束。
+  - 分支结局：按《结局卡》条件念读
+  evaluation:
+    killer_id: t09_r01
+    required_fact_ids:
+    - f_t09_s01
+    - f_t09_s02
+    - f_t09_truth
+    - f_t09_twist
+    culprit_basis: truth_text_name_frequency
+    role_kind: core_truth_bearer
+    has_murder: false
+  source_files: *id001
+persona_l1: []
+registry: null
+skeletons: []
+script_events: []

@@ -1,0 +1,228 @@
+envelope_version: '1.0'
+script_id: C09
+title: 一分钱手气王
+created_at: ''
+source_files: &id001
+- refer\mystery-scripts-100\盒装本\C09_一分钱手气王\本盒完整内容.md
+- refer\mystery-scripts-100\盒装本\C09_一分钱手气王\封面.png
+- refer\mystery-scripts-100\盒装本\C09_一分钱手气王\线索卡.png
+- refer\mystery-scripts-100\盒装本\C09_一分钱手气王\角色卡\打工人·钱秒光.png
+- refer\mystery-scripts-100\盒装本\C09_一分钱手气王\角色卡\非酋·甄不中.png
+ontology:
+  schema_version: '0.3'
+  script_id: C09
+  title: 一分钱手气王
+  brief: 搞笑本 · 沙雕·红包手气王甩锅｜2人｜入门
+  world:
+    mode: truth_reconstruction
+    genre: 搞笑本
+    theme: 沙雕·红包手气王甩锅
+    writer: 哈哈镜
+    players: 2
+    duration: 建议 60 分钟
+    difficulty: 入门
+    player_selectable: c09_r01,c09_r02
+  truth_graph:
+  - 腊月二十八，公司「摸鱼互助群」里忽然弹出一条群公告：今晚拼手气红包连发七轮，手气王必须接着续包、金额还得翻倍，说是给大伙攒个开门红。群主钱秒光把规则念得比年会还郑重，可唯独常年抢到一分钱的非酋甄不中越听越心慌——他明明练过抢包脚本，今晚却一次都没敢点开。灯一关，七轮红包、两部手机、一张被撤回的专属提示，把小小的群聊挤成了沙雕修罗场。
+  - 写了个凑九抢包脚本，专门卡在整分后第九秒抢最小包
+  - 群里公认的运气黑洞，连阳光普照奖都能抽成谢谢参与
+  - 连夜改了群规，想让手气王替自己垫上翻倍的钱
+  - 群主兼红包发起人，工资到账三秒清空
+  facts:
+  - id: f_c09_pub
+    type: background
+    content: 腊月二十八，公司「摸鱼互助群」里忽然弹出一条群公告：今晚拼手气红包连发七轮，手气王必须接着续包、金额还得翻倍，说是给大伙攒个开门红。群主钱秒光把规则念得比年会还郑重，可唯独常年抢到一分钱的非酋甄不中越听越心慌——他明明练过抢包脚本，今晚却一次都没敢点开。灯一关，七轮红包、两部手机、一张被撤回的专属提示，把小小的群聊挤成了沙雕修罗场。
+    visibility: public
+    core: true
+    keywords:
+    - 摸鱼互助群
+    - 腊月二十八
+    - 今晚拼手气红包连发七轮
+    - 手气王必须接着续包
+    - 金额还得翻倍
+    - 说是给大伙攒个开门红
+    - 群主钱秒光把规则念得比年会还郑重
+    - 今晚却一次都没敢点开
+    - 灯一关
+    - 七轮红包
+  - id: f_c09_s01
+    type: secret
+    content: 写了个凑九抢包脚本，专门卡在整分后第九秒抢最小包
+    visibility: private
+    core: true
+    keywords:
+    - 写了个凑九抢包脚本
+    - 专门卡在整分后第九秒抢最小包
+    - 非酋
+    - 甄不中
+    owner: c09_r01
+  - id: f_c09_role01
+    type: identity
+    content: 群里公认的运气黑洞，连阳光普照奖都能抽成谢谢参与
+    visibility: public
+    keywords:
+    - 群里公认的运气黑洞
+    - 连阳光普照奖都能抽成谢谢参与
+    owner: c09_r01
+  - id: f_c09_s02
+    type: secret
+    content: 连夜改了群规，想让手气王替自己垫上翻倍的钱
+    visibility: private
+    core: true
+    keywords:
+    - 连夜改了群规
+    - 想让手气王替自己垫上翻倍的钱
+    - 打工人
+    - 钱秒光
+    owner: c09_r02
+  - id: f_c09_role02
+    type: identity
+    content: 群主兼红包发起人，工资到账三秒清空
+    visibility: public
+    keywords:
+    - 群主兼红包发起人
+    - 工资到账三秒清空
+    owner: c09_r02
+  - id: f_c09_truth
+    type: truth
+    content: ''
+    visibility: truth
+    core: true
+    keywords: []
+  - id: f_c09_twist
+    type: twist
+    content: ''
+    visibility: truth
+    core: true
+    keywords: []
+  timeline_true: []
+  characters:
+  - id: c09_r01
+    name: 非酋·甄不中
+    role: 群里公认的运气黑洞，连阳光普照奖都能抽成谢谢参与
+    public_identity: 群里公认的运气黑洞，连阳光普照奖都能抽成谢谢参与
+    stance: 自称手气背到被群规针对，求大家别再让他续包
+    secret: 写了个凑九抢包脚本，专门卡在整分后第九秒抢最小包
+    goals:
+    - 全程不当手气王，好躲开掏钱续包的义务。
+    acts: '- 第一幕：钱秒光宣读群规，两人抢第一轮红包，甄不中照例一分钱，纸帽扣上，玄学祈福词念反，笑作一团。
+
+      - 第二幕：七轮账目逐轮复盘，玩家轮流代抢凑九，谁报错尾数谁复述全场金额，被撤回的专属提示被翻出来当证物。
+
+      - 第三幕：凑九脚本与改群规的截图同时摊开，两人争着证明「对方才是真手气王」，纸帽在两人头上来回飞。'
+    hide_hunt: '- 隐瞒：写了个凑九抢包脚本，专门卡在整分后第九秒抢最小包 —— 用对话与搜证周旋，别一上来就摊牌。
+
+      - 追查：与「全程不当手气王，好躲开掏钱续包的义务。」相关的物证、他人证词里的矛盾、时间线缺口。'
+    intro: 「我是 非酋·甄不中，自称手气背到被群规针对，求大家别再让他续包。」
+    personality: 自称手气背到被群规针对，求大家别再让他续包
+    speaking_style: 「我是 非酋·甄不中，自称手气背到被群规针对，求大家别再让他续包。」
+    lexicon: ''
+    canon_evidence: []
+    known_fact_ids:
+    - f_c09_s01
+    is_victim: false
+    is_killer: true
+  - id: c09_r02
+    name: 打工人·钱秒光
+    role: 群主兼红包发起人，工资到账三秒清空
+    public_identity: 群主兼红包发起人，工资到账三秒清空
+    stance: 张罗开门红只为活跃气氛，自己绝不占便宜
+    secret: 连夜改了群规，想让手气王替自己垫上翻倍的钱
+    goals:
+    - 把甄不中单独钓成手气王，让对方乖乖续包。
+    acts: '- 第一幕：钱秒光宣读群规，两人抢第一轮红包，甄不中照例一分钱，纸帽扣上，玄学祈福词念反，笑作一团。
+
+      - 第二幕：七轮账目逐轮复盘，玩家轮流代抢凑九，谁报错尾数谁复述全场金额，被撤回的专属提示被翻出来当证物。
+
+      - 第三幕：凑九脚本与改群规的截图同时摊开，两人争着证明「对方才是真手气王」，纸帽在两人头上来回飞。'
+    hide_hunt: '- 隐瞒：连夜改了群规，想让手气王替自己垫上翻倍的钱 —— 用对话与搜证周旋，别一上来就摊牌。
+
+      - 追查：与「把甄不中单独钓成手气王，让对方乖乖续包。」相关的物证、他人证词里的矛盾、时间线缺口。'
+    intro: 「我是 打工人·钱秒光，张罗开门红只为活跃气氛，自己绝不占便宜。」
+    personality: 张罗开门红只为活跃气氛，自己绝不占便宜
+    speaking_style: 「我是 打工人·钱秒光，张罗开门红只为活跃气氛，自己绝不占便宜。」
+    lexicon: ''
+    canon_evidence: []
+    known_fact_ids:
+    - f_c09_s02
+    is_victim: false
+    is_killer: false
+  clue_pool:
+  - c09_c01 群公告截图：写明「手气王须续发红包，金额须为上轮总额的尾数翻倍」，落款是群主钱秒光。|logLR:c09_r02=1.5
+  - c09_c02 连续七轮红包记录：甄不中每次都恰好抢到一分钱，抢包时间都卡在整分后第九秒。|logLR:c09_r01=2.0
+  - c09_c03 一条被撤回的「专属红包」提示：显示指定接收人为甄不中，发送人头像与钱秒光一致。|logLR:c09_r01=2.0|logLR:c09_r02=2.0
+  clues:
+  - id: c09_c01
+    title: 线索1
+    content: 群公告截图：写明「手气王须续发红包，金额须为上轮总额的尾数翻倍」，落款是群主钱秒光。
+    type: physical
+    truth_value: true
+    stage: 0
+    reveals_fact_ids:
+    - f_c09_s02
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  - id: c09_c02
+    title: 线索2
+    content: 连续七轮红包记录：甄不中每次都恰好抢到一分钱，抢包时间都卡在整分后第九秒。
+    type: physical
+    truth_value: true
+    stage: 1
+    reveals_fact_ids:
+    - f_c09_s01
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  - id: c09_c03
+    title: 线索3
+    content: 一条被撤回的「专属红包」提示：显示指定接收人为甄不中，发送人头像与钱秒光一致。
+    type: physical
+    truth_value: true
+    stage: 2
+    reveals_fact_ids:
+    - f_c09_s01
+    - f_c09_s02
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  clue_fact_map:
+    c09_c01 群公告截图：写明「手气王须续发红包，金额须为上轮总额的尾数翻倍」，落款是群主钱秒光。|logLR:c09_r02=1.5:
+    - f_c09_s02
+    c09_c01:
+    - f_c09_s02
+    c09_c02 连续七轮红包记录：甄不中每次都恰好抢到一分钱，抢包时间都卡在整分后第九秒。|logLR:c09_r01=2.0:
+    - f_c09_s01
+    c09_c02:
+    - f_c09_s01
+    c09_c03 一条被撤回的「专属红包」提示：显示指定接收人为甄不中，发送人头像与钱秒光一致。|logLR:c09_r01=2.0|logLR:c09_r02=2.0:
+    - f_c09_s01
+    - f_c09_s02
+    c09_c03:
+    - f_c09_s01
+    - f_c09_s02
+  plot_locks:
+  - 第一幕：钱秒光宣读群规，两人抢第一轮红包，甄不中照例一分钱，纸帽扣上，玄学祈福词念反，笑作一团。
+  - 第二幕：七轮账目逐轮复盘，玩家轮流代抢凑九，谁报错尾数谁复述全场金额，被撤回的专属提示被翻出来当证物。
+  - 第三幕：凑九脚本与改群规的截图同时摊开，两人争着证明「对方才是真手气王」，纸帽在两人头上来回飞。
+  - 第一幕：钱秒光宣读群规，两人抢第一轮红包，甄不中照例一分钱，纸帽扣上，玄学祈福词念反，笑作一团。
+  - 第二幕：七轮账目逐轮复盘，玩家轮流代抢凑九，谁报错尾数谁复述全场金额，被撤回的专属提示被翻出来当证物。
+  - 第三幕：凑九脚本与改群规的截图同时摊开，两人争着证明「对方才是真手气王」，纸帽在两人头上来回飞。
+  endings:
+  - 主结局：第一条线索的翻倍群规暴露钱秒光的私心，第二条线索的第九秒与一分钱坐实甄不中的脚本，第三条线索的专属红包把两人串成互相算计的一对：一个拼命不抢大，一个拼命让人抢大，结果七轮下来谁都没占到便宜。真相闭合后，钱秒光把群名改成「凑九互助会」，规定此后抢包前必须倒着念尾数、念错给全群发一分钱；甄不中被聘为「首席凑九顾问」，第一堂课就是教大家怎么优雅地抢到最小包——沙雕余味拉满。
+  - 分支结局：按《结局卡》条件念读
+  evaluation:
+    killer_id: c09_r01
+    required_fact_ids:
+    - f_c09_s01
+    - f_c09_s02
+    - f_c09_truth
+    - f_c09_twist
+    culprit_basis: truth_text_name_frequency
+    role_kind: core_truth_bearer
+    has_murder: false
+  source_files: *id001
+persona_l1: []
+registry: null
+skeletons: []
+script_events: []

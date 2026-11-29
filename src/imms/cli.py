@@ -32,6 +32,8 @@ from . import ontology as ontology_mod
 from . import oracle as oracle_mod
 from . import registry as registry_mod
 from . import replay as replay_mod
+from . import scriptrepo as scriptrepo_mod
+from . import timeline_infer as timeline_infer_mod
 from . import script_quality as quality_mod
 from . import retro as retro_mod
 from . import runtime as runtime_mod
@@ -184,6 +186,29 @@ def build_parser():
     sc_m.add_argument("--script-id", required=True)
     sc_m.add_argument("--status", required=True)
     sc_m.add_argument("--notes", default="")
+
+    repo_p = sub.add_parser("repo", help="Unified external YAML script repository")
+    repo_sp = repo_p.add_subparsers(dest="repo_action", required=True)
+    repo_sp.add_parser("path", help="Show the external YAML directory")
+    r_migrate = repo_sp.add_parser("migrate", help="Export legacy DB scripts into YAML envelopes")
+    r_migrate.add_argument("--from-db", action="append", default=[],
+                           help="Additional legacy DB to merge (repeatable)")
+    r_migrate.add_argument("--limit", type=int)
+    r_export = repo_sp.add_parser("export", help="Write one script envelope to YAML")
+    r_export.add_argument("--script-id", required=True)
+    r_export.add_argument("--out")
+    r_import = repo_sp.add_parser("import", help="Rehydrate a YAML envelope into this DB")
+    r_import.add_argument("--file", required=True)
+    r_validate = repo_sp.add_parser("validate", help="Validate envelopes without mutation")
+    r_validate.add_argument("--script-id")
+    r_tl = repo_sp.add_parser("timeline", help="Lift precise-clock timelines into YAML")
+    r_tl.add_argument("--script-id")
+    r_tl.add_argument("--all", action="store_true")
+    r_tl.add_argument("--dry-run", action="store_true")
+    r_tl.add_argument("--redo", action="store_true",
+                      help="Discard earlier inferred timelines before re-lifting")
+    r_sync = repo_sp.add_parser("sync", help="Rehydrate one envelope's rows into the DB")
+    r_sync.add_argument("--script-id", required=True)
 
     seats_p = sub.add_parser("seats", help="List assembled seats")
     seats_p.add_argument("--session", required=True)
@@ -648,6 +673,36 @@ def main(argv=None):
                 print_json(registry_mod.history(conn, args.script_id))
             elif args.script_action == "promote":
                 print_json(registry_mod.promote(conn, args.script_id, args.status, args.notes))
+
+        elif args.cmd == "repo":
+            action = args.repo_action
+            if action == "path":
+                print_json({"scripts_dir": str(scriptrepo_mod.root(conn))})
+            elif action == "migrate":
+                sources = []
+                for db_path in args.from_db:
+                    sources.append(db_mod.connect(db_path))
+                result = scriptrepo_mod.migrate_all(conn, sources)
+                limit = args.limit
+                if limit is not None:
+                    result["scripts"] = result["scripts"][:limit]
+                    result["count"] = len(result["scripts"])
+                print_json(result)
+            elif action == "export":
+                print_json({"yaml_path": scriptrepo_mod.export_to(
+                    conn, args.script_id, args.out)})
+            elif action == "import":
+                print_json(scriptrepo_mod.import_from(conn, args.file))
+            elif action == "validate":
+                ids = [args.script_id] if args.script_id else [
+                    item["script_id"] for item in scriptrepo_mod.list_scripts(conn)]
+                print_json([scriptrepo_mod.validate(conn, sid) for sid in ids])
+            elif action == "timeline":
+                print_json(scriptrepo_mod.lift_timelines(
+                    conn, script_id=args.script_id, all_scripts=args.all,
+                    dry_run=args.dry_run, redo=args.redo))
+            elif action == "sync":
+                print_json(scriptrepo_mod.sync_to_db(conn, args.script_id))
 
         elif args.cmd == "seats":
             print_json(db_mod.get_session(conn, args.session)["participants"])

@@ -1,0 +1,357 @@
+envelope_version: '1.0'
+script_id: H24
+title: 胎梦·缝线
+created_at: ''
+source_files: &id001
+- refer\mystery-scripts-100\盒装本\H24_胎梦·缝线\本盒完整内容.md
+- refer\mystery-scripts-100\盒装本\H24_胎梦·缝线\封面.png
+- refer\mystery-scripts-100\盒装本\H24_胎梦·缝线\线索卡.png
+- refer\mystery-scripts-100\盒装本\H24_胎梦·缝线\角色卡\胎梦·涂生.png
+- refer\mystery-scripts-100\盒装本\H24_胎梦·缝线\角色卡\胎梦·窦嫂.png
+- refer\mystery-scripts-100\盒装本\H24_胎梦·缝线\角色卡\胎梦·芮妈.png
+- refer\mystery-scripts-100\盒装本\H24_胎梦·缝线\角色卡\胎梦·阮娘.png
+ontology:
+  schema_version: '0.3'
+  script_id: H24
+  title: 胎梦·缝线
+  brief: 恐怖本 · 心理惊悚·胎梦｜4人｜硬核
+  world:
+    mode: truth_reconstruction
+    genre: 恐怖本
+    theme: 心理惊悚·胎梦
+    writer: 夜枭
+    players: 4
+    duration: 110 分钟
+    difficulty: 硬核
+    player_selectable: h24_r01,h24_r02,h24_r03,h24_r04
+  truth_graph:
+  - 江南宅门里，临盆的少奶奶阮娘连做三夜同一个梦：有个看不清脸的人，坐在灯下给一件小衣裳缝第七根线，边缝边数「一、二……七，就齐了」。可产房备的婴衣，针脚明明只到第六根。稳婆芮妈说「梦缝七线，是讨替身」，执意要在衣襟上多锁一道；乳母窦嫂却把那件小衣藏了，说昨夜摇篮自己晃过；账房涂生翻出三年前的产房簿，同一个「七」字被圈过一回。今夜灯又亮到三更，四个人都听见，里间有人极轻地数到了「七」。
+  - 她早知道三年前那桩「换婴」旧事，借「胎梦」逼人把婴衣翻出来验线
+  - 临盆的少奶奶
+  - 三年前正是她按主家吩咐，用「第七根线」给两件婴衣做了暗记、换了婴
+  - 侍产稳婆
+  - 她藏的正是三年前那件带七线暗记的旧婴衣，一直留着
+  - 贴身乳母
+  - 簿上那个被圈的「七」是他三年前代记的，收了封口钱
+  - 宅里账房
+  facts:
+  - id: f_h24_pub
+    type: background
+    content: 江南宅门里，临盆的少奶奶阮娘连做三夜同一个梦：有个看不清脸的人，坐在灯下给一件小衣裳缝第七根线，边缝边数「一、二……七，就齐了」。可产房备的婴衣，针脚明明只到第六根。稳婆芮妈说「梦缝七线，是讨替身」，执意要在衣襟上多锁一道；乳母窦嫂却把那件小衣藏了，说昨夜摇篮自己晃过；账房涂生翻出三年前的产房簿，同一个「七」字被圈过一回。今夜灯又亮到三更，四个人都听见，里间有人极轻地数到了「七」。
+    visibility: public
+    core: true
+    keywords:
+    - 一、二……七，就齐了
+    - 梦缝七线，是讨替身
+    - 江南宅门里
+    - 临盆的少奶奶阮娘连做三夜同一个梦
+    - 有个看不清脸的人
+    - 坐在灯下给一件小衣裳缝第七根线
+    - 边缝边数「一
+    - 二……七
+    - 就齐了」
+    - 可产房备的婴衣
+  - id: f_h24_s01
+    type: secret
+    content: 她早知道三年前那桩「换婴」旧事，借「胎梦」逼人把婴衣翻出来验线
+    visibility: private
+    core: true
+    keywords:
+    - 换婴
+    - 胎梦
+    - 她早知道三年前那桩「换婴」旧事
+    - 借「胎梦」逼人把婴衣翻出来验线
+    - 胎梦
+    - 阮娘
+    owner: h24_r01
+  - id: f_h24_role01
+    type: identity
+    content: 临盆的少奶奶
+    visibility: public
+    keywords:
+    - 临盆的少奶奶
+    owner: h24_r01
+  - id: f_h24_s02
+    type: secret
+    content: 三年前正是她按主家吩咐，用「第七根线」给两件婴衣做了暗记、换了婴
+    visibility: private
+    core: true
+    keywords:
+    - 第七根线
+    - 三年前正是她按主家吩咐
+    - 用「第七根线」给两件婴衣做了暗记
+    - 换了婴
+    - 胎梦
+    - 芮妈
+    owner: h24_r02
+  - id: f_h24_role02
+    type: identity
+    content: 侍产稳婆
+    visibility: public
+    keywords:
+    - 侍产稳婆
+    owner: h24_r02
+  - id: f_h24_s03
+    type: secret
+    content: 她藏的正是三年前那件带七线暗记的旧婴衣，一直留着
+    visibility: private
+    core: true
+    keywords:
+    - 一直留着
+    - 胎梦
+    - 窦嫂
+    owner: h24_r03
+  - id: f_h24_role03
+    type: identity
+    content: 贴身乳母
+    visibility: public
+    keywords:
+    - 贴身乳母
+    owner: h24_r03
+  - id: f_h24_s04
+    type: secret
+    content: 簿上那个被圈的「七」是他三年前代记的，收了封口钱
+    visibility: private
+    core: true
+    keywords:
+    - 收了封口钱
+    - 胎梦
+    - 涂生
+    owner: h24_r04
+  - id: f_h24_role04
+    type: identity
+    content: 宅里账房
+    visibility: public
+    keywords:
+    - 宅里账房
+    owner: h24_r04
+  - id: f_h24_truth
+    type: truth
+    content: ''
+    visibility: truth
+    core: true
+    keywords: []
+  - id: f_h24_twist
+    type: twist
+    content: ''
+    visibility: truth
+    core: true
+    keywords: []
+  timeline_true: []
+  characters:
+  - id: h24_r01
+    name: 胎梦·阮娘
+    role: 临盆的少奶奶
+    public_identity: 临盆的少奶奶
+    stance: 被同一个梦吓着、只盼平安生产
+    secret: 她早知道三年前那桩「换婴」旧事，借「胎梦」逼人把婴衣翻出来验线
+    goals:
+    - 让第七根线当众被认出，好确认当年抱走的是谁。
+    acts: '- 第一幕：三更又「数到七」，四人聚产房外间，搜婴衣、产房簿、摇篮。
+
+      - 第二幕：数针脚、比第七线双回针、验绳痕与补纸，冲突升级。
+
+      - 第三幕：还原「七线暗记换婴—代记圈七—借梦翻账」，投票是否当众验旧衣。'
+    hide_hunt: '- 隐瞒：她早知道三年前那桩「换婴」旧事，借「胎梦」逼人把婴衣翻出来验线 —— 用对话与搜证周旋，别一上来就摊牌。
+
+      - 追查：与「让第七根线当众被认出，好确认当年抱走的是谁。」相关的物证、他人证词里的矛盾、时间线缺口。'
+    intro: 「我是 胎梦·阮娘，被同一个梦吓着、只盼平安生产。」
+    personality: 被同一个梦吓着、只盼平安生产
+    speaking_style: 「我是 胎梦·阮娘，被同一个梦吓着、只盼平安生产。」
+    lexicon: ''
+    canon_evidence: []
+    known_fact_ids:
+    - f_h24_s01
+    is_victim: false
+    is_killer: true
+  - id: h24_r02
+    name: 胎梦·芮妈
+    role: 侍产稳婆
+    public_identity: 侍产稳婆
+    stance: 满口「梦缝七线要讨替身」、催着多锁一道针脚
+    secret: 三年前正是她按主家吩咐，用「第七根线」给两件婴衣做了暗记、换了婴
+    goals:
+    - 赶在验衣前把新衣也锁成七线，把暗记做旧。
+    acts: '- 第一幕：三更又「数到七」，四人聚产房外间，搜婴衣、产房簿、摇篮。
+
+      - 第二幕：数针脚、比第七线双回针、验绳痕与补纸，冲突升级。
+
+      - 第三幕：还原「七线暗记换婴—代记圈七—借梦翻账」，投票是否当众验旧衣。'
+    hide_hunt: '- 隐瞒：三年前正是她按主家吩咐，用「第七根线」给两件婴衣做了暗记、换了婴 —— 用对话与搜证周旋，别一上来就摊牌。
+
+      - 追查：与「赶在验衣前把新衣也锁成七线，把暗记做旧。」相关的物证、他人证词里的矛盾、时间线缺口。'
+    intro: 「我是 胎梦·芮妈，满口「梦缝七线要讨替身」、催着多锁一道针脚。」
+    personality: 满口「梦缝七线要讨替身」、催着多锁一道针脚
+    speaking_style: 「我是 胎梦·芮妈，满口「梦缝七线要讨替身」、催着多锁一道针脚。」
+    lexicon: ''
+    canon_evidence: []
+    known_fact_ids:
+    - f_h24_s02
+    is_victim: false
+    is_killer: false
+  - id: h24_r03
+    name: 胎梦·窦嫂
+    role: 贴身乳母
+    public_identity: 贴身乳母
+    stance: 说昨夜摇篮自己晃、把小衣藏起是怕冲撞
+    secret: 她藏的正是三年前那件带七线暗记的旧婴衣，一直留着
+    goals:
+    - 等阮娘问起，拿旧衣换一个不再被逐的保证。
+    acts: '- 第一幕：三更又「数到七」，四人聚产房外间，搜婴衣、产房簿、摇篮。
+
+      - 第二幕：数针脚、比第七线双回针、验绳痕与补纸，冲突升级。
+
+      - 第三幕：还原「七线暗记换婴—代记圈七—借梦翻账」，投票是否当众验旧衣。'
+    hide_hunt: '- 隐瞒：她藏的正是三年前那件带七线暗记的旧婴衣，一直留着 —— 用对话与搜证周旋，别一上来就摊牌。
+
+      - 追查：与「等阮娘问起，拿旧衣换一个不再被逐的保证。」相关的物证、他人证词里的矛盾、时间线缺口。'
+    intro: 「我是 胎梦·窦嫂，说昨夜摇篮自己晃、把小衣藏起是怕冲撞。」
+    personality: 说昨夜摇篮自己晃、把小衣藏起是怕冲撞
+    speaking_style: 「我是 胎梦·窦嫂，说昨夜摇篮自己晃、把小衣藏起是怕冲撞。」
+    lexicon: ''
+    canon_evidence: []
+    known_fact_ids:
+    - f_h24_s03
+    is_victim: false
+    is_killer: false
+  - id: h24_r04
+    name: 胎梦·涂生
+    role: 宅里账房
+    public_identity: 宅里账房
+    stance: 翻产房簿只说账目对不上、怕东家查
+    secret: 簿上那个被圈的「七」是他三年前代记的，收了封口钱
+    goals:
+    - 趁乱把那页抽掉，抹掉自己代笔的痕。
+    acts: '- 第一幕：三更又「数到七」，四人聚产房外间，搜婴衣、产房簿、摇篮。
+
+      - 第二幕：数针脚、比第七线双回针、验绳痕与补纸，冲突升级。
+
+      - 第三幕：还原「七线暗记换婴—代记圈七—借梦翻账」，投票是否当众验旧衣。'
+    hide_hunt: '- 隐瞒：簿上那个被圈的「七」是他三年前代记的，收了封口钱 —— 用对话与搜证周旋，别一上来就摊牌。
+
+      - 追查：与「趁乱把那页抽掉，抹掉自己代笔的痕。」相关的物证、他人证词里的矛盾、时间线缺口。'
+    intro: 「我是 胎梦·涂生，翻产房簿只说账目对不上、怕东家查。」
+    personality: 翻产房簿只说账目对不上、怕东家查
+    speaking_style: 「我是 胎梦·涂生，翻产房簿只说账目对不上、怕东家查。」
+    lexicon: ''
+    canon_evidence: []
+    known_fact_ids:
+    - f_h24_s04
+    is_victim: false
+    is_killer: false
+  clue_pool:
+  - h24_c01 备产新婴衣针脚只到第六根，窦嫂藏的旧婴衣多第七根、线色偏深。|logLR:h24_r03=1.5
+  - h24_c02 第七根线打的是双回针，与芮妈顶针盒里余线、针法一致。|logLR:h24_r02=2.0
+  - h24_c03 产房簿三年前一页「七」字被朱笔圈过，圈墨与涂生袖中朱笔同色。|logLR:h24_r04=2.0
+  - h24_c04 摇篮绳结有新拧痕，所谓「自己晃」是有人牵绳，非梦兆。|logLR:h24_r01=2.0
+  - h24_c05 该页产房簿「抱出／抱入」两栏名字被纸片补过、补纸压在旧印上。|logLR:h24_r01=2.0
+  clues:
+  - id: h24_c01
+    title: 线索1
+    content: 备产新婴衣针脚只到第六根，窦嫂藏的旧婴衣多第七根、线色偏深。
+    type: physical
+    truth_value: true
+    stage: 0
+    reveals_fact_ids:
+    - f_h24_s03
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  - id: h24_c02
+    title: 线索2
+    content: 第七根线打的是双回针，与芮妈顶针盒里余线、针法一致。
+    type: physical
+    truth_value: true
+    stage: 1
+    reveals_fact_ids:
+    - f_h24_s02
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  - id: h24_c03
+    title: 线索3
+    content: 产房簿三年前一页「七」字被朱笔圈过，圈墨与涂生袖中朱笔同色。
+    type: physical
+    truth_value: true
+    stage: 2
+    reveals_fact_ids:
+    - f_h24_s04
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  - id: h24_c04
+    title: 线索4
+    content: 摇篮绳结有新拧痕，所谓「自己晃」是有人牵绳，非梦兆。
+    type: physical
+    truth_value: true
+    stage: 2
+    reveals_fact_ids:
+    - f_h24_truth
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  - id: h24_c05
+    title: 线索5
+    content: 该页产房簿「抱出／抱入」两栏名字被纸片补过、补纸压在旧印上。
+    type: physical
+    truth_value: true
+    stage: 2
+    reveals_fact_ids:
+    - f_h24_truth
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  clue_fact_map:
+    h24_c01 备产新婴衣针脚只到第六根，窦嫂藏的旧婴衣多第七根、线色偏深。|logLR:h24_r03=1.5:
+    - f_h24_s03
+    h24_c01:
+    - f_h24_s03
+    h24_c02 第七根线打的是双回针，与芮妈顶针盒里余线、针法一致。|logLR:h24_r02=2.0:
+    - f_h24_s02
+    h24_c02:
+    - f_h24_s02
+    h24_c03 产房簿三年前一页「七」字被朱笔圈过，圈墨与涂生袖中朱笔同色。|logLR:h24_r04=2.0:
+    - f_h24_s04
+    h24_c03:
+    - f_h24_s04
+    h24_c04 摇篮绳结有新拧痕，所谓「自己晃」是有人牵绳，非梦兆。|logLR:h24_r01=2.0:
+    - f_h24_truth
+    h24_c04:
+    - f_h24_truth
+    h24_c05 该页产房簿「抱出／抱入」两栏名字被纸片补过、补纸压在旧印上。|logLR:h24_r01=2.0:
+    - f_h24_truth
+    h24_c05:
+    - f_h24_truth
+  plot_locks:
+  - 第一幕：三更又「数到七」，四人聚产房外间，搜婴衣、产房簿、摇篮。
+  - 第二幕：数针脚、比第七线双回针、验绳痕与补纸，冲突升级。
+  - 第三幕：还原「七线暗记换婴—代记圈七—借梦翻账」，投票是否当众验旧衣。
+  - 第一幕：三更又「数到七」，四人聚产房外间，搜婴衣、产房簿、摇篮。
+  - 第二幕：数针脚、比第七线双回针、验绳痕与补纸，冲突升级。
+  - 第三幕：还原「七线暗记换婴—代记圈七—借梦翻账」，投票是否当众验旧衣。
+  - 第一幕：三更又「数到七」，四人聚产房外间，搜婴衣、产房簿、摇篮。
+  - 第二幕：数针脚、比第七线双回针、验绳痕与补纸，冲突升级。
+  - 第三幕：还原「七线暗记换婴—代记圈七—借梦翻账」，投票是否当众验旧衣。
+  - 第一幕：三更又「数到七」，四人聚产房外间，搜婴衣、产房簿、摇篮。
+  - 第二幕：数针脚、比第七线双回针、验绳痕与补纸，冲突升级。
+  - 第三幕：还原「七线暗记换婴—代记圈七—借梦翻账」，投票是否当众验旧衣。
+  endings:
+  - 主结局：三年前主家换婴，芮妈用「第七根线」给两件婴衣做暗记、涂生代记产房簿并圈「七」收了封口钱、窦嫂私藏了带暗记的旧衣；如今阮娘临盆，借同一个「缝七线」的梦把旧衣逼出，要认当年抱走的是谁。证据链：新衣六线／旧衣七线→双回针同顶针线→簿圈「七」朱色→摇篮绳新拧痕→补纸两栏。主结局：旧衣当众验，换婴旧账重开。分支：若投票「不验」，三更后数声停在「七」，新衣襟上悄悄多了一针。
+  - 分支结局：按《结局卡》条件念读
+  evaluation:
+    killer_id: h24_r01
+    required_fact_ids:
+    - f_h24_s01
+    - f_h24_s02
+    - f_h24_s03
+    - f_h24_s04
+    - f_h24_truth
+    - f_h24_twist
+    culprit_basis: truth_text_name_frequency
+    role_kind: core_truth_bearer
+    has_murder: false
+  source_files: *id001
+persona_l1: []
+registry: null
+skeletons: []
+script_events: []

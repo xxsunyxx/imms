@@ -1,0 +1,248 @@
+envelope_version: '1.0'
+script_id: C17
+title: 梅完梅了
+created_at: ''
+source_files: &id001
+- refer\mystery-scripts-100\盒装本\C17_梅完梅了\本盒完整内容.md
+- refer\mystery-scripts-100\盒装本\C17_梅完梅了\封面.png
+- refer\mystery-scripts-100\盒装本\C17_梅完梅了\线索卡.png
+- refer\mystery-scripts-100\盒装本\C17_梅完梅了\角色卡\谐音·梅关系.png
+- refer\mystery-scripts-100\盒装本\C17_梅完梅了\角色卡\谐音·甄伞.png
+ontology:
+  schema_version: '0.3'
+  script_id: C17
+  title: 梅完梅了
+  brief: 搞笑本 · 沙雕·谐音禁字念咒｜2人｜入门
+  world:
+    mode: truth_reconstruction
+    genre: 搞笑本
+    theme: 沙雕·谐音禁字念咒
+    writer: 哈哈镜
+    players: 2
+    duration: 建议 60–90 分钟
+    difficulty: 入门
+    player_selectable: c17_r01,c17_r02
+  truth_graph:
+  - 「回声巷」有条怪规矩：逢初一，谁把不吉利的谐音字念出声，隔天必字面成真——说"梨"真有人离职，说"伞"真散伙，说"莓"真倒霉。巷口「消音茶馆」专把凶词拐成吉话，靠《谐音禁用手册》生意红火。今早手册被撕走三页，柜台上倒扣一只裂口梨形壶，掌柜不见人影，只留两张字条："你今日必莓""你今晚要散"。全巷只剩两位当事人，都赌咒昨晚一个字没吐。得从没人敢开口的沉默里，抠出是谁先念了咒。
+  - 被撕的三页是他偷藏进算盘缝的，因册上白纸黑字记着"梅＝没"，他怕一开口就把茶馆念没了
+  - 消音茶馆账房，专把"莓/霉"改写成"美"
+  - 裂口梨壶是他摔的、两张字条也是他代笔的，想劝掌柜把铺子让给自己、顺手把水搅浑好压价
+  - 走巷卖伞的贩子，逢人便夸"伞＝散，散财免灾"
+  facts:
+  - id: f_c17_pub
+    type: background
+    content: 「回声巷」有条怪规矩：逢初一，谁把不吉利的谐音字念出声，隔天必字面成真——说"梨"真有人离职，说"伞"真散伙，说"莓"真倒霉。巷口「消音茶馆」专把凶词拐成吉话，靠《谐音禁用手册》生意红火。今早手册被撕走三页，柜台上倒扣一只裂口梨形壶，掌柜不见人影，只留两张字条："你今日必莓""你今晚要散"。全巷只剩两位当事人，都赌咒昨晚一个字没吐。得从没人敢开口的沉默里，抠出是谁先念了咒。
+    visibility: public
+    core: true
+    keywords:
+    - 回声巷
+    - 真有人离职，说
+    - 真散伙，说
+    - 真倒霉。巷口「消音茶馆
+    - 你今日必莓
+    - 你今晚要散
+    - 「回声巷」有条怪规矩
+    - 逢初一
+    - 谁把不吉利的谐音字念出声
+    - 说"伞"真散伙
+  - id: f_c17_s01
+    type: secret
+    content: 被撕的三页是他偷藏进算盘缝的，因册上白纸黑字记着"梅＝没"，他怕一开口就把茶馆念没了
+    visibility: private
+    core: true
+    keywords:
+    - 梅＝没
+    - 被撕的三页是他偷藏进算盘缝的
+    - 因册上白纸黑字记着"梅＝没"
+    - 他怕一开口就把茶馆念没了
+    - 谐音
+    - 梅关系
+    owner: c17_r01
+  - id: f_c17_role01
+    type: identity
+    content: 消音茶馆账房，专把"莓/霉"改写成"美"
+    visibility: public
+    keywords:
+    - 莓/霉
+    - 消音茶馆账房
+    - 专把"莓/霉"改写成"美"
+    owner: c17_r01
+  - id: f_c17_s02
+    type: secret
+    content: 裂口梨壶是他摔的、两张字条也是他代笔的，想劝掌柜把铺子让给自己、顺手把水搅浑好压价
+    visibility: private
+    core: true
+    keywords:
+    - 裂口梨壶是他摔的
+    - 两张字条也是他代笔的
+    - 想劝掌柜把铺子让给自己
+    - 顺手把水搅浑好压价
+    - 谐音
+    - 甄伞
+    owner: c17_r02
+  - id: f_c17_role02
+    type: identity
+    content: 走巷卖伞的贩子，逢人便夸"伞＝散，散财免灾"
+    visibility: public
+    keywords:
+    - 伞＝散，散财免灾
+    - 走巷卖伞的贩子
+    - 逢人便夸"伞＝散
+    - 散财免灾"
+    owner: c17_r02
+  - id: f_c17_truth
+    type: truth
+    content: ''
+    visibility: truth
+    core: true
+    keywords: []
+  - id: f_c17_twist
+    type: twist
+    content: ''
+    visibility: truth
+    core: true
+    keywords: []
+  timeline_true: []
+  characters:
+  - id: c17_r01
+    name: 谐音·梅关系
+    role: 消音茶馆账房，专把"莓/霉"改写成"美"
+    public_identity: 消音茶馆账房，专把"莓/霉"改写成"美"
+    stance: 力证自己昨夜封了嘴、半个字没念
+    secret: 被撕的三页是他偷藏进算盘缝的，因册上白纸黑字记着"梅＝没"，他怕一开口就把茶馆念没了
+    goals:
+    - 让全巷继续当他是哑巴，残页永不复出。
+    acts: '- 第一幕：主持人宣读"念咒即生效"，两人试着自证清白，一开口就连连押筹码、被分桌半分钟。
+
+      - 第二幕：搜证，翻出算盘缝残角、梨壶碎片朝向与茶客证词，玩家第一次学会用吉字绕弯提问。
+
+      - 第三幕：逼问"柜内有没有人"，拼齐字条、暗账与壶的来路，从沉默里抠出谁先开了口。'
+    hide_hunt: '- 隐瞒：被撕的三页是他偷藏进算盘缝的，因册上白纸黑字记着"梅＝没"，他怕一开口就把茶馆念没了 —— 用对话与搜证周旋，别一上来就摊牌。
+
+      - 追查：与「让全巷继续当他是哑巴，残页永不复出。」相关的物证、他人证词里的矛盾、时间线缺口。'
+    intro: 「我是 谐音·梅关系，力证自己昨夜封了嘴、半个字没念。」
+    personality: 力证自己昨夜封了嘴、半个字没念
+    speaking_style: 「我是 谐音·梅关系，力证自己昨夜封了嘴、半个字没念。」
+    lexicon: ''
+    canon_evidence: []
+    known_fact_ids:
+    - f_c17_s01
+    is_victim: false
+    is_killer: true
+  - id: c17_r02
+    name: 谐音·甄伞
+    role: 走巷卖伞的贩子，逢人便夸"伞＝散，散财免灾"
+    public_identity: 走巷卖伞的贩子，逢人便夸"伞＝散，散财免灾"
+    stance: 嚷嚷自己才是苦主，被"今晚要散"吓得一宿没合眼
+    secret: 裂口梨壶是他摔的、两张字条也是他代笔的，想劝掌柜把铺子让给自己、顺手把水搅浑好压价
+    goals:
+    - 把锅扣给账房，独吞改词生意。
+    acts: '- 第一幕：主持人宣读"念咒即生效"，两人试着自证清白，一开口就连连押筹码、被分桌半分钟。
+
+      - 第二幕：搜证，翻出算盘缝残角、梨壶碎片朝向与茶客证词，玩家第一次学会用吉字绕弯提问。
+
+      - 第三幕：逼问"柜内有没有人"，拼齐字条、暗账与壶的来路，从沉默里抠出谁先开了口。'
+    hide_hunt: '- 隐瞒：裂口梨壶是他摔的、两张字条也是他代笔的，想劝掌柜把铺子让给自己、顺手把水搅浑好压价 —— 用对话与搜证周旋，别一上来就摊牌。
+
+      - 追查：与「把锅扣给账房，独吞改词生意。」相关的物证、他人证词里的矛盾、时间线缺口。'
+    intro: 「我是 谐音·甄伞，嚷嚷自己才是苦主，被"今晚要散"吓得一宿没合眼。」
+    personality: 嚷嚷自己才是苦主，被"今晚要散"吓得一宿没合眼
+    speaking_style: 「我是 谐音·甄伞，嚷嚷自己才是苦主，被"今晚要散"吓得一宿没合眼。」
+    lexicon: ''
+    canon_evidence: []
+    known_fact_ids:
+    - f_c17_s02
+    is_victim: false
+    is_killer: false
+  clue_pool:
+  - c17_c01 被撕三页的残角卡在账房算盘珠缝里，背面有他用"美"字一遍遍描盖"莓"字的笔痕。|logLR:c17_r01=1.5
+  - c17_c02 裂口梨壶的碎片只朝柜台内侧飞，说明是有人从柜内往外摔；伞贩却坚称自己昨晚没进过门。|logLR:c17_r01=2.0
+  - c17_c03 两张字条墨迹相同，且"散"字最后一捺都抖成"伞"形，出自惯常写伞的人；茶客证词："昨晚只听见一人吆喝'梨壶咧、梨壶咧'，|logLR:c17_r01=2.0
+  - c17_c04 掌柜暗账上留着一行"三页若失，咒即归我"，墨色与两张字条同源。|logLR:c17_r01=2.0
+  clues:
+  - id: c17_c01
+    title: 线索1
+    content: 被撕三页的残角卡在账房算盘珠缝里，背面有他用"美"字一遍遍描盖"莓"字的笔痕。
+    type: physical
+    truth_value: true
+    stage: 0
+    reveals_fact_ids:
+    - f_c17_truth
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  - id: c17_c02
+    title: 线索2
+    content: 裂口梨壶的碎片只朝柜台内侧飞，说明是有人从柜内往外摔；伞贩却坚称自己昨晚没进过门。
+    type: physical
+    truth_value: true
+    stage: 1
+    reveals_fact_ids:
+    - f_c17_truth
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  - id: c17_c03
+    title: 线索3
+    content: 两张字条墨迹相同，且"散"字最后一捺都抖成"伞"形，出自惯常写伞的人；茶客证词："昨晚只听见一人吆喝'梨壶咧、梨壶咧'，另一个闷头打算盘没吭声。"
+    type: physical
+    truth_value: true
+    stage: 2
+    reveals_fact_ids:
+    - f_c17_truth
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  - id: c17_c04
+    title: 线索4
+    content: 掌柜暗账上留着一行"三页若失，咒即归我"，墨色与两张字条同源。
+    type: physical
+    truth_value: true
+    stage: 2
+    reveals_fact_ids:
+    - f_c17_truth
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  clue_fact_map:
+    c17_c01 被撕三页的残角卡在账房算盘珠缝里，背面有他用"美"字一遍遍描盖"莓"字的笔痕。|logLR:c17_r01=1.5:
+    - f_c17_truth
+    c17_c01:
+    - f_c17_truth
+    c17_c02 裂口梨壶的碎片只朝柜台内侧飞，说明是有人从柜内往外摔；伞贩却坚称自己昨晚没进过门。|logLR:c17_r01=2.0:
+    - f_c17_truth
+    c17_c02:
+    - f_c17_truth
+    c17_c03 两张字条墨迹相同，且"散"字最后一捺都抖成"伞"形，出自惯常写伞的人；茶客证词："昨晚只听见一人吆喝'梨壶咧、梨壶咧'，|logLR:c17_r01=2.0:
+    - f_c17_truth
+    c17_c03:
+    - f_c17_truth
+    c17_c04 掌柜暗账上留着一行"三页若失，咒即归我"，墨色与两张字条同源。|logLR:c17_r01=2.0:
+    - f_c17_truth
+    c17_c04:
+    - f_c17_truth
+  plot_locks:
+  - 第一幕：主持人宣读"念咒即生效"，两人试着自证清白，一开口就连连押筹码、被分桌半分钟。
+  - 第二幕：搜证，翻出算盘缝残角、梨壶碎片朝向与茶客证词，玩家第一次学会用吉字绕弯提问。
+  - 第三幕：逼问"柜内有没有人"，拼齐字条、暗账与壶的来路，从沉默里抠出谁先开了口。
+  - 第一幕：主持人宣读"念咒即生效"，两人试着自证清白，一开口就连连押筹码、被分桌半分钟。
+  - 第二幕：搜证，翻出算盘缝残角、梨壶碎片朝向与茶客证词，玩家第一次学会用吉字绕弯提问。
+  - 第三幕：逼问"柜内有没有人"，拼齐字条、暗账与壶的来路，从沉默里抠出谁先开了口。
+  endings:
+  - 主结局：掌柜经营多年想歇业又舍不得招牌，便自导自演"被谐音咒离走"：先放话要撕手册、托伞贩代笔留两张吓唬字条，再躲进柜台夹层，指望街坊一害怕、谁都不敢当面念"离"，他就能体面退场。伞贩昨夜登门想劝掌柜把铺子让给自己，情急摔了梨形壶、脱口吆喝"梨壶咧"，无意替掌柜把"离"念成了真；账房听见响动，怕自己一开口把"梅＝没"坐实、把茶馆念没，索性抢先撕下三页藏进算盘、装起哑巴。主结局：玩家用吉字绕弯问出"柜内有人"，把掌柜从夹层请出来，当众宣布"咒"其实是全巷自己吓自己——茶馆改名「照常营业」，伞贩赔壶、账房交出残页，三人合念一句"没（梅）关系"，爆笑收场。分支：若玩家全程零失误、一句禁用字没念，触发「真·静音结局」，掌柜自己憋不住从夹层钻出来投案，解锁隐藏成就「最沉得住气的主持人」。
+  - 分支结局：按《结局卡》条件念读
+  evaluation:
+    killer_id: c17_r01
+    required_fact_ids:
+    - f_c17_s01
+    - f_c17_s02
+    - f_c17_truth
+    - f_c17_twist
+    culprit_basis: truth_text_name_frequency
+    role_kind: core_truth_bearer
+    has_murder: false
+  source_files: *id001
+persona_l1: []
+registry: null
+skeletons: []
+script_events: []

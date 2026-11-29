@@ -1,0 +1,192 @@
+envelope_version: '1.0'
+script_id: 雨夜山庄
+title: 雨夜山庄
+created_at: ''
+source_files: &id001
+- examples\sample_script\script.md
+ontology:
+  schema_version: '0.1'
+  script_id: 雨夜山庄
+  world:
+    时代: 现代
+    地点: 雨夜山庄
+    封闭性: 是
+  truth_graph:
+  - f_001 赵管事在22:00进入书房
+  - f_002 烛台蜡油燃尽约两时辰
+  - f_003 苏医生调换过药瓶
+  timeline_true:
+  - 21:50 林婉离开客厅
+  - 22:00 赵管事进入书房
+  - 22:30 苏医生进入药房
+  characters:
+  - id: char_01
+    name: 林婉
+    canon_evidence:
+    - key: OCEAN.O
+      raw_e: 0.7
+      quote: 她常追问账目之外的细节
+      locator: ch1:p6
+      weight: 1.0
+    - key: OCEAN.O
+      raw_e: 0.9
+      quote: 她提出三种可能
+      locator: ch4:p6
+      weight: 1.0
+    - key: OCEAN.C
+      raw_e: 0.7
+      quote: 她把每一笔账都记两遍
+      locator: ch1:p1
+      weight: 1.0
+    - key: OCEAN.C
+      raw_e: 0.9
+      quote: 她列出三天的用度清单
+      locator: ch2:p3
+      weight: 1.0
+    - key: OCEAN.A
+      raw_e: 0.3
+      quote: 她当场反驳管家的提议
+      locator: ch1:p2
+      weight: 1.0
+    - key: OCEAN.A
+      raw_e: 0.1
+      quote: 她拒绝为仆人求情
+      locator: ch3:p1
+      weight: 1.0
+    - key: skill_set.observation
+      raw_e: 0.7
+      quote: 她注意到烛台的蜡油
+      locator: ch3:p4
+      weight: 1.0
+    - key: skill_set.observation
+      raw_e: 0.7
+      quote: 她发现门闩有划痕
+      locator: ch4:p2
+      weight: 1.0
+    - key: health
+      raw_e: 0.5
+      quote: 她常年服药
+      locator: ch2:p1
+      weight: 1.0
+    - key: health
+      raw_e: 0.3
+      quote: 她爬楼时气喘
+      locator: ch3:p2
+      weight: 1.0
+    origin_name: 林婉
+    lineage: 富商之女
+    social_rank: '6'
+    public_identity: 山庄女主人
+    assigned_goals: 找出凶手|weight=0.8|deadline=3
+  - id: char_02
+    name: 赵管事
+    canon_evidence:
+    - key: OCEAN.C
+      raw_e: 0.7
+      quote: 他每天核对两遍账本
+      locator: ch1:p4
+      weight: 1.0
+    - key: OCEAN.C
+      raw_e: 0.9
+      quote: 他提前锁好账房
+      locator: ch2:p2
+      weight: 1.0
+    - key: OCEAN.A
+      raw_e: 0.7
+      quote: 他主动替众人倒酒
+      locator: ch1:p5
+      weight: 1.0
+    - key: OCEAN.A
+      raw_e: 0.9
+      quote: 他从不与人争执
+      locator: ch3:p3
+      weight: 1.0
+    - key: skill_set.observation
+      raw_e: 0.5
+      quote: 他记得每个人的座位
+      locator: ch2:p5
+      weight: 1.0
+    - key: skill_set.observation
+      raw_e: 0.7
+      quote: 他发现书房灯灭了
+      locator: ch4:p1
+      weight: 1.0
+    - key: health
+      raw_e: 0.9
+      quote: 他常年晨跑
+      locator: ch2:p4
+      weight: 1.0
+    - key: health
+      raw_e: 0.7
+      quote: 他搬运重物不喘
+      locator: ch3:p5
+      weight: 1.0
+    origin_name: 赵德
+    lineage: 山庄管家
+    social_rank: '4'
+    public_identity: 账房管事
+    assigned_goals: 掩盖挪用|weight=0.9|deadline=2
+  - id: char_03
+    name: 苏医生
+    canon_evidence:
+    - key: OCEAN.O
+      raw_e: 0.7
+      quote: 她总追问病因的另一种可能
+      locator: ch1:p3
+      weight: 1.0
+    - key: OCEAN.O
+      raw_e: 0.9
+      quote: 她画出的症状图超出常规
+      locator: ch3:p2
+      weight: 1.0
+    - key: OCEAN.N
+      raw_e: 0.3
+      quote: 她在停电时仍保持冷静
+      locator: ch2:p1
+      weight: 1.0
+    - key: OCEAN.N
+      raw_e: 0.1
+      quote: 她面对尸体没有慌乱
+      locator: ch4:p3
+      weight: 1.0
+    - key: skill_set.reasoning
+      raw_e: 0.9
+      quote: 她从药瓶推断服药时间
+      locator: ch3:p4
+      weight: 1.0
+    - key: skill_set.reasoning
+      raw_e: 0.7
+      quote: 她还原了中毒剂量
+      locator: ch4:p4
+      weight: 1.0
+    - key: health
+      raw_e: 0.7
+      quote: 她体检各项正常
+      locator: ch2:p3
+      weight: 1.0
+    - key: health
+      raw_e: 0.9
+      quote: 她连续值夜无疲态
+      locator: ch4:p5
+      weight: 1.0
+    origin_name: 苏敏
+    lineage: 城中医生
+    social_rank: '5'
+    public_identity: 家庭医生
+    assigned_goals: 保护病人隐私|weight=0.7|deadline=3
+  clue_pool:
+  - clue_01 烛台蜡油|logLR:char_02=1.5
+  - clue_02 账房钥匙划痕|logLR:char_02=1.2
+  - clue_03 药瓶指纹|logLR:char_03=1.5
+  plot_locks:
+  - must_say:我那晚一直在书房
+  - must_trigger:断电
+  endings:
+  - 指认赵管事则真凶伏法
+  - 指认苏医生则冤案
+  source_files: *id001
+  title: 雨夜山庄
+persona_l1: []
+registry: null
+skeletons: []
+script_events: []

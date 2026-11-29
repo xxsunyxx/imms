@@ -1,0 +1,238 @@
+envelope_version: '1.0'
+script_id: H01
+title: 合婚帖
+created_at: ''
+source_files: &id001
+- refer\mystery-scripts-100\盒装本\H01_合婚帖\本盒完整内容.md
+- refer\mystery-scripts-100\盒装本\H01_合婚帖\封面.png
+- refer\mystery-scripts-100\盒装本\H01_合婚帖\线索卡.png
+- refer\mystery-scripts-100\盒装本\H01_合婚帖\角色卡\冥婚·桂姨.png
+- refer\mystery-scripts-100\盒装本\H01_合婚帖\角色卡\冥婚·阿禾.png
+ontology:
+  schema_version: '0.3'
+  script_id: H01
+  title: 合婚帖
+  brief: 恐怖本 · 民俗怪谈·冥婚｜2人｜入门
+  world:
+    mode: truth_reconstruction
+    genre: 恐怖本
+    theme: 民俗怪谈·冥婚
+    writer: 夜枭
+    players: 2
+    duration: 75 分钟
+    difficulty: 入门
+    player_selectable: h01_r01,h01_r02
+  truth_graph:
+  - 民国廿三年，湘西沅水边的小镇入秋后连落了七天冷雨。镇北沈家独子病殁，按旧俗须办一门「阴亲」，免得孤魂扰宅。媒婆桂姨捧着合婚庚帖挨家讨生辰，说要替亡郎配一位「新妇」。可头七前夜，灵堂红烛齐齐灭了，供桌上那张写着新妇八字的庚帖不翼而飞，只余半枚胭脂指印。镇上人都说，是死人自己来相看媳妇了——而被写进帖里的那个姑娘，分明还活着，正坐在染坊里缝寿衣。雨敲瓦檐，红白两事的灯笼在风里一起晃。
+  - 她把活姑娘的庚帖偷偷换进了死人的合婚帖
+  - 走村串寨专办阴亲的媒婆
+  - 她早察觉生辰被挪用，夜里来灵堂是想取回并烧掉那张帖
+  - 染坊绣娘、八字被写进庚帖的姑娘
+  facts:
+  - id: f_h01_pub
+    type: background
+    content: 民国廿三年，湘西沅水边的小镇入秋后连落了七天冷雨。镇北沈家独子病殁，按旧俗须办一门「阴亲」，免得孤魂扰宅。媒婆桂姨捧着合婚庚帖挨家讨生辰，说要替亡郎配一位「新妇」。可头七前夜，灵堂红烛齐齐灭了，供桌上那张写着新妇八字的庚帖不翼而飞，只余半枚胭脂指印。镇上人都说，是死人自己来相看媳妇了——而被写进帖里的那个姑娘，分明还活着，正坐在染坊里缝寿衣。雨敲瓦檐，红白两事的灯笼在风里一起晃。
+    visibility: public
+    core: true
+    keywords:
+    - 阴亲
+    - 新妇
+    - 民国廿三年
+    - 镇北沈家独子病殁
+    - 按旧俗须办一门「阴亲」
+    - 免得孤魂扰宅
+    - 媒婆桂姨捧着合婚庚帖挨家讨生辰
+    - 说要替亡郎配一位「新妇」
+    - 可头七前夜
+    - 灵堂红烛齐齐灭了
+  - id: f_h01_s01
+    type: secret
+    content: 她把活姑娘的庚帖偷偷换进了死人的合婚帖
+    visibility: private
+    core: true
+    keywords:
+    - 冥婚
+    - 桂姨
+    owner: h01_r01
+  - id: f_h01_role01
+    type: identity
+    content: 走村串寨专办阴亲的媒婆
+    visibility: public
+    keywords:
+    - 走村串寨专办阴亲的媒婆
+    owner: h01_r01
+  - id: f_h01_s02
+    type: secret
+    content: 她早察觉生辰被挪用，夜里来灵堂是想取回并烧掉那张帖
+    visibility: private
+    core: true
+    keywords:
+    - 她早察觉生辰被挪用
+    - 夜里来灵堂是想取回并烧掉那张帖
+    - 冥婚
+    - 阿禾
+    owner: h01_r02
+  - id: f_h01_role02
+    type: identity
+    content: 染坊绣娘、八字被写进庚帖的姑娘
+    visibility: public
+    keywords:
+    - 染坊绣娘
+    - 八字被写进庚帖的姑娘
+    owner: h01_r02
+  - id: f_h01_truth
+    type: truth
+    content: ''
+    visibility: truth
+    core: true
+    keywords: []
+  - id: f_h01_twist
+    type: twist
+    content: ''
+    visibility: truth
+    core: true
+    keywords: []
+  timeline_true: []
+  characters:
+  - id: h01_r01
+    name: 冥婚·桂姨
+    role: 走村串寨专办阴亲的媒婆
+    public_identity: 走村串寨专办阴亲的媒婆
+    stance: 替沈家牵线、只图一媒礼安稳收场
+    secret: 她把活姑娘的庚帖偷偷换进了死人的合婚帖
+    goals:
+    - 赶在头七前凑齐一对「体面新人」，保住自己从没断过阴亲的名声。
+    acts: '- 第一幕：雨夜开场，二人各怀心思进灵堂，第一轮搜供桌与各自随身物。
+
+      - 第二幕：拼合庚帖、明矾显影旧字，冲突升级为互相指认谁动过帖子。
+
+      - 第三幕：还原「调包—取帖—掐烛」时间线，投票：当众揭出桂姨，还是烧帖互保。'
+    hide_hunt: '- 隐瞒：她把活姑娘的庚帖偷偷换进了死人的合婚帖 —— 用对话与搜证周旋，别一上来就摊牌。
+
+      - 追查：与「赶在头七前凑齐一对「体面新人」，保住自己从没断过阴亲的名声。」相关的物证、他人证词里的矛盾、时间线缺口。'
+    intro: 「我是 冥婚·桂姨，替沈家牵线、只图一媒礼安稳收场。」
+    personality: 替沈家牵线、只图一媒礼安稳收场
+    speaking_style: 「我是 冥婚·桂姨，替沈家牵线、只图一媒礼安稳收场。」
+    lexicon: ''
+    canon_evidence: []
+    known_fact_ids:
+    - f_h01_s01
+    is_victim: false
+    is_killer: true
+  - id: h01_r02
+    name: 冥婚·阿禾
+    role: 染坊绣娘、八字被写进庚帖的姑娘
+    public_identity: 染坊绣娘、八字被写进庚帖的姑娘
+    stance: 来沈家帮缝寿衣、自称与婚事无关
+    secret: 她早察觉生辰被挪用，夜里来灵堂是想取回并烧掉那张帖
+    goals:
+    - 毁掉阴契，又不叫人知道她来过。
+    acts: '- 第一幕：雨夜开场，二人各怀心思进灵堂，第一轮搜供桌与各自随身物。
+
+      - 第二幕：拼合庚帖、明矾显影旧字，冲突升级为互相指认谁动过帖子。
+
+      - 第三幕：还原「调包—取帖—掐烛」时间线，投票：当众揭出桂姨，还是烧帖互保。'
+    hide_hunt: '- 隐瞒：她早察觉生辰被挪用，夜里来灵堂是想取回并烧掉那张帖 —— 用对话与搜证周旋，别一上来就摊牌。
+
+      - 追查：与「毁掉阴契，又不叫人知道她来过。」相关的物证、他人证词里的矛盾、时间线缺口。'
+    intro: 「我是 冥婚·阿禾，来沈家帮缝寿衣、自称与婚事无关。」
+    personality: 来沈家帮缝寿衣、自称与婚事无关
+    speaking_style: 「我是 冥婚·阿禾，来沈家帮缝寿衣、自称与婚事无关。」
+    lexicon: ''
+    canon_evidence: []
+    known_fact_ids:
+    - f_h01_s02
+    is_victim: false
+    is_killer: false
+  clue_pool:
+  - h01_c01 供桌下撕剩的半张合婚庚帖，残留「坤造」二字与半个生辰干支，断口是新鲜撕痕。|logLR:h01_r01=1.5
+  - h01_c02 染坊工钱簿，记着阿禾生辰八字与领用胭脂的日期，胭脂色与灵堂指印一致。|logLR:h01_r02=2.0
+  - h01_c03 桂姨木匣里一张被明矾水刷过的旧帖，透光可见被刮去的原配「亡女」姓名。|logLR:h01_r01=2.0
+  - h01_c04 红烛烛芯被手指掐灭的焦痕（非风吹倒），旁有桂姨鞋底带进的祠堂香灰。|logLR:h01_r01=2.0
+  clues:
+  - id: h01_c01
+    title: 线索1
+    content: 供桌下撕剩的半张合婚庚帖，残留「坤造」二字与半个生辰干支，断口是新鲜撕痕。
+    type: physical
+    truth_value: true
+    stage: 0
+    reveals_fact_ids:
+    - f_h01_truth
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  - id: h01_c02
+    title: 线索2
+    content: 染坊工钱簿，记着阿禾生辰八字与领用胭脂的日期，胭脂色与灵堂指印一致。
+    type: physical
+    truth_value: true
+    stage: 1
+    reveals_fact_ids:
+    - f_h01_s02
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  - id: h01_c03
+    title: 线索3
+    content: 桂姨木匣里一张被明矾水刷过的旧帖，透光可见被刮去的原配「亡女」姓名。
+    type: physical
+    truth_value: true
+    stage: 2
+    reveals_fact_ids:
+    - f_h01_s01
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  - id: h01_c04
+    title: 线索4
+    content: 红烛烛芯被手指掐灭的焦痕（非风吹倒），旁有桂姨鞋底带进的祠堂香灰。
+    type: physical
+    truth_value: true
+    stage: 2
+    reveals_fact_ids:
+    - f_h01_s01
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  clue_fact_map:
+    h01_c01 供桌下撕剩的半张合婚庚帖，残留「坤造」二字与半个生辰干支，断口是新鲜撕痕。|logLR:h01_r01=1.5:
+    - f_h01_truth
+    h01_c01:
+    - f_h01_truth
+    h01_c02 染坊工钱簿，记着阿禾生辰八字与领用胭脂的日期，胭脂色与灵堂指印一致。|logLR:h01_r02=2.0:
+    - f_h01_s02
+    h01_c02:
+    - f_h01_s02
+    h01_c03 桂姨木匣里一张被明矾水刷过的旧帖，透光可见被刮去的原配「亡女」姓名。|logLR:h01_r01=2.0:
+    - f_h01_s01
+    h01_c03:
+    - f_h01_s01
+    h01_c04 红烛烛芯被手指掐灭的焦痕（非风吹倒），旁有桂姨鞋底带进的祠堂香灰。|logLR:h01_r01=2.0:
+    - f_h01_s01
+    h01_c04:
+    - f_h01_s01
+  plot_locks:
+  - 第一幕：雨夜开场，二人各怀心思进灵堂，第一轮搜供桌与各自随身物。
+  - 第二幕：拼合庚帖、明矾显影旧字，冲突升级为互相指认谁动过帖子。
+  - 第三幕：还原「调包—取帖—掐烛」时间线，投票：当众揭出桂姨，还是烧帖互保。
+  - 第一幕：雨夜开场，二人各怀心思进灵堂，第一轮搜供桌与各自随身物。
+  - 第二幕：拼合庚帖、明矾显影旧字，冲突升级为互相指认谁动过帖子。
+  - 第三幕：还原「调包—取帖—掐烛」时间线，投票：当众揭出桂姨，还是烧帖互保。
+  endings:
+  - 主结局：桂姨怕配夭亡女让镇上笑她「手艺不灵」，遂把活着的阿禾八字换进帖凑「体面新妇」；阿禾察觉后趁夜来取帖，先掐烛造鬼说。证据链：残帖干支→工钱簿生辰→明矾旧帖→胭脂指印→掐灭烛芯。主结局：真相当众揭开，冥婚作罢，桂姨名声尽毁。分支：若二人投票「烧帖互保」，帖化灰烬，但来年镇上又起一门阴亲（留钩）。
+  - 分支结局：按《结局卡》条件念读
+  evaluation:
+    killer_id: h01_r01
+    required_fact_ids:
+    - f_h01_s01
+    - f_h01_s02
+    - f_h01_truth
+    - f_h01_twist
+    culprit_basis: truth_text_name_frequency
+    role_kind: core_truth_bearer
+    has_murder: false
+  source_files: *id001
+persona_l1: []
+registry: null
+skeletons: []
+script_events: []

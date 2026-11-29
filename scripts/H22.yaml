@@ -1,0 +1,365 @@
+envelope_version: '1.0'
+script_id: H22
+title: 雪夜·回程脚印
+created_at: ''
+source_files: &id001
+- refer\mystery-scripts-100\盒装本\H22_雪夜·回程脚印\本盒完整内容.md
+- refer\mystery-scripts-100\盒装本\H22_雪夜·回程脚印\封面.png
+- refer\mystery-scripts-100\盒装本\H22_雪夜·回程脚印\线索卡.png
+- refer\mystery-scripts-100\盒装本\H22_雪夜·回程脚印\角色卡\雪夜·温生.png
+- refer\mystery-scripts-100\盒装本\H22_雪夜·回程脚印\角色卡\雪夜·禄爷.png
+- refer\mystery-scripts-100\盒装本\H22_雪夜·回程脚印\角色卡\雪夜·篓娘.png
+- refer\mystery-scripts-100\盒装本\H22_雪夜·回程脚印\角色卡\雪夜·鄂生.png
+ontology:
+  schema_version: '0.3'
+  script_id: H22
+  title: 雪夜·回程脚印
+  brief: 恐怖本 · 心理惊悚·雪夜｜4人｜硬核
+  world:
+    mode: truth_reconstruction
+    genre: 恐怖本
+    theme: 心理惊悚·雪夜
+    writer: 夜枭
+    players: 4
+    duration: 110 分钟
+    difficulty: 硬核
+    player_selectable: h22_r01,h22_r02,h22_r03,h22_r04
+  truth_graph:
+  - 北境小站「落雪坡」封了线，末班车因雪停站，四人被困一夜。站规写明：雪停前不许出站，可天亮前雪地上偏多了一行从站台通向扳道房、又折回的脚印——只有去、没有回，却比去时深。站长禄爷说那是「巡道老例」；扳道工鄂生数出步距不对，去时跨得大、回时碎；邮差篓娘抱着没盖戳的包裹，说昨夜有人敲窗要寄「回程」；唯一外来旅客温生，鞋底干得反常。炉火哔剥，窗上冰花化了一道，像有人从外头贴着看过。
+  - 他昨夜私自放人出站去扳道房取一样东西，怕被追责
+  - 落雪坡站站长
+  - 他是那行脚印里「折回来」的那一个，故意把回程步子踩碎好乱了数
+  - 值夜扳道工
+  - 那没盖戳的包裹里，是扳道房取出的一册旧行车日志
+  - 随车困住的乡邮差
+  - 他正是来取那册行车日志的人，昨夜也出了站、回来后把鞋底烤干
+  - 唯一的外来旅客
+  facts:
+  - id: f_h22_pub
+    type: background
+    content: 北境小站「落雪坡」封了线，末班车因雪停站，四人被困一夜。站规写明：雪停前不许出站，可天亮前雪地上偏多了一行从站台通向扳道房、又折回的脚印——只有去、没有回，却比去时深。站长禄爷说那是「巡道老例」；扳道工鄂生数出步距不对，去时跨得大、回时碎；邮差篓娘抱着没盖戳的包裹，说昨夜有人敲窗要寄「回程」；唯一外来旅客温生，鞋底干得反常。炉火哔剥，窗上冰花化了一道，像有人从外头贴着看过。
+    visibility: public
+    core: true
+    keywords:
+    - 落雪坡
+    - 巡道老例
+    - 回程
+    - 北境小站「落雪坡」封了线
+    - 末班车因雪停站
+    - 四人被困一夜
+    - 站规写明
+    - 雪停前不许出站
+    - 又折回的脚印——只有去
+    - 没有回
+  - id: f_h22_s01
+    type: secret
+    content: 他昨夜私自放人出站去扳道房取一样东西，怕被追责
+    visibility: private
+    core: true
+    keywords:
+    - 怕被追责
+    - 雪夜
+    - 禄爷
+    owner: h22_r01
+  - id: f_h22_role01
+    type: identity
+    content: 落雪坡站站长
+    visibility: public
+    keywords:
+    - 落雪坡站站长
+    owner: h22_r01
+  - id: f_h22_s02
+    type: secret
+    content: 他是那行脚印里「折回来」的那一个，故意把回程步子踩碎好乱了数
+    visibility: private
+    core: true
+    keywords:
+    - 折回来
+    - 他是那行脚印里「折回来」的那一个
+    - 故意把回程步子踩碎好乱了数
+    - 雪夜
+    - 鄂生
+    owner: h22_r02
+  - id: f_h22_role02
+    type: identity
+    content: 值夜扳道工
+    visibility: public
+    keywords:
+    - 值夜扳道工
+    owner: h22_r02
+  - id: f_h22_s03
+    type: secret
+    content: 那没盖戳的包裹里，是扳道房取出的一册旧行车日志
+    visibility: private
+    core: true
+    keywords:
+    - 那没盖戳的包裹里
+    - 是扳道房取出的一册旧行车日志
+    - 雪夜
+    - 篓娘
+    owner: h22_r03
+  - id: f_h22_role03
+    type: identity
+    content: 随车困住的乡邮差
+    visibility: public
+    keywords:
+    - 随车困住的乡邮差
+    owner: h22_r03
+  - id: f_h22_s04
+    type: secret
+    content: 他正是来取那册行车日志的人，昨夜也出了站、回来后把鞋底烤干
+    visibility: private
+    core: true
+    keywords:
+    - 他正是来取那册行车日志的人
+    - 昨夜也出了站
+    - 回来后把鞋底烤干
+    - 雪夜
+    - 温生
+    owner: h22_r04
+  - id: f_h22_role04
+    type: identity
+    content: 唯一的外来旅客
+    visibility: public
+    keywords:
+    - 唯一的外来旅客
+    owner: h22_r04
+  - id: f_h22_truth
+    type: truth
+    content: ''
+    visibility: truth
+    core: true
+    keywords: []
+  - id: f_h22_twist
+    type: twist
+    content: ''
+    visibility: truth
+    core: true
+    keywords: []
+  timeline_true: []
+  characters:
+  - id: h22_r01
+    name: 雪夜·禄爷
+    role: 落雪坡站站长
+    public_identity: 落雪坡站站长
+    stance: 死守「雪停前不出站」、把脚印说成巡道旧例
+    secret: 他昨夜私自放人出站去扳道房取一样东西，怕被追责
+    goals:
+    - 把「多出的脚印」圆成没人违规。
+    acts: '- 第一幕：天亮见雪地单程脚印，四人聚候车室，搜鞋、包裹、扳道房。
+
+      - 第二幕：量步距、验雪被压两遍、对鞋底碱圈与门锁痕，冲突升级。
+
+      - 第三幕：还原「私放出站—踩旧印折返—寄走日志」，投票是否扣包裹。'
+    hide_hunt: '- 隐瞒：他昨夜私自放人出站去扳道房取一样东西，怕被追责 —— 用对话与搜证周旋，别一上来就摊牌。
+
+      - 追查：与「把「多出的脚印」圆成没人违规。」相关的物证、他人证词里的矛盾、时间线缺口。'
+    intro: 「我是 雪夜·禄爷，死守「雪停前不出站」、把脚印说成巡道旧例。」
+    personality: 死守「雪停前不出站」、把脚印说成巡道旧例
+    speaking_style: 「我是 雪夜·禄爷，死守「雪停前不出站」、把脚印说成巡道旧例。」
+    lexicon: ''
+    canon_evidence: []
+    known_fact_ids:
+    - f_h22_s01
+    is_victim: false
+    is_killer: true
+  - id: h22_r02
+    name: 雪夜·鄂生
+    role: 值夜扳道工
+    public_identity: 值夜扳道工
+    stance: 只管扳道、说步距不对是雪陷得深
+    secret: 他是那行脚印里「折回来」的那一个，故意把回程步子踩碎好乱了数
+    goals:
+    - 掩护同去的人，别让站长查到扳道房被开过。
+    acts: '- 第一幕：天亮见雪地单程脚印，四人聚候车室，搜鞋、包裹、扳道房。
+
+      - 第二幕：量步距、验雪被压两遍、对鞋底碱圈与门锁痕，冲突升级。
+
+      - 第三幕：还原「私放出站—踩旧印折返—寄走日志」，投票是否扣包裹。'
+    hide_hunt: '- 隐瞒：他是那行脚印里「折回来」的那一个，故意把回程步子踩碎好乱了数 —— 用对话与搜证周旋，别一上来就摊牌。
+
+      - 追查：与「掩护同去的人，别让站长查到扳道房被开过。」相关的物证、他人证词里的矛盾、时间线缺口。'
+    intro: 「我是 雪夜·鄂生，只管扳道、说步距不对是雪陷得深。」
+    personality: 只管扳道、说步距不对是雪陷得深
+    speaking_style: 「我是 雪夜·鄂生，只管扳道、说步距不对是雪陷得深。」
+    lexicon: ''
+    canon_evidence: []
+    known_fact_ids:
+    - f_h22_s02
+    is_victim: false
+    is_killer: false
+  - id: h22_r03
+    name: 雪夜·篓娘
+    role: 随车困住的乡邮差
+    public_identity: 随车困住的乡邮差
+    stance: 说昨夜有人敲窗要寄「回程」、自己没敢开
+    secret: 那没盖戳的包裹里，是扳道房取出的一册旧行车日志
+    goals:
+    - 天亮头班车把日志寄出站，又不留寄件名。
+    acts: '- 第一幕：天亮见雪地单程脚印，四人聚候车室，搜鞋、包裹、扳道房。
+
+      - 第二幕：量步距、验雪被压两遍、对鞋底碱圈与门锁痕，冲突升级。
+
+      - 第三幕：还原「私放出站—踩旧印折返—寄走日志」，投票是否扣包裹。'
+    hide_hunt: '- 隐瞒：那没盖戳的包裹里，是扳道房取出的一册旧行车日志 —— 用对话与搜证周旋，别一上来就摊牌。
+
+      - 追查：与「天亮头班车把日志寄出站，又不留寄件名。」相关的物证、他人证词里的矛盾、时间线缺口。'
+    intro: 「我是 雪夜·篓娘，说昨夜有人敲窗要寄「回程」、自己没敢开。」
+    personality: 说昨夜有人敲窗要寄「回程」、自己没敢开
+    speaking_style: 「我是 雪夜·篓娘，说昨夜有人敲窗要寄「回程」、自己没敢开。」
+    lexicon: ''
+    canon_evidence: []
+    known_fact_ids:
+    - f_h22_s03
+    is_victim: false
+    is_killer: false
+  - id: h22_r04
+    name: 雪夜·温生
+    role: 唯一的外来旅客
+    public_identity: 唯一的外来旅客
+    stance: 自称整夜在候车室烤火、鞋底没沾雪
+    secret: 他正是来取那册行车日志的人，昨夜也出了站、回来后把鞋底烤干
+    goals:
+    - 确认日志到手，赶在雪化前离开。
+    acts: '- 第一幕：天亮见雪地单程脚印，四人聚候车室，搜鞋、包裹、扳道房。
+
+      - 第二幕：量步距、验雪被压两遍、对鞋底碱圈与门锁痕，冲突升级。
+
+      - 第三幕：还原「私放出站—踩旧印折返—寄走日志」，投票是否扣包裹。'
+    hide_hunt: '- 隐瞒：他正是来取那册行车日志的人，昨夜也出了站、回来后把鞋底烤干 —— 用对话与搜证周旋，别一上来就摊牌。
+
+      - 追查：与「确认日志到手，赶在雪化前离开。」相关的物证、他人证词里的矛盾、时间线缺口。'
+    intro: 「我是 雪夜·温生，自称整夜在候车室烤火、鞋底没沾雪。」
+    personality: 自称整夜在候车室烤火、鞋底没沾雪
+    speaking_style: 「我是 雪夜·温生，自称整夜在候车室烤火、鞋底没沾雪。」
+    lexicon: ''
+    canon_evidence: []
+    known_fact_ids:
+    - f_h22_s04
+    is_victim: false
+    is_killer: false
+  clue_pool:
+  - h22_c01 雪地脚印去程步距大、回程步距碎但踩在同一行里，是「踩旧印折返」。|logLR:h22_r01=1.5
+  - h22_c02 回程段雪被压实两遍、陷得更深，与「只去不回」的说法相矛盾。|logLR:h22_r01=2.0
+  - h22_c03 温生鞋底烘烤过、边缘沾极细的雪水碱圈，与他「整夜没出站」不符。|logLR:h22_r04=2.0
+  - h22_c04 扳道房门锁有新撬亮痕，窗台落雪被肘蹭出一道空。|logLR:h22_r01=2.0
+  - h22_c05 篓娘包裹未盖戳，内露一册旧行车日志，封皮写「落雪坡·某年雪夜」。|logLR:h22_r01=2.0|logLR:h22_r02=2.0|logLR:h22_r03=2.0|logLR:h22_r04=2.0
+  clues:
+  - id: h22_c01
+    title: 线索1
+    content: 雪地脚印去程步距大、回程步距碎但踩在同一行里，是「踩旧印折返」。
+    type: physical
+    truth_value: true
+    stage: 0
+    reveals_fact_ids:
+    - f_h22_truth
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  - id: h22_c02
+    title: 线索2
+    content: 回程段雪被压实两遍、陷得更深，与「只去不回」的说法相矛盾。
+    type: physical
+    truth_value: true
+    stage: 1
+    reveals_fact_ids:
+    - f_h22_truth
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  - id: h22_c03
+    title: 线索3
+    content: 温生鞋底烘烤过、边缘沾极细的雪水碱圈，与他「整夜没出站」不符。
+    type: physical
+    truth_value: true
+    stage: 2
+    reveals_fact_ids:
+    - f_h22_s04
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  - id: h22_c04
+    title: 线索4
+    content: 扳道房门锁有新撬亮痕，窗台落雪被肘蹭出一道空。
+    type: physical
+    truth_value: true
+    stage: 2
+    reveals_fact_ids:
+    - f_h22_truth
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  - id: h22_c05
+    title: 线索5
+    content: 篓娘包裹未盖戳，内露一册旧行车日志，封皮写「落雪坡·某年雪夜」。
+    type: physical
+    truth_value: true
+    stage: 2
+    reveals_fact_ids:
+    - f_h22_s01
+    - f_h22_s02
+    - f_h22_s03
+    - f_h22_s04
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  clue_fact_map:
+    h22_c01 雪地脚印去程步距大、回程步距碎但踩在同一行里，是「踩旧印折返」。|logLR:h22_r01=1.5:
+    - f_h22_truth
+    h22_c01:
+    - f_h22_truth
+    h22_c02 回程段雪被压实两遍、陷得更深，与「只去不回」的说法相矛盾。|logLR:h22_r01=2.0:
+    - f_h22_truth
+    h22_c02:
+    - f_h22_truth
+    h22_c03 温生鞋底烘烤过、边缘沾极细的雪水碱圈，与他「整夜没出站」不符。|logLR:h22_r04=2.0:
+    - f_h22_s04
+    h22_c03:
+    - f_h22_s04
+    h22_c04 扳道房门锁有新撬亮痕，窗台落雪被肘蹭出一道空。|logLR:h22_r01=2.0:
+    - f_h22_truth
+    h22_c04:
+    - f_h22_truth
+    h22_c05 篓娘包裹未盖戳，内露一册旧行车日志，封皮写「落雪坡·某年雪夜」。|logLR:h22_r01=2.0|logLR:h22_r02=2.0|logLR:h22_r03=2.0|logLR:h22_r04=2.0:
+    - f_h22_s01
+    - f_h22_s02
+    - f_h22_s03
+    - f_h22_s04
+    h22_c05:
+    - f_h22_s01
+    - f_h22_s02
+    - f_h22_s03
+    - f_h22_s04
+  plot_locks:
+  - 第一幕：天亮见雪地单程脚印，四人聚候车室，搜鞋、包裹、扳道房。
+  - 第二幕：量步距、验雪被压两遍、对鞋底碱圈与门锁痕，冲突升级。
+  - 第三幕：还原「私放出站—踩旧印折返—寄走日志」，投票是否扣包裹。
+  - 第一幕：天亮见雪地单程脚印，四人聚候车室，搜鞋、包裹、扳道房。
+  - 第二幕：量步距、验雪被压两遍、对鞋底碱圈与门锁痕，冲突升级。
+  - 第三幕：还原「私放出站—踩旧印折返—寄走日志」，投票是否扣包裹。
+  - 第一幕：天亮见雪地单程脚印，四人聚候车室，搜鞋、包裹、扳道房。
+  - 第二幕：量步距、验雪被压两遍、对鞋底碱圈与门锁痕，冲突升级。
+  - 第三幕：还原「私放出站—踩旧印折返—寄走日志」，投票是否扣包裹。
+  - 第一幕：天亮见雪地单程脚印，四人聚候车室，搜鞋、包裹、扳道房。
+  - 第二幕：量步距、验雪被压两遍、对鞋底碱圈与门锁痕，冲突升级。
+  - 第三幕：还原「私放出站—踩旧印折返—寄走日志」，投票是否扣包裹。
+  endings:
+  - 主结局：为翻一桩旧雪夜行车事故，温生来取扳道房封存的行车日志，禄爷私放人出站，鄂生同行并踩碎回程步子制造「单程印」，篓娘负责不记名寄走；四人事先约好把一切说成「巡道老例」。证据链：去大回碎步距→雪压两遍→温生鞋底碱圈→扳道房新撬痕→未盖戳日志。主结局：包裹扣下、日志公开，旧事故重查。分支：若投票「放行」，头班车开走，雪地上又添一行新的单程印。
+  - 分支结局：按《结局卡》条件念读
+  evaluation:
+    killer_id: h22_r01
+    required_fact_ids:
+    - f_h22_s01
+    - f_h22_s02
+    - f_h22_s03
+    - f_h22_s04
+    - f_h22_truth
+    - f_h22_twist
+    culprit_basis: truth_text_name_frequency
+    role_kind: core_truth_bearer
+    has_murder: false
+  source_files: *id001
+persona_l1: []
+registry: null
+skeletons: []
+script_events: []

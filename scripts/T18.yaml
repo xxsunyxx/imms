@@ -1,0 +1,258 @@
+envelope_version: '1.0'
+script_id: T18
+title: 帘后三爷有两个人
+created_at: ''
+source_files: &id001
+- refer\mystery-scripts-100\盒装本\T18_帘后三爷有两个人\本盒完整内容.md
+- refer\mystery-scripts-100\盒装本\T18_帘后三爷有两个人\封面.png
+- refer\mystery-scripts-100\盒装本\T18_帘后三爷有两个人\线索卡.png
+- refer\mystery-scripts-100\盒装本\T18_帘后三爷有两个人\角色卡\共饰·苏晚.png
+- refer\mystery-scripts-100\盒装本\T18_帘后三爷有两个人\角色卡\共饰·陆沉.png
+ontology:
+  schema_version: '0.3'
+  script_id: T18
+  title: 帘后三爷有两个人
+  brief: 反转本 · 叙诡·一角双人排班｜2人｜进阶
+  world:
+    mode: truth_reconstruction
+    genre: 反转本
+    theme: 叙诡·一角双人排班
+    writer: 叙诡生
+    players: 2
+    duration: 建议 60–120 分钟
+    difficulty: 进阶
+    player_selectable: t18_r01,t18_r02
+  truth_graph:
+  - 古玩行有位从不露脸的「帘后人」穆三爷，只在垂帘后验货、开价，众人只闻其声。半年前真三爷中风闭门，心腹苏晚与陆沉索性轮流戴同一张面具、压同一副假嗓，继续以「三爷」之名出货，账面无人察觉。今夜账房窦先生在帘后内室被勒死，桌上摊着一张「三爷」亲签的收货单，落款戌时；可花厅伙计赌咒戌时分明听见「三爷」在帘外咳嗽、用左手递茶。一人怎会同时在内室签字、又在花厅待客？苏晚与陆沉被扣在账房，各说各的当值日。
+  - 排班表是我用同色墨改过的，把十六从「苏」涂成了「陆」
+  - 穆三爷的掌事，单数日当值帘后
+  - 我真藏了一本窦先生留下的暗账，里头早把「三爷」记成了两个人
+  - 穆三爷的外柜，双数日当值帘后
+  facts:
+  - id: f_t18_pub
+    type: background
+    content: 古玩行有位从不露脸的「帘后人」穆三爷，只在垂帘后验货、开价，众人只闻其声。半年前真三爷中风闭门，心腹苏晚与陆沉索性轮流戴同一张面具、压同一副假嗓，继续以「三爷」之名出货，账面无人察觉。今夜账房窦先生在帘后内室被勒死，桌上摊着一张「三爷」亲签的收货单，落款戌时；可花厅伙计赌咒戌时分明听见「三爷」在帘外咳嗽、用左手递茶。一人怎会同时在内室签字、又在花厅待客？苏晚与陆沉被扣在账房，各说各的当值日。
+    visibility: public
+    core: true
+    keywords:
+    - 帘后人
+    - 三爷
+    - 只在垂帘后验货
+    - 众人只闻其声
+    - 半年前真三爷中风闭门
+    - 压同一副假嗓
+    - 继续以「三爷」之名出货
+    - 账面无人察觉
+    - 今夜账房窦先生在帘后内室被勒死
+    - 桌上摊着一张「三爷」亲签的收货单
+  - id: f_t18_s01
+    type: secret
+    content: 排班表是我用同色墨改过的，把十六从「苏」涂成了「陆」
+    visibility: private
+    core: true
+    keywords:
+    - 排班表是我用同色墨改过的
+    - 把十六从「苏」涂成了「陆」
+    - 共饰
+    - 苏晚
+    owner: t18_r01
+  - id: f_t18_role01
+    type: identity
+    content: 穆三爷的掌事，单数日当值帘后
+    visibility: public
+    keywords:
+    - 穆三爷的掌事
+    - 单数日当值帘后
+    owner: t18_r01
+  - id: f_t18_s02
+    type: secret
+    content: 我真藏了一本窦先生留下的暗账，里头早把「三爷」记成了两个人
+    visibility: private
+    core: true
+    keywords:
+    - 三爷
+    - 我真藏了一本窦先生留下的暗账
+    - 里头早把「三爷」记成了两个人
+    - 共饰
+    - 陆沉
+    owner: t18_r02
+  - id: f_t18_role02
+    type: identity
+    content: 穆三爷的外柜，双数日当值帘后
+    visibility: public
+    keywords:
+    - 穆三爷的外柜
+    - 双数日当值帘后
+    owner: t18_r02
+  - id: f_t18_truth
+    type: truth
+    content: ''
+    visibility: truth
+    core: true
+    keywords: []
+  - id: f_t18_twist
+    type: twist
+    content: ''
+    visibility: truth
+    core: true
+    keywords: []
+  timeline_true: []
+  characters:
+  - id: t18_r01
+    name: 共饰·苏晚
+    role: 穆三爷的掌事，单数日当值帘后
+    public_identity: 穆三爷的掌事，单数日当值帘后
+    stance: 今夜十六是双数，该陆沉当值，杀人的「三爷」是他
+    secret: 排班表是我用同色墨改过的，把十六从「苏」涂成了「陆」
+    goals:
+    - 借「共饰」这层身份把罪名钉死在陆沉头上。
+    acts: '- 第一幕：两人各述当值日，搜账房与帘后，取得暗账、面具、收货单、排班表。
+
+      - 第二幕：得出伪解答「十六是陆沉当值，亲签收货单的三爷即陆沉，花厅证词是伙计听岔」，逼陆沉自辩。
+
+      - 第三幕：暗账双栏代号、面具两道勒痕、左右手矛盾、排班表压痕、琴弦熏香一并摆出，翻案。'
+    hide_hunt: '- 隐瞒：排班表是我用同色墨改过的，把十六从「苏」涂成了「陆」 —— 用对话与搜证周旋，别一上来就摊牌。
+
+      - 追查：与「借「共饰」这层身份把罪名钉死在陆沉头上。」相关的物证、他人证词里的矛盾、时间线缺口。'
+    intro: 「我是 共饰·苏晚，今夜十六是双数，该陆沉当值，杀人的「三爷」是他。」
+    personality: 今夜十六是双数，该陆沉当值，杀人的「三爷」是他
+    speaking_style: 「我是 共饰·苏晚，今夜十六是双数，该陆沉当值，杀人的「三爷」是他。」
+    lexicon: ''
+    canon_evidence: []
+    known_fact_ids:
+    - f_t18_s01
+    is_victim: false
+    is_killer: true
+  - id: t18_r02
+    name: 共饰·陆沉
+    role: 穆三爷的外柜，双数日当值帘后
+    public_identity: 穆三爷的外柜，双数日当值帘后
+    stance: 我整晚在花厅待客，有伙计作证，不该是我
+    secret: 我真藏了一本窦先生留下的暗账，里头早把「三爷」记成了两个人
+    goals:
+    - 亮出暗账自证，并揪出改表的人。
+    acts: '- 第一幕：两人各述当值日，搜账房与帘后，取得暗账、面具、收货单、排班表。
+
+      - 第二幕：得出伪解答「十六是陆沉当值，亲签收货单的三爷即陆沉，花厅证词是伙计听岔」，逼陆沉自辩。
+
+      - 第三幕：暗账双栏代号、面具两道勒痕、左右手矛盾、排班表压痕、琴弦熏香一并摆出，翻案。'
+    hide_hunt: '- 隐瞒：我真藏了一本窦先生留下的暗账，里头早把「三爷」记成了两个人 —— 用对话与搜证周旋，别一上来就摊牌。
+
+      - 追查：与「亮出暗账自证，并揪出改表的人。」相关的物证、他人证词里的矛盾、时间线缺口。'
+    intro: 「我是 共饰·陆沉，我整晚在花厅待客，有伙计作证，不该是我。」
+    personality: 我整晚在花厅待客，有伙计作证，不该是我
+    speaking_style: 「我是 共饰·陆沉，我整晚在花厅待客，有伙计作证，不该是我。」
+    lexicon: ''
+    canon_evidence: []
+    known_fact_ids:
+    - f_t18_s02
+    is_victim: false
+    is_killer: false
+  clue_pool:
+  - t18_c01 窦先生的暗账里，单数页收货人写「左卓」、双数页写「右卓」，两栏字迹一硬一软——从第一页起就记着「三爷是两个人」。|logLR:t18_r02=1.5
+  - t18_c02 帘后那副面具内衬有两道深浅不同的勒痕、两圈不同尺寸的汗渍，显系两副头围轮流戴过。|logLR:t18_r01=2.0
+  - t18_c03 花厅伙计证词「戌时三爷咳了三声、左手递茶」，而内室尸体旁收货单是「右手握笔、案上点苏合香」；同一时刻两种惯用手与熏香，只|logLR:t18_r02=2.0
+  - t18_c04 排班表十六原写「苏」，被人用同色墨描成「陆」，透光压痕仍是「苏」字；改笔用的正是苏晚账桌上的松烟墨。|logLR:t18_r01=2.0
+  - t18_c05 勒死窦先生的琴弦上沾着苏合香与松烟墨，二者都只出现在苏晚当值时的帘后。|logLR:t18_r01=2.0
+  clues:
+  - id: t18_c01
+    title: 线索1
+    content: 窦先生的暗账里，单数页收货人写「左卓」、双数页写「右卓」，两栏字迹一硬一软——从第一页起就记着「三爷是两个人」。
+    type: physical
+    truth_value: true
+    stage: 0
+    reveals_fact_ids:
+    - f_t18_s02
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  - id: t18_c02
+    title: 线索2
+    content: 帘后那副面具内衬有两道深浅不同的勒痕、两圈不同尺寸的汗渍，显系两副头围轮流戴过。
+    type: physical
+    truth_value: true
+    stage: 1
+    reveals_fact_ids:
+    - f_t18_truth
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  - id: t18_c03
+    title: 线索3
+    content: 花厅伙计证词「戌时三爷咳了三声、左手递茶」，而内室尸体旁收货单是「右手握笔、案上点苏合香」；同一时刻两种惯用手与熏香，只能是两个人在场。
+    type: physical
+    truth_value: true
+    stage: 2
+    reveals_fact_ids:
+    - f_t18_s02
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  - id: t18_c04
+    title: 线索4
+    content: 排班表十六原写「苏」，被人用同色墨描成「陆」，透光压痕仍是「苏」字；改笔用的正是苏晚账桌上的松烟墨。
+    type: physical
+    truth_value: true
+    stage: 2
+    reveals_fact_ids:
+    - f_t18_s01
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  - id: t18_c05
+    title: 线索5
+    content: 勒死窦先生的琴弦上沾着苏合香与松烟墨，二者都只出现在苏晚当值时的帘后。
+    type: physical
+    truth_value: true
+    stage: 2
+    reveals_fact_ids:
+    - f_t18_s01
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  clue_fact_map:
+    t18_c01 窦先生的暗账里，单数页收货人写「左卓」、双数页写「右卓」，两栏字迹一硬一软——从第一页起就记着「三爷是两个人」。|logLR:t18_r02=1.5:
+    - f_t18_s02
+    t18_c01:
+    - f_t18_s02
+    t18_c02 帘后那副面具内衬有两道深浅不同的勒痕、两圈不同尺寸的汗渍，显系两副头围轮流戴过。|logLR:t18_r01=2.0:
+    - f_t18_truth
+    t18_c02:
+    - f_t18_truth
+    t18_c03 花厅伙计证词「戌时三爷咳了三声、左手递茶」，而内室尸体旁收货单是「右手握笔、案上点苏合香」；同一时刻两种惯用手与熏香，只|logLR:t18_r02=2.0:
+    - f_t18_s02
+    t18_c03:
+    - f_t18_s02
+    t18_c04 排班表十六原写「苏」，被人用同色墨描成「陆」，透光压痕仍是「苏」字；改笔用的正是苏晚账桌上的松烟墨。|logLR:t18_r01=2.0:
+    - f_t18_s01
+    t18_c04:
+    - f_t18_s01
+    t18_c05 勒死窦先生的琴弦上沾着苏合香与松烟墨，二者都只出现在苏晚当值时的帘后。|logLR:t18_r01=2.0:
+    - f_t18_s01
+    t18_c05:
+    - f_t18_s01
+  plot_locks:
+  - 第一幕：两人各述当值日，搜账房与帘后，取得暗账、面具、收货单、排班表。
+  - 第二幕：得出伪解答「十六是陆沉当值，亲签收货单的三爷即陆沉，花厅证词是伙计听岔」，逼陆沉自辩。
+  - 第三幕：暗账双栏代号、面具两道勒痕、左右手矛盾、排班表压痕、琴弦熏香一并摆出，翻案。
+  - 第一幕：两人各述当值日，搜账房与帘后，取得暗账、面具、收货单、排班表。
+  - 第二幕：得出伪解答「十六是陆沉当值，亲签收货单的三爷即陆沉，花厅证词是伙计听岔」，逼陆沉自辩。
+  - 第三幕：暗账双栏代号、面具两道勒痕、左右手矛盾、排班表压痕、琴弦熏香一并摆出，翻案。
+  endings:
+  - 主结局：窦账房察觉「三爷是两人」，写下暗账欲揭发；苏晚把排班表十六由「苏」改「陆」，戌时潜入内室勒死他，并照「陆沉当值」的名义签下收货单，好让「三爷等于陆沉」替自己背罪；同一时刻陆沉确在花厅待客，证词不假。真解答：共饰成立，苏晚是凶手。主结局：暗账公开，苏晚伏法，陆沉脱罪，穆三爷的骗局散伙。分支：若玩家第二幕就咬死「一人不能分身」而不去查习惯差异，会误判陆沉（伪解答结局）。
+  - 分支结局：按《结局卡》条件念读
+  evaluation:
+    killer_id: t18_r01
+    required_fact_ids:
+    - f_t18_s01
+    - f_t18_s02
+    - f_t18_truth
+    - f_t18_twist
+    culprit_basis: truth_text_name_frequency
+    role_kind: core_truth_bearer
+    has_murder: false
+  source_files: *id001
+persona_l1: []
+registry: null
+skeletons: []
+script_events: []

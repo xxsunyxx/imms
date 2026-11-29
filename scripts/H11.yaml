@@ -1,0 +1,290 @@
+envelope_version: '1.0'
+script_id: H11
+title: 电梯·不停的层
+created_at: ''
+source_files: &id001
+- refer\mystery-scripts-100\盒装本\H11_电梯·不停的层\本盒完整内容.md
+- refer\mystery-scripts-100\盒装本\H11_电梯·不停的层\封面.png
+- refer\mystery-scripts-100\盒装本\H11_电梯·不停的层\线索卡.png
+- refer\mystery-scripts-100\盒装本\H11_电梯·不停的层\角色卡\电梯·温生.png
+- refer\mystery-scripts-100\盒装本\H11_电梯·不停的层\角色卡\电梯·耿师傅.png
+- refer\mystery-scripts-100\盒装本\H11_电梯·不停的层\角色卡\电梯·陆姑娘.png
+ontology:
+  schema_version: '0.3'
+  script_id: H11
+  title: 电梯·不停的层
+  brief: 恐怖本 · 都市传说·电梯｜3人｜进阶
+  world:
+    mode: truth_reconstruction
+    genre: 恐怖本
+    theme: 都市传说·电梯
+    writer: 夜枭
+    players: 3
+    duration: 90 分钟
+    difficulty: 进阶
+    player_selectable: h11_r01,h11_r02,h11_r03
+  truth_graph:
+  - 一栋写字老楼，电梯铭牌写着「1—12」，可夜班的人都说它偶尔会在「13」停一下：门开一条缝，外头是没装修的水泥地，灯也不亮。维修工耿师傅被叫来查，物业陆姑娘抱着投诉簿，加班的账房温生则说昨夜被困在里头，眼看楼层数字从 12 跳回 1，中间「嘟」了一声、多了一下。三人进轿厢试梯，按钮面板背后掉出一枚不该有的继电器，而轿顶检修口，有人新拧过螺丝。数字一格一格往上爬，到了 12，果然又「嘟」了一声。
+  - 那枚多出的继电器是他十年前替人偷偷装的、用来让电梯能停一个不登记的夹层
+  - 被叫来查故障的老师傅
+  - 她每晚用「13 层」的传闻把人引开，好独自去夹层取一只寄放的铁盒
+  - 夜班物业
+  - 他其实查过楼里电表，发现夹层夜里一直在耗电
+  - 常加班的账房先生
+  facts:
+  - id: f_h11_pub
+    type: background
+    content: 一栋写字老楼，电梯铭牌写着「1—12」，可夜班的人都说它偶尔会在「13」停一下：门开一条缝，外头是没装修的水泥地，灯也不亮。维修工耿师傅被叫来查，物业陆姑娘抱着投诉簿，加班的账房温生则说昨夜被困在里头，眼看楼层数字从 12 跳回 1，中间「嘟」了一声、多了一下。三人进轿厢试梯，按钮面板背后掉出一枚不该有的继电器，而轿顶检修口，有人新拧过螺丝。数字一格一格往上爬，到了 12，果然又「嘟」了一声。
+    visibility: public
+    core: true
+    keywords:
+    - 1—12
+    - '13'
+    - 一栋写字老楼
+    - 电梯铭牌写着「1—12」
+    - 门开一条缝
+    - 外头是没装修的水泥地
+    - 灯也不亮
+    - 维修工耿师傅被叫来查
+    - 物业陆姑娘抱着投诉簿
+    - 加班的账房温生则说昨夜被困在里头
+  - id: f_h11_s01
+    type: secret
+    content: 那枚多出的继电器是他十年前替人偷偷装的、用来让电梯能停一个不登记的夹层
+    visibility: private
+    core: true
+    keywords:
+    - 用来让电梯能停一个不登记的夹层
+    - 电梯
+    - 耿师傅
+    owner: h11_r01
+  - id: f_h11_role01
+    type: identity
+    content: 被叫来查故障的老师傅
+    visibility: public
+    keywords:
+    - 被叫来查故障的老师傅
+    owner: h11_r01
+  - id: f_h11_s02
+    type: secret
+    content: 她每晚用「13 层」的传闻把人引开，好独自去夹层取一只寄放的铁盒
+    visibility: private
+    core: true
+    keywords:
+    - 13 层
+    - 她每晚用「13
+    - 层」的传闻把人引开
+    - 好独自去夹层取一只寄放的铁盒
+    - 电梯
+    - 陆姑娘
+    owner: h11_r02
+  - id: f_h11_role02
+    type: identity
+    content: 夜班物业
+    visibility: public
+    keywords:
+    - 夜班物业
+    owner: h11_r02
+  - id: f_h11_s03
+    type: secret
+    content: 他其实查过楼里电表，发现夹层夜里一直在耗电
+    visibility: private
+    core: true
+    keywords:
+    - 他其实查过楼里电表
+    - 发现夹层夜里一直在耗电
+    - 电梯
+    - 温生
+    owner: h11_r03
+  - id: f_h11_role03
+    type: identity
+    content: 常加班的账房先生
+    visibility: public
+    keywords:
+    - 常加班的账房先生
+    owner: h11_r03
+  - id: f_h11_truth
+    type: truth
+    content: ''
+    visibility: truth
+    core: true
+    keywords: []
+  - id: f_h11_twist
+    type: twist
+    content: ''
+    visibility: truth
+    core: true
+    keywords: []
+  timeline_true: []
+  characters:
+  - id: h11_r01
+    name: 电梯·耿师傅
+    role: 被叫来查故障的老师傅
+    public_identity: 被叫来查故障的老师傅
+    stance: 只认电路图、说「13 层」是接触不良的错觉
+    secret: 那枚多出的继电器是他十年前替人偷偷装的、用来让电梯能停一个不登记的夹层
+    goals:
+    - 趁这次把继电器拆走、不留把柄。
+    acts: '- 第一幕：三人进轿厢试梯，数字跳回 1 又「嘟」一声，搜面板、轿顶、电表。
+
+      - 第二幕：对接线图、查继电器、排夜读数，冲突升级。
+
+      - 第三幕：还原「私装夹层—夜取铁盒—查电表」，投票是否拆继电器。'
+    hide_hunt: '- 隐瞒：那枚多出的继电器是他十年前替人偷偷装的、用来让电梯能停一个不登记的夹层 —— 用对话与搜证周旋，别一上来就摊牌。
+
+      - 追查：与「趁这次把继电器拆走、不留把柄。」相关的物证、他人证词里的矛盾、时间线缺口。'
+    intro: 「我是 电梯·耿师傅，只认电路图、说「13 层」是接触不良的错觉。」
+    personality: 只认电路图、说「13 层」是接触不良的错觉
+    speaking_style: 「我是 电梯·耿师傅，只认电路图、说「13 层」是接触不良的错觉。」
+    lexicon: ''
+    canon_evidence: []
+    known_fact_ids:
+    - f_h11_s01
+    is_victim: false
+    is_killer: true
+  - id: h11_r02
+    name: 电梯·陆姑娘
+    role: 夜班物业
+    public_identity: 夜班物业
+    stance: 抱着投诉簿、盼快点修好别再吓着租户
+    secret: 她每晚用「13 层」的传闻把人引开，好独自去夹层取一只寄放的铁盒
+    goals:
+    - 取回铁盒又不让人知道夹层存在。
+    acts: '- 第一幕：三人进轿厢试梯，数字跳回 1 又「嘟」一声，搜面板、轿顶、电表。
+
+      - 第二幕：对接线图、查继电器、排夜读数，冲突升级。
+
+      - 第三幕：还原「私装夹层—夜取铁盒—查电表」，投票是否拆继电器。'
+    hide_hunt: '- 隐瞒：她每晚用「13 层」的传闻把人引开，好独自去夹层取一只寄放的铁盒 —— 用对话与搜证周旋，别一上来就摊牌。
+
+      - 追查：与「取回铁盒又不让人知道夹层存在。」相关的物证、他人证词里的矛盾、时间线缺口。'
+    intro: 「我是 电梯·陆姑娘，抱着投诉簿、盼快点修好别再吓着租户。」
+    personality: 抱着投诉簿、盼快点修好别再吓着租户
+    speaking_style: 「我是 电梯·陆姑娘，抱着投诉簿、盼快点修好别再吓着租户。」
+    lexicon: ''
+    canon_evidence: []
+    known_fact_ids:
+    - f_h11_s02
+    is_victim: false
+    is_killer: false
+  - id: h11_r03
+    name: 电梯·温生
+    role: 常加班的账房先生
+    public_identity: 常加班的账房先生
+    stance: 自称昨夜被困、被「多一层」吓坏了
+    secret: 他其实查过楼里电表，发现夹层夜里一直在耗电
+    goals:
+    - 查清谁在偷偷用那层、好攥住对方把柄。
+    acts: '- 第一幕：三人进轿厢试梯，数字跳回 1 又「嘟」一声，搜面板、轿顶、电表。
+
+      - 第二幕：对接线图、查继电器、排夜读数，冲突升级。
+
+      - 第三幕：还原「私装夹层—夜取铁盒—查电表」，投票是否拆继电器。'
+    hide_hunt: '- 隐瞒：他其实查过楼里电表，发现夹层夜里一直在耗电 —— 用对话与搜证周旋，别一上来就摊牌。
+
+      - 追查：与「查清谁在偷偷用那层、好攥住对方把柄。」相关的物证、他人证词里的矛盾、时间线缺口。'
+    intro: 「我是 电梯·温生，自称昨夜被困、被「多一层」吓坏了。」
+    personality: 自称昨夜被困、被「多一层」吓坏了
+    speaking_style: 「我是 电梯·温生，自称昨夜被困、被「多一层」吓坏了。」
+    lexicon: ''
+    canon_evidence: []
+    known_fact_ids:
+    - f_h11_s03
+    is_victim: false
+    is_killer: false
+  clue_pool:
+  - h11_c01 按钮面板背后掉出一枚编号不属于原电路的继电器，接线头是后焊的。|logLR:h11_r01=1.5
+  - h11_c02 轿顶检修口螺丝有新拧亮的刮痕，夹层门缝里卡着半张货运单。|logLR:h11_r01=2.0
+  - h11_c03 楼里分电表夜读数：标注「12 层照明」那一路，零点后仍多走一度电。|logLR:h11_r01=2.0
+  - h11_c04 陆姑娘投诉簿夹一页被撕角的寄存条，写「夹层铁盒，勿登记」。|logLR:h11_r02=2.0
+  clues:
+  - id: h11_c01
+    title: 线索1
+    content: 按钮面板背后掉出一枚编号不属于原电路的继电器，接线头是后焊的。
+    type: physical
+    truth_value: true
+    stage: 0
+    reveals_fact_ids:
+    - f_h11_truth
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  - id: h11_c02
+    title: 线索2
+    content: 轿顶检修口螺丝有新拧亮的刮痕，夹层门缝里卡着半张货运单。
+    type: physical
+    truth_value: true
+    stage: 1
+    reveals_fact_ids:
+    - f_h11_truth
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  - id: h11_c03
+    title: 线索3
+    content: 楼里分电表夜读数：标注「12 层照明」那一路，零点后仍多走一度电。
+    type: physical
+    truth_value: true
+    stage: 2
+    reveals_fact_ids:
+    - f_h11_truth
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  - id: h11_c04
+    title: 线索4
+    content: 陆姑娘投诉簿夹一页被撕角的寄存条，写「夹层铁盒，勿登记」。
+    type: physical
+    truth_value: true
+    stage: 2
+    reveals_fact_ids:
+    - f_h11_s02
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  clue_fact_map:
+    h11_c01 按钮面板背后掉出一枚编号不属于原电路的继电器，接线头是后焊的。|logLR:h11_r01=1.5:
+    - f_h11_truth
+    h11_c01:
+    - f_h11_truth
+    h11_c02 轿顶检修口螺丝有新拧亮的刮痕，夹层门缝里卡着半张货运单。|logLR:h11_r01=2.0:
+    - f_h11_truth
+    h11_c02:
+    - f_h11_truth
+    h11_c03 楼里分电表夜读数：标注「12 层照明」那一路，零点后仍多走一度电。|logLR:h11_r01=2.0:
+    - f_h11_truth
+    h11_c03:
+    - f_h11_truth
+    h11_c04 陆姑娘投诉簿夹一页被撕角的寄存条，写「夹层铁盒，勿登记」。|logLR:h11_r02=2.0:
+    - f_h11_s02
+    h11_c04:
+    - f_h11_s02
+  plot_locks:
+  - 第一幕：三人进轿厢试梯，数字跳回 1 又「嘟」一声，搜面板、轿顶、电表。
+  - 第二幕：对接线图、查继电器、排夜读数，冲突升级。
+  - 第三幕：还原「私装夹层—夜取铁盒—查电表」，投票是否拆继电器。
+  - 第一幕：三人进轿厢试梯，数字跳回 1 又「嘟」一声，搜面板、轿顶、电表。
+  - 第二幕：对接线图、查继电器、排夜读数，冲突升级。
+  - 第三幕：还原「私装夹层—夜取铁盒—查电表」，投票是否拆继电器。
+  - 第一幕：三人进轿厢试梯，数字跳回 1 又「嘟」一声，搜面板、轿顶、电表。
+  - 第二幕：对接线图、查继电器、排夜读数，冲突升级。
+  - 第三幕：还原「私装夹层—夜取铁盒—查电表」，投票是否拆继电器。
+  endings:
+  - 主结局：耿师傅当年替人给电梯加装了不通登记的夹层继电器；陆姑娘借「13 层」传闻夜夜去取寄放的铁盒；温生查电表察觉、佯装被困来探。证据链：多出继电器／后焊接头→轿顶新拧痕→夹层货运单→夜耗电→寄存条。主结局：继电器当众拆下，夹层封死、铁盒来历立案。分支：若投票「不拆」，下一班电梯又在 12 与 1 之间「嘟」了一声。
+  - 分支结局：按《结局卡》条件念读
+  evaluation:
+    killer_id: h11_r01
+    required_fact_ids:
+    - f_h11_s01
+    - f_h11_s02
+    - f_h11_s03
+    - f_h11_truth
+    - f_h11_twist
+    culprit_basis: truth_text_name_frequency
+    role_kind: core_truth_bearer
+    has_murder: false
+  source_files: *id001
+persona_l1: []
+registry: null
+skeletons: []
+script_events: []

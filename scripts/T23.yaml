@@ -1,0 +1,381 @@
+envelope_version: '1.0'
+script_id: T23
+title: 代笔的收笔
+created_at: ''
+source_files: &id001
+- refer\mystery-scripts-100\盒装本\T23_代笔的收笔\本盒完整内容.md
+- refer\mystery-scripts-100\盒装本\T23_代笔的收笔\封面.png
+- refer\mystery-scripts-100\盒装本\T23_代笔的收笔\线索卡.png
+- refer\mystery-scripts-100\盒装本\T23_代笔的收笔\角色卡\速记·俞声.png
+- refer\mystery-scripts-100\盒装本\T23_代笔的收笔\角色卡\速记·商羽.png
+- refer\mystery-scripts-100\盒装本\T23_代笔的收笔\角色卡\速记·孟樵.png
+- refer\mystery-scripts-100\盒装本\T23_代笔的收笔\角色卡\速记·纪年.png
+ontology:
+  schema_version: '0.3'
+  script_id: T23
+  title: 代笔的收笔
+  brief: 反转本 · 叙诡·速记运笔仿写｜4人｜进阶
+  world:
+    mode: truth_reconstruction
+    genre: 反转本
+    theme: 叙诡·速记运笔仿写
+    writer: 叙诡生
+    players: 4
+    duration: 建议 60–120 分钟
+    difficulty: 进阶
+    player_selectable: t23_r01,t23_r02,t23_r03,t23_r04
+  truth_graph:
+  - 名医计翁死于书房，桌上摊着记了二十年的速记本，末页写「吾自愿了结，产业尽付纪年」，笔迹惟肖，连药方连笔都像。速记员纪年、老搭档俞声、纸商孟樵、药房伙计商羽被请来认字，四人都说「是计翁的手」。既像绝笔，案子便按自杀收束。可俞声翻回前二百页越看越别扭：计翁写「七」必带一横、「氵」三点连成一挑、每行末字必上挑收笔——末页这三样一样都没有。他没吭声，只把四人留过的真迹样本悄悄摆成一排。
+  - 那句「尽付纪年」扎眼得反常，我早觉出是有人想架我上火
+  - 计翁的速记员，末页受赠人
+  - 我手里有计翁「不立字据」的口头原话，一直没写进档
+  - 计翁二十年的老速记搭档
+  - 末页纸面有先打铅笔底再描的压痕，是我裱时蹭见的
+  - 装裱纸商，常替计翁裱速记本
+  - 我代记的药方里，「七」从不带横、「氵」也分着写
+  - 药房伙计，收过计翁无数药方
+  facts:
+  - id: f_t23_pub
+    type: background
+    content: 名医计翁死于书房，桌上摊着记了二十年的速记本，末页写「吾自愿了结，产业尽付纪年」，笔迹惟肖，连药方连笔都像。速记员纪年、老搭档俞声、纸商孟樵、药房伙计商羽被请来认字，四人都说「是计翁的手」。既像绝笔，案子便按自杀收束。可俞声翻回前二百页越看越别扭：计翁写「七」必带一横、「氵」三点连成一挑、每行末字必上挑收笔——末页这三样一样都没有。他没吭声，只把四人留过的真迹样本悄悄摆成一排。
+    visibility: public
+    core: true
+    keywords:
+    - 吾自愿了结，产业尽付纪年
+    - 是计翁的手
+    - 名医计翁死于书房
+    - 桌上摊着记了二十年的速记本
+    - 末页写「吾自愿了结
+    - 产业尽付纪年」
+    - 笔迹惟肖
+    - 连药方连笔都像
+    - 速记员纪年
+    - 老搭档俞声
+  - id: f_t23_s01
+    type: secret
+    content: 那句「尽付纪年」扎眼得反常，我早觉出是有人想架我上火
+    visibility: private
+    core: true
+    keywords:
+    - 尽付纪年
+    - 那句「尽付纪年」扎眼得反常
+    - 我早觉出是有人想架我上火
+    - 速记
+    - 纪年
+    owner: t23_r01
+  - id: f_t23_role01
+    type: identity
+    content: 计翁的速记员，末页受赠人
+    visibility: public
+    keywords:
+    - 计翁的速记员
+    - 末页受赠人
+    owner: t23_r01
+  - id: f_t23_s02
+    type: secret
+    content: 我手里有计翁「不立字据」的口头原话，一直没写进档
+    visibility: private
+    core: true
+    keywords:
+    - 不立字据
+    - 一直没写进档
+    - 速记
+    - 俞声
+    owner: t23_r02
+  - id: f_t23_role02
+    type: identity
+    content: 计翁二十年的老速记搭档
+    visibility: public
+    keywords:
+    - 计翁二十年的老速记搭档
+    owner: t23_r02
+  - id: f_t23_s03
+    type: secret
+    content: 末页纸面有先打铅笔底再描的压痕，是我裱时蹭见的
+    visibility: private
+    core: true
+    keywords:
+    - 末页纸面有先打铅笔底再描的压痕
+    - 是我裱时蹭见的
+    - 速记
+    - 孟樵
+    owner: t23_r03
+  - id: f_t23_role03
+    type: identity
+    content: 装裱纸商，常替计翁裱速记本
+    visibility: public
+    keywords:
+    - 装裱纸商
+    - 常替计翁裱速记本
+    owner: t23_r03
+  - id: f_t23_s04
+    type: secret
+    content: 我代记的药方里，「七」从不带横、「氵」也分着写
+    visibility: private
+    core: true
+    keywords:
+    - 我代记的药方里
+    - 「七」从不带横
+    - 「氵」也分着写
+    - 速记
+    - 商羽
+    owner: t23_r04
+  - id: f_t23_role04
+    type: identity
+    content: 药房伙计，收过计翁无数药方
+    visibility: public
+    keywords:
+    - 药房伙计
+    - 收过计翁无数药方
+    owner: t23_r04
+  - id: f_t23_truth
+    type: truth
+    content: ''
+    visibility: truth
+    core: true
+    keywords: []
+  - id: f_t23_twist
+    type: twist
+    content: ''
+    visibility: truth
+    core: true
+    keywords: []
+  timeline_true: []
+  characters:
+  - id: t23_r01
+    name: 速记·纪年
+    role: 计翁的速记员，末页受赠人
+    public_identity: 计翁的速记员，末页受赠人
+    stance: 绝笔把产业给我，可我没逼他写，人不是我杀的
+    secret: 那句「尽付纪年」扎眼得反常，我早觉出是有人想架我上火
+    goals:
+    - 自证受益是被栽的，别让「动机最明显」替我定罪。
+    acts: '- 第一幕：读末页与四人身份，搜书房，取前二百页速记本、四人真迹样本、压痕纸。
+
+      - 第二幕：得出伪解答「绝笔为真，计翁自杀或纪年受益可疑」。
+
+      - 第三幕：逐字比对运笔节奏、描摹压痕、压纸左右手与「不立字据」口头证词，翻案。'
+    hide_hunt: '- 隐瞒：那句「尽付纪年」扎眼得反常，我早觉出是有人想架我上火 —— 用对话与搜证周旋，别一上来就摊牌。
+
+      - 追查：与「自证受益是被栽的，别让「动机最明显」替我定罪。」相关的物证、他人证词里的矛盾、时间线缺口。'
+    intro: 「我是 速记·纪年，绝笔把产业给我，可我没逼他写，人不是我杀的。」
+    personality: 绝笔把产业给我，可我没逼他写，人不是我杀的
+    speaking_style: 「我是 速记·纪年，绝笔把产业给我，可我没逼他写，人不是我杀的。」
+    lexicon: ''
+    canon_evidence: []
+    known_fact_ids:
+    - f_t23_s01
+    is_victim: false
+    is_killer: true
+  - id: t23_r02
+    name: 速记·俞声
+    role: 计翁二十年的老速记搭档
+    public_identity: 计翁二十年的老速记搭档
+    stance: 字像，可节奏不像，我得把二百页摆出来
+    secret: 我手里有计翁「不立字据」的口头原话，一直没写进档
+    goals:
+    - 用运笔节奏拆穿仿写，替老东家翻案。
+    acts: '- 第一幕：读末页与四人身份，搜书房，取前二百页速记本、四人真迹样本、压痕纸。
+
+      - 第二幕：得出伪解答「绝笔为真，计翁自杀或纪年受益可疑」。
+
+      - 第三幕：逐字比对运笔节奏、描摹压痕、压纸左右手与「不立字据」口头证词，翻案。'
+    hide_hunt: '- 隐瞒：我手里有计翁「不立字据」的口头原话，一直没写进档 —— 用对话与搜证周旋，别一上来就摊牌。
+
+      - 追查：与「用运笔节奏拆穿仿写，替老东家翻案。」相关的物证、他人证词里的矛盾、时间线缺口。'
+    intro: 「我是 速记·俞声，字像，可节奏不像，我得把二百页摆出来。」
+    personality: 字像，可节奏不像，我得把二百页摆出来
+    speaking_style: 「我是 速记·俞声，字像，可节奏不像，我得把二百页摆出来。」
+    lexicon: ''
+    canon_evidence: []
+    known_fact_ids:
+    - f_t23_s02
+    is_victim: false
+    is_killer: false
+  - id: t23_r03
+    name: 速记·孟樵
+    role: 装裱纸商，常替计翁裱速记本
+    public_identity: 装裱纸商，常替计翁裱速记本
+    stance: 纸是我供的，末页那张也是我库里的，别的我不知道
+    secret: 末页纸面有先打铅笔底再描的压痕，是我裱时蹭见的
+    goals:
+    - 别让人查出那张纸是我夜里送去的。
+    acts: '- 第一幕：读末页与四人身份，搜书房，取前二百页速记本、四人真迹样本、压痕纸。
+
+      - 第二幕：得出伪解答「绝笔为真，计翁自杀或纪年受益可疑」。
+
+      - 第三幕：逐字比对运笔节奏、描摹压痕、压纸左右手与「不立字据」口头证词，翻案。'
+    hide_hunt: '- 隐瞒：末页纸面有先打铅笔底再描的压痕，是我裱时蹭见的 —— 用对话与搜证周旋，别一上来就摊牌。
+
+      - 追查：与「别让人查出那张纸是我夜里送去的。」相关的物证、他人证词里的矛盾、时间线缺口。'
+    intro: 「我是 速记·孟樵，纸是我供的，末页那张也是我库里的，别的我不知道。」
+    personality: 纸是我供的，末页那张也是我库里的，别的我不知道
+    speaking_style: 「我是 速记·孟樵，纸是我供的，末页那张也是我库里的，别的我不知道。」
+    lexicon: ''
+    canon_evidence: []
+    known_fact_ids:
+    - f_t23_s03
+    is_victim: false
+    is_killer: false
+  - id: t23_r04
+    name: 速记·商羽
+    role: 药房伙计，收过计翁无数药方
+    public_identity: 药房伙计，收过计翁无数药方
+    stance: 我认得计翁的字，末页看着没错
+    secret: 我代记的药方里，「七」从不带横、「氵」也分着写
+    goals:
+    - 让「字像」盖过「节奏不像」，把水搅浑。
+    acts: '- 第一幕：读末页与四人身份，搜书房，取前二百页速记本、四人真迹样本、压痕纸。
+
+      - 第二幕：得出伪解答「绝笔为真，计翁自杀或纪年受益可疑」。
+
+      - 第三幕：逐字比对运笔节奏、描摹压痕、压纸左右手与「不立字据」口头证词，翻案。'
+    hide_hunt: '- 隐瞒：我代记的药方里，「七」从不带横、「氵」也分着写 —— 用对话与搜证周旋，别一上来就摊牌。
+
+      - 追查：与「让「字像」盖过「节奏不像」，把水搅浑。」相关的物证、他人证词里的矛盾、时间线缺口。'
+    intro: 「我是 速记·商羽，我认得计翁的字，末页看着没错。」
+    personality: 我认得计翁的字，末页看着没错
+    speaking_style: 「我是 速记·商羽，我认得计翁的字，末页看着没错。」
+    lexicon: ''
+    canon_evidence: []
+    known_fact_ids:
+    - f_t23_s04
+    is_victim: false
+    is_killer: false
+  clue_pool:
+  - t23_c01 速记本末页「七」无横、「氵」三点分写、行末不上挑；前二百页每处「七」都带横、三点连挑，节奏二十年未变。|logLR:t23_r01=1.5|logLR:t23_r02=1.5|logLR:t23_r03=1.5|logLR:t23_r04=1.5
+  - t23_c02 四人各留真迹样本（药方／账条／装裱签／代记页），其中商羽代记页的「七」同样无横、「氵」同样分写，与末页破绽一一吻合。|logLR:t23_r04=2.0
+  - t23_c03 末页墨色偏亮、纸面有铅笔打底再描的压痕，残着半枚被改成「尽付」的「付」字；计翁真迹一气呵成、笔压连贯。|logLR:t23_r03=2.0
+  - t23_c04 计翁惯用左手压纸、右手速记，末页左下角却是一枚右手压出的墨指印——仿者惯用右手，压纸手反了。|logLR:t23_r01=2.0|logLR:t23_r02=2.0|logLR:t23_r03=2.0|logLR:t23_r04=2.0
+  - t23_c05 俞声记着计翁口头原话「身后事不立字据，免得谁被架在火上」；与末页直白写「尽付纪年」相悖。|logLR:t23_r01=2.0|logLR:t23_r02=2.0
+  clues:
+  - id: t23_c01
+    title: 线索1
+    content: 速记本末页「七」无横、「氵」三点分写、行末不上挑；前二百页每处「七」都带横、三点连挑，节奏二十年未变。
+    type: physical
+    truth_value: true
+    stage: 0
+    reveals_fact_ids:
+    - f_t23_s01
+    - f_t23_s02
+    - f_t23_s03
+    - f_t23_s04
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  - id: t23_c02
+    title: 线索2
+    content: 四人各留真迹样本（药方／账条／装裱签／代记页），其中商羽代记页的「七」同样无横、「氵」同样分写，与末页破绽一一吻合。
+    type: physical
+    truth_value: true
+    stage: 1
+    reveals_fact_ids:
+    - f_t23_s04
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  - id: t23_c03
+    title: 线索3
+    content: 末页墨色偏亮、纸面有铅笔打底再描的压痕，残着半枚被改成「尽付」的「付」字；计翁真迹一气呵成、笔压连贯。
+    type: physical
+    truth_value: true
+    stage: 2
+    reveals_fact_ids:
+    - f_t23_s03
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  - id: t23_c04
+    title: 线索4
+    content: 计翁惯用左手压纸、右手速记，末页左下角却是一枚右手压出的墨指印——仿者惯用右手，压纸手反了。
+    type: physical
+    truth_value: true
+    stage: 2
+    reveals_fact_ids:
+    - f_t23_s01
+    - f_t23_s02
+    - f_t23_s03
+    - f_t23_s04
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  - id: t23_c05
+    title: 线索5
+    content: 俞声记着计翁口头原话「身后事不立字据，免得谁被架在火上」；与末页直白写「尽付纪年」相悖。
+    type: physical
+    truth_value: true
+    stage: 2
+    reveals_fact_ids:
+    - f_t23_s01
+    - f_t23_s02
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  clue_fact_map:
+    ? t23_c01 速记本末页「七」无横、「氵」三点分写、行末不上挑；前二百页每处「七」都带横、三点连挑，节奏二十年未变。|logLR:t23_r01=1.5|logLR:t23_r02=1.5|logLR:t23_r03=1.5|logLR:t23_r04=1.5
+    : - f_t23_s01
+      - f_t23_s02
+      - f_t23_s03
+      - f_t23_s04
+    t23_c01:
+    - f_t23_s01
+    - f_t23_s02
+    - f_t23_s03
+    - f_t23_s04
+    t23_c02 四人各留真迹样本（药方／账条／装裱签／代记页），其中商羽代记页的「七」同样无横、「氵」同样分写，与末页破绽一一吻合。|logLR:t23_r04=2.0:
+    - f_t23_s04
+    t23_c02:
+    - f_t23_s04
+    t23_c03 末页墨色偏亮、纸面有铅笔打底再描的压痕，残着半枚被改成「尽付」的「付」字；计翁真迹一气呵成、笔压连贯。|logLR:t23_r03=2.0:
+    - f_t23_s03
+    t23_c03:
+    - f_t23_s03
+    ? t23_c04 计翁惯用左手压纸、右手速记，末页左下角却是一枚右手压出的墨指印——仿者惯用右手，压纸手反了。|logLR:t23_r01=2.0|logLR:t23_r02=2.0|logLR:t23_r03=2.0|logLR:t23_r04=2.0
+    : - f_t23_s01
+      - f_t23_s02
+      - f_t23_s03
+      - f_t23_s04
+    t23_c04:
+    - f_t23_s01
+    - f_t23_s02
+    - f_t23_s03
+    - f_t23_s04
+    t23_c05 俞声记着计翁口头原话「身后事不立字据，免得谁被架在火上」；与末页直白写「尽付纪年」相悖。|logLR:t23_r01=2.0|logLR:t23_r02=2.0:
+    - f_t23_s01
+    - f_t23_s02
+    t23_c05:
+    - f_t23_s01
+    - f_t23_s02
+  plot_locks:
+  - 第一幕：读末页与四人身份，搜书房，取前二百页速记本、四人真迹样本、压痕纸。
+  - 第二幕：得出伪解答「绝笔为真，计翁自杀或纪年受益可疑」。
+  - 第三幕：逐字比对运笔节奏、描摹压痕、压纸左右手与「不立字据」口头证词，翻案。
+  - 第一幕：读末页与四人身份，搜书房，取前二百页速记本、四人真迹样本、压痕纸。
+  - 第二幕：得出伪解答「绝笔为真，计翁自杀或纪年受益可疑」。
+  - 第三幕：逐字比对运笔节奏、描摹压痕、压纸左右手与「不立字据」口头证词，翻案。
+  - 第一幕：读末页与四人身份，搜书房，取前二百页速记本、四人真迹样本、压痕纸。
+  - 第二幕：得出伪解答「绝笔为真，计翁自杀或纪年受益可疑」。
+  - 第三幕：逐字比对运笔节奏、描摹压痕、压纸左右手与「不立字据」口头证词，翻案。
+  - 第一幕：读末页与四人身份，搜书房，取前二百页速记本、四人真迹样本、压痕纸。
+  - 第二幕：得出伪解答「绝笔为真，计翁自杀或纪年受益可疑」。
+  - 第三幕：逐字比对运笔节奏、描摹压痕、压纸左右手与「不立字据」口头证词，翻案。
+  endings:
+  - 主结局：商羽因私挪药房款被计翁查出，趁夜仿计翁速记写末页造「自愿了结」，并直白写上「尽付纪年」把嫌疑引向受赠人；临摹时把自己「七」不带横、「氵」分写、右手压纸的习惯全带了进去，孟樵夜里送去的那张纸也留了铅笔底。真解答：非自杀，纪年清白，商羽是仿写者与凶手。主结局：真迹并排、压痕与墨指印呈堂，商羽伏法。分支：若玩家只认「字像」便结案，计翁被定自尽、纪年蒙受争产嫌疑（伪解答结局）。
+  - 分支结局：按《结局卡》条件念读
+  evaluation:
+    killer_id: t23_r01
+    required_fact_ids:
+    - f_t23_s01
+    - f_t23_s02
+    - f_t23_s03
+    - f_t23_s04
+    - f_t23_truth
+    - f_t23_twist
+    culprit_basis: truth_text_name_frequency
+    role_kind: core_truth_bearer
+    has_murder: false
+  source_files: *id001
+persona_l1: []
+registry: null
+skeletons: []
+script_events: []

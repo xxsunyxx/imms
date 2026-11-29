@@ -1,0 +1,360 @@
+envelope_version: '1.0'
+script_id: H16
+title: 守灵·长明灯
+created_at: ''
+source_files: &id001
+- refer\mystery-scripts-100\盒装本\H16_守灵·长明灯\本盒完整内容.md
+- refer\mystery-scripts-100\盒装本\H16_守灵·长明灯\封面.png
+- refer\mystery-scripts-100\盒装本\H16_守灵·长明灯\线索卡.png
+- refer\mystery-scripts-100\盒装本\H16_守灵·长明灯\角色卡\守灵·敖爷.png
+- refer\mystery-scripts-100\盒装本\H16_守灵·长明灯\角色卡\守灵·窦嫂.png
+- refer\mystery-scripts-100\盒装本\H16_守灵·长明灯\角色卡\守灵·芮娘.png
+- refer\mystery-scripts-100\盒装本\H16_守灵·长明灯\角色卡\守灵·觉缘.png
+ontology:
+  schema_version: '0.3'
+  script_id: H16
+  title: 守灵·长明灯
+  brief: 恐怖本 · 民俗怪谈·守灵｜4人｜硬核
+  world:
+    mode: truth_reconstruction
+    genre: 恐怖本
+    theme: 民俗怪谈·守灵
+    writer: 夜枭
+    players: 4
+    duration: 105 分钟
+    difficulty: 硬核
+    player_selectable: h16_r01,h16_r02,h16_r03,h16_r04
+  truth_graph:
+  - 浙北一户办丧，灵前那盏长明灯按规矩「三昼夜不灭」，添油只许长媳一人经手。可第二夜子时，灯忽然矮成豆大，又自己亮回来；守灵的表舅敖爷说这是亡者「回来看灯」，执意要加一道封门符；帮忙的邻舍窦嫂则发现灯油壶底沉着一层细盐；念经的觉缘和尚数着数着，木鱼慢了半拍——他瞥见灯影里多出一道不该有的人形。天将亮，长媳芮娘端着油壶的手，稳得反常。棺前那本「添油簿」，昨夜一页被整齐撕走了。
+  - 她在灯油里兑了盐让火头忽矮忽亮，好造「亡者回看」的乱，趁乱换掉一份压在棺枕下的分家单
+  - 执掌添油的长媳
+  - 他早瞄上棺枕下那份分家单，想借「封门」把众人支开自己下手
+  - 亡者的表舅、张罗法事的人
+  - 她先尝出油壶底有盐，还捡到被撕走的那页添油簿，藏在了围裙里
+  - 来帮厨的邻舍
+  - 他认得棺枕下原单的字迹，是亡者上月亲托他作证的那一版
+  - 被请来念经的和尚
+  facts:
+  - id: f_h16_pub
+    type: background
+    content: 浙北一户办丧，灵前那盏长明灯按规矩「三昼夜不灭」，添油只许长媳一人经手。可第二夜子时，灯忽然矮成豆大，又自己亮回来；守灵的表舅敖爷说这是亡者「回来看灯」，执意要加一道封门符；帮忙的邻舍窦嫂则发现灯油壶底沉着一层细盐；念经的觉缘和尚数着数着，木鱼慢了半拍——他瞥见灯影里多出一道不该有的人形。天将亮，长媳芮娘端着油壶的手，稳得反常。棺前那本「添油簿」，昨夜一页被整齐撕走了。
+    visibility: public
+    core: true
+    keywords:
+    - 三昼夜不灭
+    - 回来看灯
+    - 添油簿
+    - 浙北一户办丧
+    - 添油只许长媳一人经手
+    - 可第二夜子时
+    - 灯忽然矮成豆大
+    - 又自己亮回来
+    - 执意要加一道封门符
+    - 念经的觉缘和尚数着数着
+  - id: f_h16_s01
+    type: secret
+    content: 她在灯油里兑了盐让火头忽矮忽亮，好造「亡者回看」的乱，趁乱换掉一份压在棺枕下的分家单
+    visibility: private
+    core: true
+    keywords:
+    - 亡者回看
+    - 她在灯油里兑了盐让火头忽矮忽亮
+    - 好造「亡者回看」的乱
+    - 趁乱换掉一份压在棺枕下的分家单
+    - 守灵
+    - 芮娘
+    owner: h16_r01
+  - id: f_h16_role01
+    type: identity
+    content: 执掌添油的长媳
+    visibility: public
+    keywords:
+    - 执掌添油的长媳
+    owner: h16_r01
+  - id: f_h16_s02
+    type: secret
+    content: 他早瞄上棺枕下那份分家单，想借「封门」把众人支开自己下手
+    visibility: private
+    core: true
+    keywords:
+    - 封门
+    - 他早瞄上棺枕下那份分家单
+    - 想借「封门」把众人支开自己下手
+    - 守灵
+    - 敖爷
+    owner: h16_r02
+  - id: f_h16_role02
+    type: identity
+    content: 亡者的表舅、张罗法事的人
+    visibility: public
+    keywords:
+    - 亡者的表舅
+    - 张罗法事的人
+    owner: h16_r02
+  - id: f_h16_s03
+    type: secret
+    content: 她先尝出油壶底有盐，还捡到被撕走的那页添油簿，藏在了围裙里
+    visibility: private
+    core: true
+    keywords:
+    - 她先尝出油壶底有盐
+    - 还捡到被撕走的那页添油簿
+    - 藏在了围裙里
+    - 守灵
+    - 窦嫂
+    owner: h16_r03
+  - id: f_h16_role03
+    type: identity
+    content: 来帮厨的邻舍
+    visibility: public
+    keywords:
+    - 来帮厨的邻舍
+    owner: h16_r03
+  - id: f_h16_s04
+    type: secret
+    content: 他认得棺枕下原单的字迹，是亡者上月亲托他作证的那一版
+    visibility: private
+    core: true
+    keywords:
+    - 他认得棺枕下原单的字迹
+    - 是亡者上月亲托他作证的那一版
+    - 守灵
+    - 觉缘
+    owner: h16_r04
+  - id: f_h16_role04
+    type: identity
+    content: 被请来念经的和尚
+    visibility: public
+    keywords:
+    - 被请来念经的和尚
+    owner: h16_r04
+  - id: f_h16_truth
+    type: truth
+    content: ''
+    visibility: truth
+    core: true
+    keywords: []
+  - id: f_h16_twist
+    type: twist
+    content: ''
+    visibility: truth
+    core: true
+    keywords: []
+  timeline_true: []
+  characters:
+  - id: h16_r01
+    name: 守灵·芮娘
+    role: 执掌添油的长媳
+    public_identity: 执掌添油的长媳
+    stance: 谨守「灯不灭」的规矩、寸步不离灵前
+    secret: 她在灯油里兑了盐让火头忽矮忽亮，好造「亡者回看」的乱，趁乱换掉一份压在棺枕下的分家单
+    goals:
+    - 天亮前把单子换成对自己有利的那份。
+    acts: '- 第一幕：子时灯矮又亮，四人聚灵前，搜油壶、添油簿、棺枕。
+
+      - 第二幕：验盐、拼簿页、比灯芯与字迹，冲突升级。
+
+      - 第三幕：还原「兑盐造乱—撕簿掩时—两拨换单」，投票是否当众验棺枕。'
+    hide_hunt: '- 隐瞒：她在灯油里兑了盐让火头忽矮忽亮，好造「亡者回看」的乱，趁乱换掉一份压在棺枕下的分家单 —— 用对话与搜证周旋，别一上来就摊牌。
+
+      - 追查：与「天亮前把单子换成对自己有利的那份。」相关的物证、他人证词里的矛盾、时间线缺口。'
+    intro: 「我是 守灵·芮娘，谨守「灯不灭」的规矩、寸步不离灵前。」
+    personality: 谨守「灯不灭」的规矩、寸步不离灵前
+    speaking_style: 「我是 守灵·芮娘，谨守「灯不灭」的规矩、寸步不离灵前。」
+    lexicon: ''
+    canon_evidence: []
+    known_fact_ids:
+    - f_h16_s01
+    is_victim: false
+    is_killer: true
+  - id: h16_r02
+    name: 守灵·敖爷
+    role: 亡者的表舅、张罗法事的人
+    public_identity: 亡者的表舅、张罗法事的人
+    stance: 张口闭口「回灯」要加封门符、最讲老例
+    secret: 他早瞄上棺枕下那份分家单，想借「封门」把众人支开自己下手
+    goals:
+    - 赶在芮娘前头把单子拿到手。
+    acts: '- 第一幕：子时灯矮又亮，四人聚灵前，搜油壶、添油簿、棺枕。
+
+      - 第二幕：验盐、拼簿页、比灯芯与字迹，冲突升级。
+
+      - 第三幕：还原「兑盐造乱—撕簿掩时—两拨换单」，投票是否当众验棺枕。'
+    hide_hunt: '- 隐瞒：他早瞄上棺枕下那份分家单，想借「封门」把众人支开自己下手 —— 用对话与搜证周旋，别一上来就摊牌。
+
+      - 追查：与「赶在芮娘前头把单子拿到手。」相关的物证、他人证词里的矛盾、时间线缺口。'
+    intro: 「我是 守灵·敖爷，张口闭口「回灯」要加封门符、最讲老例。」
+    personality: 张口闭口「回灯」要加封门符、最讲老例
+    speaking_style: 「我是 守灵·敖爷，张口闭口「回灯」要加封门符、最讲老例。」
+    lexicon: ''
+    canon_evidence: []
+    known_fact_ids:
+    - f_h16_s02
+    is_victim: false
+    is_killer: false
+  - id: h16_r03
+    name: 守灵·窦嫂
+    role: 来帮厨的邻舍
+    public_identity: 来帮厨的邻舍
+    stance: 只管烧水递茶、说自己不懂灵前规矩
+    secret: 她先尝出油壶底有盐，还捡到被撕走的那页添油簿，藏在了围裙里
+    goals:
+    - 等闹起来时把簿页亮出来，换亡者生前欠她家的一笔账。
+    acts: '- 第一幕：子时灯矮又亮，四人聚灵前，搜油壶、添油簿、棺枕。
+
+      - 第二幕：验盐、拼簿页、比灯芯与字迹，冲突升级。
+
+      - 第三幕：还原「兑盐造乱—撕簿掩时—两拨换单」，投票是否当众验棺枕。'
+    hide_hunt: '- 隐瞒：她先尝出油壶底有盐，还捡到被撕走的那页添油簿，藏在了围裙里 —— 用对话与搜证周旋，别一上来就摊牌。
+
+      - 追查：与「等闹起来时把簿页亮出来，换亡者生前欠她家的一笔账。」相关的物证、他人证词里的矛盾、时间线缺口。'
+    intro: 「我是 守灵·窦嫂，只管烧水递茶、说自己不懂灵前规矩。」
+    personality: 只管烧水递茶、说自己不懂灵前规矩
+    speaking_style: 「我是 守灵·窦嫂，只管烧水递茶、说自己不懂灵前规矩。」
+    lexicon: ''
+    canon_evidence: []
+    known_fact_ids:
+    - f_h16_s03
+    is_victim: false
+    is_killer: false
+  - id: h16_r04
+    name: 守灵·觉缘
+    role: 被请来念经的和尚
+    public_identity: 被请来念经的和尚
+    stance: 数木鱼只管超度、说「灯影多人」是眼花
+    secret: 他认得棺枕下原单的字迹，是亡者上月亲托他作证的那一版
+    goals:
+    - 保住原单不被换，又不破「不涉俗事」的戒。
+    acts: '- 第一幕：子时灯矮又亮，四人聚灵前，搜油壶、添油簿、棺枕。
+
+      - 第二幕：验盐、拼簿页、比灯芯与字迹，冲突升级。
+
+      - 第三幕：还原「兑盐造乱—撕簿掩时—两拨换单」，投票是否当众验棺枕。'
+    hide_hunt: '- 隐瞒：他认得棺枕下原单的字迹，是亡者上月亲托他作证的那一版 —— 用对话与搜证周旋，别一上来就摊牌。
+
+      - 追查：与「保住原单不被换，又不破「不涉俗事」的戒。」相关的物证、他人证词里的矛盾、时间线缺口。'
+    intro: 「我是 守灵·觉缘，数木鱼只管超度、说「灯影多人」是眼花。」
+    personality: 数木鱼只管超度、说「灯影多人」是眼花
+    speaking_style: 「我是 守灵·觉缘，数木鱼只管超度、说「灯影多人」是眼花。」
+    lexicon: ''
+    canon_evidence: []
+    known_fact_ids:
+    - f_h16_s04
+    is_victim: false
+    is_killer: false
+  clue_pool:
+  - h16_c01 长明灯油壶底沉一层细盐，另备一小包粗盐藏在芮娘袖袋。|logLR:h16_r01=1.5
+  - h16_c02 添油簿昨夜一页被整齐撕走，断口与窦嫂围裙里那页吻合。|logLR:h16_r03=2.0
+  - h16_c03 灯芯残长比「三昼夜」该烧的短一截，证明有人中途挑暗又拨亮。|logLR:h16_r01=2.0
+  - h16_c04 棺枕下分家单现有那份墨色发亮、落款压在旧印上，是后换的。|logLR:h16_r01=2.0
+  - h16_c05 觉缘经卷夹着亡者上月托作证的原单抄片，字迹与「后换单」不同。|logLR:h16_r04=2.0
+  clues:
+  - id: h16_c01
+    title: 线索1
+    content: 长明灯油壶底沉一层细盐，另备一小包粗盐藏在芮娘袖袋。
+    type: physical
+    truth_value: true
+    stage: 0
+    reveals_fact_ids:
+    - f_h16_s01
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  - id: h16_c02
+    title: 线索2
+    content: 添油簿昨夜一页被整齐撕走，断口与窦嫂围裙里那页吻合。
+    type: physical
+    truth_value: true
+    stage: 1
+    reveals_fact_ids:
+    - f_h16_s03
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  - id: h16_c03
+    title: 线索3
+    content: 灯芯残长比「三昼夜」该烧的短一截，证明有人中途挑暗又拨亮。
+    type: physical
+    truth_value: true
+    stage: 2
+    reveals_fact_ids:
+    - f_h16_truth
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  - id: h16_c04
+    title: 线索4
+    content: 棺枕下分家单现有那份墨色发亮、落款压在旧印上，是后换的。
+    type: physical
+    truth_value: true
+    stage: 2
+    reveals_fact_ids:
+    - f_h16_truth
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  - id: h16_c05
+    title: 线索5
+    content: 觉缘经卷夹着亡者上月托作证的原单抄片，字迹与「后换单」不同。
+    type: physical
+    truth_value: true
+    stage: 2
+    reveals_fact_ids:
+    - f_h16_s04
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  clue_fact_map:
+    h16_c01 长明灯油壶底沉一层细盐，另备一小包粗盐藏在芮娘袖袋。|logLR:h16_r01=1.5:
+    - f_h16_s01
+    h16_c01:
+    - f_h16_s01
+    h16_c02 添油簿昨夜一页被整齐撕走，断口与窦嫂围裙里那页吻合。|logLR:h16_r03=2.0:
+    - f_h16_s03
+    h16_c02:
+    - f_h16_s03
+    h16_c03 灯芯残长比「三昼夜」该烧的短一截，证明有人中途挑暗又拨亮。|logLR:h16_r01=2.0:
+    - f_h16_truth
+    h16_c03:
+    - f_h16_truth
+    h16_c04 棺枕下分家单现有那份墨色发亮、落款压在旧印上，是后换的。|logLR:h16_r01=2.0:
+    - f_h16_truth
+    h16_c04:
+    - f_h16_truth
+    h16_c05 觉缘经卷夹着亡者上月托作证的原单抄片，字迹与「后换单」不同。|logLR:h16_r04=2.0:
+    - f_h16_s04
+    h16_c05:
+    - f_h16_s04
+  plot_locks:
+  - 第一幕：子时灯矮又亮，四人聚灵前，搜油壶、添油簿、棺枕。
+  - 第二幕：验盐、拼簿页、比灯芯与字迹，冲突升级。
+  - 第三幕：还原「兑盐造乱—撕簿掩时—两拨换单」，投票是否当众验棺枕。
+  - 第一幕：子时灯矮又亮，四人聚灵前，搜油壶、添油簿、棺枕。
+  - 第二幕：验盐、拼簿页、比灯芯与字迹，冲突升级。
+  - 第三幕：还原「兑盐造乱—撕簿掩时—两拨换单」，投票是否当众验棺枕。
+  - 第一幕：子时灯矮又亮，四人聚灵前，搜油壶、添油簿、棺枕。
+  - 第二幕：验盐、拼簿页、比灯芯与字迹，冲突升级。
+  - 第三幕：还原「兑盐造乱—撕簿掩时—两拨换单」，投票是否当众验棺枕。
+  - 第一幕：子时灯矮又亮，四人聚灵前，搜油壶、添油簿、棺枕。
+  - 第二幕：验盐、拼簿页、比灯芯与字迹，冲突升级。
+  - 第三幕：还原「兑盐造乱—撕簿掩时—两拨换单」，投票是否当众验棺枕。
+  endings:
+  - 主结局：亡者上月亲立分家单、托觉缘作证；芮娘想换成利己版本，兑盐造「回灯」乱局趁乱下手；敖爷也瞄上单子，借封门符支人；窦嫂先尝出盐、捡走被撕的添油簿页想换旧账，觉缘则攥着原单抄片保底。证据链：壶底盐／袖袋粗盐→添油簿缺页→灯芯偏短→后换单新墨→原单抄片。主结局：棺枕当众验，原单归位、换单者各认。分支：若投票「不验」，灯在天亮前稳稳灭了，簿上补一行「长明未断」。
+  - 分支结局：按《结局卡》条件念读
+  evaluation:
+    killer_id: h16_r01
+    required_fact_ids:
+    - f_h16_s01
+    - f_h16_s02
+    - f_h16_s03
+    - f_h16_s04
+    - f_h16_truth
+    - f_h16_twist
+    culprit_basis: truth_text_name_frequency
+    role_kind: core_truth_bearer
+    has_murder: false
+  source_files: *id001
+persona_l1: []
+registry: null
+skeletons: []
+script_events: []

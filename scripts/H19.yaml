@@ -1,0 +1,305 @@
+envelope_version: '1.0'
+script_id: H19
+title: 戏班·谱外脸
+created_at: ''
+source_files: &id001
+- refer\mystery-scripts-100\盒装本\H19_戏班·谱外脸\本盒完整内容.md
+- refer\mystery-scripts-100\盒装本\H19_戏班·谱外脸\封面.png
+- refer\mystery-scripts-100\盒装本\H19_戏班·谱外脸\线索卡.png
+- refer\mystery-scripts-100\盒装本\H19_戏班·谱外脸\角色卡\戏班·娄七.png
+- refer\mystery-scripts-100\盒装本\H19_戏班·谱外脸\角色卡\戏班·窦爷.png
+- refer\mystery-scripts-100\盒装本\H19_戏班·谱外脸\角色卡\戏班·篾生.png
+ontology:
+  schema_version: '0.3'
+  script_id: H19
+  title: 戏班·谱外脸
+  brief: 恐怖本 · 民俗怪谈·戏班｜3人｜进阶
+  world:
+    mode: truth_reconstruction
+    genre: 恐怖本
+    theme: 民俗怪谈·戏班
+    writer: 夜枭
+    players: 3
+    duration: 95 分钟
+    difficulty: 进阶
+    player_selectable: h19_r01,h19_r02,h19_r03
+  truth_graph:
+  - 草台班子「庆云社」巡到山口镇，夜戏《目连救母》开锣前，装脸谱的匣子竟多出一面谁也没见过的「谱外脸」：半边青、半边白，眼窝点着两点朱。班主窦爷说这是「祖师爷添角」，不许问；唱花脸的娄七却认出那谱式是师父临终前毁掉的禁谱；管箱的篾生翻出旧谱本，末页本该空着，如今却压着一道新墨勾的轮廓。后台油灯一晃，三张真脸谱的朱色，都比昨夜淡了一分——像被人取去调了那面新脸。
+  - 他拿禁谱想借「添角」之名，把当年被除名的那个角儿重新写回班籍
+  - 庆云社班主
+  - 那面新脸是他偷偷勾的，朱色正从三张旧脸上刮来
+  - 唱花脸的台柱
+  - 他昨夜看见娄七勾脸，还把被刮淡的旧脸单独收进了箱底
+  - 管箱笼的年轻人
+  facts:
+  - id: f_h19_pub
+    type: background
+    content: 草台班子「庆云社」巡到山口镇，夜戏《目连救母》开锣前，装脸谱的匣子竟多出一面谁也没见过的「谱外脸」：半边青、半边白，眼窝点着两点朱。班主窦爷说这是「祖师爷添角」，不许问；唱花脸的娄七却认出那谱式是师父临终前毁掉的禁谱；管箱的篾生翻出旧谱本，末页本该空着，如今却压着一道新墨勾的轮廓。后台油灯一晃，三张真脸谱的朱色，都比昨夜淡了一分——像被人取去调了那面新脸。
+    visibility: public
+    core: true
+    keywords:
+    - 庆云社
+    - 谱外脸
+    - 祖师爷添角
+    - 草台班子「庆云社」巡到山口镇
+    - 夜戏《目连救母》开锣前
+    - 半边青
+    - 半边白
+    - 眼窝点着两点朱
+    - 班主窦爷说这是「祖师爷添角」
+    - 不许问
+  - id: f_h19_s01
+    type: secret
+    content: 他拿禁谱想借「添角」之名，把当年被除名的那个角儿重新写回班籍
+    visibility: private
+    core: true
+    keywords:
+    - 添角
+    - 他拿禁谱想借「添角」之名
+    - 戏班
+    - 窦爷
+    owner: h19_r01
+  - id: f_h19_role01
+    type: identity
+    content: 庆云社班主
+    visibility: public
+    keywords:
+    - 庆云社班主
+    owner: h19_r01
+  - id: f_h19_s02
+    type: secret
+    content: 那面新脸是他偷偷勾的，朱色正从三张旧脸上刮来
+    visibility: private
+    core: true
+    keywords:
+    - 那面新脸是他偷偷勾的
+    - 朱色正从三张旧脸上刮来
+    - 戏班
+    - 娄七
+    owner: h19_r02
+  - id: f_h19_role02
+    type: identity
+    content: 唱花脸的台柱
+    visibility: public
+    keywords:
+    - 唱花脸的台柱
+    owner: h19_r02
+  - id: f_h19_s03
+    type: secret
+    content: 他昨夜看见娄七勾脸，还把被刮淡的旧脸单独收进了箱底
+    visibility: private
+    core: true
+    keywords:
+    - 他昨夜看见娄七勾脸
+    - 还把被刮淡的旧脸单独收进了箱底
+    - 戏班
+    - 篾生
+    owner: h19_r03
+  - id: f_h19_role03
+    type: identity
+    content: 管箱笼的年轻人
+    visibility: public
+    keywords:
+    - 管箱笼的年轻人
+    owner: h19_r03
+  - id: f_h19_truth
+    type: truth
+    content: ''
+    visibility: truth
+    core: true
+    keywords: []
+  - id: f_h19_twist
+    type: twist
+    content: ''
+    visibility: truth
+    core: true
+    keywords: []
+  timeline_true: []
+  characters:
+  - id: h19_r01
+    name: 戏班·窦爷
+    role: 庆云社班主
+    public_identity: 庆云社班主
+    stance: 把「谱外脸」说成祖师添角、压着人不许追
+    secret: 他拿禁谱想借「添角」之名，把当年被除名的那个角儿重新写回班籍
+    goals:
+    - 今夜开锣前把新脸挂进谱匣、做成既定事实。
+    acts: '- 第一幕：开锣前匣中多脸，三人聚后台，搜谱匣、谱本、箱底。
+
+      - 第二幕：比朱色、验刮痕、对末页新墨与禁谱，冲突升级。
+
+      - 第三幕：还原「逐角毁谱—刮旧勾新—借添角复籍」，投票是否挂新脸开锣。'
+    hide_hunt: '- 隐瞒：他拿禁谱想借「添角」之名，把当年被除名的那个角儿重新写回班籍 —— 用对话与搜证周旋，别一上来就摊牌。
+
+      - 追查：与「今夜开锣前把新脸挂进谱匣、做成既定事实。」相关的物证、他人证词里的矛盾、时间线缺口。'
+    intro: 「我是 戏班·窦爷，把「谱外脸」说成祖师添角、压着人不许追。」
+    personality: 把「谱外脸」说成祖师添角、压着人不许追
+    speaking_style: 「我是 戏班·窦爷，把「谱外脸」说成祖师添角、压着人不许追。」
+    lexicon: ''
+    canon_evidence: []
+    known_fact_ids:
+    - f_h19_s01
+    is_victim: false
+    is_killer: true
+  - id: h19_r02
+    name: 戏班·娄七
+    role: 唱花脸的台柱
+    public_identity: 唱花脸的台柱
+    stance: 只说禁谱不祥、劝别唱、自己绝不碰
+    secret: 那面新脸是他偷偷勾的，朱色正从三张旧脸上刮来
+    goals:
+    - 赶在开锣前把新脸藏回去，别叫班主拿去改班籍。
+    acts: '- 第一幕：开锣前匣中多脸，三人聚后台，搜谱匣、谱本、箱底。
+
+      - 第二幕：比朱色、验刮痕、对末页新墨与禁谱，冲突升级。
+
+      - 第三幕：还原「逐角毁谱—刮旧勾新—借添角复籍」，投票是否挂新脸开锣。'
+    hide_hunt: '- 隐瞒：那面新脸是他偷偷勾的，朱色正从三张旧脸上刮来 —— 用对话与搜证周旋，别一上来就摊牌。
+
+      - 追查：与「赶在开锣前把新脸藏回去，别叫班主拿去改班籍。」相关的物证、他人证词里的矛盾、时间线缺口。'
+    intro: 「我是 戏班·娄七，只说禁谱不祥、劝别唱、自己绝不碰。」
+    personality: 只说禁谱不祥、劝别唱、自己绝不碰
+    speaking_style: 「我是 戏班·娄七，只说禁谱不祥、劝别唱、自己绝不碰。」
+    lexicon: ''
+    canon_evidence: []
+    known_fact_ids:
+    - f_h19_s02
+    is_victim: false
+    is_killer: false
+  - id: h19_r03
+    name: 戏班·篾生
+    role: 管箱笼的年轻人
+    public_identity: 管箱笼的年轻人
+    stance: 守着谱本说末页原本是空的、不知谁添了墨
+    secret: 他昨夜看见娄七勾脸，还把被刮淡的旧脸单独收进了箱底
+    goals:
+    - 拿旧脸做凭据，逼两边把当年的事说清。
+    acts: '- 第一幕：开锣前匣中多脸，三人聚后台，搜谱匣、谱本、箱底。
+
+      - 第二幕：比朱色、验刮痕、对末页新墨与禁谱，冲突升级。
+
+      - 第三幕：还原「逐角毁谱—刮旧勾新—借添角复籍」，投票是否挂新脸开锣。'
+    hide_hunt: '- 隐瞒：他昨夜看见娄七勾脸，还把被刮淡的旧脸单独收进了箱底 —— 用对话与搜证周旋，别一上来就摊牌。
+
+      - 追查：与「拿旧脸做凭据，逼两边把当年的事说清。」相关的物证、他人证词里的矛盾、时间线缺口。'
+    intro: 「我是 戏班·篾生，守着谱本说末页原本是空的、不知谁添了墨。」
+    personality: 守着谱本说末页原本是空的、不知谁添了墨
+    speaking_style: 「我是 戏班·篾生，守着谱本说末页原本是空的、不知谁添了墨。」
+    lexicon: ''
+    canon_evidence: []
+    known_fact_ids:
+    - f_h19_s03
+    is_victim: false
+    is_killer: false
+  clue_pool:
+  - h19_c01 谱外新脸的朱色，与三张旧脸被刮淡处的颜料色阶完全一致。|logLR:h19_r01=1.5
+  - h19_c02 三张旧脸眼窝边缘有新刮痕，刮下的色粉还沾在娄七勾脸笔上。|logLR:h19_r02=2.0
+  - h19_c03 旧谱本末页一道新墨轮廓，笔锋与禁谱残页（夹在箱底）同出一手。|logLR:h19_r01=2.0
+  - h19_c04 箱底单独收着一张被刮淡的旧「除名角儿」脸谱，背后写「某年逐，谱毁」。|logLR:h19_r01=2.0
+  - h19_c05 班籍簿该角儿那一栏被纸片补过，补纸与窦爷袖中稿纸同批。|logLR:h19_r01=2.0
+  clues:
+  - id: h19_c01
+    title: 线索1
+    content: 谱外新脸的朱色，与三张旧脸被刮淡处的颜料色阶完全一致。
+    type: physical
+    truth_value: true
+    stage: 0
+    reveals_fact_ids:
+    - f_h19_truth
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  - id: h19_c02
+    title: 线索2
+    content: 三张旧脸眼窝边缘有新刮痕，刮下的色粉还沾在娄七勾脸笔上。
+    type: physical
+    truth_value: true
+    stage: 1
+    reveals_fact_ids:
+    - f_h19_s02
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  - id: h19_c03
+    title: 线索3
+    content: 旧谱本末页一道新墨轮廓，笔锋与禁谱残页（夹在箱底）同出一手。
+    type: physical
+    truth_value: true
+    stage: 2
+    reveals_fact_ids:
+    - f_h19_truth
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  - id: h19_c04
+    title: 线索4
+    content: 箱底单独收着一张被刮淡的旧「除名角儿」脸谱，背后写「某年逐，谱毁」。
+    type: physical
+    truth_value: true
+    stage: 2
+    reveals_fact_ids:
+    - f_h19_truth
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  - id: h19_c05
+    title: 线索5
+    content: 班籍簿该角儿那一栏被纸片补过，补纸与窦爷袖中稿纸同批。
+    type: physical
+    truth_value: true
+    stage: 2
+    reveals_fact_ids:
+    - f_h19_s01
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  clue_fact_map:
+    h19_c01 谱外新脸的朱色，与三张旧脸被刮淡处的颜料色阶完全一致。|logLR:h19_r01=1.5:
+    - f_h19_truth
+    h19_c01:
+    - f_h19_truth
+    h19_c02 三张旧脸眼窝边缘有新刮痕，刮下的色粉还沾在娄七勾脸笔上。|logLR:h19_r02=2.0:
+    - f_h19_s02
+    h19_c02:
+    - f_h19_s02
+    h19_c03 旧谱本末页一道新墨轮廓，笔锋与禁谱残页（夹在箱底）同出一手。|logLR:h19_r01=2.0:
+    - f_h19_truth
+    h19_c03:
+    - f_h19_truth
+    h19_c04 箱底单独收着一张被刮淡的旧「除名角儿」脸谱，背后写「某年逐，谱毁」。|logLR:h19_r01=2.0:
+    - f_h19_truth
+    h19_c04:
+    - f_h19_truth
+    h19_c05 班籍簿该角儿那一栏被纸片补过，补纸与窦爷袖中稿纸同批。|logLR:h19_r01=2.0:
+    - f_h19_s01
+    h19_c05:
+    - f_h19_s01
+  plot_locks:
+  - 第一幕：开锣前匣中多脸，三人聚后台，搜谱匣、谱本、箱底。
+  - 第二幕：比朱色、验刮痕、对末页新墨与禁谱，冲突升级。
+  - 第三幕：还原「逐角毁谱—刮旧勾新—借添角复籍」，投票是否挂新脸开锣。
+  - 第一幕：开锣前匣中多脸，三人聚后台，搜谱匣、谱本、箱底。
+  - 第二幕：比朱色、验刮痕、对末页新墨与禁谱，冲突升级。
+  - 第三幕：还原「逐角毁谱—刮旧勾新—借添角复籍」，投票是否挂新脸开锣。
+  - 第一幕：开锣前匣中多脸，三人聚后台，搜谱匣、谱本、箱底。
+  - 第二幕：比朱色、验刮痕、对末页新墨与禁谱，冲突升级。
+  - 第三幕：还原「逐角毁谱—刮旧勾新—借添角复籍」，投票是否挂新脸开锣。
+  endings:
+  - 主结局：庆云社当年逐走一名角儿、毁其禁谱；娄七（其徒）按师父残样刮旧脸颜料重勾「谱外脸」，本想私藏纪念，窦爷却发现后想借「祖师添角」把那角儿复籍、圆一桩旧亏欠，篾生收起被刮淡的旧脸做凭据。证据链：朱色同阶→旧脸刮痕／笔上色粉→末页新墨与禁谱→箱底「逐，谱毁」→班籍补纸。主结局：新脸不挂、旧案当众认下。分支：若投票「照挂开锣」，第二夜谱匣里又多一面，旧脸再淡一分。
+  - 分支结局：按《结局卡》条件念读
+  evaluation:
+    killer_id: h19_r01
+    required_fact_ids:
+    - f_h19_s01
+    - f_h19_s02
+    - f_h19_s03
+    - f_h19_truth
+    - f_h19_twist
+    culprit_basis: truth_text_name_frequency
+    role_kind: core_truth_bearer
+    has_murder: false
+  source_files: *id001
+persona_l1: []
+registry: null
+skeletons: []
+script_events: []

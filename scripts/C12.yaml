@@ -1,0 +1,274 @@
+envelope_version: '1.0'
+script_id: C12
+title: 暗号没有上一页
+created_at: ''
+source_files: &id001
+- refer\mystery-scripts-100\盒装本\C12_暗号没有上一页\本盒完整内容.md
+- refer\mystery-scripts-100\盒装本\C12_暗号没有上一页\封面.png
+- refer\mystery-scripts-100\盒装本\C12_暗号没有上一页\线索卡.png
+- refer\mystery-scripts-100\盒装本\C12_暗号没有上一页\角色卡\外卖·跑单王.png
+- refer\mystery-scripts-100\盒装本\C12_暗号没有上一页\角色卡\店长·交钥匙.png
+- refer\mystery-scripts-100\盒装本\C12_暗号没有上一页\角色卡\打工人·临时替.png
+ontology:
+  schema_version: '0.3'
+  script_id: C12
+  title: 暗号没有上一页
+  brief: 搞笑本 · 沙雕·暗号接力反传｜3人｜入门
+  world:
+    mode: truth_reconstruction
+    genre: 搞笑本
+    theme: 沙雕·暗号接力反传
+    writer: 哈哈镜
+    players: 3
+    duration: 建议 60 分钟
+    difficulty: 入门
+    player_selectable: c12_r01,c12_r02,c12_r03
+  truth_graph:
+  - 街角奶茶店真店长交钥匙出门相亲，临走留下一本「今日交接手册」和一句「照着暗号接单就行」。于是外卖跑单王、临时替班的打工人，加上半路回来拿充电器的店长本人，三人轮番站到同一台点单机后头。手册第一页写着「暗号＝上一页答案加一」，可谁也翻不出上一页；一单「不要葱」传到第三个人嘴里成了「多放葱」。一天下来，订单没出错几张，口头禅倒是传出了三个版本。
+  - 第一页那句暗号是他自己拍脑袋写的，压根没有上一页
+  - 出门相亲还不忘留手册的真店长，最信流程不会骗人
+  - 箱底那张油纸条记着每传一单就把要求反着说一次的接力
+  - 送单顺路被抓来顶班的跑单老手，外箱里油渍比订单还多
+  - 口袋里揣着三张不同名字的工牌，今天没人用过真名
+  - 今天第三次临时上岗，围裙口袋比工牌还鼓
+  facts:
+  - id: f_c12_pub
+    type: background
+    content: 街角奶茶店真店长交钥匙出门相亲，临走留下一本「今日交接手册」和一句「照着暗号接单就行」。于是外卖跑单王、临时替班的打工人，加上半路回来拿充电器的店长本人，三人轮番站到同一台点单机后头。手册第一页写着「暗号＝上一页答案加一」，可谁也翻不出上一页；一单「不要葱」传到第三个人嘴里成了「多放葱」。一天下来，订单没出错几张，口头禅倒是传出了三个版本。
+    visibility: public
+    core: true
+    keywords:
+    - 今日交接手册
+    - 照着暗号接单就行
+    - 暗号＝上一页答案加一
+    - 不要葱
+    - 多放葱
+    - 街角奶茶店真店长交钥匙出门相亲
+    - 于是外卖跑单王
+    - 临时替班的打工人
+    - 加上半路回来拿充电器的店长本人
+    - 三人轮番站到同一台点单机后头
+  - id: f_c12_s01
+    type: secret
+    content: 第一页那句暗号是他自己拍脑袋写的，压根没有上一页
+    visibility: private
+    core: true
+    keywords:
+    - 第一页那句暗号是他自己拍脑袋写的
+    - 压根没有上一页
+    - 店长
+    - 交钥匙
+    owner: c12_r01
+  - id: f_c12_role01
+    type: identity
+    content: 出门相亲还不忘留手册的真店长，最信流程不会骗人
+    visibility: public
+    keywords:
+    - 出门相亲还不忘留手册的真店长
+    - 最信流程不会骗人
+    owner: c12_r01
+  - id: f_c12_s02
+    type: secret
+    content: 箱底那张油纸条记着每传一单就把要求反着说一次的接力
+    visibility: private
+    core: true
+    keywords:
+    - 外卖
+    - 跑单王
+    owner: c12_r02
+  - id: f_c12_role02
+    type: identity
+    content: 送单顺路被抓来顶班的跑单老手，外箱里油渍比订单还多
+    visibility: public
+    keywords:
+    - 送单顺路被抓来顶班的跑单老手
+    - 外箱里油渍比订单还多
+    owner: c12_r02
+  - id: f_c12_s03
+    type: secret
+    content: 口袋里揣着三张不同名字的工牌，今天没人用过真名
+    visibility: private
+    core: true
+    keywords:
+    - 口袋里揣着三张不同名字的工牌
+    - 今天没人用过真名
+    - 打工人
+    - 临时替
+    owner: c12_r03
+  - id: f_c12_role03
+    type: identity
+    content: 今天第三次临时上岗，围裙口袋比工牌还鼓
+    visibility: public
+    keywords:
+    - 今天第三次临时上岗
+    - 围裙口袋比工牌还鼓
+    owner: c12_r03
+  - id: f_c12_truth
+    type: truth
+    content: ''
+    visibility: truth
+    core: true
+    keywords: []
+  - id: f_c12_twist
+    type: twist
+    content: ''
+    visibility: truth
+    core: true
+    keywords: []
+  timeline_true: []
+  characters:
+  - id: c12_r01
+    name: 店长·交钥匙
+    role: 出门相亲还不忘留手册的真店长，最信流程不会骗人
+    public_identity: 出门相亲还不忘留手册的真店长，最信流程不会骗人
+    stance: 坚称手册天衣无缝，出错全怪代班的人不用心
+    secret: 第一页那句暗号是他自己拍脑袋写的，压根没有上一页
+    goals:
+    - 相亲回来时店里一笔烂账都别留，最好连手册都没人翻过。
+    acts: '- 第一幕：交钥匙留手册走人，跑单王被抓来顶第一单，三人围着「上一页」翻到封皮，暗号当场卡壳。
+
+      - 第二幕：「不要葱」经三人之口变成「多放葱」，投诉三连问逼得每人复述上一人口头禅，越复述越歪。
+
+      - 第三幕：油纸条与三张工牌同时摊开，交钥匙回来撞见满台代班，三人争着证明「错的是链子不是我」。'
+    hide_hunt: '- 隐瞒：第一页那句暗号是他自己拍脑袋写的，压根没有上一页 —— 用对话与搜证周旋，别一上来就摊牌。
+
+      - 追查：与「相亲回来时店里一笔烂账都别留，最好连手册都没人翻过。」相关的物证、他人证词里的矛盾、时间线缺口。'
+    intro: 「我是 店长·交钥匙，坚称手册天衣无缝，出错全怪代班的人不用心。」
+    personality: 坚称手册天衣无缝，出错全怪代班的人不用心
+    speaking_style: 「我是 店长·交钥匙，坚称手册天衣无缝，出错全怪代班的人不用心。」
+    lexicon: ''
+    canon_evidence: []
+    known_fact_ids:
+    - f_c12_s01
+    is_victim: false
+    is_killer: true
+  - id: c12_r02
+    name: 外卖·跑单王
+    role: 送单顺路被抓来顶班的跑单老手，外箱里油渍比订单还多
+    public_identity: 送单顺路被抓来顶班的跑单老手，外箱里油渍比订单还多
+    stance: 一口咬定「不要葱」是上一位说错的，与自己无关
+    secret: 箱底那张油纸条记着每传一单就把要求反着说一次的接力
+    goals:
+    - 赶在晚高峰前把代班这茬甩给下一个人。
+    acts: '- 第一幕：交钥匙留手册走人，跑单王被抓来顶第一单，三人围着「上一页」翻到封皮，暗号当场卡壳。
+
+      - 第二幕：「不要葱」经三人之口变成「多放葱」，投诉三连问逼得每人复述上一人口头禅，越复述越歪。
+
+      - 第三幕：油纸条与三张工牌同时摊开，交钥匙回来撞见满台代班，三人争着证明「错的是链子不是我」。'
+    hide_hunt: '- 隐瞒：箱底那张油纸条记着每传一单就把要求反着说一次的接力 —— 用对话与搜证周旋，别一上来就摊牌。
+
+      - 追查：与「赶在晚高峰前把代班这茬甩给下一个人。」相关的物证、他人证词里的矛盾、时间线缺口。'
+    intro: 「我是 外卖·跑单王，一口咬定「不要葱」是上一位说错的，与自己无关。」
+    personality: 一口咬定「不要葱」是上一位说错的，与自己无关
+    speaking_style: 「我是 外卖·跑单王，一口咬定「不要葱」是上一位说错的，与自己无关。」
+    lexicon: ''
+    canon_evidence: []
+    known_fact_ids:
+    - f_c12_s02
+    is_victim: false
+    is_killer: false
+  - id: c12_r03
+    name: 打工人·临时替
+    role: 今天第三次临时上岗，围裙口袋比工牌还鼓
+    public_identity: 今天第三次临时上岗，围裙口袋比工牌还鼓
+    stance: 自称完全照手册办事，连暗号都背得滚瓜烂熟
+    secret: 口袋里揣着三张不同名字的工牌，今天没人用过真名
+    goals:
+    - 撑到交班，别让任何人问起自己到底叫什么。
+    acts: '- 第一幕：交钥匙留手册走人，跑单王被抓来顶第一单，三人围着「上一页」翻到封皮，暗号当场卡壳。
+
+      - 第二幕：「不要葱」经三人之口变成「多放葱」，投诉三连问逼得每人复述上一人口头禅，越复述越歪。
+
+      - 第三幕：油纸条与三张工牌同时摊开，交钥匙回来撞见满台代班，三人争着证明「错的是链子不是我」。'
+    hide_hunt: '- 隐瞒：口袋里揣着三张不同名字的工牌，今天没人用过真名 —— 用对话与搜证周旋，别一上来就摊牌。
+
+      - 追查：与「撑到交班，别让任何人问起自己到底叫什么。」相关的物证、他人证词里的矛盾、时间线缺口。'
+    intro: 「我是 打工人·临时替，自称完全照手册办事，连暗号都背得滚瓜烂熟。」
+    personality: 自称完全照手册办事，连暗号都背得滚瓜烂熟
+    speaking_style: 「我是 打工人·临时替，自称完全照手册办事，连暗号都背得滚瓜烂熟。」
+    lexicon: ''
+    canon_evidence: []
+    known_fact_ids:
+    - f_c12_s03
+    is_victim: false
+    is_killer: false
+  clue_pool:
+  - c12_c01 交接手册第一页写着「今日暗号：上一页答案加一」，但手册装订整齐，根本没有上一页。|logLR:c12_r01=1.5
+  - c12_c02 跑单王外箱里一张被油浸的纸条：「第三单客人要的是不要葱，上一位说成多放葱」。|logLR:c12_r02=2.0
+  - c12_c03 临时替围裙口袋里揣着三张不同名字的工牌，背面都写着「代班勿念全名」。|logLR:c12_r03=2.0
+  clues:
+  - id: c12_c01
+    title: 线索1
+    content: 交接手册第一页写着「今日暗号：上一页答案加一」，但手册装订整齐，根本没有上一页。
+    type: physical
+    truth_value: true
+    stage: 0
+    reveals_fact_ids:
+    - f_c12_truth
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  - id: c12_c02
+    title: 线索2
+    content: 跑单王外箱里一张被油浸的纸条：「第三单客人要的是不要葱，上一位说成多放葱」。
+    type: physical
+    truth_value: true
+    stage: 1
+    reveals_fact_ids:
+    - f_c12_s02
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  - id: c12_c03
+    title: 线索3
+    content: 临时替围裙口袋里揣着三张不同名字的工牌，背面都写着「代班勿念全名」。
+    type: physical
+    truth_value: true
+    stage: 2
+    reveals_fact_ids:
+    - f_c12_s03
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  clue_fact_map:
+    c12_c01 交接手册第一页写着「今日暗号：上一页答案加一」，但手册装订整齐，根本没有上一页。|logLR:c12_r01=1.5:
+    - f_c12_truth
+    c12_c01:
+    - f_c12_truth
+    c12_c02 跑单王外箱里一张被油浸的纸条：「第三单客人要的是不要葱，上一位说成多放葱」。|logLR:c12_r02=2.0:
+    - f_c12_s02
+    c12_c02:
+    - f_c12_s02
+    c12_c03 临时替围裙口袋里揣着三张不同名字的工牌，背面都写着「代班勿念全名」。|logLR:c12_r03=2.0:
+    - f_c12_s03
+    c12_c03:
+    - f_c12_s03
+  plot_locks:
+  - 第一幕：交钥匙留手册走人，跑单王被抓来顶第一单，三人围着「上一页」翻到封皮，暗号当场卡壳。
+  - 第二幕：「不要葱」经三人之口变成「多放葱」，投诉三连问逼得每人复述上一人口头禅，越复述越歪。
+  - 第三幕：油纸条与三张工牌同时摊开，交钥匙回来撞见满台代班，三人争着证明「错的是链子不是我」。
+  - 第一幕：交钥匙留手册走人，跑单王被抓来顶第一单，三人围着「上一页」翻到封皮，暗号当场卡壳。
+  - 第二幕：「不要葱」经三人之口变成「多放葱」，投诉三连问逼得每人复述上一人口头禅，越复述越歪。
+  - 第三幕：油纸条与三张工牌同时摊开，交钥匙回来撞见满台代班，三人争着证明「错的是链子不是我」。
+  - 第一幕：交钥匙留手册走人，跑单王被抓来顶第一单，三人围着「上一页」翻到封皮，暗号当场卡壳。
+  - 第二幕：「不要葱」经三人之口变成「多放葱」，投诉三连问逼得每人复述上一人口头禅，越复述越歪。
+  - 第三幕：油纸条与三张工牌同时摊开，交钥匙回来撞见满台代班，三人争着证明「错的是链子不是我」。
+  endings:
+  - 主结局：第一条线索拆掉「流程不会骗人」的神话，第二条线索把订单错误还原成接力反着传，第三条线索把「责任人」这个概念也一并消解：暗号无解、口头禅反着走、身份全是临时的，所谓烂账其实是代班制度自己长出来的。真相闭合后，交钥匙回来发现三人已把手册改成「今日无暗号，谁接单谁负责」，并给每位代班发了一张正式工牌，上面只印两个字——代班；跑单王顺手把油纸条塑封起来当店训——沙雕余味。
+  - 分支结局：按《结局卡》条件念读
+  evaluation:
+    killer_id: c12_r01
+    required_fact_ids:
+    - f_c12_s01
+    - f_c12_s02
+    - f_c12_s03
+    - f_c12_truth
+    - f_c12_twist
+    culprit_basis: truth_text_name_frequency
+    role_kind: core_truth_bearer
+    has_murder: false
+  source_files: *id001
+persona_l1: []
+registry: null
+skeletons: []
+script_events: []

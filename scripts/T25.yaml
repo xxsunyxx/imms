@@ -1,0 +1,361 @@
+envelope_version: '1.0'
+script_id: T25
+title: 零号没有心跳
+created_at: ''
+source_files: &id001
+- refer\mystery-scripts-100\盒装本\T25_零号没有心跳\本盒完整内容.md
+- refer\mystery-scripts-100\盒装本\T25_零号没有心跳\封面.png
+- refer\mystery-scripts-100\盒装本\T25_零号没有心跳\线索卡.png
+- refer\mystery-scripts-100\盒装本\T25_零号没有心跳\角色卡\合伙人·应寒.png
+- refer\mystery-scripts-100\盒装本\T25_零号没有心跳\角色卡\律师·雍和.png
+- refer\mystery-scripts-100\盒装本\T25_零号没有心跳\角色卡\护工·池月.png
+- refer\mystery-scripts-100\盒装本\T25_零号没有心跳\角色卡\运维·段隅.png
+ontology:
+  schema_version: '0.3'
+  script_id: T25
+  title: 零号没有心跳
+  brief: 反转本 · 叙诡·数字分身伪在线｜4人｜硬核
+  world:
+    mode: truth_reconstruction
+    genre: 反转本
+    theme: 叙诡·数字分身伪在线
+    writer: 叙诡生
+    players: 4
+    duration: 建议 60–120 分钟
+    difficulty: 硬核
+    player_selectable: t25_r01,t25_r02,t25_r03,t25_r04
+  truth_graph:
+  - 独居的算法工程师蔺衡死在自家全屋智能宅，尸检推定二十一时前后。可二十一时至二十二时全屋日志显示「蔺衡」仍在客厅走动、用语音助手回消息，还与四人视频谈遗产。合伙人应寒、护工池月、运维段隅、律师雍和都笃定「二十一点后还跟他说过话」，于是死亡该在二十二点后，谁有二十一点前的不在场谁就干净。四人被锁宅里等取证。只有池月嘀咕一桩怪事：她随口一句方言「勿要紧」，竟让窗帘自己开了——活人哪会把寒暄当命令执行。
+  - 那份二十一时三十分的转账授权，受益方是我
+  - 蔺衡的远程合伙人
+  - 我贴着音箱听，他的回话四个人一字不差，我录了音没敢说
+  - 住家护工
+  - 二十时五十五分那次「数字分身」手动激活，用的是我的运维密钥
+  - 语音助手运维，掌机房密钥
+  - 蔺衡生前跟我吐槽过，那分身只会接预设话术，我留了测试记录
+  - 蔺衡旧友兼律师
+  facts:
+  - id: f_t25_pub
+    type: background
+    content: 独居的算法工程师蔺衡死在自家全屋智能宅，尸检推定二十一时前后。可二十一时至二十二时全屋日志显示「蔺衡」仍在客厅走动、用语音助手回消息，还与四人视频谈遗产。合伙人应寒、护工池月、运维段隅、律师雍和都笃定「二十一点后还跟他说过话」，于是死亡该在二十二点后，谁有二十一点前的不在场谁就干净。四人被锁宅里等取证。只有池月嘀咕一桩怪事：她随口一句方言「勿要紧」，竟让窗帘自己开了——活人哪会把寒暄当命令执行。
+    visibility: public
+    core: true
+    keywords:
+    - 蔺衡
+    - 二十一点后还跟他说过话
+    - 勿要紧
+    - 尸检推定二十一时前后
+    - 用语音助手回消息
+    - 还与四人视频谈遗产
+    - 合伙人应寒
+    - 护工池月
+    - 运维段隅
+    - 于是死亡该在二十二点后
+  - id: f_t25_s01
+    type: secret
+    content: 那份二十一时三十分的转账授权，受益方是我
+    visibility: private
+    core: true
+    keywords:
+    - 那份二十一时三十分的转账授权
+    - 受益方是我
+    - 合伙人
+    - 应寒
+    owner: t25_r01
+  - id: f_t25_role01
+    type: identity
+    content: 蔺衡的远程合伙人
+    visibility: public
+    keywords:
+    - 蔺衡的远程合伙人
+    owner: t25_r01
+  - id: f_t25_s02
+    type: secret
+    content: 我贴着音箱听，他的回话四个人一字不差，我录了音没敢说
+    visibility: private
+    core: true
+    keywords:
+    - 我贴着音箱听
+    - 他的回话四个人一字不差
+    - 我录了音没敢说
+    - 护工
+    - 池月
+    owner: t25_r02
+  - id: f_t25_role02
+    type: identity
+    content: 住家护工
+    visibility: public
+    keywords:
+    - 住家护工
+    owner: t25_r02
+  - id: f_t25_s03
+    type: secret
+    content: 二十时五十五分那次「数字分身」手动激活，用的是我的运维密钥
+    visibility: private
+    core: true
+    keywords:
+    - 数字分身
+    - 用的是我的运维密钥
+    - 运维
+    - 段隅
+    owner: t25_r03
+  - id: f_t25_role03
+    type: identity
+    content: 语音助手运维，掌机房密钥
+    visibility: public
+    keywords:
+    - 语音助手运维
+    - 掌机房密钥
+    owner: t25_r03
+  - id: f_t25_s04
+    type: secret
+    content: 蔺衡生前跟我吐槽过，那分身只会接预设话术，我留了测试记录
+    visibility: private
+    core: true
+    keywords:
+    - 蔺衡生前跟我吐槽过
+    - 那分身只会接预设话术
+    - 我留了测试记录
+    - 律师
+    - 雍和
+    owner: t25_r04
+  - id: f_t25_role04
+    type: identity
+    content: 蔺衡旧友兼律师
+    visibility: public
+    keywords:
+    - 蔺衡旧友兼律师
+    owner: t25_r04
+  - id: f_t25_truth
+    type: truth
+    content: ''
+    visibility: truth
+    core: true
+    keywords: []
+  - id: f_t25_twist
+    type: twist
+    content: ''
+    visibility: truth
+    core: true
+    keywords: []
+  timeline_true: []
+  characters:
+  - id: t25_r01
+    name: 合伙人·应寒
+    role: 蔺衡的远程合伙人
+    public_identity: 蔺衡的远程合伙人
+    stance: 二十一点我和他视频谈过分成，人好好儿的
+    secret: 那份二十一时三十分的转账授权，受益方是我
+    goals:
+    - 让「二十一点后仍在」坐实，好让授权生效。
+    acts: '- 第一幕：读全屋日志与死亡推定，四人各述「二十一点后的对话」，亮出视频、语音与授权记录。
+
+      - 第二幕：得出伪解答「二十一点后蔺衡仍活，死亡在二十二点后，二十一点前有不在场者排除」。
+
+      - 第三幕：心率归零、四段同句、循环帧、误识别指令、激活密钥与同源授权并呈，翻案。'
+    hide_hunt: '- 隐瞒：那份二十一时三十分的转账授权，受益方是我 —— 用对话与搜证周旋，别一上来就摊牌。
+
+      - 追查：与「让「二十一点后仍在」坐实，好让授权生效。」相关的物证、他人证词里的矛盾、时间线缺口。'
+    intro: 「我是 合伙人·应寒，二十一点我和他视频谈过分成，人好好儿的。」
+    personality: 二十一点我和他视频谈过分成，人好好儿的
+    speaking_style: 「我是 合伙人·应寒，二十一点我和他视频谈过分成，人好好儿的。」
+    lexicon: ''
+    canon_evidence: []
+    known_fact_ids:
+    - f_t25_s01
+    is_victim: false
+    is_killer: true
+  - id: t25_r02
+    name: 护工·池月
+    role: 住家护工
+    public_identity: 住家护工
+    stance: 我二十一点还跟他说话来着，可窗帘自己开了，我有点发毛
+    secret: 我贴着音箱听，他的回话四个人一字不差，我录了音没敢说
+    goals:
+    - 弄明白「说话的」到底是不是人。
+    acts: '- 第一幕：读全屋日志与死亡推定，四人各述「二十一点后的对话」，亮出视频、语音与授权记录。
+
+      - 第二幕：得出伪解答「二十一点后蔺衡仍活，死亡在二十二点后，二十一点前有不在场者排除」。
+
+      - 第三幕：心率归零、四段同句、循环帧、误识别指令、激活密钥与同源授权并呈，翻案。'
+    hide_hunt: '- 隐瞒：我贴着音箱听，他的回话四个人一字不差，我录了音没敢说 —— 用对话与搜证周旋，别一上来就摊牌。
+
+      - 追查：与「弄明白「说话的」到底是不是人。」相关的物证、他人证词里的矛盾、时间线缺口。'
+    intro: 「我是 护工·池月，我二十一点还跟他说话来着，可窗帘自己开了，我有点发毛。」
+    personality: 我二十一点还跟他说话来着，可窗帘自己开了，我有点发毛
+    speaking_style: 「我是 护工·池月，我二十一点还跟他说话来着，可窗帘自己开了，我有点发毛。」
+    lexicon: ''
+    canon_evidence: []
+    known_fact_ids:
+    - f_t25_s02
+    is_victim: false
+    is_killer: false
+  - id: t25_r03
+    name: 运维·段隅
+    role: 语音助手运维，掌机房密钥
+    public_identity: 语音助手运维，掌机房密钥
+    stance: 系统日志不会骗人，二十一点后设备都在线
+    secret: 二十时五十五分那次「数字分身」手动激活，用的是我的运维密钥
+    goals:
+    - 把激活说成例行自检，别扯出授权。
+    acts: '- 第一幕：读全屋日志与死亡推定，四人各述「二十一点后的对话」，亮出视频、语音与授权记录。
+
+      - 第二幕：得出伪解答「二十一点后蔺衡仍活，死亡在二十二点后，二十一点前有不在场者排除」。
+
+      - 第三幕：心率归零、四段同句、循环帧、误识别指令、激活密钥与同源授权并呈，翻案。'
+    hide_hunt: '- 隐瞒：二十时五十五分那次「数字分身」手动激活，用的是我的运维密钥 —— 用对话与搜证周旋，别一上来就摊牌。
+
+      - 追查：与「把激活说成例行自检，别扯出授权。」相关的物证、他人证词里的矛盾、时间线缺口。'
+    intro: 「我是 运维·段隅，系统日志不会骗人，二十一点后设备都在线。」
+    personality: 系统日志不会骗人，二十一点后设备都在线
+    speaking_style: 「我是 运维·段隅，系统日志不会骗人，二十一点后设备都在线。」
+    lexicon: ''
+    canon_evidence: []
+    known_fact_ids:
+    - f_t25_s03
+    is_victim: false
+    is_killer: false
+  - id: t25_r04
+    name: 律师·雍和
+    role: 蔺衡旧友兼律师
+    public_identity: 蔺衡旧友兼律师
+    stance: 我二十一点听他亲口说「按老规矩办」，遗嘱没问题
+    secret: 蔺衡生前跟我吐槽过，那分身只会接预设话术，我留了测试记录
+    goals:
+    - 验那段「老规矩」是不是预录模板。
+    acts: '- 第一幕：读全屋日志与死亡推定，四人各述「二十一点后的对话」，亮出视频、语音与授权记录。
+
+      - 第二幕：得出伪解答「二十一点后蔺衡仍活，死亡在二十二点后，二十一点前有不在场者排除」。
+
+      - 第三幕：心率归零、四段同句、循环帧、误识别指令、激活密钥与同源授权并呈，翻案。'
+    hide_hunt: '- 隐瞒：蔺衡生前跟我吐槽过，那分身只会接预设话术，我留了测试记录 —— 用对话与搜证周旋，别一上来就摊牌。
+
+      - 追查：与「验那段「老规矩」是不是预录模板。」相关的物证、他人证词里的矛盾、时间线缺口。'
+    intro: 「我是 律师·雍和，我二十一点听他亲口说「按老规矩办」，遗嘱没问题。」
+    personality: 我二十一点听他亲口说「按老规矩办」，遗嘱没问题
+    speaking_style: 「我是 律师·雍和，我二十一点听他亲口说「按老规矩办」，遗嘱没问题。」
+    lexicon: ''
+    canon_evidence: []
+    known_fact_ids:
+    - f_t25_s04
+    is_victim: false
+    is_killer: false
+  clue_pool:
+  - t25_c01 全屋分项日志：二十时五十八分后「蔺衡」的手环心率、手机蓝牙同时归零，客厅音箱与摄像头却仍在线并继续对话——人已不在，设备|logLR:t25_r01=1.5
+  - t25_c02 二十一点至二十二点四段通话转写，「蔺衡」对四人回答一字不差都是「按老规矩办」；声纹图逐样本重合，是同一段预录。|logLR:t25_r01=2.0
+  - t25_c03 视频截图里窗台绿萝叶片三帧位置完全一致、墙钟秒针不走——预渲染循环帧，不是实时画面。|logLR:t25_r01=2.0
+  - t25_c04 语音助手日志：二十一时十二分把池月方言「勿要紧」误识别为指令并「已打开窗帘」；活人不会把寒暄当命令执行。|logLR:t25_r02=2.0
+  - t25_c05 机房二十时五十五分有一次手动激活记录，用段隅的运维密钥；同刻挂出一份二十一时三十分「语音确认转账授权」，声纹与「按老规矩|logLR:t25_r01=2.0|logLR:t25_r03=2.0
+  clues:
+  - id: t25_c01
+    title: 线索1
+    content: 全屋分项日志：二十时五十八分后「蔺衡」的手环心率、手机蓝牙同时归零，客厅音箱与摄像头却仍在线并继续对话——人已不在，设备在替他说话。
+    type: physical
+    truth_value: true
+    stage: 0
+    reveals_fact_ids:
+    - f_t25_truth
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  - id: t25_c02
+    title: 线索2
+    content: 二十一点至二十二点四段通话转写，「蔺衡」对四人回答一字不差都是「按老规矩办」；声纹图逐样本重合，是同一段预录。
+    type: physical
+    truth_value: true
+    stage: 1
+    reveals_fact_ids:
+    - f_t25_truth
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  - id: t25_c03
+    title: 线索3
+    content: 视频截图里窗台绿萝叶片三帧位置完全一致、墙钟秒针不走——预渲染循环帧，不是实时画面。
+    type: physical
+    truth_value: true
+    stage: 2
+    reveals_fact_ids:
+    - f_t25_truth
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  - id: t25_c04
+    title: 线索4
+    content: 语音助手日志：二十一时十二分把池月方言「勿要紧」误识别为指令并「已打开窗帘」；活人不会把寒暄当命令执行。
+    type: physical
+    truth_value: true
+    stage: 2
+    reveals_fact_ids:
+    - f_t25_s02
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  - id: t25_c05
+    title: 线索5
+    content: 机房二十时五十五分有一次手动激活记录，用段隅的运维密钥；同刻挂出一份二十一时三十分「语音确认转账授权」，声纹与「按老规矩办」完全同源。
+    type: physical
+    truth_value: true
+    stage: 2
+    reveals_fact_ids:
+    - f_t25_s01
+    - f_t25_s03
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  clue_fact_map:
+    t25_c01 全屋分项日志：二十时五十八分后「蔺衡」的手环心率、手机蓝牙同时归零，客厅音箱与摄像头却仍在线并继续对话——人已不在，设备|logLR:t25_r01=1.5:
+    - f_t25_truth
+    t25_c01:
+    - f_t25_truth
+    t25_c02 二十一点至二十二点四段通话转写，「蔺衡」对四人回答一字不差都是「按老规矩办」；声纹图逐样本重合，是同一段预录。|logLR:t25_r01=2.0:
+    - f_t25_truth
+    t25_c02:
+    - f_t25_truth
+    t25_c03 视频截图里窗台绿萝叶片三帧位置完全一致、墙钟秒针不走——预渲染循环帧，不是实时画面。|logLR:t25_r01=2.0:
+    - f_t25_truth
+    t25_c03:
+    - f_t25_truth
+    t25_c04 语音助手日志：二十一时十二分把池月方言「勿要紧」误识别为指令并「已打开窗帘」；活人不会把寒暄当命令执行。|logLR:t25_r02=2.0:
+    - f_t25_s02
+    t25_c04:
+    - f_t25_s02
+    t25_c05 机房二十时五十五分有一次手动激活记录，用段隅的运维密钥；同刻挂出一份二十一时三十分「语音确认转账授权」，声纹与「按老规矩|logLR:t25_r01=2.0|logLR:t25_r03=2.0:
+    - f_t25_s01
+    - f_t25_s03
+    t25_c05:
+    - f_t25_s01
+    - f_t25_s03
+  plot_locks:
+  - 第一幕：读全屋日志与死亡推定，四人各述「二十一点后的对话」，亮出视频、语音与授权记录。
+  - 第二幕：得出伪解答「二十一点后蔺衡仍活，死亡在二十二点后，二十一点前有不在场者排除」。
+  - 第三幕：心率归零、四段同句、循环帧、误识别指令、激活密钥与同源授权并呈，翻案。
+  - 第一幕：读全屋日志与死亡推定，四人各述「二十一点后的对话」，亮出视频、语音与授权记录。
+  - 第二幕：得出伪解答「二十一点后蔺衡仍活，死亡在二十二点后，二十一点前有不在场者排除」。
+  - 第三幕：心率归零、四段同句、循环帧、误识别指令、激活密钥与同源授权并呈，翻案。
+  - 第一幕：读全屋日志与死亡推定，四人各述「二十一点后的对话」，亮出视频、语音与授权记录。
+  - 第二幕：得出伪解答「二十一点后蔺衡仍活，死亡在二十二点后，二十一点前有不在场者排除」。
+  - 第三幕：心率归零、四段同句、循环帧、误识别指令、激活密钥与同源授权并呈，翻案。
+  - 第一幕：读全屋日志与死亡推定，四人各述「二十一点后的对话」，亮出视频、语音与授权记录。
+  - 第二幕：得出伪解答「二十一点后蔺衡仍活，死亡在二十二点后，二十一点前有不在场者排除」。
+  - 第三幕：心率归零、四段同句、循环帧、误识别指令、激活密钥与同源授权并呈，翻案。
+  endings:
+  - 主结局：段隅与应寒合谋，二十时五十五分由段隅用运维密钥激活蔺衡的数字分身、接进全屋设备，二十一时前后蔺衡实已被害；分身以预录模板「按老规矩办」应付四人视频，制造「仍在」的假象，好让一份需本人在场语音确认的二十一时三十分转账授权（受益方应寒）成立。真解答：二十一点后无人，段隅是激活者、应寒是受益主谋，池月、雍和清白。主结局：分项日志与同源声纹呈堂，授权撤销，二人伏法。分支：若玩家把「设备在线」当成「本人活着」，授权生效、真凶脱身（伪解答结局）。
+  - 分支结局：按《结局卡》条件念读
+  evaluation:
+    killer_id: t25_r01
+    required_fact_ids:
+    - f_t25_s01
+    - f_t25_s02
+    - f_t25_s03
+    - f_t25_s04
+    - f_t25_truth
+    - f_t25_twist
+    culprit_basis: truth_text_name_frequency
+    role_kind: core_truth_bearer
+    has_murder: false
+  source_files: *id001
+persona_l1: []
+registry: null
+skeletons: []
+script_events: []

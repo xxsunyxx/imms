@@ -1,0 +1,291 @@
+envelope_version: '1.0'
+script_id: H03
+title: 镜中人·反字
+created_at: ''
+source_files: &id001
+- refer\mystery-scripts-100\盒装本\H03_镜中人·反字\本盒完整内容.md
+- refer\mystery-scripts-100\盒装本\H03_镜中人·反字\封面.png
+- refer\mystery-scripts-100\盒装本\H03_镜中人·反字\线索卡.png
+- refer\mystery-scripts-100\盒装本\H03_镜中人·反字\角色卡\镜中·文生.png
+- refer\mystery-scripts-100\盒装本\H03_镜中人·反字\角色卡\镜中·窦四.png
+- refer\mystery-scripts-100\盒装本\H03_镜中人·反字\角色卡\镜中·菱娘.png
+ontology:
+  schema_version: '0.3'
+  script_id: H03
+  title: 镜中人·反字
+  brief: 恐怖本 · 都市传说·镜中人｜3人｜进阶
+  world:
+    mode: truth_reconstruction
+    genre: 恐怖本
+    theme: 都市传说·镜中人
+    writer: 夜枭
+    players: 3
+    duration: 90 分钟
+    difficulty: 进阶
+    player_selectable: h03_r01,h03_r02,h03_r03
+  truth_graph:
+  - 沪上租界，一栋老公寓二层有间「梳头间」，落地镜是前清遗物。入夏以来，住客都说镜里的人比自己慢半拍：你抬手，它迟一息；你转身，它还在原地望你。今晚雷雨，镜面忽然蒙上一层水汽，浮出一行反写的字，像是求救。老铜匠被请来卸镜，梳头娘姨菱娘攥着钥匙不肯开，穷学生文生则说昨夜亲眼见「镜里那个人」从镜中走了出来。电灯一闪，三人的倒影，竟好像少了一个。
+  - 镜后有一道暗夹墙，她夜夜从夹层里取人藏的物件
+  - 公寓二房的梳头娘姨、管着梳头间钥匙
+  - 镜子是他师父当年装的「双面镜」，他早知背面能看进邻室
+  - 被请来卸镜的老铜匠
+  - 那行「反字求救」是他用肥皂水写在镜上、想逼人开镜查夹层
+  - 借住二房的穷学生
+  facts:
+  - id: f_h03_pub
+    type: background
+    content: 沪上租界，一栋老公寓二层有间「梳头间」，落地镜是前清遗物。入夏以来，住客都说镜里的人比自己慢半拍：你抬手，它迟一息；你转身，它还在原地望你。今晚雷雨，镜面忽然蒙上一层水汽，浮出一行反写的字，像是求救。老铜匠被请来卸镜，梳头娘姨菱娘攥着钥匙不肯开，穷学生文生则说昨夜亲眼见「镜里那个人」从镜中走了出来。电灯一闪，三人的倒影，竟好像少了一个。
+    visibility: public
+    core: true
+    keywords:
+    - 梳头间
+    - 镜里那个人
+    - 沪上租界
+    - 一栋老公寓二层有间「梳头间」
+    - 落地镜是前清遗物
+    - 入夏以来
+    - 住客都说镜里的人比自己慢半拍
+    - 你抬手
+    - 它迟一息
+    - 你转身
+  - id: f_h03_s01
+    type: secret
+    content: 镜后有一道暗夹墙，她夜夜从夹层里取人藏的物件
+    visibility: private
+    core: true
+    keywords:
+    - 镜后有一道暗夹墙
+    - 她夜夜从夹层里取人藏的物件
+    - 镜中
+    - 菱娘
+    owner: h03_r01
+  - id: f_h03_role01
+    type: identity
+    content: 公寓二房的梳头娘姨、管着梳头间钥匙
+    visibility: public
+    keywords:
+    - 公寓二房的梳头娘姨
+    - 管着梳头间钥匙
+    owner: h03_r01
+  - id: f_h03_s02
+    type: secret
+    content: 镜子是他师父当年装的「双面镜」，他早知背面能看进邻室
+    visibility: private
+    core: true
+    keywords:
+    - 双面镜
+    - 镜子是他师父当年装的「双面镜」
+    - 他早知背面能看进邻室
+    - 镜中
+    - 窦四
+    owner: h03_r02
+  - id: f_h03_role02
+    type: identity
+    content: 被请来卸镜的老铜匠
+    visibility: public
+    keywords:
+    - 被请来卸镜的老铜匠
+    owner: h03_r02
+  - id: f_h03_s03
+    type: secret
+    content: 那行「反字求救」是他用肥皂水写在镜上、想逼人开镜查夹层
+    visibility: private
+    core: true
+    keywords:
+    - 反字求救
+    - 想逼人开镜查夹层
+    - 镜中
+    - 文生
+    owner: h03_r03
+  - id: f_h03_role03
+    type: identity
+    content: 借住二房的穷学生
+    visibility: public
+    keywords:
+    - 借住二房的穷学生
+    owner: h03_r03
+  - id: f_h03_truth
+    type: truth
+    content: ''
+    visibility: truth
+    core: true
+    keywords: []
+  - id: f_h03_twist
+    type: twist
+    content: ''
+    visibility: truth
+    core: true
+    keywords: []
+  timeline_true: []
+  characters:
+  - id: h03_r01
+    name: 镜中·菱娘
+    role: 公寓二房的梳头娘姨、管着梳头间钥匙
+    public_identity: 公寓二房的梳头娘姨、管着梳头间钥匙
+    stance: 守着老宅旧规矩、不许人碰那面镜
+    secret: 镜后有一道暗夹墙，她夜夜从夹层里取人藏的物件
+    goals:
+    - 趁卸镜前把夹层里的东西转移干净。
+    acts: '- 第一幕：雷雨夜三人聚梳头间，搜镜面、镜框与各自箱笼。
+
+      - 第二幕：翻正反字、量框厚、对照邻室破口，冲突升级。
+
+      - 第三幕：还原「双面镜—夹墙—假求救」，投票拆不拆镜。'
+    hide_hunt: '- 隐瞒：镜后有一道暗夹墙，她夜夜从夹层里取人藏的物件 —— 用对话与搜证周旋，别一上来就摊牌。
+
+      - 追查：与「趁卸镜前把夹层里的东西转移干净。」相关的物证、他人证词里的矛盾、时间线缺口。'
+    intro: 「我是 镜中·菱娘，守着老宅旧规矩、不许人碰那面镜。」
+    personality: 守着老宅旧规矩、不许人碰那面镜
+    speaking_style: 「我是 镜中·菱娘，守着老宅旧规矩、不许人碰那面镜。」
+    lexicon: ''
+    canon_evidence: []
+    known_fact_ids:
+    - f_h03_s01
+    is_victim: false
+    is_killer: true
+  - id: h03_r02
+    name: 镜中·窦四
+    role: 被请来卸镜的老铜匠
+    public_identity: 被请来卸镜的老铜匠
+    stance: 只管量尺寸、拆镜框、收工钱
+    secret: 镜子是他师父当年装的「双面镜」，他早知背面能看进邻室
+    goals:
+    - 找到师父留在镜框夹层的账本再脱身。
+    acts: '- 第一幕：雷雨夜三人聚梳头间，搜镜面、镜框与各自箱笼。
+
+      - 第二幕：翻正反字、量框厚、对照邻室破口，冲突升级。
+
+      - 第三幕：还原「双面镜—夹墙—假求救」，投票拆不拆镜。'
+    hide_hunt: '- 隐瞒：镜子是他师父当年装的「双面镜」，他早知背面能看进邻室 —— 用对话与搜证周旋，别一上来就摊牌。
+
+      - 追查：与「找到师父留在镜框夹层的账本再脱身。」相关的物证、他人证词里的矛盾、时间线缺口。'
+    intro: 「我是 镜中·窦四，只管量尺寸、拆镜框、收工钱。」
+    personality: 只管量尺寸、拆镜框、收工钱
+    speaking_style: 「我是 镜中·窦四，只管量尺寸、拆镜框、收工钱。」
+    lexicon: ''
+    canon_evidence: []
+    known_fact_ids:
+    - f_h03_s02
+    is_victim: false
+    is_killer: false
+  - id: h03_r03
+    name: 镜中·文生
+    role: 借住二房的穷学生
+    public_identity: 借住二房的穷学生
+    stance: 声称昨夜见镜中人走出、吓得夜不能寐
+    secret: 那行「反字求救」是他用肥皂水写在镜上、想逼人开镜查夹层
+    goals:
+    - 找回落入夹层的家传信物。
+    acts: '- 第一幕：雷雨夜三人聚梳头间，搜镜面、镜框与各自箱笼。
+
+      - 第二幕：翻正反字、量框厚、对照邻室破口，冲突升级。
+
+      - 第三幕：还原「双面镜—夹墙—假求救」，投票拆不拆镜。'
+    hide_hunt: '- 隐瞒：那行「反字求救」是他用肥皂水写在镜上、想逼人开镜查夹层 —— 用对话与搜证周旋，别一上来就摊牌。
+
+      - 追查：与「找回落入夹层的家传信物。」相关的物证、他人证词里的矛盾、时间线缺口。'
+    intro: 「我是 镜中·文生，声称昨夜见镜中人走出、吓得夜不能寐。」
+    personality: 声称昨夜见镜中人走出、吓得夜不能寐
+    speaking_style: 「我是 镜中·文生，声称昨夜见镜中人走出、吓得夜不能寐。」
+    lexicon: ''
+    canon_evidence: []
+    known_fact_ids:
+    - f_h03_s03
+    is_victim: false
+    is_killer: false
+  clue_pool:
+  - h03_c01 镜面水汽里一行反字：「夹层有信物，勿卸镜」——须以小镜翻正才能读全。|logLR:h03_r01=1.5
+  - h03_c02 镜框背板比寻常厚两寸，水银层靠墙一侧有一枚指甲大的刮亮窥孔。|logLR:h03_r01=2.0
+  - h03_c03 邻室墙纸新撕的破口、地上几点烛泪，与梳头间地毯烛泪同色。|logLR:h03_r01=2.0
+  - h03_c04 文生箱底一块肥皂、半张写废的反字草稿，笔迹与镜上一致。|logLR:h03_r03=2.0
+  clues:
+  - id: h03_c01
+    title: 线索1
+    content: 镜面水汽里一行反字：「夹层有信物，勿卸镜」——须以小镜翻正才能读全。
+    type: physical
+    truth_value: true
+    stage: 0
+    reveals_fact_ids:
+    - f_h03_truth
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  - id: h03_c02
+    title: 线索2
+    content: 镜框背板比寻常厚两寸，水银层靠墙一侧有一枚指甲大的刮亮窥孔。
+    type: physical
+    truth_value: true
+    stage: 1
+    reveals_fact_ids:
+    - f_h03_truth
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  - id: h03_c03
+    title: 线索3
+    content: 邻室墙纸新撕的破口、地上几点烛泪，与梳头间地毯烛泪同色。
+    type: physical
+    truth_value: true
+    stage: 2
+    reveals_fact_ids:
+    - f_h03_truth
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  - id: h03_c04
+    title: 线索4
+    content: 文生箱底一块肥皂、半张写废的反字草稿，笔迹与镜上一致。
+    type: physical
+    truth_value: true
+    stage: 2
+    reveals_fact_ids:
+    - f_h03_s03
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  clue_fact_map:
+    h03_c01 镜面水汽里一行反字：「夹层有信物，勿卸镜」——须以小镜翻正才能读全。|logLR:h03_r01=1.5:
+    - f_h03_truth
+    h03_c01:
+    - f_h03_truth
+    h03_c02 镜框背板比寻常厚两寸，水银层靠墙一侧有一枚指甲大的刮亮窥孔。|logLR:h03_r01=2.0:
+    - f_h03_truth
+    h03_c02:
+    - f_h03_truth
+    h03_c03 邻室墙纸新撕的破口、地上几点烛泪，与梳头间地毯烛泪同色。|logLR:h03_r01=2.0:
+    - f_h03_truth
+    h03_c03:
+    - f_h03_truth
+    h03_c04 文生箱底一块肥皂、半张写废的反字草稿，笔迹与镜上一致。|logLR:h03_r03=2.0:
+    - f_h03_s03
+    h03_c04:
+    - f_h03_s03
+  plot_locks:
+  - 第一幕：雷雨夜三人聚梳头间，搜镜面、镜框与各自箱笼。
+  - 第二幕：翻正反字、量框厚、对照邻室破口，冲突升级。
+  - 第三幕：还原「双面镜—夹墙—假求救」，投票拆不拆镜。
+  - 第一幕：雷雨夜三人聚梳头间，搜镜面、镜框与各自箱笼。
+  - 第二幕：翻正反字、量框厚、对照邻室破口，冲突升级。
+  - 第三幕：还原「双面镜—夹墙—假求救」，投票拆不拆镜。
+  - 第一幕：雷雨夜三人聚梳头间，搜镜面、镜框与各自箱笼。
+  - 第二幕：翻正反字、量框厚、对照邻室破口，冲突升级。
+  - 第三幕：还原「双面镜—夹墙—假求救」，投票拆不拆镜。
+  endings:
+  - 主结局：老铜匠师父当年装了双面镜与夹墙供旧主人藏物；菱娘借管钥匙之便夜取夹层物件，文生家传信物也在其中，遂写反字造「镜中求救」逼人开镜，窦四则为师父账本而来。证据链：翻正反字→框厚两寸→窥孔与墙纸破口→烛泪同色→肥皂草稿。主结局：拆镜见夹墙，物归原主，三人各取所需却各曝私心。分支：若投票「不拆镜」，镜重新挂回，水汽里又多一行新反字。
+  - 分支结局：按《结局卡》条件念读
+  evaluation:
+    killer_id: h03_r01
+    required_fact_ids:
+    - f_h03_s01
+    - f_h03_s02
+    - f_h03_s03
+    - f_h03_truth
+    - f_h03_twist
+    culprit_basis: truth_text_name_frequency
+    role_kind: core_truth_bearer
+    has_murder: false
+  source_files: *id001
+persona_l1: []
+registry: null
+skeletons: []
+script_events: []

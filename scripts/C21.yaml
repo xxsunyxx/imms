@@ -1,0 +1,249 @@
+envelope_version: '1.0'
+script_id: C21
+title: 改回第一版
+created_at: ''
+source_files: &id001
+- refer\mystery-scripts-100\盒装本\C21_改回第一版\本盒完整内容.md
+- refer\mystery-scripts-100\盒装本\C21_改回第一版\封面.png
+- refer\mystery-scripts-100\盒装本\C21_改回第一版\线索卡.png
+- refer\mystery-scripts-100\盒装本\C21_改回第一版\角色卡\乙方·回款.png
+- refer\mystery-scripts-100\盒装本\C21_改回第一版\角色卡\乙方·辛苦.png
+ontology:
+  schema_version: '0.3'
+  script_id: C21
+  title: 改回第一版
+  brief: 搞笑本 · 沙雕·终稿版本接龙｜2人｜入门
+  world:
+    mode: truth_reconstruction
+    genre: 搞笑本
+    theme: 沙雕·终稿版本接龙
+    writer: 哈哈镜
+    players: 2
+    duration: 建议 60–90 分钟
+    difficulty: 入门
+    player_selectable: c21_r01,c21_r02
+  truth_graph:
+  - 「辛苦广告社」只剩两位乙方，伺候一位从不露面的甲方。金主昨晚甩来一句"还是第一版好"，可发来的"第一版"附件打不开，两人都咬定自己那份才是原稿——交对了拿尾款，交错了七版全重做。更邪门的是，云端记录里凌晨三点有人把"终稿7"批量改回"初稿1"，操作账号只有一个：共享的"乙方"号。桌上摆两台电脑和一张打印的"第一版"，纸角却还热着。得在甲方上线前弄清："第一版"到底是哪一版，谁最怕它被找出来。
+  - 真正的初稿被他删了——第一版里他写了句大实话"这产品其实没啥用"，怕甲方翻脸，才连夜把"终稿7"另存成"初稿1"顶上
+  - 广告社文案，七版改稿的实际执笔人
+  - 是他用共享号把云端七个版本批量改回"初稿1"的，因为尾款按"改动次数"结算，回退只算一版，他想独吞差额
+  - 广告社对接，管共享账号与尾款
+  facts:
+  - id: f_c21_pub
+    type: background
+    content: 「辛苦广告社」只剩两位乙方，伺候一位从不露面的甲方。金主昨晚甩来一句"还是第一版好"，可发来的"第一版"附件打不开，两人都咬定自己那份才是原稿——交对了拿尾款，交错了七版全重做。更邪门的是，云端记录里凌晨三点有人把"终稿7"批量改回"初稿1"，操作账号只有一个：共享的"乙方"号。桌上摆两台电脑和一张打印的"第一版"，纸角却还热着。得在甲方上线前弄清："第一版"到底是哪一版，谁最怕它被找出来。
+    visibility: public
+    core: true
+    keywords:
+    - 辛苦广告社
+    - 还是第一版好
+    - 第一版
+    - 终稿7
+    - 初稿1
+    - 乙方
+    - 「辛苦广告社」只剩两位乙方
+    - 伺候一位从不露面的甲方
+    - 金主昨晚甩来一句"还是第一版好"
+    - 可发来的"第一版"附件打不开
+  - id: f_c21_s01
+    type: secret
+    content: 真正的初稿被他删了——第一版里他写了句大实话"这产品其实没啥用"，怕甲方翻脸，才连夜把"终稿7"另存成"初稿1"顶上
+    visibility: private
+    core: true
+    keywords:
+    - 这产品其实没啥用
+    - 终稿7
+    - 初稿1
+    - 怕甲方翻脸
+    - 乙方
+    - 辛苦
+    owner: c21_r01
+  - id: f_c21_role01
+    type: identity
+    content: 广告社文案，七版改稿的实际执笔人
+    visibility: public
+    keywords:
+    - 广告社文案
+    - 七版改稿的实际执笔人
+    owner: c21_r01
+  - id: f_c21_s02
+    type: secret
+    content: 是他用共享号把云端七个版本批量改回"初稿1"的，因为尾款按"改动次数"结算，回退只算一版，他想独吞差额
+    visibility: private
+    core: true
+    keywords:
+    - 初稿1
+    - 改动次数
+    - 因为尾款按"改动次数"结算
+    - 回退只算一版
+    - 他想独吞差额
+    - 乙方
+    - 回款
+    owner: c21_r02
+  - id: f_c21_role02
+    type: identity
+    content: 广告社对接，管共享账号与尾款
+    visibility: public
+    keywords:
+    - 广告社对接
+    - 管共享账号与尾款
+    owner: c21_r02
+  - id: f_c21_truth
+    type: truth
+    content: ''
+    visibility: truth
+    core: true
+    keywords: []
+  - id: f_c21_twist
+    type: twist
+    content: ''
+    visibility: truth
+    core: true
+    keywords: []
+  timeline_true: []
+  characters:
+  - id: c21_r01
+    name: 乙方·辛苦
+    role: 广告社文案，七版改稿的实际执笔人
+    public_identity: 广告社文案，七版改稿的实际执笔人
+    stance: 笃定"第一版"就是自己最初那版，催着赶紧交稿收工
+    secret: 真正的初稿被他删了——第一版里他写了句大实话"这产品其实没啥用"，怕甲方翻脸，才连夜把"终稿7"另存成"初稿1"顶上
+    goals:
+    - 让"第一版"永远停在改名那版上。
+    acts: '- 第一幕：主持人发版本卡，两人抢着贴卡自证"我交的是第一版"，尾款被一笔笔贴没。
+
+      - 第二幕：搜证，翻出打印页水印、云端热点登录地与回收站初稿残片。
+
+      - 第三幕：拼回那句大实话，决定是继续贴卡还是把卡全撕了。'
+    hide_hunt: '- 隐瞒：真正的初稿被他删了——第一版里他写了句大实话"这产品其实没啥用"，怕甲方翻脸，才连夜把"终稿7"另存成"初稿1"顶上 —— 用对话与搜证周旋，别一上来就摊牌。
+
+      - 追查：与「让"第一版"永远停在改名那版上。」相关的物证、他人证词里的矛盾、时间线缺口。'
+    intro: 「我是 乙方·辛苦，笃定"第一版"就是自己最初那版，催着赶紧交稿收工。」
+    personality: 笃定"第一版"就是自己最初那版，催着赶紧交稿收工
+    speaking_style: 「我是 乙方·辛苦，笃定"第一版"就是自己最初那版，催着赶紧交稿收工。」
+    lexicon: ''
+    canon_evidence: []
+    known_fact_ids:
+    - f_c21_s01
+    is_victim: false
+    is_killer: true
+  - id: c21_r02
+    name: 乙方·回款
+    role: 广告社对接，管共享账号与尾款
+    public_identity: 广告社对接，管共享账号与尾款
+    stance: 两手一摊说账号大家共用、改名的不是自己，只关心别误了打款
+    secret: 是他用共享号把云端七个版本批量改回"初稿1"的，因为尾款按"改动次数"结算，回退只算一版，他想独吞差额
+    goals:
+    - 把改名坐实给辛苦，自己干净拿钱。
+    acts: '- 第一幕：主持人发版本卡，两人抢着贴卡自证"我交的是第一版"，尾款被一笔笔贴没。
+
+      - 第二幕：搜证，翻出打印页水印、云端热点登录地与回收站初稿残片。
+
+      - 第三幕：拼回那句大实话，决定是继续贴卡还是把卡全撕了。'
+    hide_hunt: '- 隐瞒：是他用共享号把云端七个版本批量改回"初稿1"的，因为尾款按"改动次数"结算，回退只算一版，他想独吞差额 —— 用对话与搜证周旋，别一上来就摊牌。
+
+      - 追查：与「把改名坐实给辛苦，自己干净拿钱。」相关的物证、他人证词里的矛盾、时间线缺口。'
+    intro: 「我是 乙方·回款，两手一摊说账号大家共用、改名的不是自己，只关心别误了打款。」
+    personality: 两手一摊说账号大家共用、改名的不是自己，只关心别误了打款
+    speaking_style: 「我是 乙方·回款，两手一摊说账号大家共用、改名的不是自己，只关心别误了打款。」
+    lexicon: ''
+    canon_evidence: []
+    known_fact_ids:
+    - f_c21_s02
+    is_victim: false
+    is_killer: false
+  clue_pool:
+  - c21_c01 打印出来的"第一版"纸角还带打印机余温，页脚却印着"第 7 次输出"的水印——是刚用终稿冒充打印的。|logLR:c21_r01=1.5
+  - c21_c02 云端批量改名日志：凌晨三点由共享"乙方"号执行，但同一分钟该号还登录着回款的手机热点，登录地在他工位。|logLR:c21_r01=2.0|logLR:c21_r02=2.0
+  - c21_c03 回收站里躺着被删的初稿残片，正文头一句正是"这产品其实没啥用"，删改时间显示是辛苦的账号。|logLR:c21_r01=2.0
+  - c21_c04 尾款结算单备注栏写着"按版本改动次数计费，回退计 0 次"，回款用荧光笔把"0 次"圈了三遍。|logLR:c21_r02=2.0
+  clues:
+  - id: c21_c01
+    title: 线索1
+    content: 打印出来的"第一版"纸角还带打印机余温，页脚却印着"第 7 次输出"的水印——是刚用终稿冒充打印的。
+    type: physical
+    truth_value: true
+    stage: 0
+    reveals_fact_ids:
+    - f_c21_truth
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  - id: c21_c02
+    title: 线索2
+    content: 云端批量改名日志：凌晨三点由共享"乙方"号执行，但同一分钟该号还登录着回款的手机热点，登录地在他工位。
+    type: physical
+    truth_value: true
+    stage: 1
+    reveals_fact_ids:
+    - f_c21_s01
+    - f_c21_s02
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  - id: c21_c03
+    title: 线索3
+    content: 回收站里躺着被删的初稿残片，正文头一句正是"这产品其实没啥用"，删改时间显示是辛苦的账号。
+    type: physical
+    truth_value: true
+    stage: 2
+    reveals_fact_ids:
+    - f_c21_s01
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  - id: c21_c04
+    title: 线索4
+    content: 尾款结算单备注栏写着"按版本改动次数计费，回退计 0 次"，回款用荧光笔把"0 次"圈了三遍。
+    type: physical
+    truth_value: true
+    stage: 2
+    reveals_fact_ids:
+    - f_c21_s02
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  clue_fact_map:
+    c21_c01 打印出来的"第一版"纸角还带打印机余温，页脚却印着"第 7 次输出"的水印——是刚用终稿冒充打印的。|logLR:c21_r01=1.5:
+    - f_c21_truth
+    c21_c01:
+    - f_c21_truth
+    c21_c02 云端批量改名日志：凌晨三点由共享"乙方"号执行，但同一分钟该号还登录着回款的手机热点，登录地在他工位。|logLR:c21_r01=2.0|logLR:c21_r02=2.0:
+    - f_c21_s01
+    - f_c21_s02
+    c21_c02:
+    - f_c21_s01
+    - f_c21_s02
+    c21_c03 回收站里躺着被删的初稿残片，正文头一句正是"这产品其实没啥用"，删改时间显示是辛苦的账号。|logLR:c21_r01=2.0:
+    - f_c21_s01
+    c21_c03:
+    - f_c21_s01
+    c21_c04 尾款结算单备注栏写着"按版本改动次数计费，回退计 0 次"，回款用荧光笔把"0 次"圈了三遍。|logLR:c21_r02=2.0:
+    - f_c21_s02
+    c21_c04:
+    - f_c21_s02
+  plot_locks:
+  - 第一幕：主持人发版本卡，两人抢着贴卡自证"我交的是第一版"，尾款被一笔笔贴没。
+  - 第二幕：搜证，翻出打印页水印、云端热点登录地与回收站初稿残片。
+  - 第三幕：拼回那句大实话，决定是继续贴卡还是把卡全撕了。
+  - 第一幕：主持人发版本卡，两人抢着贴卡自证"我交的是第一版"，尾款被一笔笔贴没。
+  - 第二幕：搜证，翻出打印页水印、云端热点登录地与回收站初稿残片。
+  - 第三幕：拼回那句大实话，决定是继续贴卡还是把卡全撕了。
+  endings:
+  - 主结局：甲方昨晚那句"还是第一版好"本是随口夸最初那句大实话，辛苦却因怕担责删了初稿、把终稿另存顶上；回款发现结算按改动次数计费、回退算 0 次，想独吞差额，便用共享号把七版全改回"初稿1"，顺手把登录挂到自己热点上想蒙混，反被日志记下。两人一个藏真话、一个藏账，把"第一版"做成了一桩谁都交不出的悬案。主结局：玩家从回收站拼回那句"这产品其实没啥用"，干脆原样发给甲方，甲方秒回"对！就这个，尾款双倍"，两人对着七张版本卡一起笑到撕稿，广告社改招牌话「第一版最贵」。分支：若两人全程没贴一张版本卡、直接认"初稿没了"，触发「真·一版结局」，甲方回"那就别改了，放一天假"，尾款照付、两人白赚。
+  - 分支结局：按《结局卡》条件念读
+  evaluation:
+    killer_id: c21_r01
+    required_fact_ids:
+    - f_c21_s01
+    - f_c21_s02
+    - f_c21_truth
+    - f_c21_twist
+    culprit_basis: truth_text_name_frequency
+    role_kind: core_truth_bearer
+    has_murder: false
+  source_files: *id001
+persona_l1: []
+registry: null
+skeletons: []
+script_events: []

@@ -190,6 +190,22 @@ uv run imms script promote --script-id rpg_last_train --status ready --notes "au
 
 每个本子有生命周期（staged → normalized → ready → archived，或 rejected）、按版本追加的骨架和事件日志。`parse` / `import-corpus` 会自动登记；详见 `docs/REGISTRY.md`。
 
+## 外挂剧本仓库（YAML 信封）
+
+本体不再只存 DB：`scripts/` 下一本一个 YAML 信封，字段与 DB 表一一对应（`script_id/title/created_at/source_files/ontology/persona_l1/registry/skeletons/script_events`）。YAML 是权威源，改文件即生效；DB 的 `scripts.ontology_json` 只作过渡镜像。统一入口是 `imms repo`（内部 `scriptrepo`），所有读写都走它：
+
+```bash
+uv run imms repo path                                   # 外挂目录
+uv run imms --db imms.db repo migrate --from-db corpus.db  # 多库存量并入库
+uv run imms repo export --script-id C01
+uv run imms repo import --file scripts/C01.yaml
+uv run imms repo validate --script-id C01               # 不改动、只报缺口
+uv run imms repo sync --script-id C01                   # 信封行回灌 DB
+uv run imms repo timeline --all --dry-run               # 时间线补建预演
+```
+
+`:memory:` 分支库自动隔离到临时目录，不会读到正式 YAML。时间线补建**只认精确时钟锚点**（`21:52`、`19点`）；散文式相对时间（去年/今晚/子时）和幕结构不是时序锚点，不进 `timeline_true`——它们会让求解器倒挂检测和 GM 客观叙述把背景修辞当事件。100 套盒装本中只有 10 套有真时钟，其余 90 套明确标缺口。详见 `docs/SCRIPT_REPO.md`。
+
 ## 单测
 
 ```bash
@@ -226,6 +242,7 @@ uv run python -m unittest discover -s tests
 - `docs/EVENTS.md` — GM 事件注入库：七类外部扰动与多变量触发
 - `docs/JUBENSHA_RULES_AND_GM_PLAN.md` — 剧本杀通用玩法/DM 职责调研（带来源）与 IMMS GM 工作安排（已确认：阶段化 + 搜证私聊第一轮 + replay 内 DM 复盘）
 - `docs/ENGINE_CLI.md` — agent 可调用的只读查询面：角色可见性矩阵、批量/增量查询、缺口语义与审计边界
+- `docs/SCRIPT_REPO.md` — 外挂 YAML 信封：字段与 DB 对应、权威性、内存库隔离、时间线只认精确时钟
 
 ## 已踩过的坑
 

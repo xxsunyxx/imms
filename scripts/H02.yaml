@@ -1,0 +1,240 @@
+envelope_version: '1.0'
+script_id: H02
+title: 赶尸·点数
+created_at: ''
+source_files: &id001
+- refer\mystery-scripts-100\盒装本\H02_赶尸·点数\本盒完整内容.md
+- refer\mystery-scripts-100\盒装本\H02_赶尸·点数\封面.png
+- refer\mystery-scripts-100\盒装本\H02_赶尸·点数\线索卡.png
+- refer\mystery-scripts-100\盒装本\H02_赶尸·点数\角色卡\赶尸·老陀.png
+- refer\mystery-scripts-100\盒装本\H02_赶尸·点数\角色卡\赶尸·麻叔.png
+ontology:
+  schema_version: '0.3'
+  script_id: H02
+  title: 赶尸·点数
+  brief: 恐怖本 · 民俗怪谈·赶尸｜2人｜进阶
+  world:
+    mode: truth_reconstruction
+    genre: 恐怖本
+    theme: 民俗怪谈·赶尸
+    writer: 夜枭
+    players: 2
+    duration: 80 分钟
+    difficulty: 进阶
+    player_selectable: h02_r01,h02_r02
+  truth_graph:
+  - 湘西辰州，霜降前夜，义庄暂厝七具「喜神」（客死返乡、待赶回故土的尸）。赶尸匠麻叔按老规矩，每宿子时点额朱砂、摇摄魂铃，逐一唱名核数。今夜铃摇三遍，草席下却多出一个人的呼吸。义庄更夫老陀提灯巡到庄后，见泥地里一行脚印只有进、没有出，而尸队最末那具「喜神」额上朱砂，是新的。山雾漫进天井，七盏引魂灯忽明忽暗，麻叔心里明白：多的那一具，是活人扮的，混进来要带走一样东西。
+  - 他今夜私自多接了一具「活尸」，收了重金替人偷运出山
+  - 赶尸一行的老师傅
+  - 他发现多出的「第八具」是自家失踪的兄弟，正被当成尸往外运
+  - 义庄守夜的更夫
+  facts:
+  - id: f_h02_pub
+    type: background
+    content: 湘西辰州，霜降前夜，义庄暂厝七具「喜神」（客死返乡、待赶回故土的尸）。赶尸匠麻叔按老规矩，每宿子时点额朱砂、摇摄魂铃，逐一唱名核数。今夜铃摇三遍，草席下却多出一个人的呼吸。义庄更夫老陀提灯巡到庄后，见泥地里一行脚印只有进、没有出，而尸队最末那具「喜神」额上朱砂，是新的。山雾漫进天井，七盏引魂灯忽明忽暗，麻叔心里明白：多的那一具，是活人扮的，混进来要带走一样东西。
+    visibility: public
+    core: true
+    keywords:
+    - 喜神
+    - 湘西辰州
+    - 霜降前夜
+    - 义庄暂厝七具「喜神」
+    - 客死返乡
+    - 待赶回故土的尸
+    - 赶尸匠麻叔按老规矩
+    - 每宿子时点额朱砂
+    - 摇摄魂铃
+    - 逐一唱名核数
+  - id: f_h02_s01
+    type: secret
+    content: 他今夜私自多接了一具「活尸」，收了重金替人偷运出山
+    visibility: private
+    core: true
+    keywords:
+    - 活尸
+    - 他今夜私自多接了一具「活尸」
+    - 收了重金替人偷运出山
+    - 赶尸
+    - 麻叔
+    owner: h02_r01
+  - id: f_h02_role01
+    type: identity
+    content: 赶尸一行的老师傅
+    visibility: public
+    keywords:
+    - 赶尸一行的老师傅
+    owner: h02_r01
+  - id: f_h02_s02
+    type: secret
+    content: 他发现多出的「第八具」是自家失踪的兄弟，正被当成尸往外运
+    visibility: private
+    core: true
+    keywords:
+    - 第八具
+    - 正被当成尸往外运
+    - 赶尸
+    - 老陀
+    owner: h02_r02
+  - id: f_h02_role02
+    type: identity
+    content: 义庄守夜的更夫
+    visibility: public
+    keywords:
+    - 义庄守夜的更夫
+    owner: h02_r02
+  - id: f_h02_truth
+    type: truth
+    content: ''
+    visibility: truth
+    core: true
+    keywords: []
+  - id: f_h02_twist
+    type: twist
+    content: ''
+    visibility: truth
+    core: true
+    keywords: []
+  timeline_true: []
+  characters:
+  - id: h02_r01
+    name: 赶尸·麻叔
+    role: 赶尸一行的老师傅
+    public_identity: 赶尸一行的老师傅
+    stance: 按规矩点数、护送喜神归乡，不容人坏行规
+    secret: 他今夜私自多接了一具「活尸」，收了重金替人偷运出山
+    goals:
+    - 天亮前把尸队点成七具、把那笔银子带走。
+    acts: '- 第一幕：子时点名，二人各守灯、守册，第一轮搜尸牌与草席。
+
+      - 第二幕：核朱砂、验脚泥，发现「多一具」，冲突升级为互相试探。
+
+      - 第三幕：还原「偷运—扮尸—截队」，投票是否放人出山。'
+    hide_hunt: '- 隐瞒：他今夜私自多接了一具「活尸」，收了重金替人偷运出山 —— 用对话与搜证周旋，别一上来就摊牌。
+
+      - 追查：与「天亮前把尸队点成七具、把那笔银子带走。」相关的物证、他人证词里的矛盾、时间线缺口。'
+    intro: 「我是 赶尸·麻叔，按规矩点数、护送喜神归乡，不容人坏行规。」
+    personality: 按规矩点数、护送喜神归乡，不容人坏行规
+    speaking_style: 「我是 赶尸·麻叔，按规矩点数、护送喜神归乡，不容人坏行规。」
+    lexicon: ''
+    canon_evidence: []
+    known_fact_ids:
+    - f_h02_s01
+    is_victim: false
+    is_killer: true
+  - id: h02_r02
+    name: 赶尸·老陀
+    role: 义庄守夜的更夫
+    public_identity: 义庄守夜的更夫
+    stance: 只管打更报时、给引魂灯添油，不掺和赶尸的事
+    secret: 他发现多出的「第八具」是自家失踪的兄弟，正被当成尸往外运
+    goals:
+    - 截下尸队、救回活人又不惊动麻叔。
+    acts: '- 第一幕：子时点名，二人各守灯、守册，第一轮搜尸牌与草席。
+
+      - 第二幕：核朱砂、验脚泥，发现「多一具」，冲突升级为互相试探。
+
+      - 第三幕：还原「偷运—扮尸—截队」，投票是否放人出山。'
+    hide_hunt: '- 隐瞒：他发现多出的「第八具」是自家失踪的兄弟，正被当成尸往外运 —— 用对话与搜证周旋，别一上来就摊牌。
+
+      - 追查：与「截下尸队、救回活人又不惊动麻叔。」相关的物证、他人证词里的矛盾、时间线缺口。'
+    intro: 「我是 赶尸·老陀，只管打更报时、给引魂灯添油，不掺和赶尸的事。」
+    personality: 只管打更报时、给引魂灯添油，不掺和赶尸的事
+    speaking_style: 「我是 赶尸·老陀，只管打更报时、给引魂灯添油，不掺和赶尸的事。」
+    lexicon: ''
+    canon_evidence: []
+    known_fact_ids:
+    - f_h02_s02
+    is_victim: false
+    is_killer: false
+  clue_pool:
+  - h02_c01 尸牌册：七张牌墨色一致，唯独多出的「第八牌」墨迹发亮、落款日期是今夜。|logLR:h02_r02=1.5
+  - h02_c02 最末那具额上朱砂未干、指腹一蹭掉色，与其他六具已凝痂的旧砂不同。|logLR:h02_r01=2.0
+  - h02_c03 草席下鞋底沾义庄天井青苔，非山道红泥，且鞋是新纳的千层底。|logLR:h02_r01=2.0
+  - h02_c04 老陀更房里一封未寄的家书，写着兄弟「扮尸可躲债、子时随队出山」。|logLR:h02_r02=2.0
+  clues:
+  - id: h02_c01
+    title: 线索1
+    content: 尸牌册：七张牌墨色一致，唯独多出的「第八牌」墨迹发亮、落款日期是今夜。
+    type: physical
+    truth_value: true
+    stage: 0
+    reveals_fact_ids:
+    - f_h02_s02
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  - id: h02_c02
+    title: 线索2
+    content: 最末那具额上朱砂未干、指腹一蹭掉色，与其他六具已凝痂的旧砂不同。
+    type: physical
+    truth_value: true
+    stage: 1
+    reveals_fact_ids:
+    - f_h02_truth
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  - id: h02_c03
+    title: 线索3
+    content: 草席下鞋底沾义庄天井青苔，非山道红泥，且鞋是新纳的千层底。
+    type: physical
+    truth_value: true
+    stage: 2
+    reveals_fact_ids:
+    - f_h02_truth
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  - id: h02_c04
+    title: 线索4
+    content: 老陀更房里一封未寄的家书，写着兄弟「扮尸可躲债、子时随队出山」。
+    type: physical
+    truth_value: true
+    stage: 2
+    reveals_fact_ids:
+    - f_h02_s02
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  clue_fact_map:
+    h02_c01 尸牌册：七张牌墨色一致，唯独多出的「第八牌」墨迹发亮、落款日期是今夜。|logLR:h02_r02=1.5:
+    - f_h02_s02
+    h02_c01:
+    - f_h02_s02
+    h02_c02 最末那具额上朱砂未干、指腹一蹭掉色，与其他六具已凝痂的旧砂不同。|logLR:h02_r01=2.0:
+    - f_h02_truth
+    h02_c02:
+    - f_h02_truth
+    h02_c03 草席下鞋底沾义庄天井青苔，非山道红泥，且鞋是新纳的千层底。|logLR:h02_r01=2.0:
+    - f_h02_truth
+    h02_c03:
+    - f_h02_truth
+    h02_c04 老陀更房里一封未寄的家书，写着兄弟「扮尸可躲债、子时随队出山」。|logLR:h02_r02=2.0:
+    - f_h02_s02
+    h02_c04:
+    - f_h02_s02
+  plot_locks:
+  - 第一幕：子时点名，二人各守灯、守册，第一轮搜尸牌与草席。
+  - 第二幕：核朱砂、验脚泥，发现「多一具」，冲突升级为互相试探。
+  - 第三幕：还原「偷运—扮尸—截队」，投票是否放人出山。
+  - 第一幕：子时点名，二人各守灯、守册，第一轮搜尸牌与草席。
+  - 第二幕：核朱砂、验脚泥，发现「多一具」，冲突升级为互相试探。
+  - 第三幕：还原「偷运—扮尸—截队」，投票是否放人出山。
+  endings:
+  - 主结局：麻叔收重金，把欠债躲祸的活人混进尸队偷运出山；老陀认出那「尸」是自家兄弟，借添油造乱想截人。证据链：尸牌墨迹→额砂干湿→青苔鞋底→更房家书。主结局：活人被截下，麻叔行规败坏、银票充公。分支：若二人投票「放队出山」，天亮后山道多一座无名新坟。
+  - 分支结局：按《结局卡》条件念读
+  evaluation:
+    killer_id: h02_r01
+    required_fact_ids:
+    - f_h02_s01
+    - f_h02_s02
+    - f_h02_truth
+    - f_h02_twist
+    culprit_basis: truth_text_name_frequency
+    role_kind: core_truth_bearer
+    has_murder: false
+  source_files: *id001
+persona_l1: []
+registry: null
+skeletons: []
+script_events: []

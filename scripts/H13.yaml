@@ -1,0 +1,309 @@
+envelope_version: '1.0'
+script_id: H13
+title: 招魂·空椅
+created_at: ''
+source_files: &id001
+- refer\mystery-scripts-100\盒装本\H13_招魂·空椅\本盒完整内容.md
+- refer\mystery-scripts-100\盒装本\H13_招魂·空椅\封面.png
+- refer\mystery-scripts-100\盒装本\H13_招魂·空椅\线索卡.png
+- refer\mystery-scripts-100\盒装本\H13_招魂·空椅\角色卡\招魂·砚生.png
+- refer\mystery-scripts-100\盒装本\H13_招魂·空椅\角色卡\招魂·芮婆.png
+- refer\mystery-scripts-100\盒装本\H13_招魂·空椅\角色卡\招魂·隋婆.png
+ontology:
+  schema_version: '0.3'
+  script_id: H13
+  title: 招魂·空椅
+  brief: 恐怖本 · 民俗怪谈·招魂｜3人｜进阶
+  world:
+    mode: truth_reconstruction
+    genre: 恐怖本
+    theme: 民俗怪谈·招魂
+    writer: 夜枭
+    players: 3
+    duration: 90 分钟
+    difficulty: 进阶
+    player_selectable: h13_r01,h13_r02,h13_r03
+  truth_graph:
+  - 江北一户人家做「问魂」，堂屋摆一张空椅、一碗水浮铜钱，请「过路婆」引亡者回话。规矩是：铜钱沉底，魂就算应了；椅子若自己轻响，便是人到了。今夜问的是半年前投河的媳妇芸娘，可铜钱沉了三回，空椅也响了三回，婆子却突然收了法器说「来的不是她」。守灵的婆母芮氏当场变脸，小叔砚生攥着门框不吭声，过路婆袖里掉出半张湿了又干的纸。河风从门缝钻进来，碗里的水，一圈圈自己皱。
+  - 她把媳妇一封未寄的信藏了半年，怕信里写出被苛待的事
+  - 亡者的婆母、今夜主家
+  - 那晚是他替嫂子递了信又反悔、追到河边没拦住
+  - 亡者的小叔
+  - 她袖里那半张湿纸是今早从河滩捡的，正是芸娘未寄的信残页
+  - 走村做问魂的过路婆
+  facts:
+  - id: f_h13_pub
+    type: background
+    content: 江北一户人家做「问魂」，堂屋摆一张空椅、一碗水浮铜钱，请「过路婆」引亡者回话。规矩是：铜钱沉底，魂就算应了；椅子若自己轻响，便是人到了。今夜问的是半年前投河的媳妇芸娘，可铜钱沉了三回，空椅也响了三回，婆子却突然收了法器说「来的不是她」。守灵的婆母芮氏当场变脸，小叔砚生攥着门框不吭声，过路婆袖里掉出半张湿了又干的纸。河风从门缝钻进来，碗里的水，一圈圈自己皱。
+    visibility: public
+    core: true
+    keywords:
+    - 问魂
+    - 过路婆
+    - 来的不是她
+    - 江北一户人家做「问魂」
+    - 堂屋摆一张空椅
+    - 一碗水浮铜钱
+    - 请「过路婆」引亡者回话
+    - 规矩是
+    - 铜钱沉底
+    - 魂就算应了
+  - id: f_h13_s01
+    type: secret
+    content: 她把媳妇一封未寄的信藏了半年，怕信里写出被苛待的事
+    visibility: private
+    core: true
+    keywords:
+    - 她把媳妇一封未寄的信藏了半年
+    - 怕信里写出被苛待的事
+    - 招魂
+    - 芮婆
+    owner: h13_r01
+  - id: f_h13_role01
+    type: identity
+    content: 亡者的婆母、今夜主家
+    visibility: public
+    keywords:
+    - 亡者的婆母
+    - 今夜主家
+    owner: h13_r01
+  - id: f_h13_s02
+    type: secret
+    content: 那晚是他替嫂子递了信又反悔、追到河边没拦住
+    visibility: private
+    core: true
+    keywords:
+    - 那晚是他替嫂子递了信又反悔
+    - 追到河边没拦住
+    - 招魂
+    - 砚生
+    owner: h13_r02
+  - id: f_h13_role02
+    type: identity
+    content: 亡者的小叔
+    visibility: public
+    keywords:
+    - 亡者的小叔
+    owner: h13_r02
+  - id: f_h13_s03
+    type: secret
+    content: 她袖里那半张湿纸是今早从河滩捡的，正是芸娘未寄的信残页
+    visibility: private
+    core: true
+    keywords:
+    - 她袖里那半张湿纸是今早从河滩捡的
+    - 正是芸娘未寄的信残页
+    - 招魂
+    - 隋婆
+    owner: h13_r03
+  - id: f_h13_role03
+    type: identity
+    content: 走村做问魂的过路婆
+    visibility: public
+    keywords:
+    - 走村做问魂的过路婆
+    owner: h13_r03
+  - id: f_h13_truth
+    type: truth
+    content: ''
+    visibility: truth
+    core: true
+    keywords: []
+  - id: f_h13_twist
+    type: twist
+    content: ''
+    visibility: truth
+    core: true
+    keywords: []
+  timeline_true: []
+  characters:
+  - id: h13_r01
+    name: 招魂·芮婆
+    role: 亡者的婆母、今夜主家
+    public_identity: 亡者的婆母、今夜主家
+    stance: 诚心问魂、只想知道媳妇为何投河
+    secret: 她把媳妇一封未寄的信藏了半年，怕信里写出被苛待的事
+    goals:
+    - 让「问魂」草草收场，别翻出那封信。
+    acts: '- 第一幕：三响三沉、婆子收摊，三人聚堂屋，搜水碗、空椅、袖袋。
+
+      - 第二幕：验磁条、看麻筋、拼信纸残页，冲突升级。
+
+      - 第三幕：还原「藏信—递信追河—借问魂亮残页」，投票是否当众读信。'
+    hide_hunt: '- 隐瞒：她把媳妇一封未寄的信藏了半年，怕信里写出被苛待的事 —— 用对话与搜证周旋，别一上来就摊牌。
+
+      - 追查：与「让「问魂」草草收场，别翻出那封信。」相关的物证、他人证词里的矛盾、时间线缺口。'
+    intro: 「我是 招魂·芮婆，诚心问魂、只想知道媳妇为何投河。」
+    personality: 诚心问魂、只想知道媳妇为何投河
+    speaking_style: 「我是 招魂·芮婆，诚心问魂、只想知道媳妇为何投河。」
+    lexicon: ''
+    canon_evidence: []
+    known_fact_ids:
+    - f_h13_s01
+    is_victim: false
+    is_killer: true
+  - id: h13_r02
+    name: 招魂·砚生
+    role: 亡者的小叔
+    public_identity: 亡者的小叔
+    stance: 闷不吭声、说嫂子投河那晚他不在家
+    secret: 那晚是他替嫂子递了信又反悔、追到河边没拦住
+    goals:
+    - 确认「回来的不是嫂子」，好让自己睡得着。
+    acts: '- 第一幕：三响三沉、婆子收摊，三人聚堂屋，搜水碗、空椅、袖袋。
+
+      - 第二幕：验磁条、看麻筋、拼信纸残页，冲突升级。
+
+      - 第三幕：还原「藏信—递信追河—借问魂亮残页」，投票是否当众读信。'
+    hide_hunt: '- 隐瞒：那晚是他替嫂子递了信又反悔、追到河边没拦住 —— 用对话与搜证周旋，别一上来就摊牌。
+
+      - 追查：与「确认「回来的不是嫂子」，好让自己睡得着。」相关的物证、他人证词里的矛盾、时间线缺口。'
+    intro: 「我是 招魂·砚生，闷不吭声、说嫂子投河那晚他不在家。」
+    personality: 闷不吭声、说嫂子投河那晚他不在家
+    speaking_style: 「我是 招魂·砚生，闷不吭声、说嫂子投河那晚他不在家。」
+    lexicon: ''
+    canon_evidence: []
+    known_fact_ids:
+    - f_h13_s02
+    is_victim: false
+    is_killer: false
+  - id: h13_r03
+    name: 招魂·隋婆
+    role: 走村做问魂的过路婆
+    public_identity: 走村做问魂的过路婆
+    stance: 按规矩引魂、说「来的不是要问的人」便收摊
+    secret: 她袖里那半张湿纸是今早从河滩捡的，正是芸娘未寄的信残页
+    goals:
+    - 借「问魂」把信残页亮出来，逼主家认账。
+    acts: '- 第一幕：三响三沉、婆子收摊，三人聚堂屋，搜水碗、空椅、袖袋。
+
+      - 第二幕：验磁条、看麻筋、拼信纸残页，冲突升级。
+
+      - 第三幕：还原「藏信—递信追河—借问魂亮残页」，投票是否当众读信。'
+    hide_hunt: '- 隐瞒：她袖里那半张湿纸是今早从河滩捡的，正是芸娘未寄的信残页 —— 用对话与搜证周旋，别一上来就摊牌。
+
+      - 追查：与「借「问魂」把信残页亮出来，逼主家认账。」相关的物证、他人证词里的矛盾、时间线缺口。'
+    intro: 「我是 招魂·隋婆，按规矩引魂、说「来的不是要问的人」便收摊。」
+    personality: 按规矩引魂、说「来的不是要问的人」便收摊
+    speaking_style: 「我是 招魂·隋婆，按规矩引魂、说「来的不是要问的人」便收摊。」
+    lexicon: ''
+    canon_evidence: []
+    known_fact_ids:
+    - f_h13_s03
+    is_victim: false
+    is_killer: false
+  clue_pool:
+  - h13_c01 水碗碗底一道细磁条槽，铜钱边缘露铁锈，能被磁条吸沉。|logLR:h13_r01=1.5
+  - h13_c02 空椅右脚系着浸水麻筋，风干收紧会把椅脚拉得轻响，非「人坐」。|logLR:h13_r01=2.0
+  - h13_c03 隋婆袖中半张湿了又干的信纸残页，笔迹与芮婆箱中藏信一致。|logLR:h13_r01=2.0|logLR:h13_r03=2.0
+  - h13_c04 芮婆陪嫁箱锁扣新撬痕，里头一封未寄信写着投河前夜的事。|logLR:h13_r01=2.0
+  - h13_c05 砚生鞋底沾河滩青泥，与信纸所沾泥色相同，证他到过河边。|logLR:h13_r02=2.0
+  clues:
+  - id: h13_c01
+    title: 线索1
+    content: 水碗碗底一道细磁条槽，铜钱边缘露铁锈，能被磁条吸沉。
+    type: physical
+    truth_value: true
+    stage: 0
+    reveals_fact_ids:
+    - f_h13_truth
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  - id: h13_c02
+    title: 线索2
+    content: 空椅右脚系着浸水麻筋，风干收紧会把椅脚拉得轻响，非「人坐」。
+    type: physical
+    truth_value: true
+    stage: 1
+    reveals_fact_ids:
+    - f_h13_truth
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  - id: h13_c03
+    title: 线索3
+    content: 隋婆袖中半张湿了又干的信纸残页，笔迹与芮婆箱中藏信一致。
+    type: physical
+    truth_value: true
+    stage: 2
+    reveals_fact_ids:
+    - f_h13_s01
+    - f_h13_s03
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  - id: h13_c04
+    title: 线索4
+    content: 芮婆陪嫁箱锁扣新撬痕，里头一封未寄信写着投河前夜的事。
+    type: physical
+    truth_value: true
+    stage: 2
+    reveals_fact_ids:
+    - f_h13_s01
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  - id: h13_c05
+    title: 线索5
+    content: 砚生鞋底沾河滩青泥，与信纸所沾泥色相同，证他到过河边。
+    type: physical
+    truth_value: true
+    stage: 2
+    reveals_fact_ids:
+    - f_h13_s02
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  clue_fact_map:
+    h13_c01 水碗碗底一道细磁条槽，铜钱边缘露铁锈，能被磁条吸沉。|logLR:h13_r01=1.5:
+    - f_h13_truth
+    h13_c01:
+    - f_h13_truth
+    h13_c02 空椅右脚系着浸水麻筋，风干收紧会把椅脚拉得轻响，非「人坐」。|logLR:h13_r01=2.0:
+    - f_h13_truth
+    h13_c02:
+    - f_h13_truth
+    h13_c03 隋婆袖中半张湿了又干的信纸残页，笔迹与芮婆箱中藏信一致。|logLR:h13_r01=2.0|logLR:h13_r03=2.0:
+    - f_h13_s01
+    - f_h13_s03
+    h13_c03:
+    - f_h13_s01
+    - f_h13_s03
+    h13_c04 芮婆陪嫁箱锁扣新撬痕，里头一封未寄信写着投河前夜的事。|logLR:h13_r01=2.0:
+    - f_h13_s01
+    h13_c04:
+    - f_h13_s01
+    h13_c05 砚生鞋底沾河滩青泥，与信纸所沾泥色相同，证他到过河边。|logLR:h13_r02=2.0:
+    - f_h13_s02
+    h13_c05:
+    - f_h13_s02
+  plot_locks:
+  - 第一幕：三响三沉、婆子收摊，三人聚堂屋，搜水碗、空椅、袖袋。
+  - 第二幕：验磁条、看麻筋、拼信纸残页，冲突升级。
+  - 第三幕：还原「藏信—递信追河—借问魂亮残页」，投票是否当众读信。
+  - 第一幕：三响三沉、婆子收摊，三人聚堂屋，搜水碗、空椅、袖袋。
+  - 第二幕：验磁条、看麻筋、拼信纸残页，冲突升级。
+  - 第三幕：还原「藏信—递信追河—借问魂亮残页」，投票是否当众读信。
+  - 第一幕：三响三沉、婆子收摊，三人聚堂屋，搜水碗、空椅、袖袋。
+  - 第二幕：验磁条、看麻筋、拼信纸残页，冲突升级。
+  - 第三幕：还原「藏信—递信追河—借问魂亮残页」，投票是否当众读信。
+  endings:
+  - 主结局：芸娘投河前写了一封诉被苛待的信，砚生替递又反悔、追到河边没拦住；芮婆把信藏进陪嫁箱；隋婆河滩捡到被水冲出的残页，借「问魂」局用磁条铜钱、麻筋空椅造足动静，逼主家把信亮出来。证据链：碗底磁条槽／铁锈铜钱→椅脚麻筋→袖中湿纸残页→箱中撬痕与藏信→砚生河泥。主结局：信当众读完，旧事认下、问魂散场。分支：若投票「不读」，碗水自行平了，空椅再没响过。
+  - 分支结局：按《结局卡》条件念读
+  evaluation:
+    killer_id: h13_r01
+    required_fact_ids:
+    - f_h13_s01
+    - f_h13_s02
+    - f_h13_s03
+    - f_h13_truth
+    - f_h13_twist
+    culprit_basis: truth_text_name_frequency
+    role_kind: core_truth_bearer
+    has_murder: false
+  source_files: *id001
+persona_l1: []
+registry: null
+skeletons: []
+script_events: []

@@ -1,0 +1,356 @@
+envelope_version: '1.0'
+script_id: H25
+title: 还愿·乩笔
+created_at: ''
+source_files: &id001
+- refer\mystery-scripts-100\盒装本\H25_还愿·乩笔\本盒完整内容.md
+- refer\mystery-scripts-100\盒装本\H25_还愿·乩笔\封面.png
+- refer\mystery-scripts-100\盒装本\H25_还愿·乩笔\线索卡.png
+- refer\mystery-scripts-100\盒装本\H25_还愿·乩笔\角色卡\还愿·佟九.png
+- refer\mystery-scripts-100\盒装本\H25_还愿·乩笔\角色卡\还愿·盘公.png
+- refer\mystery-scripts-100\盒装本\H25_还愿·乩笔\角色卡\还愿·篾生.png
+- refer\mystery-scripts-100\盒装本\H25_还愿·乩笔\角色卡\还愿·芮娘.png
+ontology:
+  schema_version: '0.3'
+  script_id: H25
+  title: 还愿·乩笔
+  brief: 恐怖本 · 民俗怪谈·扶乩／还愿｜4人｜硬核
+  world:
+    mode: truth_reconstruction
+    genre: 恐怖本
+    theme: 民俗怪谈·扶乩／还愿
+    writer: 夜枭
+    players: 4
+    duration: 115 分钟
+    difficulty: 硬核
+    player_selectable: h25_r01,h25_r02,h25_r03,h25_r04
+  truth_graph:
+  - 山腰「感应庙」有个老例：年前许愿，年尾来「还愿扶乩」，乩笔在沙盘划字算神明回话。今冬怪在乩笔自个儿动了——沙上先划一个「欠」字，又补个被圈住的名字，可扶乩的四人谁都没使劲。庙祝盘公说这是「神来讨愿」；香客芮娘却认出那名字是她三年前「许了没还」的亡兄；乩手篾生摸笔杆，发现笔头新缠一圈细铁丝；簿吏佟九翻愿簿，那页墨比旁边都新。殿外雪落无声，沙上「欠」字末笔忽然又往回拖了半寸。
+  - 他在乩笔杆里装了细铁丝，借香灰里的磁砂引笔走字
+  - 感应庙庙祝
+  - 她亡兄三年前正是替庙里记了那笔愿银、随后「病故」的
+  - 来还愿的香客
+  - 他摸出笔头新缠细铁丝，却没声张，反而顺势把末笔往回拖半寸做记号
+  - 扶乩的年轻乩手
+  - 三年前那页愿银是他涂改重抄的、原页夹在经卷里
+  - 管愿簿的庙里簿吏
+  facts:
+  - id: f_h25_pub
+    type: background
+    content: 山腰「感应庙」有个老例：年前许愿，年尾来「还愿扶乩」，乩笔在沙盘划字算神明回话。今冬怪在乩笔自个儿动了——沙上先划一个「欠」字，又补个被圈住的名字，可扶乩的四人谁都没使劲。庙祝盘公说这是「神来讨愿」；香客芮娘却认出那名字是她三年前「许了没还」的亡兄；乩手篾生摸笔杆，发现笔头新缠一圈细铁丝；簿吏佟九翻愿簿，那页墨比旁边都新。殿外雪落无声，沙上「欠」字末笔忽然又往回拖了半寸。
+    visibility: public
+    core: true
+    keywords:
+    - 感应庙
+    - 还愿扶乩
+    - 神来讨愿
+    - 许了没还
+    - 山腰「感应庙」有个老例
+    - 年前许愿
+    - 年尾来「还愿扶乩」
+    - 乩笔在沙盘划字算神明回话
+    - 又补个被圈住的名字
+    - 可扶乩的四人谁都没使劲
+  - id: f_h25_s01
+    type: secret
+    content: 他在乩笔杆里装了细铁丝，借香灰里的磁砂引笔走字
+    visibility: private
+    core: true
+    keywords:
+    - 他在乩笔杆里装了细铁丝
+    - 借香灰里的磁砂引笔走字
+    - 还愿
+    - 盘公
+    owner: h25_r01
+  - id: f_h25_role01
+    type: identity
+    content: 感应庙庙祝
+    visibility: public
+    keywords:
+    - 感应庙庙祝
+    owner: h25_r01
+  - id: f_h25_s02
+    type: secret
+    content: 她亡兄三年前正是替庙里记了那笔愿银、随后「病故」的
+    visibility: private
+    core: true
+    keywords:
+    - 病故
+    - 随后「病故」的
+    - 还愿
+    - 芮娘
+    owner: h25_r02
+  - id: f_h25_role02
+    type: identity
+    content: 来还愿的香客
+    visibility: public
+    keywords:
+    - 来还愿的香客
+    owner: h25_r02
+  - id: f_h25_s03
+    type: secret
+    content: 他摸出笔头新缠细铁丝，却没声张，反而顺势把末笔往回拖半寸做记号
+    visibility: private
+    core: true
+    keywords:
+    - 他摸出笔头新缠细铁丝
+    - 却没声张
+    - 反而顺势把末笔往回拖半寸做记号
+    - 还愿
+    - 篾生
+    owner: h25_r03
+  - id: f_h25_role03
+    type: identity
+    content: 扶乩的年轻乩手
+    visibility: public
+    keywords:
+    - 扶乩的年轻乩手
+    owner: h25_r03
+  - id: f_h25_s04
+    type: secret
+    content: 三年前那页愿银是他涂改重抄的、原页夹在经卷里
+    visibility: private
+    core: true
+    keywords:
+    - 三年前那页愿银是他涂改重抄的
+    - 原页夹在经卷里
+    - 还愿
+    - 佟九
+    owner: h25_r04
+  - id: f_h25_role04
+    type: identity
+    content: 管愿簿的庙里簿吏
+    visibility: public
+    keywords:
+    - 管愿簿的庙里簿吏
+    owner: h25_r04
+  - id: f_h25_truth
+    type: truth
+    content: ''
+    visibility: truth
+    core: true
+    keywords: []
+  - id: f_h25_twist
+    type: twist
+    content: ''
+    visibility: truth
+    core: true
+    keywords: []
+  timeline_true: []
+  characters:
+  - id: h25_r01
+    name: 还愿·盘公
+    role: 感应庙庙祝
+    public_identity: 感应庙庙祝
+    stance: 把「乩笔自动」说成神明讨愿、催众人快补还愿
+    secret: 他在乩笔杆里装了细铁丝，借香灰里的磁砂引笔走字
+    goals:
+    - 借「神讨愿」把三年前一笔没入账的愿银催上来。
+    acts: '- 第一幕：乩笔自划「欠」与圈名，四人聚沙盘前，搜乩笔、愿簿、经卷。
+
+      - 第二幕：拆笔见铁丝、筛磁砂、比新抄页与原页墨色，冲突升级。
+
+      - 第三幕：还原「涂改愿银—亡兄经手—借乩翻账」，投票是否当众对原页。'
+    hide_hunt: '- 隐瞒：他在乩笔杆里装了细铁丝，借香灰里的磁砂引笔走字 —— 用对话与搜证周旋，别一上来就摊牌。
+
+      - 追查：与「借「神讨愿」把三年前一笔没入账的愿银催上来。」相关的物证、他人证词里的矛盾、时间线缺口。'
+    intro: 「我是 还愿·盘公，把「乩笔自动」说成神明讨愿、催众人快补还愿。」
+    personality: 把「乩笔自动」说成神明讨愿、催众人快补还愿
+    speaking_style: 「我是 还愿·盘公，把「乩笔自动」说成神明讨愿、催众人快补还愿。」
+    lexicon: ''
+    canon_evidence: []
+    known_fact_ids:
+    - f_h25_s01
+    is_victim: false
+    is_killer: true
+  - id: h25_r02
+    name: 还愿·芮娘
+    role: 来还愿的香客
+    public_identity: 来还愿的香客
+    stance: 认出沙上名字是亡兄、慌着要补做功德
+    secret: 她亡兄三年前正是替庙里记了那笔愿银、随后「病故」的
+    goals:
+    - 借乩笔显字逼庙里翻出愿簿原页。
+    acts: '- 第一幕：乩笔自划「欠」与圈名，四人聚沙盘前，搜乩笔、愿簿、经卷。
+
+      - 第二幕：拆笔见铁丝、筛磁砂、比新抄页与原页墨色，冲突升级。
+
+      - 第三幕：还原「涂改愿银—亡兄经手—借乩翻账」，投票是否当众对原页。'
+    hide_hunt: '- 隐瞒：她亡兄三年前正是替庙里记了那笔愿银、随后「病故」的 —— 用对话与搜证周旋，别一上来就摊牌。
+
+      - 追查：与「借乩笔显字逼庙里翻出愿簿原页。」相关的物证、他人证词里的矛盾、时间线缺口。'
+    intro: 「我是 还愿·芮娘，认出沙上名字是亡兄、慌着要补做功德。」
+    personality: 认出沙上名字是亡兄、慌着要补做功德
+    speaking_style: 「我是 还愿·芮娘，认出沙上名字是亡兄、慌着要补做功德。」
+    lexicon: ''
+    canon_evidence: []
+    known_fact_ids:
+    - f_h25_s02
+    is_victim: false
+    is_killer: false
+  - id: h25_r03
+    name: 还愿·篾生
+    role: 扶乩的年轻乩手
+    public_identity: 扶乩的年轻乩手
+    stance: 说自己没使劲、乩笔动得邪门
+    secret: 他摸出笔头新缠细铁丝，却没声张，反而顺势把末笔往回拖半寸做记号
+    goals:
+    - 留个破绽给懂行的人看，又不担「毁法器」的名。
+    acts: '- 第一幕：乩笔自划「欠」与圈名，四人聚沙盘前，搜乩笔、愿簿、经卷。
+
+      - 第二幕：拆笔见铁丝、筛磁砂、比新抄页与原页墨色，冲突升级。
+
+      - 第三幕：还原「涂改愿银—亡兄经手—借乩翻账」，投票是否当众对原页。'
+    hide_hunt: '- 隐瞒：他摸出笔头新缠细铁丝，却没声张，反而顺势把末笔往回拖半寸做记号 —— 用对话与搜证周旋，别一上来就摊牌。
+
+      - 追查：与「留个破绽给懂行的人看，又不担「毁法器」的名。」相关的物证、他人证词里的矛盾、时间线缺口。'
+    intro: 「我是 还愿·篾生，说自己没使劲、乩笔动得邪门。」
+    personality: 说自己没使劲、乩笔动得邪门
+    speaking_style: 「我是 还愿·篾生，说自己没使劲、乩笔动得邪门。」
+    lexicon: ''
+    canon_evidence: []
+    known_fact_ids:
+    - f_h25_s03
+    is_victim: false
+    is_killer: false
+  - id: h25_r04
+    name: 还愿·佟九
+    role: 管愿簿的庙里簿吏
+    public_identity: 管愿簿的庙里簿吏
+    stance: 翻簿只说墨色新旧不一、怕年尾盘账露馅
+    secret: 三年前那页愿银是他涂改重抄的、原页夹在经卷里
+    goals:
+    - 赶在还愿结束前把重抄页坐实、原页烧掉。
+    acts: '- 第一幕：乩笔自划「欠」与圈名，四人聚沙盘前，搜乩笔、愿簿、经卷。
+
+      - 第二幕：拆笔见铁丝、筛磁砂、比新抄页与原页墨色，冲突升级。
+
+      - 第三幕：还原「涂改愿银—亡兄经手—借乩翻账」，投票是否当众对原页。'
+    hide_hunt: '- 隐瞒：三年前那页愿银是他涂改重抄的、原页夹在经卷里 —— 用对话与搜证周旋，别一上来就摊牌。
+
+      - 追查：与「赶在还愿结束前把重抄页坐实、原页烧掉。」相关的物证、他人证词里的矛盾、时间线缺口。'
+    intro: 「我是 还愿·佟九，翻簿只说墨色新旧不一、怕年尾盘账露馅。」
+    personality: 翻簿只说墨色新旧不一、怕年尾盘账露馅
+    speaking_style: 「我是 还愿·佟九，翻簿只说墨色新旧不一、怕年尾盘账露馅。」
+    lexicon: ''
+    canon_evidence: []
+    known_fact_ids:
+    - f_h25_s04
+    is_victim: false
+    is_killer: false
+  clue_pool:
+  - h25_c01 乩笔笔头新缠一圈细铁丝，笔杆中空，沙盘香灰里筛得出黑色磁砂。|logLR:h25_r01=1.5
+  - h25_c02 沙上「欠」字末笔往回拖半寸，拖痕带铁丝刮出的细沟，非乩手手劲。|logLR:h25_r03=2.0
+  - h25_c03 愿簿三年前那页墨色发亮、压在旧印上，是后抄的；经卷夹着原页，记「愿银若干，经手某（芮兄）」。|logLR:h25_r01=2.0
+  - h25_c04 被圈的名字与芮娘带来的亡兄旧帕绣字一致，帕角沾庙里同色香灰。|logLR:h25_r02=2.0
+  - h25_c05 佟九袖中一截烧剩的纸角，纸边与愿簿原页同批、墨色同旧。|logLR:h25_r04=2.0
+  clues:
+  - id: h25_c01
+    title: 线索1
+    content: 乩笔笔头新缠一圈细铁丝，笔杆中空，沙盘香灰里筛得出黑色磁砂。
+    type: physical
+    truth_value: true
+    stage: 0
+    reveals_fact_ids:
+    - f_h25_truth
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  - id: h25_c02
+    title: 线索2
+    content: 沙上「欠」字末笔往回拖半寸，拖痕带铁丝刮出的细沟，非乩手手劲。
+    type: physical
+    truth_value: true
+    stage: 1
+    reveals_fact_ids:
+    - f_h25_s03
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  - id: h25_c03
+    title: 线索3
+    content: 愿簿三年前那页墨色发亮、压在旧印上，是后抄的；经卷夹着原页，记「愿银若干，经手某（芮兄）」。
+    type: physical
+    truth_value: true
+    stage: 2
+    reveals_fact_ids:
+    - f_h25_truth
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  - id: h25_c04
+    title: 线索4
+    content: 被圈的名字与芮娘带来的亡兄旧帕绣字一致，帕角沾庙里同色香灰。
+    type: physical
+    truth_value: true
+    stage: 2
+    reveals_fact_ids:
+    - f_h25_s02
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  - id: h25_c05
+    title: 线索5
+    content: 佟九袖中一截烧剩的纸角，纸边与愿簿原页同批、墨色同旧。
+    type: physical
+    truth_value: true
+    stage: 2
+    reveals_fact_ids:
+    - f_h25_s04
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  clue_fact_map:
+    h25_c01 乩笔笔头新缠一圈细铁丝，笔杆中空，沙盘香灰里筛得出黑色磁砂。|logLR:h25_r01=1.5:
+    - f_h25_truth
+    h25_c01:
+    - f_h25_truth
+    h25_c02 沙上「欠」字末笔往回拖半寸，拖痕带铁丝刮出的细沟，非乩手手劲。|logLR:h25_r03=2.0:
+    - f_h25_s03
+    h25_c02:
+    - f_h25_s03
+    h25_c03 愿簿三年前那页墨色发亮、压在旧印上，是后抄的；经卷夹着原页，记「愿银若干，经手某（芮兄）」。|logLR:h25_r01=2.0:
+    - f_h25_truth
+    h25_c03:
+    - f_h25_truth
+    h25_c04 被圈的名字与芮娘带来的亡兄旧帕绣字一致，帕角沾庙里同色香灰。|logLR:h25_r02=2.0:
+    - f_h25_s02
+    h25_c04:
+    - f_h25_s02
+    h25_c05 佟九袖中一截烧剩的纸角，纸边与愿簿原页同批、墨色同旧。|logLR:h25_r04=2.0:
+    - f_h25_s04
+    h25_c05:
+    - f_h25_s04
+  plot_locks:
+  - 第一幕：乩笔自划「欠」与圈名，四人聚沙盘前，搜乩笔、愿簿、经卷。
+  - 第二幕：拆笔见铁丝、筛磁砂、比新抄页与原页墨色，冲突升级。
+  - 第三幕：还原「涂改愿银—亡兄经手—借乩翻账」，投票是否当众对原页。
+  - 第一幕：乩笔自划「欠」与圈名，四人聚沙盘前，搜乩笔、愿簿、经卷。
+  - 第二幕：拆笔见铁丝、筛磁砂、比新抄页与原页墨色，冲突升级。
+  - 第三幕：还原「涂改愿银—亡兄经手—借乩翻账」，投票是否当众对原页。
+  - 第一幕：乩笔自划「欠」与圈名，四人聚沙盘前，搜乩笔、愿簿、经卷。
+  - 第二幕：拆笔见铁丝、筛磁砂、比新抄页与原页墨色，冲突升级。
+  - 第三幕：还原「涂改愿银—亡兄经手—借乩翻账」，投票是否当众对原页。
+  - 第一幕：乩笔自划「欠」与圈名，四人聚沙盘前，搜乩笔、愿簿、经卷。
+  - 第二幕：拆笔见铁丝、筛磁砂、比新抄页与原页墨色，冲突升级。
+  - 第三幕：还原「涂改愿银—亡兄经手—借乩翻账」，投票是否当众对原页。
+  endings:
+  - 主结局：三年前芮娘亡兄经手一笔愿银，佟九涂改重抄愿簿吞了差额、人随后「病故」；盘公怕旧账翻出，在乩笔装磁引机关造「神讨愿」想把账催平，反被芮娘借显出的名字、篾生留的末笔破绽、经卷里原页逼到明处。证据链：笔杆铁丝／磁砂→末笔回拖细沟→重抄页新墨→经卷原页「经手某」→亡兄旧帕→烧剩纸角。主结局：原页当众对上，愿银旧案重开、乩笔拆机关。分支：若投票「不对页」，年尾沙盘自行平了，愿簿那页墨色再新一层。
+  - 分支结局：按《结局卡》条件念读
+  evaluation:
+    killer_id: h25_r01
+    required_fact_ids:
+    - f_h25_s01
+    - f_h25_s02
+    - f_h25_s03
+    - f_h25_s04
+    - f_h25_truth
+    - f_h25_twist
+    culprit_basis: truth_text_name_frequency
+    role_kind: core_truth_bearer
+    has_murder: false
+  source_files: *id001
+persona_l1: []
+registry: null
+skeletons: []
+script_events: []

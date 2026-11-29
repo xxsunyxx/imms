@@ -1,0 +1,356 @@
+envelope_version: '1.0'
+script_id: H08
+title: 山村祭祀·签筒
+created_at: ''
+source_files: &id001
+- refer\mystery-scripts-100\盒装本\H08_山村祭祀·签筒\本盒完整内容.md
+- refer\mystery-scripts-100\盒装本\H08_山村祭祀·签筒\封面.png
+- refer\mystery-scripts-100\盒装本\H08_山村祭祀·签筒\线索卡.png
+- refer\mystery-scripts-100\盒装本\H08_山村祭祀·签筒\角色卡\山村·岩叔.png
+- refer\mystery-scripts-100\盒装本\H08_山村祭祀·签筒\角色卡\山村·盘公.png
+- refer\mystery-scripts-100\盒装本\H08_山村祭祀·签筒\角色卡\山村·罗拐.png
+- refer\mystery-scripts-100\盒装本\H08_山村祭祀·签筒\角色卡\山村·阿萤.png
+ontology:
+  schema_version: '0.3'
+  script_id: H08
+  title: 山村祭祀·签筒
+  brief: 恐怖本 · 民俗怪谈·山村祭祀｜4人｜硬核
+  world:
+    mode: truth_reconstruction
+    genre: 恐怖本
+    theme: 民俗怪谈·山村祭祀
+    writer: 夜枭
+    players: 4
+    duration: 110 分钟
+    difficulty: 硬核
+    player_selectable: h08_r01,h08_r02,h08_r03,h08_r04
+  truth_graph:
+  - 黔东南一座封了山口的寨子，秋后要「祭山神」求来年不塌坡。旧例是神前拈阄，从寨里选一名「送福人」守山一夜，天亮即归，从没出过事。可今年庙祝盘公捧出的签筒，头一签就点了外来的货郎罗拐——寨里几十年没让外姓沾过阄。傩面师岩叔连夜赶糊一面新傩面，守灯女阿萤说昨夜见有人往签筒底塞了东西，货郎自己则笑着认了命，说「山神挑我，我认」。鼓声起，四盏松明灯同时矮了半寸，像被谁按了一下。
+  - 他在签筒底做了夹层，能指定抽出哪一签
+  - 主持祭祀的庙祝
+  - 新傩面里糊了半张旧地契，是当年塌坡的凭据
+  - 糊傩面的老匠
+  - 她瞧见盘公塞签，却因兄长死于那场塌坡不敢声张
+  - 守祭灯的少女
+  - 他早和岩叔约好，借「送福人」身份把地契带下山换银
+  - 走山货的外来货郎
+  facts:
+  - id: f_h08_pub
+    type: background
+    content: 黔东南一座封了山口的寨子，秋后要「祭山神」求来年不塌坡。旧例是神前拈阄，从寨里选一名「送福人」守山一夜，天亮即归，从没出过事。可今年庙祝盘公捧出的签筒，头一签就点了外来的货郎罗拐——寨里几十年没让外姓沾过阄。傩面师岩叔连夜赶糊一面新傩面，守灯女阿萤说昨夜见有人往签筒底塞了东西，货郎自己则笑着认了命，说「山神挑我，我认」。鼓声起，四盏松明灯同时矮了半寸，像被谁按了一下。
+    visibility: public
+    core: true
+    keywords:
+    - 祭山神
+    - 送福人
+    - 山神挑我，我认
+    - 黔东南一座封了山口的寨子
+    - 秋后要「祭山神」求来年不塌坡
+    - 旧例是神前拈阄
+    - 从寨里选一名「送福人」守山一夜
+    - 天亮即归
+    - 从没出过事
+    - 可今年庙祝盘公捧出的签筒
+  - id: f_h08_s01
+    type: secret
+    content: 他在签筒底做了夹层，能指定抽出哪一签
+    visibility: private
+    core: true
+    keywords:
+    - 他在签筒底做了夹层
+    - 能指定抽出哪一签
+    - 山村
+    - 盘公
+    owner: h08_r01
+  - id: f_h08_role01
+    type: identity
+    content: 主持祭祀的庙祝
+    visibility: public
+    keywords:
+    - 主持祭祀的庙祝
+    owner: h08_r01
+  - id: f_h08_s02
+    type: secret
+    content: 新傩面里糊了半张旧地契，是当年塌坡的凭据
+    visibility: private
+    core: true
+    keywords:
+    - 新傩面里糊了半张旧地契
+    - 是当年塌坡的凭据
+    - 山村
+    - 岩叔
+    owner: h08_r02
+  - id: f_h08_role02
+    type: identity
+    content: 糊傩面的老匠
+    visibility: public
+    keywords:
+    - 糊傩面的老匠
+    owner: h08_r02
+  - id: f_h08_s03
+    type: secret
+    content: 她瞧见盘公塞签，却因兄长死于那场塌坡不敢声张
+    visibility: private
+    core: true
+    keywords:
+    - 她瞧见盘公塞签
+    - 却因兄长死于那场塌坡不敢声张
+    - 山村
+    - 阿萤
+    owner: h08_r03
+  - id: f_h08_role03
+    type: identity
+    content: 守祭灯的少女
+    visibility: public
+    keywords:
+    - 守祭灯的少女
+    owner: h08_r03
+  - id: f_h08_s04
+    type: secret
+    content: 他早和岩叔约好，借「送福人」身份把地契带下山换银
+    visibility: private
+    core: true
+    keywords:
+    - 送福人
+    - 他早和岩叔约好
+    - 借「送福人」身份把地契带下山换银
+    - 山村
+    - 罗拐
+    owner: h08_r04
+  - id: f_h08_role04
+    type: identity
+    content: 走山货的外来货郎
+    visibility: public
+    keywords:
+    - 走山货的外来货郎
+    owner: h08_r04
+  - id: f_h08_truth
+    type: truth
+    content: ''
+    visibility: truth
+    core: true
+    keywords: []
+  - id: f_h08_twist
+    type: twist
+    content: ''
+    visibility: truth
+    core: true
+    keywords: []
+  timeline_true: []
+  characters:
+  - id: h08_r01
+    name: 山村·盘公
+    role: 主持祭祀的庙祝
+    public_identity: 主持祭祀的庙祝
+    stance: 一切按神意、签筒绝不许人私看
+    secret: 他在签筒底做了夹层，能指定抽出哪一签
+    goals:
+    - 借「神选外人」把寨里那笔塌坡赔款的事永远埋进山。
+    acts: '- 第一幕：鼓声起、外姓中签，四人聚神前，搜签筒、祭簿、傩面。
+
+      - 第二幕：拆夹层、比配重、对刀痕暗码，冲突升级。
+
+      - 第三幕：还原「做签—糊契—借送福人带出山」，投票是否当众开傩面。'
+    hide_hunt: '- 隐瞒：他在签筒底做了夹层，能指定抽出哪一签 —— 用对话与搜证周旋，别一上来就摊牌。
+
+      - 追查：与「借「神选外人」把寨里那笔塌坡赔款的事永远埋进山。」相关的物证、他人证词里的矛盾、时间线缺口。'
+    intro: 「我是 山村·盘公，一切按神意、签筒绝不许人私看。」
+    personality: 一切按神意、签筒绝不许人私看
+    speaking_style: 「我是 山村·盘公，一切按神意、签筒绝不许人私看。」
+    lexicon: ''
+    canon_evidence: []
+    known_fact_ids:
+    - f_h08_s01
+    is_victim: false
+    is_killer: true
+  - id: h08_r02
+    name: 山村·岩叔
+    role: 糊傩面的老匠
+    public_identity: 糊傩面的老匠
+    stance: 只管赶制祭典面具、不问人事
+    secret: 新傩面里糊了半张旧地契，是当年塌坡的凭据
+    goals:
+    - 趁「送福人」戴上面把地契带出寨。
+    acts: '- 第一幕：鼓声起、外姓中签，四人聚神前，搜签筒、祭簿、傩面。
+
+      - 第二幕：拆夹层、比配重、对刀痕暗码，冲突升级。
+
+      - 第三幕：还原「做签—糊契—借送福人带出山」，投票是否当众开傩面。'
+    hide_hunt: '- 隐瞒：新傩面里糊了半张旧地契，是当年塌坡的凭据 —— 用对话与搜证周旋，别一上来就摊牌。
+
+      - 追查：与「趁「送福人」戴上面把地契带出寨。」相关的物证、他人证词里的矛盾、时间线缺口。'
+    intro: 「我是 山村·岩叔，只管赶制祭典面具、不问人事。」
+    personality: 只管赶制祭典面具、不问人事
+    speaking_style: 「我是 山村·岩叔，只管赶制祭典面具、不问人事。」
+    lexicon: ''
+    canon_evidence: []
+    known_fact_ids:
+    - f_h08_s02
+    is_victim: false
+    is_killer: false
+  - id: h08_r03
+    name: 山村·阿萤
+    role: 守祭灯的少女
+    public_identity: 守祭灯的少女
+    stance: 添油守灯、说自己什么都没看见
+    secret: 她瞧见盘公塞签，却因兄长死于那场塌坡不敢声张
+    goals:
+    - 让「神签」当众露馅，又不牵出兄长。
+    acts: '- 第一幕：鼓声起、外姓中签，四人聚神前，搜签筒、祭簿、傩面。
+
+      - 第二幕：拆夹层、比配重、对刀痕暗码，冲突升级。
+
+      - 第三幕：还原「做签—糊契—借送福人带出山」，投票是否当众开傩面。'
+    hide_hunt: '- 隐瞒：她瞧见盘公塞签，却因兄长死于那场塌坡不敢声张 —— 用对话与搜证周旋，别一上来就摊牌。
+
+      - 追查：与「让「神签」当众露馅，又不牵出兄长。」相关的物证、他人证词里的矛盾、时间线缺口。'
+    intro: 「我是 山村·阿萤，添油守灯、说自己什么都没看见。」
+    personality: 添油守灯、说自己什么都没看见
+    speaking_style: 「我是 山村·阿萤，添油守灯、说自己什么都没看见。」
+    lexicon: ''
+    canon_evidence: []
+    known_fact_ids:
+    - f_h08_s03
+    is_victim: false
+    is_killer: false
+  - id: h08_r04
+    name: 山村·罗拐
+    role: 走山货的外来货郎
+    public_identity: 走山货的外来货郎
+    stance: 被点中后一口认命、反劝众人莫违神意
+    secret: 他早和岩叔约好，借「送福人」身份把地契带下山换银
+    goals:
+    - 活着把面具带出山口。
+    acts: '- 第一幕：鼓声起、外姓中签，四人聚神前，搜签筒、祭簿、傩面。
+
+      - 第二幕：拆夹层、比配重、对刀痕暗码，冲突升级。
+
+      - 第三幕：还原「做签—糊契—借送福人带出山」，投票是否当众开傩面。'
+    hide_hunt: '- 隐瞒：他早和岩叔约好，借「送福人」身份把地契带下山换银 —— 用对话与搜证周旋，别一上来就摊牌。
+
+      - 追查：与「活着把面具带出山口。」相关的物证、他人证词里的矛盾、时间线缺口。'
+    intro: 「我是 山村·罗拐，被点中后一口认命、反劝众人莫违神意。」
+    personality: 被点中后一口认命、反劝众人莫违神意
+    speaking_style: 「我是 山村·罗拐，被点中后一口认命、反劝众人莫违神意。」
+    lexicon: ''
+    canon_evidence: []
+    known_fact_ids:
+    - f_h08_s04
+    is_victim: false
+    is_killer: false
+  clue_pool:
+  - h08_c01 签筒底一枚可抽动的竹夹片，签枝尾端灌了铅，配重明显偏向「外姓」那一签。|logLR:h08_r01=1.5
+  - h08_c02 祭簿历年「送福人」栏，刀痕数与签枝刻痕一一对应，从未真正随机。|logLR:h08_r04=2.0
+  - h08_c03 岩叔新糊傩面内衬半张焦边地契，写着塌坡那年寨里分赔的数目。|logLR:h08_r02=2.0
+  - h08_c04 四盏松明灯芯被同时按矮、留一圈指印烟痕，正是「神签」抽出那一刻。|logLR:h08_r01=2.0
+  - h08_c05 阿萤守灯簿夹着一页撕下的旧名册，兄长名字被朱笔圈在「塌坡」那栏。|logLR:h08_r03=2.0
+  clues:
+  - id: h08_c01
+    title: 线索1
+    content: 签筒底一枚可抽动的竹夹片，签枝尾端灌了铅，配重明显偏向「外姓」那一签。
+    type: physical
+    truth_value: true
+    stage: 0
+    reveals_fact_ids:
+    - f_h08_truth
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  - id: h08_c02
+    title: 线索2
+    content: 祭簿历年「送福人」栏，刀痕数与签枝刻痕一一对应，从未真正随机。
+    type: physical
+    truth_value: true
+    stage: 1
+    reveals_fact_ids:
+    - f_h08_s04
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  - id: h08_c03
+    title: 线索3
+    content: 岩叔新糊傩面内衬半张焦边地契，写着塌坡那年寨里分赔的数目。
+    type: physical
+    truth_value: true
+    stage: 2
+    reveals_fact_ids:
+    - f_h08_s02
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  - id: h08_c04
+    title: 线索4
+    content: 四盏松明灯芯被同时按矮、留一圈指印烟痕，正是「神签」抽出那一刻。
+    type: physical
+    truth_value: true
+    stage: 2
+    reveals_fact_ids:
+    - f_h08_truth
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  - id: h08_c05
+    title: 线索5
+    content: 阿萤守灯簿夹着一页撕下的旧名册，兄长名字被朱笔圈在「塌坡」那栏。
+    type: physical
+    truth_value: true
+    stage: 2
+    reveals_fact_ids:
+    - f_h08_s03
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  clue_fact_map:
+    h08_c01 签筒底一枚可抽动的竹夹片，签枝尾端灌了铅，配重明显偏向「外姓」那一签。|logLR:h08_r01=1.5:
+    - f_h08_truth
+    h08_c01:
+    - f_h08_truth
+    h08_c02 祭簿历年「送福人」栏，刀痕数与签枝刻痕一一对应，从未真正随机。|logLR:h08_r04=2.0:
+    - f_h08_s04
+    h08_c02:
+    - f_h08_s04
+    h08_c03 岩叔新糊傩面内衬半张焦边地契，写着塌坡那年寨里分赔的数目。|logLR:h08_r02=2.0:
+    - f_h08_s02
+    h08_c03:
+    - f_h08_s02
+    h08_c04 四盏松明灯芯被同时按矮、留一圈指印烟痕，正是「神签」抽出那一刻。|logLR:h08_r01=2.0:
+    - f_h08_truth
+    h08_c04:
+    - f_h08_truth
+    h08_c05 阿萤守灯簿夹着一页撕下的旧名册，兄长名字被朱笔圈在「塌坡」那栏。|logLR:h08_r03=2.0:
+    - f_h08_s03
+    h08_c05:
+    - f_h08_s03
+  plot_locks:
+  - 第一幕：鼓声起、外姓中签，四人聚神前，搜签筒、祭簿、傩面。
+  - 第二幕：拆夹层、比配重、对刀痕暗码，冲突升级。
+  - 第三幕：还原「做签—糊契—借送福人带出山」，投票是否当众开傩面。
+  - 第一幕：鼓声起、外姓中签，四人聚神前，搜签筒、祭簿、傩面。
+  - 第二幕：拆夹层、比配重、对刀痕暗码，冲突升级。
+  - 第三幕：还原「做签—糊契—借送福人带出山」，投票是否当众开傩面。
+  - 第一幕：鼓声起、外姓中签，四人聚神前，搜签筒、祭簿、傩面。
+  - 第二幕：拆夹层、比配重、对刀痕暗码，冲突升级。
+  - 第三幕：还原「做签—糊契—借送福人带出山」，投票是否当众开傩面。
+  - 第一幕：鼓声起、外姓中签，四人聚神前，搜签筒、祭簿、傩面。
+  - 第二幕：拆夹层、比配重、对刀痕暗码，冲突升级。
+  - 第三幕：还原「做签—糊契—借送福人带出山」，投票是否当众开傩面。
+  endings:
+  - 主结局：当年塌坡寨里私分了赔款、害死阿萤兄长，盘公年年做签把「送福人」指定成肯替寨子守秘的人；岩叔把地契糊进傩面，约货郎罗拐佯装认命、借神选身份带契下山翻案。证据链：签筒夹层／灌铅→祭簿刀痕→傩面地契→松明灯指印→旧名册朱圈。主结局：傩面当众揭开，旧案重见、盘公失势。分支：若投票「不开面」，送福人天亮「归寨」，山口新立一块无名碑。
+  - 分支结局：按《结局卡》条件念读
+  evaluation:
+    killer_id: h08_r01
+    required_fact_ids:
+    - f_h08_s01
+    - f_h08_s02
+    - f_h08_s03
+    - f_h08_s04
+    - f_h08_truth
+    - f_h08_twist
+    culprit_basis: truth_text_name_frequency
+    role_kind: core_truth_bearer
+    has_murder: false
+  source_files: *id001
+persona_l1: []
+registry: null
+skeletons: []
+script_events: []

@@ -1,0 +1,240 @@
+envelope_version: '1.0'
+script_id: H09
+title: 旧照·多出的人
+created_at: ''
+source_files: &id001
+- refer\mystery-scripts-100\盒装本\H09_旧照·多出的人\本盒完整内容.md
+- refer\mystery-scripts-100\盒装本\H09_旧照·多出的人\封面.png
+- refer\mystery-scripts-100\盒装本\H09_旧照·多出的人\线索卡.png
+- refer\mystery-scripts-100\盒装本\H09_旧照·多出的人\角色卡\旧照·锦姨.png
+- refer\mystery-scripts-100\盒装本\H09_旧照·多出的人\角色卡\旧照·闵伯.png
+ontology:
+  schema_version: '0.3'
+  script_id: H09
+  title: 旧照·多出的人
+  brief: 恐怖本 · 都市传说·旧照片｜2人｜入门
+  world:
+    mode: truth_reconstruction
+    genre: 恐怖本
+    theme: 都市传说·旧照片
+    writer: 夜枭
+    players: 2
+    duration: 80 分钟
+    difficulty: 入门
+    player_selectable: h09_r01,h09_r02
+  truth_graph:
+  - 旧城拆迁，照相馆「留真」在阁楼翻出一箱民国合影。老板娘锦姨说，凡被收进这箱的照片，每隔几年就会「多出一个人」：原先空着的廊柱边，慢慢立起一个垂手的影子，谁也认不得。修表匠闵伯拿来一张自家 1947 年的全家福，指着最末排说——那多出来的人，穿的是他父亲下葬时的鞋。可锦姨记得清清楚楚，这箱子是去年才从河滩捞上来的，照片却一年比一年「旧」。窗外拆楼的闷响一声声，相纸上的影子，好像又往人堆里挤了半步。
+  - 她用叠印法在旧照上偷偷「补人」，替人伪造继承凭据
+  - 留真照相馆老板娘
+  - 他早认出「多出的人」是当年被家族除名的叔父，自己是来翻案的
+  - 来查全家福的老修表匠
+  facts:
+  - id: f_h09_pub
+    type: background
+    content: 旧城拆迁，照相馆「留真」在阁楼翻出一箱民国合影。老板娘锦姨说，凡被收进这箱的照片，每隔几年就会「多出一个人」：原先空着的廊柱边，慢慢立起一个垂手的影子，谁也认不得。修表匠闵伯拿来一张自家 1947 年的全家福，指着最末排说——那多出来的人，穿的是他父亲下葬时的鞋。可锦姨记得清清楚楚，这箱子是去年才从河滩捞上来的，照片却一年比一年「旧」。窗外拆楼的闷响一声声，相纸上的影子，好像又往人堆里挤了半步。
+    visibility: public
+    core: true
+    keywords:
+    - 留真
+    - 多出一个人
+    - 旧城拆迁
+    - 老板娘锦姨说
+    - 凡被收进这箱的照片
+    - 每隔几年就会「多出一个人」
+    - 原先空着的廊柱边
+    - 慢慢立起一个垂手的影子
+    - 谁也认不得
+    - 修表匠闵伯拿来一张自家
+  - id: f_h09_s01
+    type: secret
+    content: 她用叠印法在旧照上偷偷「补人」，替人伪造继承凭据
+    visibility: private
+    core: true
+    keywords:
+    - 补人
+    - 她用叠印法在旧照上偷偷「补人」
+    - 替人伪造继承凭据
+    - 旧照
+    - 锦姨
+    owner: h09_r01
+  - id: f_h09_role01
+    type: identity
+    content: 留真照相馆老板娘
+    visibility: public
+    keywords:
+    - 留真照相馆老板娘
+    owner: h09_r01
+  - id: f_h09_s02
+    type: secret
+    content: 他早认出「多出的人」是当年被家族除名的叔父，自己是来翻案的
+    visibility: private
+    core: true
+    keywords:
+    - 多出的人
+    - 自己是来翻案的
+    - 旧照
+    - 闵伯
+    owner: h09_r02
+  - id: f_h09_role02
+    type: identity
+    content: 来查全家福的老修表匠
+    visibility: public
+    keywords:
+    - 来查全家福的老修表匠
+    owner: h09_r02
+  - id: f_h09_truth
+    type: truth
+    content: ''
+    visibility: truth
+    core: true
+    keywords: []
+  - id: f_h09_twist
+    type: twist
+    content: ''
+    visibility: truth
+    core: true
+    keywords: []
+  timeline_true: []
+  characters:
+  - id: h09_r01
+    name: 旧照·锦姨
+    role: 留真照相馆老板娘
+    public_identity: 留真照相馆老板娘
+    stance: 守着老箱子、只叹照片邪门，劝人别细看
+    secret: 她用叠印法在旧照上偷偷「补人」，替人伪造继承凭据
+    goals:
+    - 赶在拆迁前把最后一张补完、把箱子脱手。
+    acts: '- 第一幕：阁楼开箱，二人各执一词，第一轮搜照片、底片、暗房。
+
+      - 第二幕：灯箱透底片、比虚边、核药水渍，冲突升级。
+
+      - 第三幕：还原「叠印补人—账本收费—翻案」，投票是否当众验底片。'
+    hide_hunt: '- 隐瞒：她用叠印法在旧照上偷偷「补人」，替人伪造继承凭据 —— 用对话与搜证周旋，别一上来就摊牌。
+
+      - 追查：与「赶在拆迁前把最后一张补完、把箱子脱手。」相关的物证、他人证词里的矛盾、时间线缺口。'
+    intro: 「我是 旧照·锦姨，守着老箱子、只叹照片邪门，劝人别细看。」
+    personality: 守着老箱子、只叹照片邪门，劝人别细看
+    speaking_style: 「我是 旧照·锦姨，守着老箱子、只叹照片邪门，劝人别细看。」
+    lexicon: ''
+    canon_evidence: []
+    known_fact_ids:
+    - f_h09_s01
+    is_victim: false
+    is_killer: true
+  - id: h09_r02
+    name: 旧照·闵伯
+    role: 来查全家福的老修表匠
+    public_identity: 来查全家福的老修表匠
+    stance: 认定照片闹鬼、想讨个说法
+    secret: 他早认出「多出的人」是当年被家族除名的叔父，自己是来翻案的
+    goals:
+    - 拿到未补前的底片，证明那人多出来是后加的。
+    acts: '- 第一幕：阁楼开箱，二人各执一词，第一轮搜照片、底片、暗房。
+
+      - 第二幕：灯箱透底片、比虚边、核药水渍，冲突升级。
+
+      - 第三幕：还原「叠印补人—账本收费—翻案」，投票是否当众验底片。'
+    hide_hunt: '- 隐瞒：他早认出「多出的人」是当年被家族除名的叔父，自己是来翻案的 —— 用对话与搜证周旋，别一上来就摊牌。
+
+      - 追查：与「拿到未补前的底片，证明那人多出来是后加的。」相关的物证、他人证词里的矛盾、时间线缺口。'
+    intro: 「我是 旧照·闵伯，认定照片闹鬼、想讨个说法。」
+    personality: 认定照片闹鬼、想讨个说法
+    speaking_style: 「我是 旧照·闵伯，认定照片闹鬼、想讨个说法。」
+    lexicon: ''
+    canon_evidence: []
+    known_fact_ids:
+    - f_h09_s02
+    is_victim: false
+    is_killer: false
+  clue_pool:
+  - h09_c01 灯箱下全家福底片，末排廊柱处银盐均匀、根本没有站立人形，相纸上却多一人。|logLR:h09_r01=1.5
+  - h09_c02 多出那人的轮廓边缘发虚、与其余人像清晰度不同，是二次叠曝的虚边。|logLR:h09_r01=2.0
+  - h09_c03 暗房瓷盘边一圈定影渍，新旧两色，新渍恰好压在照片年份之后。|logLR:h09_r01=2.0
+  - h09_c04 锦姨账本一页写着「补一人，收银若干，勿留底」，与照片编号对得上。|logLR:h09_r01=2.0
+  clues:
+  - id: h09_c01
+    title: 线索1
+    content: 灯箱下全家福底片，末排廊柱处银盐均匀、根本没有站立人形，相纸上却多一人。
+    type: physical
+    truth_value: true
+    stage: 0
+    reveals_fact_ids:
+    - f_h09_truth
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  - id: h09_c02
+    title: 线索2
+    content: 多出那人的轮廓边缘发虚、与其余人像清晰度不同，是二次叠曝的虚边。
+    type: physical
+    truth_value: true
+    stage: 1
+    reveals_fact_ids:
+    - f_h09_truth
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  - id: h09_c03
+    title: 线索3
+    content: 暗房瓷盘边一圈定影渍，新旧两色，新渍恰好压在照片年份之后。
+    type: physical
+    truth_value: true
+    stage: 2
+    reveals_fact_ids:
+    - f_h09_truth
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  - id: h09_c04
+    title: 线索4
+    content: 锦姨账本一页写着「补一人，收银若干，勿留底」，与照片编号对得上。
+    type: physical
+    truth_value: true
+    stage: 2
+    reveals_fact_ids:
+    - f_h09_s01
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  clue_fact_map:
+    h09_c01 灯箱下全家福底片，末排廊柱处银盐均匀、根本没有站立人形，相纸上却多一人。|logLR:h09_r01=1.5:
+    - f_h09_truth
+    h09_c01:
+    - f_h09_truth
+    h09_c02 多出那人的轮廓边缘发虚、与其余人像清晰度不同，是二次叠曝的虚边。|logLR:h09_r01=2.0:
+    - f_h09_truth
+    h09_c02:
+    - f_h09_truth
+    h09_c03 暗房瓷盘边一圈定影渍，新旧两色，新渍恰好压在照片年份之后。|logLR:h09_r01=2.0:
+    - f_h09_truth
+    h09_c03:
+    - f_h09_truth
+    h09_c04 锦姨账本一页写着「补一人，收银若干，勿留底」，与照片编号对得上。|logLR:h09_r01=2.0:
+    - f_h09_s01
+    h09_c04:
+    - f_h09_s01
+  plot_locks:
+  - 第一幕：阁楼开箱，二人各执一词，第一轮搜照片、底片、暗房。
+  - 第二幕：灯箱透底片、比虚边、核药水渍，冲突升级。
+  - 第三幕：还原「叠印补人—账本收费—翻案」，投票是否当众验底片。
+  - 第一幕：阁楼开箱，二人各执一词，第一轮搜照片、底片、暗房。
+  - 第二幕：灯箱透底片、比虚边、核药水渍，冲突升级。
+  - 第三幕：还原「叠印补人—账本收费—翻案」，投票是否当众验底片。
+  endings:
+  - 主结局：锦姨受人之托用叠印在旧合影里「补」出继承人、伪造凭据，从不留底片；闵伯认出那多出者是家族当年除名的叔父，借「闹鬼」之名来验底片。证据链：底片空位→相纸虚边→定影新渍→账本「勿留底」。主结局：底片当众透光，补人穿帮、凭据作废。分支：若投票「不验」，箱子随拆楼清走，新楼奠基照里又立着一个垂手的影。
+  - 分支结局：按《结局卡》条件念读
+  evaluation:
+    killer_id: h09_r01
+    required_fact_ids:
+    - f_h09_s01
+    - f_h09_s02
+    - f_h09_truth
+    - f_h09_twist
+    culprit_basis: truth_text_name_frequency
+    role_kind: core_truth_bearer
+    has_murder: false
+  source_files: *id001
+persona_l1: []
+registry: null
+skeletons: []
+script_events: []

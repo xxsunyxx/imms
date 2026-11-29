@@ -1,0 +1,107 @@
+envelope_version: '1.0'
+script_id: 账房疑云
+title: 账房疑云
+created_at: ''
+source_files: &id001
+- D:\github\Murder-Mystery\tests\fixtures\ingest_mini\messy_script.md
+ontology:
+  schema_version: '1.0'
+  script_id: 账房疑云
+  world:
+    mode: truth_reconstruction
+    player_selectable: c1,c2
+  truth_graph:
+  - 账银失窃，张三趁盘点时挪走库银，并用朱砂伪造封印。
+  - 李四巡夜时看见账房灯亮，但没有进门。
+  timeline_true: []
+  characters:
+  - id: c1
+    name: 张三
+    canon_evidence:
+    - key: 账本
+      raw_e: 0.6
+      quote: 袖口朱砂
+      locator: c1
+      weight: 1.0
+    public_identity: 账房先生
+    is_killer: 'true'
+  - id: c2
+    name: 李四
+    canon_evidence: []
+    public_identity: 巡夜人
+    is_killer: 'false'
+  clue_pool:
+  - c1 账房烛台燃尽，蜡油凝固约两时辰|logLR:c1=1.5
+  - c2 李四的灯笼油未添，巡夜记录却写着两点|logLR:c1=1.5
+  clue_fact_map:
+    c1:
+    - f_账房疑云_truth01
+    c2:
+    - f_账房疑云_truth01
+  plot_locks: []
+  endings:
+  - 指认张三则真相大白
+  - 指认李四则冤案
+  source_files: *id001
+  title: 账房疑云
+  evaluation:
+    killer_id: c1
+  brief: ''
+  clues:
+  - id: c1
+    title: 账房烛台燃尽，蜡油凝固约两时辰
+    content: 账房烛台燃尽，蜡油凝固约两时辰
+    type: physical
+    truth_value: true
+    stage: 0
+    reveals_fact_ids:
+    - f_账房疑云_truth01
+    completion: G1_clue_projection
+  - id: c2
+    title: 李四的灯笼油未添，巡夜记录却写着两点
+    content: 李四的灯笼油未添，巡夜记录却写着两点
+    type: physical
+    truth_value: true
+    stage: 0
+    reveals_fact_ids:
+    - f_账房疑云_truth01
+    completion: G1_clue_projection
+  facts:
+  - id: f_账房疑云_truth01
+    type: truth
+    content: 账银失窃，张三趁盘点时挪走库银，并用朱砂伪造封印。
+    visibility: truth
+    core: true
+    keywords:
+    - 账银失窃
+    - 张三趁盘点时挪走库银
+    - 并用朱砂伪造封印
+  - id: f_账房疑云_truth02
+    type: truth
+    content: 李四巡夜时看见账房灯亮，但没有进门。
+    visibility: truth
+    core: true
+    keywords:
+    - 李四巡夜时看见账房灯亮
+    - 但没有进门
+  completions:
+  - rule: S2_killer_from_character
+    field: evaluation.killer
+    basis: source character explicitly marked is_killer
+    value: c1
+  - rule: G4_fact_projection
+    field: facts
+    value: 2
+    basis: projected existing truth_graph lines; no new fact text added
+  - rule: G1_clue_projection
+    field: clues
+    value: 2
+    basis: clue_pool lines project back into structured clue records
+  - rule: G2_clue_weight_normalization
+    field: clue_pool
+    value: 2
+    basis: 'rewrote unparseable logLR weights using source fact ownership (fallback: declared culprit)'
+persona_l1: []
+registry: null
+skeletons: []
+script_events: []

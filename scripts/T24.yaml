@@ -1,0 +1,370 @@
+envelope_version: '1.0'
+script_id: T24
+title: 互换的钟点
+created_at: ''
+source_files: &id001
+- refer\mystery-scripts-100\盒装本\T24_互换的钟点\本盒完整内容.md
+- refer\mystery-scripts-100\盒装本\T24_互换的钟点\封面.png
+- refer\mystery-scripts-100\盒装本\T24_互换的钟点\线索卡.png
+- refer\mystery-scripts-100\盒装本\T24_互换的钟点\角色卡\不在场·傅影.png
+- refer\mystery-scripts-100\盒装本\T24_互换的钟点\角色卡\不在场·卓岚.png
+- refer\mystery-scripts-100\盒装本\T24_互换的钟点\角色卡\不在场·许墨.png
+- refer\mystery-scripts-100\盒装本\T24_互换的钟点\角色卡\不在场·黎更.png
+ontology:
+  schema_version: '0.3'
+  script_id: T24
+  title: 互换的钟点
+  brief: 反转本 · 叙诡·互换钟点共用一钟｜4人｜硬核
+  world:
+    mode: truth_reconstruction
+    genre: 反转本
+    theme: 叙诡·互换钟点共用一钟
+    writer: 叙诡生
+    players: 4
+    duration: 建议 60–120 分钟
+    difficulty: 硬核
+    player_selectable: t24_r01,t24_r02,t24_r03,t24_r04
+  truth_graph:
+  - 雨夜「钟楼公寓」，富商邵翁死于九时至九时一刻之间，以钟楼报时为准。许墨与傅影却互相作证：许墨说九点在傅影家下棋，傅影说九点在许墨家听唱片，各亮物证——九时五分的棋谱照片、九时十分的点歌单。两人双保险，嫌疑落到黎更、卓岚头上。可黎更藏着当天钟楼九时整的报时录音，比公寓座钟慢整整七分钟；门房又嘟囔，九点见「许墨」出门是左手提伞，而许墨明明使右手。两份不在场看着严丝合缝，偏偏用的是同一只钟。
+  - 那晚我穿的是傅影的靛青雨衣去见的邵翁
+  - 邵翁的合伙人
+  - 九点穿许墨外套被门房看见的那个人是我，我替他「在家」
+  - 邵翁的外甥，住同一栋
+  - 我早听出公寓座钟那天快了七分，没敢先说
+  - 钟楼报时员，管录音
+  - 我分不清那件外套底下是谁，只认了衣裳
+  - 门房，管钥匙与出入
+  facts:
+  - id: f_t24_pub
+    type: background
+    content: 雨夜「钟楼公寓」，富商邵翁死于九时至九时一刻之间，以钟楼报时为准。许墨与傅影却互相作证：许墨说九点在傅影家下棋，傅影说九点在许墨家听唱片，各亮物证——九时五分的棋谱照片、九时十分的点歌单。两人双保险，嫌疑落到黎更、卓岚头上。可黎更藏着当天钟楼九时整的报时录音，比公寓座钟慢整整七分钟；门房又嘟囔，九点见「许墨」出门是左手提伞，而许墨明明使右手。两份不在场看着严丝合缝，偏偏用的是同一只钟。
+    visibility: public
+    core: true
+    keywords:
+    - 钟楼公寓
+    - 许墨
+    - 雨夜「钟楼公寓」
+    - 富商邵翁死于九时至九时一刻之间
+    - 以钟楼报时为准
+    - 许墨与傅影却互相作证
+    - 许墨说九点在傅影家下棋
+    - 傅影说九点在许墨家听唱片
+    - 各亮物证——九时五分的棋谱照片
+    - 九时十分的点歌单
+  - id: f_t24_s01
+    type: secret
+    content: 那晚我穿的是傅影的靛青雨衣去见的邵翁
+    visibility: private
+    core: true
+    keywords:
+    - 不在场
+    - 许墨
+    owner: t24_r01
+  - id: f_t24_role01
+    type: identity
+    content: 邵翁的合伙人
+    visibility: public
+    keywords:
+    - 邵翁的合伙人
+    owner: t24_r01
+  - id: f_t24_s02
+    type: secret
+    content: 九点穿许墨外套被门房看见的那个人是我，我替他「在家」
+    visibility: private
+    core: true
+    keywords:
+    - 在家
+    - 我替他「在家」
+    - 不在场
+    - 傅影
+    owner: t24_r02
+  - id: f_t24_role02
+    type: identity
+    content: 邵翁的外甥，住同一栋
+    visibility: public
+    keywords:
+    - 邵翁的外甥
+    - 住同一栋
+    owner: t24_r02
+  - id: f_t24_s03
+    type: secret
+    content: 我早听出公寓座钟那天快了七分，没敢先说
+    visibility: private
+    core: true
+    keywords:
+    - 我早听出公寓座钟那天快了七分
+    - 没敢先说
+    - 不在场
+    - 黎更
+    owner: t24_r03
+  - id: f_t24_role03
+    type: identity
+    content: 钟楼报时员，管录音
+    visibility: public
+    keywords:
+    - 钟楼报时员
+    - 管录音
+    owner: t24_r03
+  - id: f_t24_s04
+    type: secret
+    content: 我分不清那件外套底下是谁，只认了衣裳
+    visibility: private
+    core: true
+    keywords:
+    - 我分不清那件外套底下是谁
+    - 只认了衣裳
+    - 不在场
+    - 卓岚
+    owner: t24_r04
+  - id: f_t24_role04
+    type: identity
+    content: 门房，管钥匙与出入
+    visibility: public
+    keywords:
+    - 管钥匙与出入
+    owner: t24_r04
+  - id: f_t24_truth
+    type: truth
+    content: ''
+    visibility: truth
+    core: true
+    keywords: []
+  - id: f_t24_twist
+    type: twist
+    content: ''
+    visibility: truth
+    core: true
+    keywords: []
+  timeline_true: []
+  characters:
+  - id: t24_r01
+    name: 不在场·许墨
+    role: 邵翁的合伙人
+    public_identity: 邵翁的合伙人
+    stance: 九点我在傅影家下棋，棋谱照片为证，分身乏术
+    secret: 那晚我穿的是傅影的靛青雨衣去见的邵翁
+    goals:
+    - 让「九点在傅影家」与「傅影在许墨家」双双作数。
+    acts: '- 第一幕：钟楼命案，四人各述九时行踪，许墨、傅影亮出互证物证，搜得座钟与门房证词。
+
+      - 第二幕：得出伪解答「两人九时互证、双保险，均无嫌疑，嫌疑转向黎更、卓岚」。
+
+      - 第三幕：拆穿同一时间源、拨针划痕、钟楼录音、左右手与雨衣线头，翻案。'
+    hide_hunt: '- 隐瞒：那晚我穿的是傅影的靛青雨衣去见的邵翁 —— 用对话与搜证周旋，别一上来就摊牌。
+
+      - 追查：与「让「九点在傅影家」与「傅影在许墨家」双双作数。」相关的物证、他人证词里的矛盾、时间线缺口。'
+    intro: 「我是 不在场·许墨，九点我在傅影家下棋，棋谱照片为证，分身乏术。」
+    personality: 九点我在傅影家下棋，棋谱照片为证，分身乏术
+    speaking_style: 「我是 不在场·许墨，九点我在傅影家下棋，棋谱照片为证，分身乏术。」
+    lexicon: ''
+    canon_evidence: []
+    known_fact_ids:
+    - f_t24_s01
+    is_victim: false
+    is_killer: true
+  - id: t24_r02
+    name: 不在场·傅影
+    role: 邵翁的外甥，住同一栋
+    public_identity: 邵翁的外甥，住同一栋
+    stance: 九点我在许墨家听唱片，点歌单盖着戳
+    secret: 九点穿许墨外套被门房看见的那个人是我，我替他「在家」
+    goals:
+    - 把「互换」做成谁也拆不开的双证。
+    acts: '- 第一幕：钟楼命案，四人各述九时行踪，许墨、傅影亮出互证物证，搜得座钟与门房证词。
+
+      - 第二幕：得出伪解答「两人九时互证、双保险，均无嫌疑，嫌疑转向黎更、卓岚」。
+
+      - 第三幕：拆穿同一时间源、拨针划痕、钟楼录音、左右手与雨衣线头，翻案。'
+    hide_hunt: '- 隐瞒：九点穿许墨外套被门房看见的那个人是我，我替他「在家」 —— 用对话与搜证周旋，别一上来就摊牌。
+
+      - 追查：与「把「互换」做成谁也拆不开的双证。」相关的物证、他人证词里的矛盾、时间线缺口。'
+    intro: 「我是 不在场·傅影，九点我在许墨家听唱片，点歌单盖着戳。」
+    personality: 九点我在许墨家听唱片，点歌单盖着戳
+    speaking_style: 「我是 不在场·傅影，九点我在许墨家听唱片，点歌单盖着戳。」
+    lexicon: ''
+    canon_evidence: []
+    known_fact_ids:
+    - f_t24_s02
+    is_victim: false
+    is_killer: false
+  - id: t24_r03
+    name: 不在场·黎更
+    role: 钟楼报时员，管录音
+    public_identity: 钟楼报时员，管录音
+    stance: 我只管报时，命案与我无关，录音可以借你们听
+    secret: 我早听出公寓座钟那天快了七分，没敢先说
+    goals:
+    - 等两边把话说满，再放录音拆台。
+    acts: '- 第一幕：钟楼命案，四人各述九时行踪，许墨、傅影亮出互证物证，搜得座钟与门房证词。
+
+      - 第二幕：得出伪解答「两人九时互证、双保险，均无嫌疑，嫌疑转向黎更、卓岚」。
+
+      - 第三幕：拆穿同一时间源、拨针划痕、钟楼录音、左右手与雨衣线头，翻案。'
+    hide_hunt: '- 隐瞒：我早听出公寓座钟那天快了七分，没敢先说 —— 用对话与搜证周旋，别一上来就摊牌。
+
+      - 追查：与「等两边把话说满，再放录音拆台。」相关的物证、他人证词里的矛盾、时间线缺口。'
+    intro: 「我是 不在场·黎更，我只管报时，命案与我无关，录音可以借你们听。」
+    personality: 我只管报时，命案与我无关，录音可以借你们听
+    speaking_style: 「我是 不在场·黎更，我只管报时，命案与我无关，录音可以借你们听。」
+    lexicon: ''
+    canon_evidence: []
+    known_fact_ids:
+    - f_t24_s03
+    is_victim: false
+    is_killer: false
+  - id: t24_r04
+    name: 不在场·卓岚
+    role: 门房，管钥匙与出入
+    public_identity: 门房，管钥匙与出入
+    stance: 九点我亲眼见许墨出门，左手提伞，错不了
+    secret: 我分不清那件外套底下是谁，只认了衣裳
+    goals:
+    - 别让人追问我到底看清脸没有。
+    acts: '- 第一幕：钟楼命案，四人各述九时行踪，许墨、傅影亮出互证物证，搜得座钟与门房证词。
+
+      - 第二幕：得出伪解答「两人九时互证、双保险，均无嫌疑，嫌疑转向黎更、卓岚」。
+
+      - 第三幕：拆穿同一时间源、拨针划痕、钟楼录音、左右手与雨衣线头，翻案。'
+    hide_hunt: '- 隐瞒：我分不清那件外套底下是谁，只认了衣裳 —— 用对话与搜证周旋，别一上来就摊牌。
+
+      - 追查：与「别让人追问我到底看清脸没有。」相关的物证、他人证词里的矛盾、时间线缺口。'
+    intro: 「我是 不在场·卓岚，九点我亲眼见许墨出门，左手提伞，错不了。」
+    personality: 九点我亲眼见许墨出门，左手提伞，错不了
+    speaking_style: 「我是 不在场·卓岚，九点我亲眼见许墨出门，左手提伞，错不了。」
+    lexicon: ''
+    canon_evidence: []
+    known_fact_ids:
+    - f_t24_s04
+    is_victim: false
+    is_killer: false
+  clue_pool:
+  - t24_c01 棋谱照片与点歌单上的「九时五分／九时十分」都取自傅影家同一只座钟（照片里钟面入镜，点歌单盖配套报时章）——两份不在场共用|logLR:t24_r01=1.5|logLR:t24_r02=1.5|logLR:t24_r03=1.5|logLR:t24_r04=1.5
+  - t24_c02 该座钟钟摆背面有两道拨针划痕（拨快七分、案后拨回）；黎更的钟楼九时整报时录音证明当天公寓钟快了七分。|logLR:t24_r03=2.0
+  - t24_c03 门房证词「九点见许墨出门、左手提伞」，而许墨右利、傅影左利——出门的是穿许墨外套的傅影。|logLR:t24_r01=2.0|logLR:t24_r02=2.0
+  - t24_c04 邵翁掌心攥着一截靛青雨衣线头，与傅影雨衣同料；雨衣当晚借给了「没带伞」的许墨——线头反证真凶是穿它的人。|logLR:t24_r01=2.0|logLR:t24_r02=2.0
+  - t24_c05 棋谱是印刷棋盘事后补记，「九时五分」墨压在已干的棋子上；点歌单印章可随意盖——两份物证都能倒填。|logLR:t24_r01=2.0
+  clues:
+  - id: t24_c01
+    title: 线索1
+    content: 棋谱照片与点歌单上的「九时五分／九时十分」都取自傅影家同一只座钟（照片里钟面入镜，点歌单盖配套报时章）——两份不在场共用一个时间源。
+    type: physical
+    truth_value: true
+    stage: 0
+    reveals_fact_ids:
+    - f_t24_s01
+    - f_t24_s02
+    - f_t24_s03
+    - f_t24_s04
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  - id: t24_c02
+    title: 线索2
+    content: 该座钟钟摆背面有两道拨针划痕（拨快七分、案后拨回）；黎更的钟楼九时整报时录音证明当天公寓钟快了七分。
+    type: physical
+    truth_value: true
+    stage: 1
+    reveals_fact_ids:
+    - f_t24_s03
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  - id: t24_c03
+    title: 线索3
+    content: 门房证词「九点见许墨出门、左手提伞」，而许墨右利、傅影左利——出门的是穿许墨外套的傅影。
+    type: physical
+    truth_value: true
+    stage: 2
+    reveals_fact_ids:
+    - f_t24_s01
+    - f_t24_s02
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  - id: t24_c04
+    title: 线索4
+    content: 邵翁掌心攥着一截靛青雨衣线头，与傅影雨衣同料；雨衣当晚借给了「没带伞」的许墨——线头反证真凶是穿它的人。
+    type: physical
+    truth_value: true
+    stage: 2
+    reveals_fact_ids:
+    - f_t24_s01
+    - f_t24_s02
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  - id: t24_c05
+    title: 线索5
+    content: 棋谱是印刷棋盘事后补记，「九时五分」墨压在已干的棋子上；点歌单印章可随意盖——两份物证都能倒填。
+    type: physical
+    truth_value: true
+    stage: 2
+    reveals_fact_ids:
+    - f_t24_truth
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  clue_fact_map:
+    ? t24_c01 棋谱照片与点歌单上的「九时五分／九时十分」都取自傅影家同一只座钟（照片里钟面入镜，点歌单盖配套报时章）——两份不在场共用|logLR:t24_r01=1.5|logLR:t24_r02=1.5|logLR:t24_r03=1.5|logLR:t24_r04=1.5
+    : - f_t24_s01
+      - f_t24_s02
+      - f_t24_s03
+      - f_t24_s04
+    t24_c01:
+    - f_t24_s01
+    - f_t24_s02
+    - f_t24_s03
+    - f_t24_s04
+    t24_c02 该座钟钟摆背面有两道拨针划痕（拨快七分、案后拨回）；黎更的钟楼九时整报时录音证明当天公寓钟快了七分。|logLR:t24_r03=2.0:
+    - f_t24_s03
+    t24_c02:
+    - f_t24_s03
+    t24_c03 门房证词「九点见许墨出门、左手提伞」，而许墨右利、傅影左利——出门的是穿许墨外套的傅影。|logLR:t24_r01=2.0|logLR:t24_r02=2.0:
+    - f_t24_s01
+    - f_t24_s02
+    t24_c03:
+    - f_t24_s01
+    - f_t24_s02
+    t24_c04 邵翁掌心攥着一截靛青雨衣线头，与傅影雨衣同料；雨衣当晚借给了「没带伞」的许墨——线头反证真凶是穿它的人。|logLR:t24_r01=2.0|logLR:t24_r02=2.0:
+    - f_t24_s01
+    - f_t24_s02
+    t24_c04:
+    - f_t24_s01
+    - f_t24_s02
+    t24_c05 棋谱是印刷棋盘事后补记，「九时五分」墨压在已干的棋子上；点歌单印章可随意盖——两份物证都能倒填。|logLR:t24_r01=2.0:
+    - f_t24_truth
+    t24_c05:
+    - f_t24_truth
+  plot_locks:
+  - 第一幕：钟楼命案，四人各述九时行踪，许墨、傅影亮出互证物证，搜得座钟与门房证词。
+  - 第二幕：得出伪解答「两人九时互证、双保险，均无嫌疑，嫌疑转向黎更、卓岚」。
+  - 第三幕：拆穿同一时间源、拨针划痕、钟楼录音、左右手与雨衣线头，翻案。
+  - 第一幕：钟楼命案，四人各述九时行踪，许墨、傅影亮出互证物证，搜得座钟与门房证词。
+  - 第二幕：得出伪解答「两人九时互证、双保险，均无嫌疑，嫌疑转向黎更、卓岚」。
+  - 第三幕：拆穿同一时间源、拨针划痕、钟楼录音、左右手与雨衣线头，翻案。
+  - 第一幕：钟楼命案，四人各述九时行踪，许墨、傅影亮出互证物证，搜得座钟与门房证词。
+  - 第二幕：得出伪解答「两人九时互证、双保险，均无嫌疑，嫌疑转向黎更、卓岚」。
+  - 第三幕：拆穿同一时间源、拨针划痕、钟楼录音、左右手与雨衣线头，翻案。
+  - 第一幕：钟楼命案，四人各述九时行踪，许墨、傅影亮出互证物证，搜得座钟与门房证词。
+  - 第二幕：得出伪解答「两人九时互证、双保险，均无嫌疑，嫌疑转向黎更、卓岚」。
+  - 第三幕：拆穿同一时间源、拨针划痕、钟楼录音、左右手与雨衣线头，翻案。
+  endings:
+  - 主结局：许墨为夺邵翁合伙份额，向傅影借靛青雨衣，九时整穿去邵翁家行凶；傅影同时穿许墨外套出门，替他造「许墨在公寓」的目击，两人再以被拨快的座钟把下棋、听唱片两份伪证前后拉伸成「整段在一起」。邵翁攥落雨衣线头、门房记下左手提伞，成了互换的裂缝。真解答：黎更、卓岚清白，许墨是凶手、傅影是从犯。主结局：录音与划痕、线头并呈，二人伏法。分支：若玩家第二幕被「双保险」唬住而定黎更，真凶脱身（伪解答结局）。
+  - 分支结局：按《结局卡》条件念读
+  evaluation:
+    killer_id: t24_r01
+    required_fact_ids:
+    - f_t24_s01
+    - f_t24_s02
+    - f_t24_s03
+    - f_t24_s04
+    - f_t24_truth
+    - f_t24_twist
+    culprit_basis: truth_text_name_frequency
+    role_kind: core_truth_bearer
+    has_murder: false
+  source_files: *id001
+persona_l1: []
+registry: null
+skeletons: []
+script_events: []

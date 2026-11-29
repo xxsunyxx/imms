@@ -1,0 +1,367 @@
+envelope_version: '1.0'
+script_id: H15
+title: 纸扎铺·烧给谁
+created_at: ''
+source_files: &id001
+- refer\mystery-scripts-100\盒装本\H15_纸扎铺·烧给谁\本盒完整内容.md
+- refer\mystery-scripts-100\盒装本\H15_纸扎铺·烧给谁\封面.png
+- refer\mystery-scripts-100\盒装本\H15_纸扎铺·烧给谁\线索卡.png
+- refer\mystery-scripts-100\盒装本\H15_纸扎铺·烧给谁\角色卡\纸扎·佟九.png
+- refer\mystery-scripts-100\盒装本\H15_纸扎铺·烧给谁\角色卡\纸扎·篾青.png
+- refer\mystery-scripts-100\盒装本\H15_纸扎铺·烧给谁\角色卡\纸扎·芮娘.png
+- refer\mystery-scripts-100\盒装本\H15_纸扎铺·烧给谁\角色卡\纸扎·陈翁.png
+ontology:
+  schema_version: '0.3'
+  script_id: H15
+  title: 纸扎铺·烧给谁
+  brief: 恐怖本 · 民俗怪谈·纸扎铺｜4人｜硬核
+  world:
+    mode: truth_reconstruction
+    genre: 恐怖本
+    theme: 民俗怪谈·纸扎铺
+    writer: 夜枭
+    players: 4
+    duration: 105 分钟
+    difficulty: 硬核
+    player_selectable: h15_r01,h15_r02,h15_r03,h15_r04
+  truth_graph:
+  - 中元前夜，巷尾「扎彩陈」铺子赶工，糊了一堂从没见过的纸扎：纸童、纸马、纸宅院，连灶台都糊了，可主顾没留名，只搁下一张写着生辰的红纸。老扎匠陈翁说这单「烧给活人」的规矩他只在师父手里见过；帮工篾青半夜瞧见纸童的眼睛被人点了墨；寡妇芮娘来讨一根没烧尽的纸骨，说要「续给自家那位」；账房佟九则翻出旧簿，同一天生辰，三年前也扎过一堂。更鼓敲过，铺门没开，纸马的鬃毛却让穿堂风掀得齐齐朝里倒。
+  - 他认得那生辰是三年前「被报了死」的邻家郎，如今有人要替活人再扎一堂「销账」
+  - 扎彩陈老匠
+  - 点墨的是他自己，他受人之托在纸童眼上做记号、好让「那一堂」被认出来
+  - 年轻帮工
+  - 她亡夫根本没死，三年前就是被「报死」顶了别人名额的那一个
+  - 来讨纸骨的寡妇
+  - 三年前那堂纸扎的「死亡」名册是他代写的、收了封口钱
+  - 兼管旧簿的账房
+  facts:
+  - id: f_h15_pub
+    type: background
+    content: 中元前夜，巷尾「扎彩陈」铺子赶工，糊了一堂从没见过的纸扎：纸童、纸马、纸宅院，连灶台都糊了，可主顾没留名，只搁下一张写着生辰的红纸。老扎匠陈翁说这单「烧给活人」的规矩他只在师父手里见过；帮工篾青半夜瞧见纸童的眼睛被人点了墨；寡妇芮娘来讨一根没烧尽的纸骨，说要「续给自家那位」；账房佟九则翻出旧簿，同一天生辰，三年前也扎过一堂。更鼓敲过，铺门没开，纸马的鬃毛却让穿堂风掀得齐齐朝里倒。
+    visibility: public
+    core: true
+    keywords:
+    - 扎彩陈
+    - 烧给活人
+    - 续给自家那位
+    - 中元前夜
+    - 巷尾「扎彩陈」铺子赶工
+    - 糊了一堂从没见过的纸扎
+    - 纸宅院
+    - 连灶台都糊了
+    - 可主顾没留名
+    - 只搁下一张写着生辰的红纸
+  - id: f_h15_s01
+    type: secret
+    content: 他认得那生辰是三年前「被报了死」的邻家郎，如今有人要替活人再扎一堂「销账」
+    visibility: private
+    core: true
+    keywords:
+    - 被报了死
+    - 销账
+    - 如今有人要替活人再扎一堂「销账」
+    - 纸扎
+    - 陈翁
+    owner: h15_r01
+  - id: f_h15_role01
+    type: identity
+    content: 扎彩陈老匠
+    visibility: public
+    keywords:
+    - 扎彩陈老匠
+    owner: h15_r01
+  - id: f_h15_s02
+    type: secret
+    content: 点墨的是他自己，他受人之托在纸童眼上做记号、好让「那一堂」被认出来
+    visibility: private
+    core: true
+    keywords:
+    - 那一堂
+    - 点墨的是他自己
+    - 他受人之托在纸童眼上做记号
+    - 好让「那一堂」被认出来
+    - 纸扎
+    - 篾青
+    owner: h15_r02
+  - id: f_h15_role02
+    type: identity
+    content: 年轻帮工
+    visibility: public
+    keywords:
+    - 年轻帮工
+    owner: h15_r02
+  - id: f_h15_s03
+    type: secret
+    content: 她亡夫根本没死，三年前就是被「报死」顶了别人名额的那一个
+    visibility: private
+    core: true
+    keywords:
+    - 报死
+    - 她亡夫根本没死
+    - 纸扎
+    - 芮娘
+    owner: h15_r03
+  - id: f_h15_role03
+    type: identity
+    content: 来讨纸骨的寡妇
+    visibility: public
+    keywords:
+    - 来讨纸骨的寡妇
+    owner: h15_r03
+  - id: f_h15_s04
+    type: secret
+    content: 三年前那堂纸扎的「死亡」名册是他代写的、收了封口钱
+    visibility: private
+    core: true
+    keywords:
+    - 死亡
+    - 收了封口钱
+    - 纸扎
+    - 佟九
+    owner: h15_r04
+  - id: f_h15_role04
+    type: identity
+    content: 兼管旧簿的账房
+    visibility: public
+    keywords:
+    - 兼管旧簿的账房
+    owner: h15_r04
+  - id: f_h15_truth
+    type: truth
+    content: ''
+    visibility: truth
+    core: true
+    keywords: []
+  - id: f_h15_twist
+    type: twist
+    content: ''
+    visibility: truth
+    core: true
+    keywords: []
+  timeline_true: []
+  characters:
+  - id: h15_r01
+    name: 纸扎·陈翁
+    role: 扎彩陈老匠
+    public_identity: 扎彩陈老匠
+    stance: 按主顾红纸糊活、说「烧给谁」不该匠人问
+    secret: 他认得那生辰是三年前「被报了死」的邻家郎，如今有人要替活人再扎一堂「销账」
+    goals:
+    - 把旧底样藏好，别让铺子沾上这桩事。
+    acts: '- 第一幕：中元前夜赶工，四人聚铺子，搜红纸、旧簿、纸扎。
+
+      - 第二幕：对生辰、查刮改名册、点纸扎件数，冲突升级。
+
+      - 第三幕：还原「报死顶名—代写名册—扎续阳堂销账」，投票是否烧这堂。'
+    hide_hunt: '- 隐瞒：他认得那生辰是三年前「被报了死」的邻家郎，如今有人要替活人再扎一堂「销账」 —— 用对话与搜证周旋，别一上来就摊牌。
+
+      - 追查：与「把旧底样藏好，别让铺子沾上这桩事。」相关的物证、他人证词里的矛盾、时间线缺口。'
+    intro: 「我是 纸扎·陈翁，按主顾红纸糊活、说「烧给谁」不该匠人问。」
+    personality: 按主顾红纸糊活、说「烧给谁」不该匠人问
+    speaking_style: 「我是 纸扎·陈翁，按主顾红纸糊活、说「烧给谁」不该匠人问。」
+    lexicon: ''
+    canon_evidence: []
+    known_fact_ids:
+    - f_h15_s01
+    is_victim: false
+    is_killer: true
+  - id: h15_r02
+    name: 纸扎·篾青
+    role: 年轻帮工
+    public_identity: 年轻帮工
+    stance: 只管削篾糊纸、说纸童点墨是风刮的
+    secret: 点墨的是他自己，他受人之托在纸童眼上做记号、好让「那一堂」被认出来
+    goals:
+    - 等主顾来验记号，领那笔跑腿钱。
+    acts: '- 第一幕：中元前夜赶工，四人聚铺子，搜红纸、旧簿、纸扎。
+
+      - 第二幕：对生辰、查刮改名册、点纸扎件数，冲突升级。
+
+      - 第三幕：还原「报死顶名—代写名册—扎续阳堂销账」，投票是否烧这堂。'
+    hide_hunt: '- 隐瞒：点墨的是他自己，他受人之托在纸童眼上做记号、好让「那一堂」被认出来 —— 用对话与搜证周旋，别一上来就摊牌。
+
+      - 追查：与「等主顾来验记号，领那笔跑腿钱。」相关的物证、他人证词里的矛盾、时间线缺口。'
+    intro: 「我是 纸扎·篾青，只管削篾糊纸、说纸童点墨是风刮的。」
+    personality: 只管削篾糊纸、说纸童点墨是风刮的
+    speaking_style: 「我是 纸扎·篾青，只管削篾糊纸、说纸童点墨是风刮的。」
+    lexicon: ''
+    canon_evidence: []
+    known_fact_ids:
+    - f_h15_s02
+    is_victim: false
+    is_killer: false
+  - id: h15_r03
+    name: 纸扎·芮娘
+    role: 来讨纸骨的寡妇
+    public_identity: 来讨纸骨的寡妇
+    stance: 说要续给亡夫、求个安稳
+    secret: 她亡夫根本没死，三年前就是被「报死」顶了别人名额的那一个
+    goals:
+    - 取走纸骨当凭证，逼对方把名字还回来。
+    acts: '- 第一幕：中元前夜赶工，四人聚铺子，搜红纸、旧簿、纸扎。
+
+      - 第二幕：对生辰、查刮改名册、点纸扎件数，冲突升级。
+
+      - 第三幕：还原「报死顶名—代写名册—扎续阳堂销账」，投票是否烧这堂。'
+    hide_hunt: '- 隐瞒：她亡夫根本没死，三年前就是被「报死」顶了别人名额的那一个 —— 用对话与搜证周旋，别一上来就摊牌。
+
+      - 追查：与「取走纸骨当凭证，逼对方把名字还回来。」相关的物证、他人证词里的矛盾、时间线缺口。'
+    intro: 「我是 纸扎·芮娘，说要续给亡夫、求个安稳。」
+    personality: 说要续给亡夫、求个安稳
+    speaking_style: 「我是 纸扎·芮娘，说要续给亡夫、求个安稳。」
+    lexicon: ''
+    canon_evidence: []
+    known_fact_ids:
+    - f_h15_s03
+    is_victim: false
+    is_killer: false
+  - id: h15_r04
+    name: 纸扎·佟九
+    role: 兼管旧簿的账房
+    public_identity: 兼管旧簿的账房
+    stance: 翻簿只说对不上帐、怕中元盘账露馅
+    secret: 三年前那堂纸扎的「死亡」名册是他代写的、收了封口钱
+    goals:
+    - 赶在烧扎前把旧簿那页抽掉。
+    acts: '- 第一幕：中元前夜赶工，四人聚铺子，搜红纸、旧簿、纸扎。
+
+      - 第二幕：对生辰、查刮改名册、点纸扎件数，冲突升级。
+
+      - 第三幕：还原「报死顶名—代写名册—扎续阳堂销账」，投票是否烧这堂。'
+    hide_hunt: '- 隐瞒：三年前那堂纸扎的「死亡」名册是他代写的、收了封口钱 —— 用对话与搜证周旋，别一上来就摊牌。
+
+      - 追查：与「赶在烧扎前把旧簿那页抽掉。」相关的物证、他人证词里的矛盾、时间线缺口。'
+    intro: 「我是 纸扎·佟九，翻簿只说对不上帐、怕中元盘账露馅。」
+    personality: 翻簿只说对不上帐、怕中元盘账露馅
+    speaking_style: 「我是 纸扎·佟九，翻簿只说对不上帐、怕中元盘账露馅。」
+    lexicon: ''
+    canon_evidence: []
+    known_fact_ids:
+    - f_h15_s04
+    is_victim: false
+    is_killer: false
+  clue_pool:
+  - h15_c01 主顾红纸写的是生辰八字而非名讳，与旧簿三年前那页生辰一字不差。|logLR:h15_r01=1.5
+  - h15_c02 旧簿同页「报死」名册里，该生辰下名字被刮改过、残笔仍可辨。|logLR:h15_r03=2.0
+  - h15_c03 纸扎里糊了灶台与纸童——按行规「续阳堂」才有灶，给亡人的不糊。|logLR:h15_r01=2.0|logLR:h15_r02=2.0|logLR:h15_r03=2.0|logLR:h15_r04=2.0
+  - h15_c04 纸童眼上两点新墨，与篾青指腹墨色、袖口墨渍一致。|logLR:h15_r02=2.0
+  - h15_c05 芮娘带来的半根旧纸骨，断口与今夜铺里纸骨同批篾刀痕。|logLR:h15_r03=2.0
+  clues:
+  - id: h15_c01
+    title: 线索1
+    content: 主顾红纸写的是生辰八字而非名讳，与旧簿三年前那页生辰一字不差。
+    type: physical
+    truth_value: true
+    stage: 0
+    reveals_fact_ids:
+    - f_h15_truth
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  - id: h15_c02
+    title: 线索2
+    content: 旧簿同页「报死」名册里，该生辰下名字被刮改过、残笔仍可辨。
+    type: physical
+    truth_value: true
+    stage: 1
+    reveals_fact_ids:
+    - f_h15_s03
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  - id: h15_c03
+    title: 线索3
+    content: 纸扎里糊了灶台与纸童——按行规「续阳堂」才有灶，给亡人的不糊。
+    type: physical
+    truth_value: true
+    stage: 2
+    reveals_fact_ids:
+    - f_h15_s01
+    - f_h15_s02
+    - f_h15_s03
+    - f_h15_s04
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  - id: h15_c04
+    title: 线索4
+    content: 纸童眼上两点新墨，与篾青指腹墨色、袖口墨渍一致。
+    type: physical
+    truth_value: true
+    stage: 2
+    reveals_fact_ids:
+    - f_h15_s02
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  - id: h15_c05
+    title: 线索5
+    content: 芮娘带来的半根旧纸骨，断口与今夜铺里纸骨同批篾刀痕。
+    type: physical
+    truth_value: true
+    stage: 2
+    reveals_fact_ids:
+    - f_h15_s03
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  clue_fact_map:
+    h15_c01 主顾红纸写的是生辰八字而非名讳，与旧簿三年前那页生辰一字不差。|logLR:h15_r01=1.5:
+    - f_h15_truth
+    h15_c01:
+    - f_h15_truth
+    h15_c02 旧簿同页「报死」名册里，该生辰下名字被刮改过、残笔仍可辨。|logLR:h15_r03=2.0:
+    - f_h15_s03
+    h15_c02:
+    - f_h15_s03
+    h15_c03 纸扎里糊了灶台与纸童——按行规「续阳堂」才有灶，给亡人的不糊。|logLR:h15_r01=2.0|logLR:h15_r02=2.0|logLR:h15_r03=2.0|logLR:h15_r04=2.0:
+    - f_h15_s01
+    - f_h15_s02
+    - f_h15_s03
+    - f_h15_s04
+    h15_c03:
+    - f_h15_s01
+    - f_h15_s02
+    - f_h15_s03
+    - f_h15_s04
+    h15_c04 纸童眼上两点新墨，与篾青指腹墨色、袖口墨渍一致。|logLR:h15_r02=2.0:
+    - f_h15_s02
+    h15_c04:
+    - f_h15_s02
+    h15_c05 芮娘带来的半根旧纸骨，断口与今夜铺里纸骨同批篾刀痕。|logLR:h15_r03=2.0:
+    - f_h15_s03
+    h15_c05:
+    - f_h15_s03
+  plot_locks:
+  - 第一幕：中元前夜赶工，四人聚铺子，搜红纸、旧簿、纸扎。
+  - 第二幕：对生辰、查刮改名册、点纸扎件数，冲突升级。
+  - 第三幕：还原「报死顶名—代写名册—扎续阳堂销账」，投票是否烧这堂。
+  - 第一幕：中元前夜赶工，四人聚铺子，搜红纸、旧簿、纸扎。
+  - 第二幕：对生辰、查刮改名册、点纸扎件数，冲突升级。
+  - 第三幕：还原「报死顶名—代写名册—扎续阳堂销账」，投票是否烧这堂。
+  - 第一幕：中元前夜赶工，四人聚铺子，搜红纸、旧簿、纸扎。
+  - 第二幕：对生辰、查刮改名册、点纸扎件数，冲突升级。
+  - 第三幕：还原「报死顶名—代写名册—扎续阳堂销账」，投票是否烧这堂。
+  - 第一幕：中元前夜赶工，四人聚铺子，搜红纸、旧簿、纸扎。
+  - 第二幕：对生辰、查刮改名册、点纸扎件数，冲突升级。
+  - 第三幕：还原「报死顶名—代写名册—扎续阳堂销账」，投票是否烧这堂。
+  endings:
+  - 主结局：三年前佟九代写名册、把邻家郎「报死」顶了别人名额，收了封口钱；如今主家怕旧账翻出，又订一堂「续阳」纸扎想把死亡账做圆；陈翁认出生辰藏起底样，篾青受托在纸童点墨做认记，芮娘则来取纸骨逼还名字。证据链：红纸生辰→旧簿刮改→灶台纸童→眼墨→同批纸骨断口。主结局：堂不烧、名册公开，被报死者「还生」。分支：若投票「照烧」，天亮巷口多一张新写的红纸，生辰还是那一个。
+  - 分支结局：按《结局卡》条件念读
+  evaluation:
+    killer_id: h15_r01
+    required_fact_ids:
+    - f_h15_s01
+    - f_h15_s02
+    - f_h15_s03
+    - f_h15_s04
+    - f_h15_truth
+    - f_h15_twist
+    culprit_basis: truth_text_name_frequency
+    role_kind: core_truth_bearer
+    has_murder: false
+  source_files: *id001
+persona_l1: []
+registry: null
+skeletons: []
+script_events: []

@@ -1,0 +1,363 @@
+envelope_version: '1.0'
+script_id: T22
+title: 第七页被换过
+created_at: ''
+source_files: &id001
+- refer\mystery-scripts-100\盒装本\T22_第七页被换过\本盒完整内容.md
+- refer\mystery-scripts-100\盒装本\T22_第七页被换过\封面.png
+- refer\mystery-scripts-100\盒装本\T22_第七页被换过\线索卡.png
+- refer\mystery-scripts-100\盒装本\T22_第七页被换过\角色卡\档案·唐舟.png
+- refer\mystery-scripts-100\盒装本\T22_第七页被换过\角色卡\档案·林壑.png
+- refer\mystery-scripts-100\盒装本\T22_第七页被换过\角色卡\档案·程雪.png
+- refer\mystery-scripts-100\盒装本\T22_第七页被换过\角色卡\档案·谢临.png
+ontology:
+  schema_version: '0.3'
+  script_id: T22
+  title: 第七页被换过
+  brief: 反转本 · 叙诡·档案整页抽换｜4人｜硬核
+  world:
+    mode: truth_reconstruction
+    genre: 反转本
+    theme: 叙诡·档案整页抽换
+    writer: 叙诡生
+    players: 4
+    duration: 建议 60–120 分钟
+    difficulty: 硬核
+    player_selectable: t22_r01,t22_r02,t22_r03,t22_r04
+  truth_graph:
+  - 旧城档房存着一批民国户籍地契。富商祁翁立遗嘱把宅子给「独子」，可《户籍注销簿》记着独子谢临「民国廿三年病故」，遗产眼看归侄子。今夜祁翁亲赴档房核对，被发现伏死案上，现场抢出的正是那本《注销簿》，第七页墨新纸白。自称「谢临」者、管理员林壑、公证人唐舟、祁翁护士程雪被锁档房。四人都把那页当铁证：独子早亡，现身的便是冒名者，争产杀人顺理成章。可没人去数，全簿骑缝章偏偏在第六与第七页之间错了半分。
+  - 卷末那张「衬纸」是我从废纸篓里捡回的，我没敢声张
+  - 自称祁翁独子的人
+  - 我早发现第七页纸不对，却收过封口钱没上报
+  - 档房管理员，掌门匙
+  - 封袋火漆被我二次熔封过，里头那份遗嘱换过一页
+  - 公证人，保管遗嘱封袋
+  - 祁翁掌心攥着的半枚纸角，是我趁乱没敢交出来的
+  - 祁翁的护士兼笔迹见证
+  facts:
+  - id: f_t22_pub
+    type: background
+    content: 旧城档房存着一批民国户籍地契。富商祁翁立遗嘱把宅子给「独子」，可《户籍注销簿》记着独子谢临「民国廿三年病故」，遗产眼看归侄子。今夜祁翁亲赴档房核对，被发现伏死案上，现场抢出的正是那本《注销簿》，第七页墨新纸白。自称「谢临」者、管理员林壑、公证人唐舟、祁翁护士程雪被锁档房。四人都把那页当铁证：独子早亡，现身的便是冒名者，争产杀人顺理成章。可没人去数，全簿骑缝章偏偏在第六与第七页之间错了半分。
+    visibility: public
+    core: true
+    keywords:
+    - 独子
+    - 民国廿三年病故
+    - 谢临
+    - 旧城档房存着一批民国户籍地契
+    - 富商祁翁立遗嘱把宅子给「独子」
+    - 遗产眼看归侄子
+    - 今夜祁翁亲赴档房核对
+    - 被发现伏死案上
+    - 现场抢出的正是那本《注销簿》
+    - 第七页墨新纸白
+  - id: f_t22_s01
+    type: secret
+    content: 卷末那张「衬纸」是我从废纸篓里捡回的，我没敢声张
+    visibility: private
+    core: true
+    keywords:
+    - 衬纸
+    - 我没敢声张
+    - 档案
+    - 谢临
+    owner: t22_r01
+  - id: f_t22_role01
+    type: identity
+    content: 自称祁翁独子的人
+    visibility: public
+    keywords:
+    - 自称祁翁独子的人
+    owner: t22_r01
+  - id: f_t22_s02
+    type: secret
+    content: 我早发现第七页纸不对，却收过封口钱没上报
+    visibility: private
+    core: true
+    keywords:
+    - 我早发现第七页纸不对
+    - 却收过封口钱没上报
+    - 档案
+    - 林壑
+    owner: t22_r02
+  - id: f_t22_role02
+    type: identity
+    content: 档房管理员，掌门匙
+    visibility: public
+    keywords:
+    - 档房管理员
+    - 掌门匙
+    owner: t22_r02
+  - id: f_t22_s03
+    type: secret
+    content: 封袋火漆被我二次熔封过，里头那份遗嘱换过一页
+    visibility: private
+    core: true
+    keywords:
+    - 封袋火漆被我二次熔封过
+    - 里头那份遗嘱换过一页
+    - 档案
+    - 唐舟
+    owner: t22_r03
+  - id: f_t22_role03
+    type: identity
+    content: 公证人，保管遗嘱封袋
+    visibility: public
+    keywords:
+    - 公证人
+    - 保管遗嘱封袋
+    owner: t22_r03
+  - id: f_t22_s04
+    type: secret
+    content: 祁翁掌心攥着的半枚纸角，是我趁乱没敢交出来的
+    visibility: private
+    core: true
+    keywords:
+    - 祁翁掌心攥着的半枚纸角
+    - 是我趁乱没敢交出来的
+    - 档案
+    - 程雪
+    owner: t22_r04
+  - id: f_t22_role04
+    type: identity
+    content: 祁翁的护士兼笔迹见证
+    visibility: public
+    keywords:
+    - 祁翁的护士兼笔迹见证
+    owner: t22_r04
+  - id: f_t22_truth
+    type: truth
+    content: ''
+    visibility: truth
+    core: true
+    keywords: []
+  - id: f_t22_twist
+    type: twist
+    content: ''
+    visibility: truth
+    core: true
+    keywords: []
+  timeline_true: []
+  characters:
+  - id: t22_r01
+    name: 档案·谢临
+    role: 自称祁翁独子的人
+    public_identity: 自称祁翁独子的人
+    stance: 我没死，注销簿第七页是假的，请验纸
+    secret: 卷末那张「衬纸」是我从废纸篓里捡回的，我没敢声张
+    goals:
+    - 证明原页写的是「赴沪存续」，恢复身份。
+    acts: '- 第一幕：读遗嘱与《注销簿》，四人各述身份，搜火后档房，取得簿册、封袋、门匙、死者掌心纸角。
+
+      - 第二幕：得出伪解答「档案铁证：谢临已死，现身者冒名，冒名者为争产杀人」。
+
+      - 第三幕：帘纹年份、骑缝错位、复写压痕、编号跳号、二次火漆与纸角并呈，翻案。'
+    hide_hunt: '- 隐瞒：卷末那张「衬纸」是我从废纸篓里捡回的，我没敢声张 —— 用对话与搜证周旋，别一上来就摊牌。
+
+      - 追查：与「证明原页写的是「赴沪存续」，恢复身份。」相关的物证、他人证词里的矛盾、时间线缺口。'
+    intro: 「我是 档案·谢临，我没死，注销簿第七页是假的，请验纸。」
+    personality: 我没死，注销簿第七页是假的，请验纸
+    speaking_style: 「我是 档案·谢临，我没死，注销簿第七页是假的，请验纸。」
+    lexicon: ''
+    canon_evidence: []
+    known_fact_ids:
+    - f_t22_s01
+    is_victim: false
+    is_killer: true
+  - id: t22_r02
+    name: 档案·林壑
+    role: 档房管理员，掌门匙
+    public_identity: 档房管理员，掌门匙
+    stance: 钥匙整夜挂我腰间没离身，谁也进不来
+    secret: 我早发现第七页纸不对，却收过封口钱没上报
+    goals:
+    - 把「无人能进」说死，别扯出我知情不报。
+    acts: '- 第一幕：读遗嘱与《注销簿》，四人各述身份，搜火后档房，取得簿册、封袋、门匙、死者掌心纸角。
+
+      - 第二幕：得出伪解答「档案铁证：谢临已死，现身者冒名，冒名者为争产杀人」。
+
+      - 第三幕：帘纹年份、骑缝错位、复写压痕、编号跳号、二次火漆与纸角并呈，翻案。'
+    hide_hunt: '- 隐瞒：我早发现第七页纸不对，却收过封口钱没上报 —— 用对话与搜证周旋，别一上来就摊牌。
+
+      - 追查：与「把「无人能进」说死，别扯出我知情不报。」相关的物证、他人证词里的矛盾、时间线缺口。'
+    intro: 「我是 档案·林壑，钥匙整夜挂我腰间没离身，谁也进不来。」
+    personality: 钥匙整夜挂我腰间没离身，谁也进不来
+    speaking_style: 「我是 档案·林壑，钥匙整夜挂我腰间没离身，谁也进不来。」
+    lexicon: ''
+    canon_evidence: []
+    known_fact_ids:
+    - f_t22_s02
+    is_victim: false
+    is_killer: false
+  - id: t22_r03
+    name: 档案·唐舟
+    role: 公证人，保管遗嘱封袋
+    public_identity: 公证人，保管遗嘱封袋
+    stance: 遗嘱封袋火漆完好，程序无懈可击
+    secret: 封袋火漆被我二次熔封过，里头那份遗嘱换过一页
+    goals:
+    - 让「官方档案加公证」双双作数。
+    acts: '- 第一幕：读遗嘱与《注销簿》，四人各述身份，搜火后档房，取得簿册、封袋、门匙、死者掌心纸角。
+
+      - 第二幕：得出伪解答「档案铁证：谢临已死，现身者冒名，冒名者为争产杀人」。
+
+      - 第三幕：帘纹年份、骑缝错位、复写压痕、编号跳号、二次火漆与纸角并呈，翻案。'
+    hide_hunt: '- 隐瞒：封袋火漆被我二次熔封过，里头那份遗嘱换过一页 —— 用对话与搜证周旋，别一上来就摊牌。
+
+      - 追查：与「让「官方档案加公证」双双作数。」相关的物证、他人证词里的矛盾、时间线缺口。'
+    intro: 「我是 档案·唐舟，遗嘱封袋火漆完好，程序无懈可击。」
+    personality: 遗嘱封袋火漆完好，程序无懈可击
+    speaking_style: 「我是 档案·唐舟，遗嘱封袋火漆完好，程序无懈可击。」
+    lexicon: ''
+    canon_evidence: []
+    known_fact_ids:
+    - f_t22_s03
+    is_victim: false
+    is_killer: false
+  - id: t22_r04
+    name: 档案·程雪
+    role: 祁翁的护士兼笔迹见证
+    public_identity: 祁翁的护士兼笔迹见证
+    stance: 祁翁晚年手抖，字都我代记，可簿上的字不是他的
+    secret: 祁翁掌心攥着的半枚纸角，是我趁乱没敢交出来的
+    goals:
+    - 用纸角把「祁翁死前正捏着第七页」坐实。
+    acts: '- 第一幕：读遗嘱与《注销簿》，四人各述身份，搜火后档房，取得簿册、封袋、门匙、死者掌心纸角。
+
+      - 第二幕：得出伪解答「档案铁证：谢临已死，现身者冒名，冒名者为争产杀人」。
+
+      - 第三幕：帘纹年份、骑缝错位、复写压痕、编号跳号、二次火漆与纸角并呈，翻案。'
+    hide_hunt: '- 隐瞒：祁翁掌心攥着的半枚纸角，是我趁乱没敢交出来的 —— 用对话与搜证周旋，别一上来就摊牌。
+
+      - 追查：与「用纸角把「祁翁死前正捏着第七页」坐实。」相关的物证、他人证词里的矛盾、时间线缺口。'
+    intro: 「我是 档案·程雪，祁翁晚年手抖，字都我代记，可簿上的字不是他的。」
+    personality: 祁翁晚年手抖，字都我代记，可簿上的字不是他的
+    speaking_style: 「我是 档案·程雪，祁翁晚年手抖，字都我代记，可簿上的字不是他的。」
+    lexicon: ''
+    canon_evidence: []
+    known_fact_ids:
+    - f_t22_s04
+    is_victim: false
+    is_killer: false
+  clue_pool:
+  - t22_c01 第七页纸的帘纹水印是「民国廿六年造」，却记着「廿三年病故」——后补的纸写不出先前的死。|logLR:t22_r01=1.5
+  - t22_c02 全簿骑缝章每页半枚，唯第六与第七页之间章纹错开半分；第七页装订孔只有三孔，邻页皆四孔，系整页抽换。|logLR:t22_r01=2.0
+  - t22_c03 卷末「衬纸」背面有复写纸压痕，透光读出被盖掉的原字「谢临 廿三年 赴沪 存续」——原页根本不是病故。|logLR:t22_r01=2.0
+  - t22_c04 注销编号从「廿三〇六」直接跳「廿三〇八」，缺的「廿三〇七」正是被抽走那页的号。|logLR:t22_r01=2.0
+  - t22_c05 档房门匙两把：林壑的挂腰未离身，唐舟封袋里那把的火漆有二次熔封痕；祁翁掌心攥着半枚「廿六年版」纸角，与第七页同纸。|logLR:t22_r02=2.0|logLR:t22_r03=2.0|logLR:t22_r04=2.0
+  clues:
+  - id: t22_c01
+    title: 线索1
+    content: 第七页纸的帘纹水印是「民国廿六年造」，却记着「廿三年病故」——后补的纸写不出先前的死。
+    type: physical
+    truth_value: true
+    stage: 0
+    reveals_fact_ids:
+    - f_t22_truth
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  - id: t22_c02
+    title: 线索2
+    content: 全簿骑缝章每页半枚，唯第六与第七页之间章纹错开半分；第七页装订孔只有三孔，邻页皆四孔，系整页抽换。
+    type: physical
+    truth_value: true
+    stage: 1
+    reveals_fact_ids:
+    - f_t22_truth
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  - id: t22_c03
+    title: 线索3
+    content: 卷末「衬纸」背面有复写纸压痕，透光读出被盖掉的原字「谢临 廿三年 赴沪 存续」——原页根本不是病故。
+    type: physical
+    truth_value: true
+    stage: 2
+    reveals_fact_ids:
+    - f_t22_s01
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  - id: t22_c04
+    title: 线索4
+    content: 注销编号从「廿三〇六」直接跳「廿三〇八」，缺的「廿三〇七」正是被抽走那页的号。
+    type: physical
+    truth_value: true
+    stage: 2
+    reveals_fact_ids:
+    - f_t22_truth
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  - id: t22_c05
+    title: 线索5
+    content: 档房门匙两把：林壑的挂腰未离身，唐舟封袋里那把的火漆有二次熔封痕；祁翁掌心攥着半枚「廿六年版」纸角，与第七页同纸。
+    type: physical
+    truth_value: true
+    stage: 2
+    reveals_fact_ids:
+    - f_t22_s02
+    - f_t22_s03
+    - f_t22_s04
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  clue_fact_map:
+    t22_c01 第七页纸的帘纹水印是「民国廿六年造」，却记着「廿三年病故」——后补的纸写不出先前的死。|logLR:t22_r01=1.5:
+    - f_t22_truth
+    t22_c01:
+    - f_t22_truth
+    t22_c02 全簿骑缝章每页半枚，唯第六与第七页之间章纹错开半分；第七页装订孔只有三孔，邻页皆四孔，系整页抽换。|logLR:t22_r01=2.0:
+    - f_t22_truth
+    t22_c02:
+    - f_t22_truth
+    t22_c03 卷末「衬纸」背面有复写纸压痕，透光读出被盖掉的原字「谢临 廿三年 赴沪 存续」——原页根本不是病故。|logLR:t22_r01=2.0:
+    - f_t22_s01
+    t22_c03:
+    - f_t22_s01
+    t22_c04 注销编号从「廿三〇六」直接跳「廿三〇八」，缺的「廿三〇七」正是被抽走那页的号。|logLR:t22_r01=2.0:
+    - f_t22_truth
+    t22_c04:
+    - f_t22_truth
+    t22_c05 档房门匙两把：林壑的挂腰未离身，唐舟封袋里那把的火漆有二次熔封痕；祁翁掌心攥着半枚「廿六年版」纸角，与第七页同纸。|logLR:t22_r02=2.0|logLR:t22_r03=2.0|logLR:t22_r04=2.0:
+    - f_t22_s02
+    - f_t22_s03
+    - f_t22_s04
+    t22_c05:
+    - f_t22_s02
+    - f_t22_s03
+    - f_t22_s04
+  plot_locks:
+  - 第一幕：读遗嘱与《注销簿》，四人各述身份，搜火后档房，取得簿册、封袋、门匙、死者掌心纸角。
+  - 第二幕：得出伪解答「档案铁证：谢临已死，现身者冒名，冒名者为争产杀人」。
+  - 第三幕：帘纹年份、骑缝错位、复写压痕、编号跳号、二次火漆与纸角并呈，翻案。
+  - 第一幕：读遗嘱与《注销簿》，四人各述身份，搜火后档房，取得簿册、封袋、门匙、死者掌心纸角。
+  - 第二幕：得出伪解答「档案铁证：谢临已死，现身者冒名，冒名者为争产杀人」。
+  - 第三幕：帘纹年份、骑缝错位、复写压痕、编号跳号、二次火漆与纸角并呈，翻案。
+  - 第一幕：读遗嘱与《注销簿》，四人各述身份，搜火后档房，取得簿册、封袋、门匙、死者掌心纸角。
+  - 第二幕：得出伪解答「档案铁证：谢临已死，现身者冒名，冒名者为争产杀人」。
+  - 第三幕：帘纹年份、骑缝错位、复写压痕、编号跳号、二次火漆与纸角并呈，翻案。
+  - 第一幕：读遗嘱与《注销簿》，四人各述身份，搜火后档房，取得簿册、封袋、门匙、死者掌心纸角。
+  - 第二幕：得出伪解答「档案铁证：谢临已死，现身者冒名，冒名者为争产杀人」。
+  - 第三幕：帘纹年份、骑缝错位、复写压痕、编号跳号、二次火漆与纸角并呈，翻案。
+  endings:
+  - 主结局：唐舟为吞掉祁翁宅产，与知情不报的林壑默契，把《注销簿》第七页换成「谢临病故」的伪页、抽走原页做衬纸，并把遗嘱封袋二次熔封换页；祁翁察觉纸不对，深夜携原页线索赴档房核对，被唐舟灭口，慌乱中攥落半枚第七页纸角。真解答：谢临未死、身份为真，唐舟是篡改者与凶手，林壑是从犯。主结局：衬纸透光复字，唐舟、林壑伏法，宅产归谢临。分支：若玩家始终信「档案不会撒谎」，谢临被当冒名者问罪（伪解答结局）。
+  - 分支结局：按《结局卡》条件念读
+  evaluation:
+    killer_id: t22_r01
+    required_fact_ids:
+    - f_t22_s01
+    - f_t22_s02
+    - f_t22_s03
+    - f_t22_s04
+    - f_t22_truth
+    - f_t22_twist
+    culprit_basis: truth_text_name_frequency
+    role_kind: core_truth_bearer
+    has_murder: false
+  source_files: *id001
+persona_l1: []
+registry: null
+skeletons: []
+script_events: []

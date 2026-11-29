@@ -1,0 +1,340 @@
+envelope_version: '1.0'
+script_id: H06
+title: 深夜电台·倒带
+created_at: ''
+source_files: &id001
+- refer\mystery-scripts-100\盒装本\H06_深夜电台·倒带\本盒完整内容.md
+- refer\mystery-scripts-100\盒装本\H06_深夜电台·倒带\封面.png
+- refer\mystery-scripts-100\盒装本\H06_深夜电台·倒带\线索卡.png
+- refer\mystery-scripts-100\盒装本\H06_深夜电台·倒带\角色卡\电台·屈工.png
+- refer\mystery-scripts-100\盒装本\H06_深夜电台·倒带\角色卡\电台·岚姐.png
+- refer\mystery-scripts-100\盒装本\H06_深夜电台·倒带\角色卡\电台·老韩.png
+- refer\mystery-scripts-100\盒装本\H06_深夜电台·倒带\角色卡\电台·阿澈.png
+ontology:
+  schema_version: '0.3'
+  script_id: H06
+  title: 深夜电台·倒带
+  brief: 恐怖本 · 都市传说·深夜电台｜4人｜硬核
+  world:
+    mode: truth_reconstruction
+    genre: 恐怖本
+    theme: 都市传说·深夜电台
+    writer: 夜枭
+    players: 4
+    duration: 100 分钟
+    difficulty: 硬核
+    player_selectable: h06_r01,h06_r02,h06_r03,h06_r04
+  truth_graph:
+  - 城郊一座快拆的广播楼，零点后只剩《夜航信箱》还亮着。主播岚姐念信，导播老韩切带，修带师屈工守着老开盘机。入梅以来每逢周三，总有一通「听众来电」提前报出次日才发生的事：哪班夜车晚点、哪户半夜哭。今晚磁带转到一半忽然自己倒着走，喇叭里挤出一句压扁的人声，像从明晚传回来。常末分钟打进电话的阿澈又报一桩：明晚零点，这间直播室会死一个人。灯管嗡嗡响，四人都听见了。
+  - 她早发现来电是预录带，却为保收听率一直配合播出
+  - 《夜航信箱》主播
+  - 每期「预言来电」都是他提前拿旧带剪进去的
+  - 值夜导播
+  - 他在磁带里查出一段被剪掉的倒放留言，认出是前任主播的声音
+  - 修开盘机的老师傅
+  - 他其实是前任主播的弟弟，用变声打进电话逼台里翻旧带
+  - 总在末分钟来电的听众
+  facts:
+  - id: f_h06_pub
+    type: background
+    content: 城郊一座快拆的广播楼，零点后只剩《夜航信箱》还亮着。主播岚姐念信，导播老韩切带，修带师屈工守着老开盘机。入梅以来每逢周三，总有一通「听众来电」提前报出次日才发生的事：哪班夜车晚点、哪户半夜哭。今晚磁带转到一半忽然自己倒着走，喇叭里挤出一句压扁的人声，像从明晚传回来。常末分钟打进电话的阿澈又报一桩：明晚零点，这间直播室会死一个人。灯管嗡嗡响，四人都听见了。
+    visibility: public
+    core: true
+    keywords:
+    - 听众来电
+    - 城郊一座快拆的广播楼
+    - 零点后只剩《夜航信箱》还亮着
+    - 主播岚姐念信
+    - 导播老韩切带
+    - 修带师屈工守着老开盘机
+    - 入梅以来每逢周三
+    - 哪班夜车晚点
+    - 哪户半夜哭
+    - 今晚磁带转到一半忽然自己倒着走
+  - id: f_h06_s01
+    type: secret
+    content: 她早发现来电是预录带，却为保收听率一直配合播出
+    visibility: private
+    core: true
+    keywords:
+    - 她早发现来电是预录带
+    - 却为保收听率一直配合播出
+    - 电台
+    - 岚姐
+    owner: h06_r01
+  - id: f_h06_role01
+    type: identity
+    content: 《夜航信箱》主播
+    visibility: public
+    keywords:
+    - 《夜航信箱》主播
+    owner: h06_r01
+  - id: f_h06_s02
+    type: secret
+    content: 每期「预言来电」都是他提前拿旧带剪进去的
+    visibility: private
+    core: true
+    keywords:
+    - 预言来电
+    - 电台
+    - 老韩
+    owner: h06_r02
+  - id: f_h06_role02
+    type: identity
+    content: 值夜导播
+    visibility: public
+    keywords:
+    - 值夜导播
+    owner: h06_r02
+  - id: f_h06_s03
+    type: secret
+    content: 他在磁带里查出一段被剪掉的倒放留言，认出是前任主播的声音
+    visibility: private
+    core: true
+    keywords:
+    - 认出是前任主播的声音
+    - 电台
+    - 屈工
+    owner: h06_r03
+  - id: f_h06_role03
+    type: identity
+    content: 修开盘机的老师傅
+    visibility: public
+    keywords:
+    - 修开盘机的老师傅
+    owner: h06_r03
+  - id: f_h06_s04
+    type: secret
+    content: 他其实是前任主播的弟弟，用变声打进电话逼台里翻旧带
+    visibility: private
+    core: true
+    keywords:
+    - 他其实是前任主播的弟弟
+    - 用变声打进电话逼台里翻旧带
+    - 电台
+    - 阿澈
+    owner: h06_r04
+  - id: f_h06_role04
+    type: identity
+    content: 总在末分钟来电的听众
+    visibility: public
+    keywords:
+    - 总在末分钟来电的听众
+    owner: h06_r04
+  - id: f_h06_truth
+    type: truth
+    content: ''
+    visibility: truth
+    core: true
+    keywords: []
+  - id: f_h06_twist
+    type: twist
+    content: ''
+    visibility: truth
+    core: true
+    keywords: []
+  timeline_true: []
+  characters:
+  - id: h06_r01
+    name: 电台·岚姐
+    role: 《夜航信箱》主播
+    public_identity: 《夜航信箱》主播
+    stance: 稳住节目、安抚听众，绝不承认「预言来电」是真的
+    secret: 她早发现来电是预录带，却为保收听率一直配合播出
+    goals:
+    - 熬过今晚最后一期，把节目体面收掉。
+    acts: '- 第一幕：零点开播，「预言死人」来电炸场，四人搜录音带、对照表、维修簿。
+
+      - 第二幕：排日期、找胶带接头、倒放听留言，冲突升级。
+
+      - 第三幕：还原「剪带造预言—变声逼翻案—前任那晚」，投票是否把旧带直播放出去。'
+    hide_hunt: '- 隐瞒：她早发现来电是预录带，却为保收听率一直配合播出 —— 用对话与搜证周旋，别一上来就摊牌。
+
+      - 追查：与「熬过今晚最后一期，把节目体面收掉。」相关的物证、他人证词里的矛盾、时间线缺口。'
+    intro: 「我是 电台·岚姐，稳住节目、安抚听众，绝不承认「预言来电」是真的。」
+    personality: 稳住节目、安抚听众，绝不承认「预言来电」是真的
+    speaking_style: 「我是 电台·岚姐，稳住节目、安抚听众，绝不承认「预言来电」是真的。」
+    lexicon: ''
+    canon_evidence: []
+    known_fact_ids:
+    - f_h06_s01
+    is_victim: false
+    is_killer: true
+  - id: h06_r02
+    name: 电台·老韩
+    role: 值夜导播
+    public_identity: 值夜导播
+    stance: 只管切带报时、嫌设备老旧老出故障
+    secret: 每期「预言来电」都是他提前拿旧带剪进去的
+    goals:
+    - 借「灵异预言」把节目炒热、保住自己不被裁。
+    acts: '- 第一幕：零点开播，「预言死人」来电炸场，四人搜录音带、对照表、维修簿。
+
+      - 第二幕：排日期、找胶带接头、倒放听留言，冲突升级。
+
+      - 第三幕：还原「剪带造预言—变声逼翻案—前任那晚」，投票是否把旧带直播放出去。'
+    hide_hunt: '- 隐瞒：每期「预言来电」都是他提前拿旧带剪进去的 —— 用对话与搜证周旋，别一上来就摊牌。
+
+      - 追查：与「借「灵异预言」把节目炒热、保住自己不被裁。」相关的物证、他人证词里的矛盾、时间线缺口。'
+    intro: 「我是 电台·老韩，只管切带报时、嫌设备老旧老出故障。」
+    personality: 只管切带报时、嫌设备老旧老出故障
+    speaking_style: 「我是 电台·老韩，只管切带报时、嫌设备老旧老出故障。」
+    lexicon: ''
+    canon_evidence: []
+    known_fact_ids:
+    - f_h06_s02
+    is_victim: false
+    is_killer: false
+  - id: h06_r03
+    name: 电台·屈工
+    role: 修开盘机的老师傅
+    public_identity: 修开盘机的老师傅
+    stance: 埋头修机器、说倒带只是皮带松了
+    secret: 他在磁带里查出一段被剪掉的倒放留言，认出是前任主播的声音
+    goals:
+    - 找出前任主播消失那晚的真相。
+    acts: '- 第一幕：零点开播，「预言死人」来电炸场，四人搜录音带、对照表、维修簿。
+
+      - 第二幕：排日期、找胶带接头、倒放听留言，冲突升级。
+
+      - 第三幕：还原「剪带造预言—变声逼翻案—前任那晚」，投票是否把旧带直播放出去。'
+    hide_hunt: '- 隐瞒：他在磁带里查出一段被剪掉的倒放留言，认出是前任主播的声音 —— 用对话与搜证周旋，别一上来就摊牌。
+
+      - 追查：与「找出前任主播消失那晚的真相。」相关的物证、他人证词里的矛盾、时间线缺口。'
+    intro: 「我是 电台·屈工，埋头修机器、说倒带只是皮带松了。」
+    personality: 埋头修机器、说倒带只是皮带松了
+    speaking_style: 「我是 电台·屈工，埋头修机器、说倒带只是皮带松了。」
+    lexicon: ''
+    canon_evidence: []
+    known_fact_ids:
+    - f_h06_s03
+    is_victim: false
+    is_killer: false
+  - id: h06_r04
+    name: 电台·阿澈
+    role: 总在末分钟来电的听众
+    public_identity: 总在末分钟来电的听众
+    stance: 自称只是热心报料、声音怯生生的
+    secret: 他其实是前任主播的弟弟，用变声打进电话逼台里翻旧带
+    goals:
+    - 让那晚的录音在直播里公开。
+    acts: '- 第一幕：零点开播，「预言死人」来电炸场，四人搜录音带、对照表、维修簿。
+
+      - 第二幕：排日期、找胶带接头、倒放听留言，冲突升级。
+
+      - 第三幕：还原「剪带造预言—变声逼翻案—前任那晚」，投票是否把旧带直播放出去。'
+    hide_hunt: '- 隐瞒：他其实是前任主播的弟弟，用变声打进电话逼台里翻旧带 —— 用对话与搜证周旋，别一上来就摊牌。
+
+      - 追查：与「让那晚的录音在直播里公开。」相关的物证、他人证词里的矛盾、时间线缺口。'
+    intro: 「我是 电台·阿澈，自称只是热心报料、声音怯生生的。」
+    personality: 自称只是热心报料、声音怯生生的
+    speaking_style: 「我是 电台·阿澈，自称只是热心报料、声音怯生生的。」
+    lexicon: ''
+    canon_evidence: []
+    known_fact_ids:
+    - f_h06_s04
+    is_victim: false
+    is_killer: false
+  clue_pool:
+  - h06_c01 周三来电录音带，接头处有两道透明胶带接头痕，磁粉走向不连续。|logLR:h06_r01=1.5
+  - h06_c02 事件对照表：每桩「预言」都发生在录音日期次日，且都是可被提前安排的事。|logLR:h06_r01=2.0
+  - h06_c03 倒放段底噪里一串固定变声载波，与阿澈来电的底噪频谱卡一致。|logLR:h06_r04=2.0
+  - h06_c04 屈工维修簿记着「前任主播末班带」曾被老韩单独借走一晚。|logLR:h06_r02=2.0|logLR:h06_r03=2.0
+  clues:
+  - id: h06_c01
+    title: 线索1
+    content: 周三来电录音带，接头处有两道透明胶带接头痕，磁粉走向不连续。
+    type: physical
+    truth_value: true
+    stage: 0
+    reveals_fact_ids:
+    - f_h06_truth
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  - id: h06_c02
+    title: 线索2
+    content: 事件对照表：每桩「预言」都发生在录音日期次日，且都是可被提前安排的事。
+    type: physical
+    truth_value: true
+    stage: 1
+    reveals_fact_ids:
+    - f_h06_truth
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  - id: h06_c03
+    title: 线索3
+    content: 倒放段底噪里一串固定变声载波，与阿澈来电的底噪频谱卡一致。
+    type: physical
+    truth_value: true
+    stage: 2
+    reveals_fact_ids:
+    - f_h06_s04
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  - id: h06_c04
+    title: 线索4
+    content: 屈工维修簿记着「前任主播末班带」曾被老韩单独借走一晚。
+    type: physical
+    truth_value: true
+    stage: 2
+    reveals_fact_ids:
+    - f_h06_s02
+    - f_h06_s03
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  clue_fact_map:
+    h06_c01 周三来电录音带，接头处有两道透明胶带接头痕，磁粉走向不连续。|logLR:h06_r01=1.5:
+    - f_h06_truth
+    h06_c01:
+    - f_h06_truth
+    h06_c02 事件对照表：每桩「预言」都发生在录音日期次日，且都是可被提前安排的事。|logLR:h06_r01=2.0:
+    - f_h06_truth
+    h06_c02:
+    - f_h06_truth
+    h06_c03 倒放段底噪里一串固定变声载波，与阿澈来电的底噪频谱卡一致。|logLR:h06_r04=2.0:
+    - f_h06_s04
+    h06_c03:
+    - f_h06_s04
+    h06_c04 屈工维修簿记着「前任主播末班带」曾被老韩单独借走一晚。|logLR:h06_r02=2.0|logLR:h06_r03=2.0:
+    - f_h06_s02
+    - f_h06_s03
+    h06_c04:
+    - f_h06_s02
+    - f_h06_s03
+  plot_locks:
+  - 第一幕：零点开播，「预言死人」来电炸场，四人搜录音带、对照表、维修簿。
+  - 第二幕：排日期、找胶带接头、倒放听留言，冲突升级。
+  - 第三幕：还原「剪带造预言—变声逼翻案—前任那晚」，投票是否把旧带直播放出去。
+  - 第一幕：零点开播，「预言死人」来电炸场，四人搜录音带、对照表、维修簿。
+  - 第二幕：排日期、找胶带接头、倒放听留言，冲突升级。
+  - 第三幕：还原「剪带造预言—变声逼翻案—前任那晚」，投票是否把旧带直播放出去。
+  - 第一幕：零点开播，「预言死人」来电炸场，四人搜录音带、对照表、维修簿。
+  - 第二幕：排日期、找胶带接头、倒放听留言，冲突升级。
+  - 第三幕：还原「剪带造预言—变声逼翻案—前任那晚」，投票是否把旧带直播放出去。
+  - 第一幕：零点开播，「预言死人」来电炸场，四人搜录音带、对照表、维修簿。
+  - 第二幕：排日期、找胶带接头、倒放听留言，冲突升级。
+  - 第三幕：还原「剪带造预言—变声逼翻案—前任那晚」，投票是否把旧带直播放出去。
+  endings:
+  - 主结局：老韩为炒热节目，把可预判的事剪成「预言来电」，岚姐默许；前任主播当年发现并留了倒放揭发留言，那晚带子被老韩借走、人从此失踪；阿澈变声打进电话，逼众人翻出旧带。证据链：胶带接头痕→日期提前一天→倒放留言→变声底噪→借带记录。主结局：倒放留言在直播里放出，老韩事败、前任失踪立案。分支：若投票「不放」，磁带被消磁，明晚零点的「预言」改报另一个名字。
+  - 分支结局：按《结局卡》条件念读
+  evaluation:
+    killer_id: h06_r01
+    required_fact_ids:
+    - f_h06_s01
+    - f_h06_s02
+    - f_h06_s03
+    - f_h06_s04
+    - f_h06_truth
+    - f_h06_twist
+    culprit_basis: truth_text_name_frequency
+    role_kind: core_truth_bearer
+    has_murder: false
+  source_files: *id001
+persona_l1: []
+registry: null
+skeletons: []
+script_events: []

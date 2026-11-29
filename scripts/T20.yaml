@@ -1,0 +1,313 @@
+envelope_version: '1.0'
+script_id: T20
+title: 自述的落款
+created_at: ''
+source_files: &id001
+- refer\mystery-scripts-100\盒装本\T20_自述的落款\本盒完整内容.md
+- refer\mystery-scripts-100\盒装本\T20_自述的落款\封面.png
+- refer\mystery-scripts-100\盒装本\T20_自述的落款\线索卡.png
+- refer\mystery-scripts-100\盒装本\T20_自述的落款\角色卡\画像·云归.png
+- refer\mystery-scripts-100\盒装本\T20_自述的落款\角色卡\画像·江照.png
+- refer\mystery-scripts-100\盒装本\T20_自述的落款\角色卡\画像·白榆.png
+ontology:
+  schema_version: '0.3'
+  script_id: T20
+  title: 自述的落款
+  brief: 反转本 · 叙诡·无名自述误导稿｜3人｜硬核
+  world:
+    mode: truth_reconstruction
+    genre: 反转本
+    theme: 叙诡·无名自述误导稿
+    writer: 叙诡生
+    players: 3
+    duration: 建议 60–120 分钟
+    difficulty: 硬核
+    player_selectable: t20_r01,t20_r02,t20_r03
+  truth_graph:
+  - 画家云归受富商卫翁之托，在「听松斋」画《自画像》——卫翁想把自己画成读书人。当夜卫翁被刺死画室，画架肖像被割破，桌上摊着一册《自述》：「我因旧怨杀了卫翁，而后替他摆好画笔」，像忏悔，末尾却无落款。云归、门客江照、裱画师白榆各持一份角色自述，被扣斋中。三人读罢松口气：《自述》里戌时三刻、裁纸刀、旧怨都对得上物证，只差比对「谁有旧怨」便结案。可没人留意，那册《自述》通篇没写「进画室之前」自己在哪儿。
+  - 戌时前我去过画架后头，把一根沾血的刮刀磨短藏了
+  - 受雇画肖像的画师
+  - 我戌时一直在廊下候着，听见画室里有人掰东西的闷响
+  - 卫翁门客，与卫翁有旧怨
+  - 那册《自述》是我连夜誊写的，落款被我故意空着
+  - 裱画师，最后进过画室
+  facts:
+  - id: f_t20_pub
+    type: background
+    content: 画家云归受富商卫翁之托，在「听松斋」画《自画像》——卫翁想把自己画成读书人。当夜卫翁被刺死画室，画架肖像被割破，桌上摊着一册《自述》：「我因旧怨杀了卫翁，而后替他摆好画笔」，像忏悔，末尾却无落款。云归、门客江照、裱画师白榆各持一份角色自述，被扣斋中。三人读罢松口气：《自述》里戌时三刻、裁纸刀、旧怨都对得上物证，只差比对「谁有旧怨」便结案。可没人留意，那册《自述》通篇没写「进画室之前」自己在哪儿。
+    visibility: public
+    core: true
+    keywords:
+    - 听松斋
+    - 谁有旧怨
+    - 进画室之前
+    - 画家云归受富商卫翁之托
+    - 当夜卫翁被刺死画室
+    - 画架肖像被割破
+    - 桌上摊着一册《自述》
+    - 「我因旧怨杀了卫翁
+    - 而后替他摆好画笔」
+    - 像忏悔
+  - id: f_t20_s01
+    type: secret
+    content: 戌时前我去过画架后头，把一根沾血的刮刀磨短藏了
+    visibility: private
+    core: true
+    keywords:
+    - 戌时前我去过画架后头
+    - 把一根沾血的刮刀磨短藏了
+    - 画像
+    - 云归
+    owner: t20_r01
+  - id: f_t20_role01
+    type: identity
+    content: 受雇画肖像的画师
+    visibility: public
+    keywords:
+    - 受雇画肖像的画师
+    owner: t20_r01
+  - id: f_t20_s02
+    type: secret
+    content: 我戌时一直在廊下候着，听见画室里有人掰东西的闷响
+    visibility: private
+    core: true
+    keywords:
+    - 我戌时一直在廊下候着
+    - 听见画室里有人掰东西的闷响
+    - 画像
+    - 江照
+    owner: t20_r02
+  - id: f_t20_role02
+    type: identity
+    content: 卫翁门客，与卫翁有旧怨
+    visibility: public
+    keywords:
+    - 卫翁门客
+    - 与卫翁有旧怨
+    owner: t20_r02
+  - id: f_t20_s03
+    type: secret
+    content: 那册《自述》是我连夜誊写的，落款被我故意空着
+    visibility: private
+    core: true
+    keywords:
+    - 那册《自述》是我连夜誊写的
+    - 落款被我故意空着
+    - 画像
+    - 白榆
+    owner: t20_r03
+  - id: f_t20_role03
+    type: identity
+    content: 裱画师，最后进过画室
+    visibility: public
+    keywords:
+    - 裱画师
+    - 最后进过画室
+    owner: t20_r03
+  - id: f_t20_truth
+    type: truth
+    content: ''
+    visibility: truth
+    core: true
+    keywords: []
+  - id: f_t20_twist
+    type: twist
+    content: ''
+    visibility: truth
+    core: true
+    keywords: []
+  timeline_true: []
+  characters:
+  - id: t20_r01
+    name: 画像·云归
+    role: 受雇画肖像的画师
+    public_identity: 受雇画肖像的画师
+    stance: 我只是作画的，《自述》里那把裁纸刀是我的，可我没杀人
+    secret: 戌时前我去过画架后头，把一根沾血的刮刀磨短藏了
+    goals:
+    - 让「裁纸刀」继续当凶器，别让人翻画架后面。
+    acts: '- 第一幕：三人各读自述、搜画室，取得《自述》、割破的肖像、裁纸刀、尸检单。
+
+      - 第二幕：得出伪解答「《自述》即认罪书，谁合『旧怨加裁纸刀』谁就是凶手」，矛头指向江照。
+
+      - 第三幕：并排三份自述时间轴，补上「掰开左手」与画架后刮刀，翻案锁定留白者。'
+    hide_hunt: '- 隐瞒：戌时前我去过画架后头，把一根沾血的刮刀磨短藏了 —— 用对话与搜证周旋，别一上来就摊牌。
+
+      - 追查：与「让「裁纸刀」继续当凶器，别让人翻画架后面。」相关的物证、他人证词里的矛盾、时间线缺口。'
+    intro: 「我是 画像·云归，我只是作画的，《自述》里那把裁纸刀是我的，可我没杀人。」
+    personality: 我只是作画的，《自述》里那把裁纸刀是我的，可我没杀人
+    speaking_style: 「我是 画像·云归，我只是作画的，《自述》里那把裁纸刀是我的，可我没杀人。」
+    lexicon: ''
+    canon_evidence: []
+    known_fact_ids:
+    - f_t20_s01
+    is_victim: false
+    is_killer: true
+  - id: t20_r02
+    name: 画像·江照
+    role: 卫翁门客，与卫翁有旧怨
+    public_identity: 卫翁门客，与卫翁有旧怨
+    stance: 旧怨不假，可《自述》不是我写的，别照着它认我
+    secret: 我戌时一直在廊下候着，听见画室里有人掰东西的闷响
+    goals:
+    - 证明《自述》是旁人代拟的栽赃脚本。
+    acts: '- 第一幕：三人各读自述、搜画室，取得《自述》、割破的肖像、裁纸刀、尸检单。
+
+      - 第二幕：得出伪解答「《自述》即认罪书，谁合『旧怨加裁纸刀』谁就是凶手」，矛头指向江照。
+
+      - 第三幕：并排三份自述时间轴，补上「掰开左手」与画架后刮刀，翻案锁定留白者。'
+    hide_hunt: '- 隐瞒：我戌时一直在廊下候着，听见画室里有人掰东西的闷响 —— 用对话与搜证周旋，别一上来就摊牌。
+
+      - 追查：与「证明《自述》是旁人代拟的栽赃脚本。」相关的物证、他人证词里的矛盾、时间线缺口。'
+    intro: 「我是 画像·江照，旧怨不假，可《自述》不是我写的，别照着它认我。」
+    personality: 旧怨不假，可《自述》不是我写的，别照着它认我
+    speaking_style: 「我是 画像·江照，旧怨不假，可《自述》不是我写的，别照着它认我。」
+    lexicon: ''
+    canon_evidence: []
+    known_fact_ids:
+    - f_t20_s02
+    is_victim: false
+    is_killer: false
+  - id: t20_r03
+    name: 画像·白榆
+    role: 裱画师，最后进过画室
+    public_identity: 裱画师，最后进过画室
+    stance: 我来取画时人已经死了，《自述》摊在桌上我没动
+    secret: 那册《自述》是我连夜誊写的，落款被我故意空着
+    goals:
+    - 让所有人都把「无名之我」当成忏悔的凶手。
+    acts: '- 第一幕：三人各读自述、搜画室，取得《自述》、割破的肖像、裁纸刀、尸检单。
+
+      - 第二幕：得出伪解答「《自述》即认罪书，谁合『旧怨加裁纸刀』谁就是凶手」，矛头指向江照。
+
+      - 第三幕：并排三份自述时间轴，补上「掰开左手」与画架后刮刀，翻案锁定留白者。'
+    hide_hunt: '- 隐瞒：那册《自述》是我连夜誊写的，落款被我故意空着 —— 用对话与搜证周旋，别一上来就摊牌。
+
+      - 追查：与「让所有人都把「无名之我」当成忏悔的凶手。」相关的物证、他人证词里的矛盾、时间线缺口。'
+    intro: 「我是 画像·白榆，我来取画时人已经死了，《自述》摊在桌上我没动。」
+    personality: 我来取画时人已经死了，《自述》摊在桌上我没动
+    speaking_style: 「我是 画像·白榆，我来取画时人已经死了，《自述》摊在桌上我没动。」
+    lexicon: ''
+    canon_evidence: []
+    known_fact_ids:
+    - f_t20_s03
+    is_victim: false
+    is_killer: false
+  clue_pool:
+  - t20_c01 《自述》无落款、无「我」的姓名，却对「戌时三刻／裁纸刀／旧怨」三样显眼物证咬得分毫不差，像照着搜证清单写的。|logLR:t20_r01=1.5
+  - t20_c02 自述墨迹夹一句「掰开他的左手，当票还在」；尸检记录写「死者左手呈握拳、指骨有外力掰折淤痕」——只有摆弄过尸体的人才知道要|logLR:t20_r01=2.0
+  - t20_c03 画架肖像被割破处，颜料未干时被一只左手抹过一道，与三人惯用手比对可排。|logLR:t20_r01=2.0
+  - t20_c04 三份角色自述的时间轴：江照把戌时前写满（候于廊下），白榆写满（取裱、进门），唯云归那份在「戌时前一刻」直接跳到「我推门」|logLR:t20_r01=2.0|logLR:t20_r02=2.0|logLR:t20_r03=2.0
+  - t20_c05 真凶器不是裁纸刀（刃口干净），而是画架后一根被磨短、沾松节油与血的刮刀；《自述》只字未提刮刀——那段留白正是去藏它。|logLR:t20_r01=2.0
+  clues:
+  - id: t20_c01
+    title: 线索1
+    content: 《自述》无落款、无「我」的姓名，却对「戌时三刻／裁纸刀／旧怨」三样显眼物证咬得分毫不差，像照着搜证清单写的。
+    type: physical
+    truth_value: true
+    stage: 0
+    reveals_fact_ids:
+    - f_t20_truth
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  - id: t20_c02
+    title: 线索2
+    content: 自述墨迹夹一句「掰开他的左手，当票还在」；尸检记录写「死者左手呈握拳、指骨有外力掰折淤痕」——只有摆弄过尸体的人才知道要「掰开」。
+    type: physical
+    truth_value: true
+    stage: 1
+    reveals_fact_ids:
+    - f_t20_truth
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  - id: t20_c03
+    title: 线索3
+    content: 画架肖像被割破处，颜料未干时被一只左手抹过一道，与三人惯用手比对可排。
+    type: physical
+    truth_value: true
+    stage: 2
+    reveals_fact_ids:
+    - f_t20_truth
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  - id: t20_c04
+    title: 线索4
+    content: 三份角色自述的时间轴：江照把戌时前写满（候于廊下），白榆写满（取裱、进门），唯云归那份在「戌时前一刻」直接跳到「我推门」，中间留白。
+    type: physical
+    truth_value: true
+    stage: 2
+    reveals_fact_ids:
+    - f_t20_s01
+    - f_t20_s02
+    - f_t20_s03
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  - id: t20_c05
+    title: 线索5
+    content: 真凶器不是裁纸刀（刃口干净），而是画架后一根被磨短、沾松节油与血的刮刀；《自述》只字未提刮刀——那段留白正是去藏它。
+    type: physical
+    truth_value: true
+    stage: 2
+    reveals_fact_ids:
+    - f_t20_truth
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  clue_fact_map:
+    t20_c01 《自述》无落款、无「我」的姓名，却对「戌时三刻／裁纸刀／旧怨」三样显眼物证咬得分毫不差，像照着搜证清单写的。|logLR:t20_r01=1.5:
+    - f_t20_truth
+    t20_c01:
+    - f_t20_truth
+    t20_c02 自述墨迹夹一句「掰开他的左手，当票还在」；尸检记录写「死者左手呈握拳、指骨有外力掰折淤痕」——只有摆弄过尸体的人才知道要|logLR:t20_r01=2.0:
+    - f_t20_truth
+    t20_c02:
+    - f_t20_truth
+    t20_c03 画架肖像被割破处，颜料未干时被一只左手抹过一道，与三人惯用手比对可排。|logLR:t20_r01=2.0:
+    - f_t20_truth
+    t20_c03:
+    - f_t20_truth
+    t20_c04 三份角色自述的时间轴：江照把戌时前写满（候于廊下），白榆写满（取裱、进门），唯云归那份在「戌时前一刻」直接跳到「我推门」|logLR:t20_r01=2.0|logLR:t20_r02=2.0|logLR:t20_r03=2.0:
+    - f_t20_s01
+    - f_t20_s02
+    - f_t20_s03
+    t20_c04:
+    - f_t20_s01
+    - f_t20_s02
+    - f_t20_s03
+    t20_c05 真凶器不是裁纸刀（刃口干净），而是画架后一根被磨短、沾松节油与血的刮刀；《自述》只字未提刮刀——那段留白正是去藏它。|logLR:t20_r01=2.0:
+    - f_t20_truth
+    t20_c05:
+    - f_t20_truth
+  plot_locks:
+  - 第一幕：三人各读自述、搜画室，取得《自述》、割破的肖像、裁纸刀、尸检单。
+  - 第二幕：得出伪解答「《自述》即认罪书，谁合『旧怨加裁纸刀』谁就是凶手」，矛头指向江照。
+  - 第三幕：并排三份自述时间轴，补上「掰开左手」与画架后刮刀，翻案锁定留白者。
+  - 第一幕：三人各读自述、搜画室，取得《自述》、割破的肖像、裁纸刀、尸检单。
+  - 第二幕：得出伪解答「《自述》即认罪书，谁合『旧怨加裁纸刀』谁就是凶手」，矛头指向江照。
+  - 第三幕：并排三份自述时间轴，补上「掰开左手」与画架后刮刀，翻案锁定留白者。
+  - 第一幕：三人各读自述、搜画室，取得《自述》、割破的肖像、裁纸刀、尸检单。
+  - 第二幕：得出伪解答「《自述》即认罪书，谁合『旧怨加裁纸刀』谁就是凶手」，矛头指向江照。
+  - 第三幕：并排三份自述时间轴，补上「掰开左手」与画架后刮刀，翻案锁定留白者。
+  endings:
+  - 主结局：云归因卫翁欲削其润笔、又识破他私摹古画，戌时前在画室以刮刀刺死卫翁，磨短刀身藏于画架后，再连夜写《自述》：把凶器换成显眼的裁纸刀、把动机写成江照的旧怨、空下落款，好让捕快「按物证认人」；写时不慎把替死者掰开左手取当票的真实动作带了进去。真解答：江照、白榆清白，云归是凶手。主结局：三份时间轴并呈、刮刀起获，云归伏法。分支：若玩家第二幕便以《自述》结案，江照蒙冤、真凶携刮刀脱身（伪解答结局）。
+  - 分支结局：按《结局卡》条件念读
+  evaluation:
+    killer_id: t20_r01
+    required_fact_ids:
+    - f_t20_s01
+    - f_t20_s02
+    - f_t20_s03
+    - f_t20_truth
+    - f_t20_twist
+    culprit_basis: truth_text_name_frequency
+    role_kind: core_truth_bearer
+    has_murder: false
+  source_files: *id001
+persona_l1: []
+registry: null
+skeletons: []
+script_events: []

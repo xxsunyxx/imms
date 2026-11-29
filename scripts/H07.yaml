@@ -1,0 +1,356 @@
+envelope_version: '1.0'
+script_id: H07
+title: 医院夜班·三班表
+created_at: ''
+source_files: &id001
+- refer\mystery-scripts-100\盒装本\H07_医院夜班·三班表\本盒完整内容.md
+- refer\mystery-scripts-100\盒装本\H07_医院夜班·三班表\封面.png
+- refer\mystery-scripts-100\盒装本\H07_医院夜班·三班表\线索卡.png
+- refer\mystery-scripts-100\盒装本\H07_医院夜班·三班表\角色卡\夜班·小乔.png
+- refer\mystery-scripts-100\盒装本\H07_医院夜班·三班表\角色卡\夜班·祁医生.png
+- refer\mystery-scripts-100\盒装本\H07_医院夜班·三班表\角色卡\夜班·窦婶.png
+- refer\mystery-scripts-100\盒装本\H07_医院夜班·三班表\角色卡\夜班·苓姐.png
+ontology:
+  schema_version: '0.3'
+  script_id: H07
+  title: 医院夜班·三班表
+  brief: 恐怖本 · 心理惊悚·医院夜班｜4人｜硬核
+  world:
+    mode: truth_reconstruction
+    genre: 恐怖本
+    theme: 心理惊悚·医院夜班
+    writer: 夜枭
+    players: 4
+    duration: 100 分钟
+    difficulty: 硬核
+    player_selectable: h07_r01,h07_r02,h07_r03,h07_r04
+  truth_graph:
+  - 市立医院旧楼三病区，凌晨两点只亮一盏走廊灯。交班表上写着「3 床 夜里零时平静」，可护士苓姐记得，那张床的呼叫铃在一点十七分响过——而 3 床的老人，病历上明明白白写着「零时零七分临床死亡」。更邪的是，死亡记录、输液卡、心电图纸三样东西的时间对不上：一个说零时，一个说一点，一个画着一条不该再起伏的线。值夜的祁医生、护工窦婶、实习生小乔，各自都「记得」自己那一班没出过错。走廊尽头，3 床的呼叫灯，又亮了。
+  - 她一点十七分去拔过呼叫线，发现老人当时还有气
+  - 三病区责任护士
+  - 他把死亡时间提前签成零时，好掩盖一点才做的那轮错误用药
+  - 值夜医生
+  - 她私下调过走廊挂钟，替人制造了「时间对不上」的混乱
+  - 夜班护工
+  - 她抄的那页医嘱被换过，底联还压在治疗室垫板下
+  - 轮转实习生
+  facts:
+  - id: f_h07_pub
+    type: background
+    content: 市立医院旧楼三病区，凌晨两点只亮一盏走廊灯。交班表上写着「3 床 夜里零时平静」，可护士苓姐记得，那张床的呼叫铃在一点十七分响过——而 3 床的老人，病历上明明白白写着「零时零七分临床死亡」。更邪的是，死亡记录、输液卡、心电图纸三样东西的时间对不上：一个说零时，一个说一点，一个画着一条不该再起伏的线。值夜的祁医生、护工窦婶、实习生小乔，各自都「记得」自己那一班没出过错。走廊尽头，3 床的呼叫灯，又亮了。
+    visibility: public
+    core: true
+    keywords:
+    - 3 床 夜里零时平静
+    - 零时零七分临床死亡
+    - 记得
+    - 市立医院旧楼三病区
+    - 凌晨两点只亮一盏走廊灯
+    - 交班表上写着「3
+    - 夜里零时平静」
+    - 可护士苓姐记得
+    - 床的老人
+    - 更邪的是
+  - id: f_h07_s01
+    type: secret
+    content: 她一点十七分去拔过呼叫线，发现老人当时还有气
+    visibility: private
+    core: true
+    keywords:
+    - 她一点十七分去拔过呼叫线
+    - 发现老人当时还有气
+    - 夜班
+    - 苓姐
+    owner: h07_r01
+  - id: f_h07_role01
+    type: identity
+    content: 三病区责任护士
+    visibility: public
+    keywords:
+    - 三病区责任护士
+    owner: h07_r01
+  - id: f_h07_s02
+    type: secret
+    content: 他把死亡时间提前签成零时，好掩盖一点才做的那轮错误用药
+    visibility: private
+    core: true
+    keywords:
+    - 他把死亡时间提前签成零时
+    - 好掩盖一点才做的那轮错误用药
+    - 夜班
+    - 祁医生
+    owner: h07_r02
+  - id: f_h07_role02
+    type: identity
+    content: 值夜医生
+    visibility: public
+    keywords:
+    - 值夜医生
+    owner: h07_r02
+  - id: f_h07_s03
+    type: secret
+    content: 她私下调过走廊挂钟，替人制造了「时间对不上」的混乱
+    visibility: private
+    core: true
+    keywords:
+    - 时间对不上
+    - 她私下调过走廊挂钟
+    - 替人制造了「时间对不上」的混乱
+    - 夜班
+    - 窦婶
+    owner: h07_r03
+  - id: f_h07_role03
+    type: identity
+    content: 夜班护工
+    visibility: public
+    keywords:
+    - 夜班护工
+    owner: h07_r03
+  - id: f_h07_s04
+    type: secret
+    content: 她抄的那页医嘱被换过，底联还压在治疗室垫板下
+    visibility: private
+    core: true
+    keywords:
+    - 她抄的那页医嘱被换过
+    - 底联还压在治疗室垫板下
+    - 夜班
+    - 小乔
+    owner: h07_r04
+  - id: f_h07_role04
+    type: identity
+    content: 轮转实习生
+    visibility: public
+    keywords:
+    - 轮转实习生
+    owner: h07_r04
+  - id: f_h07_truth
+    type: truth
+    content: ''
+    visibility: truth
+    core: true
+    keywords: []
+  - id: f_h07_twist
+    type: twist
+    content: ''
+    visibility: truth
+    core: true
+    keywords: []
+  timeline_true: []
+  characters:
+  - id: h07_r01
+    name: 夜班·苓姐
+    role: 三病区责任护士
+    public_identity: 三病区责任护士
+    stance: 按交班表执行、坚称零时后没进过 3 床
+    secret: 她一点十七分去拔过呼叫线，发现老人当时还有气
+    goals:
+    - 把「我没听见」圆成「铃自己响的」，躲过追责。
+    acts: '- 第一幕：两点呼叫灯亮，四人聚护士站，搜交班表、病历、呼叫日志。
+
+      - 第二幕：并排四条时间线、验心电图纸、找底联，冲突升级。
+
+      - 第三幕：还原「错用药—提前签死亡—改钟拔线」，投票是否上报底联。'
+    hide_hunt: '- 隐瞒：她一点十七分去拔过呼叫线，发现老人当时还有气 —— 用对话与搜证周旋，别一上来就摊牌。
+
+      - 追查：与「把「我没听见」圆成「铃自己响的」，躲过追责。」相关的物证、他人证词里的矛盾、时间线缺口。'
+    intro: 「我是 夜班·苓姐，按交班表执行、坚称零时后没进过 3 床。」
+    personality: 按交班表执行、坚称零时后没进过 3 床
+    speaking_style: 「我是 夜班·苓姐，按交班表执行、坚称零时后没进过 3 床。」
+    lexicon: ''
+    canon_evidence: []
+    known_fact_ids:
+    - f_h07_s01
+    is_victim: false
+    is_killer: true
+  - id: h07_r02
+    name: 夜班·祁医生
+    role: 值夜医生
+    public_identity: 值夜医生
+    stance: 死亡时间以他签字的记录为准、不容质疑
+    secret: 他把死亡时间提前签成零时，好掩盖一点才做的那轮错误用药
+    goals:
+    - 让所有人认下「零时死亡」这个口径。
+    acts: '- 第一幕：两点呼叫灯亮，四人聚护士站，搜交班表、病历、呼叫日志。
+
+      - 第二幕：并排四条时间线、验心电图纸、找底联，冲突升级。
+
+      - 第三幕：还原「错用药—提前签死亡—改钟拔线」，投票是否上报底联。'
+    hide_hunt: '- 隐瞒：他把死亡时间提前签成零时，好掩盖一点才做的那轮错误用药 —— 用对话与搜证周旋，别一上来就摊牌。
+
+      - 追查：与「让所有人认下「零时死亡」这个口径。」相关的物证、他人证词里的矛盾、时间线缺口。'
+    intro: 「我是 夜班·祁医生，死亡时间以他签字的记录为准、不容质疑。」
+    personality: 死亡时间以他签字的记录为准、不容质疑
+    speaking_style: 「我是 夜班·祁医生，死亡时间以他签字的记录为准、不容质疑。」
+    lexicon: ''
+    canon_evidence: []
+    known_fact_ids:
+    - f_h07_s02
+    is_victim: false
+    is_killer: false
+  - id: h07_r03
+    name: 夜班·窦婶
+    role: 夜班护工
+    public_identity: 夜班护工
+    stance: 只管送水擦身、说自己不识字看不懂表
+    secret: 她私下调过走廊挂钟，替人制造了「时间对不上」的混乱
+    goals:
+    - 护着真正让她改钟的那个人。
+    acts: '- 第一幕：两点呼叫灯亮，四人聚护士站，搜交班表、病历、呼叫日志。
+
+      - 第二幕：并排四条时间线、验心电图纸、找底联，冲突升级。
+
+      - 第三幕：还原「错用药—提前签死亡—改钟拔线」，投票是否上报底联。'
+    hide_hunt: '- 隐瞒：她私下调过走廊挂钟，替人制造了「时间对不上」的混乱 —— 用对话与搜证周旋，别一上来就摊牌。
+
+      - 追查：与「护着真正让她改钟的那个人。」相关的物证、他人证词里的矛盾、时间线缺口。'
+    intro: 「我是 夜班·窦婶，只管送水擦身、说自己不识字看不懂表。」
+    personality: 只管送水擦身、说自己不识字看不懂表
+    speaking_style: 「我是 夜班·窦婶，只管送水擦身、说自己不识字看不懂表。」
+    lexicon: ''
+    canon_evidence: []
+    known_fact_ids:
+    - f_h07_s03
+    is_victim: false
+    is_killer: false
+  - id: h07_r04
+    name: 夜班·小乔
+    role: 轮转实习生
+    public_identity: 轮转实习生
+    stance: 唯唯诺诺、说整晚都在治疗室抄医嘱没离开
+    secret: 她抄的那页医嘱被换过，底联还压在治疗室垫板下
+    goals:
+    - 找出底联自证清白，又怕得罪带教。
+    acts: '- 第一幕：两点呼叫灯亮，四人聚护士站，搜交班表、病历、呼叫日志。
+
+      - 第二幕：并排四条时间线、验心电图纸、找底联，冲突升级。
+
+      - 第三幕：还原「错用药—提前签死亡—改钟拔线」，投票是否上报底联。'
+    hide_hunt: '- 隐瞒：她抄的那页医嘱被换过，底联还压在治疗室垫板下 —— 用对话与搜证周旋，别一上来就摊牌。
+
+      - 追查：与「找出底联自证清白，又怕得罪带教。」相关的物证、他人证词里的矛盾、时间线缺口。'
+    intro: 「我是 夜班·小乔，唯唯诺诺、说整晚都在治疗室抄医嘱没离开。」
+    personality: 唯唯诺诺、说整晚都在治疗室抄医嘱没离开
+    speaking_style: 「我是 夜班·小乔，唯唯诺诺、说整晚都在治疗室抄医嘱没离开。」
+    lexicon: ''
+    canon_evidence: []
+    known_fact_ids:
+    - f_h07_s04
+    is_victim: false
+    is_killer: false
+  clue_pool:
+  - h07_c01 3 床呼叫铃日志：一点十七分确实触发，而分机插口有被拔又插回的刮痕。|logLR:h07_r01=1.5
+  - h07_c02 死亡记录签字墨色偏新、压在「零时零七分」上，输液卡末次执行却填「一点十分」。|logLR:h07_r01=2.0
+  - h07_c03 心电图纸一段走纸齿距与前段不同、墨色略淡，是接描的旧纸。|logLR:h07_r01=2.0
+  - h07_c04 治疗室垫板下压着的医嘱底联，用药时间与交付给小乔抄的那页不一致。|logLR:h07_r04=2.0
+  - h07_c05 走廊挂钟背盖有新拧动痕，钟摆下垫了一枚折起的纱布。|logLR:h07_r01=2.0
+  clues:
+  - id: h07_c01
+    title: 线索1
+    content: 3 床呼叫铃日志：一点十七分确实触发，而分机插口有被拔又插回的刮痕。
+    type: physical
+    truth_value: true
+    stage: 0
+    reveals_fact_ids:
+    - f_h07_truth
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  - id: h07_c02
+    title: 线索2
+    content: 死亡记录签字墨色偏新、压在「零时零七分」上，输液卡末次执行却填「一点十分」。
+    type: physical
+    truth_value: true
+    stage: 1
+    reveals_fact_ids:
+    - f_h07_truth
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  - id: h07_c03
+    title: 线索3
+    content: 心电图纸一段走纸齿距与前段不同、墨色略淡，是接描的旧纸。
+    type: physical
+    truth_value: true
+    stage: 2
+    reveals_fact_ids:
+    - f_h07_truth
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  - id: h07_c04
+    title: 线索4
+    content: 治疗室垫板下压着的医嘱底联，用药时间与交付给小乔抄的那页不一致。
+    type: physical
+    truth_value: true
+    stage: 2
+    reveals_fact_ids:
+    - f_h07_s04
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  - id: h07_c05
+    title: 线索5
+    content: 走廊挂钟背盖有新拧动痕，钟摆下垫了一枚折起的纱布。
+    type: physical
+    truth_value: true
+    stage: 2
+    reveals_fact_ids:
+    - f_h07_truth
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  clue_fact_map:
+    h07_c01 3 床呼叫铃日志：一点十七分确实触发，而分机插口有被拔又插回的刮痕。|logLR:h07_r01=1.5:
+    - f_h07_truth
+    h07_c01:
+    - f_h07_truth
+    h07_c02 死亡记录签字墨色偏新、压在「零时零七分」上，输液卡末次执行却填「一点十分」。|logLR:h07_r01=2.0:
+    - f_h07_truth
+    h07_c02:
+    - f_h07_truth
+    h07_c03 心电图纸一段走纸齿距与前段不同、墨色略淡，是接描的旧纸。|logLR:h07_r01=2.0:
+    - f_h07_truth
+    h07_c03:
+    - f_h07_truth
+    h07_c04 治疗室垫板下压着的医嘱底联，用药时间与交付给小乔抄的那页不一致。|logLR:h07_r04=2.0:
+    - f_h07_s04
+    h07_c04:
+    - f_h07_s04
+    h07_c05 走廊挂钟背盖有新拧动痕，钟摆下垫了一枚折起的纱布。|logLR:h07_r01=2.0:
+    - f_h07_truth
+    h07_c05:
+    - f_h07_truth
+  plot_locks:
+  - 第一幕：两点呼叫灯亮，四人聚护士站，搜交班表、病历、呼叫日志。
+  - 第二幕：并排四条时间线、验心电图纸、找底联，冲突升级。
+  - 第三幕：还原「错用药—提前签死亡—改钟拔线」，投票是否上报底联。
+  - 第一幕：两点呼叫灯亮，四人聚护士站，搜交班表、病历、呼叫日志。
+  - 第二幕：并排四条时间线、验心电图纸、找底联，冲突升级。
+  - 第三幕：还原「错用药—提前签死亡—改钟拔线」，投票是否上报底联。
+  - 第一幕：两点呼叫灯亮，四人聚护士站，搜交班表、病历、呼叫日志。
+  - 第二幕：并排四条时间线、验心电图纸、找底联，冲突升级。
+  - 第三幕：还原「错用药—提前签死亡—改钟拔线」，投票是否上报底联。
+  - 第一幕：两点呼叫灯亮，四人聚护士站，搜交班表、病历、呼叫日志。
+  - 第二幕：并排四条时间线、验心电图纸、找底联，冲突升级。
+  - 第三幕：还原「错用药—提前签死亡—改钟拔线」，投票是否上报底联。
+  endings:
+  - 主结局：祁医生一点给 3 床用错药，为脱责把死亡时间签回零时；苓姐一点十七分听见铃、进去见老人尚有气却拔线退出；窦婶受祁医生示意调乱挂钟；小乔抄的医嘱页被换、底联尚在。证据链：铃日志→签字墨色／输液卡→接描心电→垫板底联→挂钟拧痕。主结局：底联上报，差错立案、口径作废。分支：若投票「不上报」，四点交班表补上一行「3 床平静」，笔迹整齐得反常。
+  - 分支结局：按《结局卡》条件念读
+  evaluation:
+    killer_id: h07_r01
+    required_fact_ids:
+    - f_h07_s01
+    - f_h07_s02
+    - f_h07_s03
+    - f_h07_s04
+    - f_h07_truth
+    - f_h07_twist
+    culprit_basis: truth_text_name_frequency
+    role_kind: core_truth_bearer
+    has_murder: false
+  source_files: *id001
+persona_l1: []
+registry: null
+skeletons: []
+script_events: []

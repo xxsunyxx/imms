@@ -1,0 +1,296 @@
+envelope_version: '1.0'
+script_id: C23
+title: 一夜轻三斤
+created_at: ''
+source_files: &id001
+- refer\mystery-scripts-100\盒装本\C23_一夜轻三斤\本盒完整内容.md
+- refer\mystery-scripts-100\盒装本\C23_一夜轻三斤\封面.png
+- refer\mystery-scripts-100\盒装本\C23_一夜轻三斤\线索卡.png
+- refer\mystery-scripts-100\盒装本\C23_一夜轻三斤\角色卡\减肥营·代餐.png
+- refer\mystery-scripts-100\盒装本\C23_一夜轻三斤\角色卡\减肥营·偷吃.png
+- refer\mystery-scripts-100\盒装本\C23_一夜轻三斤\角色卡\减肥营·掉秤.png
+ontology:
+  schema_version: '0.3'
+  script_id: C23
+  title: 一夜轻三斤
+  brief: 搞笑本 · 沙雕·复秤垫高轻三斤｜3人｜入门
+  world:
+    mode: truth_reconstruction
+    genre: 搞笑本
+    theme: 沙雕·复秤垫高轻三斤
+    writer: 哈哈镜
+    players: 3
+    duration: 建议 60–90 分钟
+    difficulty: 入门
+    player_selectable: c23_r01,c23_r02,c23_r03
+  truth_graph:
+  - 「轻盈七日营」晨称出了怪事：三位学员同一晚集体轻了整整三斤，秤却好好的、晚饭也按表吃完了。营规写着"掉秤最多者免单"，可谁都不肯认自己"轻得蹊跷"，反而互相怀疑有人偷改了秤。更离谱的是，营养餐车里少了一份代餐奶昔、多了一块压秤的砝码，而监控里凌晨三点有人推着餐车进了称重室——推车的人穿着三人都有的同款营服，背影谁都对得上。得查清三斤去哪了，以及"免单"到底该归谁。
+  - 是她昨夜把秤底垫高、把读数调重了三斤，今早再抽掉复原，"集体轻三斤"其实是她一手造出来的假象
+  - 营里记录员，管晨称台账
+  - 少掉那份奶昔被他拿去换了块压秤砝码——他怕自己其实一克没掉、复称要垫底，索性提前给秤"动手脚"
+  - 餐车管理员，管代餐奶昔发放
+  - 他推餐车进称重室不是为了偷吃，是撞见记录员调秤、想拿手机拍下来当"免单黑幕"的证据，结果只拍到自己的同款营服背影
+  - 连续三晚被抓到加餐的学员
+  facts:
+  - id: f_c23_pub
+    type: background
+    content: 「轻盈七日营」晨称出了怪事：三位学员同一晚集体轻了整整三斤，秤却好好的、晚饭也按表吃完了。营规写着"掉秤最多者免单"，可谁都不肯认自己"轻得蹊跷"，反而互相怀疑有人偷改了秤。更离谱的是，营养餐车里少了一份代餐奶昔、多了一块压秤的砝码，而监控里凌晨三点有人推着餐车进了称重室——推车的人穿着三人都有的同款营服，背影谁都对得上。得查清三斤去哪了，以及"免单"到底该归谁。
+    visibility: public
+    core: true
+    keywords:
+    - 轻盈七日营
+    - 掉秤最多者免单
+    - 轻得蹊跷
+    - 免单
+    - 「轻盈七日营」晨称出了怪事
+    - 三位学员同一晚集体轻了整整三斤
+    - 秤却好好的
+    - 晚饭也按表吃完了
+    - 营规写着"掉秤最多者免单"
+    - 可谁都不肯认自己"轻得蹊跷"
+  - id: f_c23_s01
+    type: secret
+    content: 是她昨夜把秤底垫高、把读数调重了三斤，今早再抽掉复原，"集体轻三斤"其实是她一手造出来的假象
+    visibility: private
+    core: true
+    keywords:
+    - 集体轻三斤
+    - 是她昨夜把秤底垫高
+    - 把读数调重了三斤
+    - 今早再抽掉复原
+    - 减肥营
+    - 掉秤
+    owner: c23_r01
+  - id: f_c23_role01
+    type: identity
+    content: 营里记录员，管晨称台账
+    visibility: public
+    keywords:
+    - 营里记录员
+    - 管晨称台账
+    owner: c23_r01
+  - id: f_c23_s02
+    type: secret
+    content: 少掉那份奶昔被他拿去换了块压秤砝码——他怕自己其实一克没掉、复称要垫底，索性提前给秤"动手脚"
+    visibility: private
+    core: true
+    keywords:
+    - 动手脚
+    - 复称要垫底
+    - 索性提前给秤"动手脚"
+    - 减肥营
+    - 代餐
+    owner: c23_r02
+  - id: f_c23_role02
+    type: identity
+    content: 餐车管理员，管代餐奶昔发放
+    visibility: public
+    keywords:
+    - 餐车管理员
+    - 管代餐奶昔发放
+    owner: c23_r02
+  - id: f_c23_s03
+    type: secret
+    content: 他推餐车进称重室不是为了偷吃，是撞见记录员调秤、想拿手机拍下来当"免单黑幕"的证据，结果只拍到自己的同款营服背影
+    visibility: private
+    core: true
+    keywords:
+    - 免单黑幕
+    - 他推餐车进称重室不是为了偷吃
+    - 是撞见记录员调秤
+    - 结果只拍到自己的同款营服背影
+    - 减肥营
+    - 偷吃
+    owner: c23_r03
+  - id: f_c23_role03
+    type: identity
+    content: 连续三晚被抓到加餐的学员
+    visibility: public
+    keywords:
+    - 连续三晚被抓到加餐的学员
+    owner: c23_r03
+  - id: f_c23_truth
+    type: truth
+    content: ''
+    visibility: truth
+    core: true
+    keywords: []
+  - id: f_c23_twist
+    type: twist
+    content: ''
+    visibility: truth
+    core: true
+    keywords: []
+  timeline_true: []
+  characters:
+  - id: c23_r01
+    name: 减肥营·掉秤
+    role: 营里记录员，管晨称台账
+    public_identity: 营里记录员，管晨称台账
+    stance: 兴高采烈宣布全员达标、建议直接按"集体掉秤"平摊免单
+    secret: 是她昨夜把秤底垫高、把读数调重了三斤，今早再抽掉复原，"集体轻三斤"其实是她一手造出来的假象
+    goals:
+    - 让"集体达标"糊过去，别让人复秤。
+    acts: '- 第一幕：主持人摆玩具秤，三人抢着往盘上堆抵押，"今日最轻者"一轮换一人，章越盖越多。
+
+      - 第二幕：搜证，复秤回弹三斤、翻出库单涂改与背影照里的台账本。
+
+      - 第三幕：亮出盖章坦白，三人把抵押全拿走，空盘复称。'
+    hide_hunt: '- 隐瞒：是她昨夜把秤底垫高、把读数调重了三斤，今早再抽掉复原，"集体轻三斤"其实是她一手造出来的假象 —— 用对话与搜证周旋，别一上来就摊牌。
+
+      - 追查：与「让"集体达标"糊过去，别让人复秤。」相关的物证、他人证词里的矛盾、时间线缺口。'
+    intro: 「我是 减肥营·掉秤，兴高采烈宣布全员达标、建议直接按"集体掉秤"平摊免单。」
+    personality: 兴高采烈宣布全员达标、建议直接按"集体掉秤"平摊免单
+    speaking_style: 「我是 减肥营·掉秤，兴高采烈宣布全员达标、建议直接按"集体掉秤"平摊免单。」
+    lexicon: ''
+    canon_evidence: []
+    known_fact_ids:
+    - f_c23_s01
+    is_victim: false
+    is_killer: true
+  - id: c23_r02
+    name: 减肥营·代餐
+    role: 餐车管理员，管代餐奶昔发放
+    public_identity: 餐车管理员，管代餐奶昔发放
+    stance: 委屈喊自己按人头发了三份、一份不少
+    secret: 少掉那份奶昔被他拿去换了块压秤砝码——他怕自己其实一克没掉、复称要垫底，索性提前给秤"动手脚"
+    goals:
+    - 把砝码栽给偷吃那位，保住自己"达标"。
+    acts: '- 第一幕：主持人摆玩具秤，三人抢着往盘上堆抵押，"今日最轻者"一轮换一人，章越盖越多。
+
+      - 第二幕：搜证，复秤回弹三斤、翻出库单涂改与背影照里的台账本。
+
+      - 第三幕：亮出盖章坦白，三人把抵押全拿走，空盘复称。'
+    hide_hunt: '- 隐瞒：少掉那份奶昔被他拿去换了块压秤砝码——他怕自己其实一克没掉、复称要垫底，索性提前给秤"动手脚" —— 用对话与搜证周旋，别一上来就摊牌。
+
+      - 追查：与「把砝码栽给偷吃那位，保住自己"达标"。」相关的物证、他人证词里的矛盾、时间线缺口。'
+    intro: 「我是 减肥营·代餐，委屈喊自己按人头发了三份、一份不少。」
+    personality: 委屈喊自己按人头发了三份、一份不少
+    speaking_style: 「我是 减肥营·代餐，委屈喊自己按人头发了三份、一份不少。」
+    lexicon: ''
+    canon_evidence: []
+    known_fact_ids:
+    - f_c23_s02
+    is_victim: false
+    is_killer: false
+  - id: c23_r03
+    name: 减肥营·偷吃
+    role: 连续三晚被抓到加餐的学员
+    public_identity: 连续三晚被抓到加餐的学员
+    stance: 破罐破摔承认"我偷吃了，轻三斤肯定不是我"
+    secret: 他推餐车进称重室不是为了偷吃，是撞见记录员调秤、想拿手机拍下来当"免单黑幕"的证据，结果只拍到自己的同款营服背影
+    goals:
+    - 洗清"偷吃＝作弊"的锅，把照片亮出来。
+    acts: '- 第一幕：主持人摆玩具秤，三人抢着往盘上堆抵押，"今日最轻者"一轮换一人，章越盖越多。
+
+      - 第二幕：搜证，复秤回弹三斤、翻出库单涂改与背影照里的台账本。
+
+      - 第三幕：亮出盖章坦白，三人把抵押全拿走，空盘复称。'
+    hide_hunt: '- 隐瞒：他推餐车进称重室不是为了偷吃，是撞见记录员调秤、想拿手机拍下来当"免单黑幕"的证据，结果只拍到自己的同款营服背影 —— 用对话与搜证周旋，别一上来就摊牌。
+
+      - 追查：与「洗清"偷吃＝作弊"的锅，把照片亮出来。」相关的物证、他人证词里的矛盾、时间线缺口。'
+    intro: 「我是 减肥营·偷吃，破罐破摔承认"我偷吃了，轻三斤肯定不是我"。」
+    personality: 破罐破摔承认"我偷吃了，轻三斤肯定不是我"
+    speaking_style: 「我是 减肥营·偷吃，破罐破摔承认"我偷吃了，轻三斤肯定不是我"。」
+    lexicon: ''
+    canon_evidence: []
+    known_fact_ids:
+    - f_c23_s03
+    is_victim: false
+    is_killer: false
+  clue_pool:
+  - c23_c01 秤底四角有新鲜胶带残痕，撕下的胶带上印着记录员台账专用的蓝色格纹；复秤一次读数立刻回弹三斤。|logLR:c23_r01=1.5
+  - c23_c02 餐车出库单写着"奶昔 3、砝码 1"，砝码领用签名是餐车管理员的，备注栏却涂改过"换"字。|logLR:c23_r01=2.0
+  - c23_c03 偷吃学员手机里存着一张模糊背影照，放大后称重室挂钟指向凌晨三点，且那人左手拎着台账本（只有记录员带本子进称重室）。|logLR:c23_r03=2.0
+  - c23_c04 台账"昨夜"一栏被描粗盖住，侧光透出底字"秤调 +3，明早复原"，正是三斤的来源。|logLR:c23_r01=2.0
+  clues:
+  - id: c23_c01
+    title: 线索1
+    content: 秤底四角有新鲜胶带残痕，撕下的胶带上印着记录员台账专用的蓝色格纹；复秤一次读数立刻回弹三斤。
+    type: physical
+    truth_value: true
+    stage: 0
+    reveals_fact_ids:
+    - f_c23_truth
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  - id: c23_c02
+    title: 线索2
+    content: 餐车出库单写着"奶昔 3、砝码 1"，砝码领用签名是餐车管理员的，备注栏却涂改过"换"字。
+    type: physical
+    truth_value: true
+    stage: 1
+    reveals_fact_ids:
+    - f_c23_truth
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  - id: c23_c03
+    title: 线索3
+    content: 偷吃学员手机里存着一张模糊背影照，放大后称重室挂钟指向凌晨三点，且那人左手拎着台账本（只有记录员带本子进称重室）。
+    type: physical
+    truth_value: true
+    stage: 2
+    reveals_fact_ids:
+    - f_c23_s03
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  - id: c23_c04
+    title: 线索4
+    content: 台账"昨夜"一栏被描粗盖住，侧光透出底字"秤调 +3，明早复原"，正是三斤的来源。
+    type: physical
+    truth_value: true
+    stage: 2
+    reveals_fact_ids:
+    - f_c23_truth
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  clue_fact_map:
+    c23_c01 秤底四角有新鲜胶带残痕，撕下的胶带上印着记录员台账专用的蓝色格纹；复秤一次读数立刻回弹三斤。|logLR:c23_r01=1.5:
+    - f_c23_truth
+    c23_c01:
+    - f_c23_truth
+    c23_c02 餐车出库单写着"奶昔 3、砝码 1"，砝码领用签名是餐车管理员的，备注栏却涂改过"换"字。|logLR:c23_r01=2.0:
+    - f_c23_truth
+    c23_c02:
+    - f_c23_truth
+    c23_c03 偷吃学员手机里存着一张模糊背影照，放大后称重室挂钟指向凌晨三点，且那人左手拎着台账本（只有记录员带本子进称重室）。|logLR:c23_r03=2.0:
+    - f_c23_s03
+    c23_c03:
+    - f_c23_s03
+    c23_c04 台账"昨夜"一栏被描粗盖住，侧光透出底字"秤调 +3，明早复原"，正是三斤的来源。|logLR:c23_r01=2.0:
+    - f_c23_truth
+    c23_c04:
+    - f_c23_truth
+  plot_locks:
+  - 第一幕：主持人摆玩具秤，三人抢着往盘上堆抵押，"今日最轻者"一轮换一人，章越盖越多。
+  - 第二幕：搜证，复秤回弹三斤、翻出库单涂改与背影照里的台账本。
+  - 第三幕：亮出盖章坦白，三人把抵押全拿走，空盘复称。
+  - 第一幕：主持人摆玩具秤，三人抢着往盘上堆抵押，"今日最轻者"一轮换一人，章越盖越多。
+  - 第二幕：搜证，复秤回弹三斤、翻出库单涂改与背影照里的台账本。
+  - 第三幕：亮出盖章坦白，三人把抵押全拿走，空盘复称。
+  - 第一幕：主持人摆玩具秤，三人抢着往盘上堆抵押，"今日最轻者"一轮换一人，章越盖越多。
+  - 第二幕：搜证，复秤回弹三斤、翻出库单涂改与背影照里的台账本。
+  - 第三幕：亮出盖章坦白，三人把抵押全拿走，空盘复称。
+  endings:
+  - 主结局：记录员怕有人掉队被退营，昨夜把秤垫高调重三斤、今早抽掉，造出"全员一夜轻三斤"；管理员发现自己根本没掉秤，提前用一份奶昔换砝码想给秤"减负"、顺手把锅留给出库单；偷吃凌晨撞见调秤、推餐车进去想拍照揭黑幕，却只拍到同款营服背影，成了头号嫌疑。所谓"掉秤最多者免单"，其实是三个人谁都没掉、却谁都不敢先空盘上秤。主结局：玩家把三件抵押全从秤盘拿走，读数纹丝不动，全场愣一秒笑成一片；营长宣布"七日营改叫'七日好好吃饭'"，免单改成全员一起吃顿结营饭，台账那行"秤调 +3"被裱起来当笑话墙。分支：若三人一轮都没往盘上放东西、直接空秤称完，触发「真·原重结局」——营长当场把"最轻者免单"牌子翻过来，背面写着"本来就没人该被称"，全员免单。
+  - 分支结局：按《结局卡》条件念读
+  evaluation:
+    killer_id: c23_r01
+    required_fact_ids:
+    - f_c23_s01
+    - f_c23_s02
+    - f_c23_s03
+    - f_c23_truth
+    - f_c23_twist
+    culprit_basis: truth_text_name_frequency
+    role_kind: core_truth_bearer
+    has_murder: false
+  source_files: *id001
+persona_l1: []
+registry: null
+skeletons: []
+script_events: []

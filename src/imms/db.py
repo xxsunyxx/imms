@@ -2,10 +2,14 @@
 
 import json
 import sqlite3
+import tempfile
 from datetime import datetime, timezone
+from pathlib import Path
 
-from . import journal
+from . import journal, scriptstore
 from .util import write_json
+
+DEFAULT_SCRIPTS_DIR = Path(__file__).resolve().parents[2] / "scripts"
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS scripts (
@@ -14,6 +18,11 @@ CREATE TABLE IF NOT EXISTS scripts (
     ontology_json TEXT NOT NULL,
     source_files_json TEXT NOT NULL DEFAULT '[]',
     created_at TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS db_config (
+    key TEXT PRIMARY KEY,
+    value TEXT NOT NULL
 );
 
 CREATE TABLE IF NOT EXISTS persona_l1 (
@@ -270,34 +279,155 @@ def now():
     return datetime.now(timezone.utc).isoformat(timespec="seconds")
 
 
-def connect(db_path):
+def connect(db_path, scripts_dir=None):
     conn = sqlite3.connect(str(db_path))
     conn.row_factory = sqlite3.Row
     conn.execute("PRAGMA foreign_keys=ON")
     conn.executescript(SCHEMA)
+    # Scripts live in one shared external store so every DB sees the same
+    # inventory.  Scratch DBs (oracle smoke, temp-dir tests) get a sibling
+    # directory instead, so writing a YAML never pollutes the real store.
+    if scripts_dir is not None:
+        root = Path(scripts_dir)
+    elif str(db_path) == ":memory:":
+        # In-memory forks must never read the shared project YAML store;
+        # they rely on the cloned scripts mirror instead.
+        root = Path(tempfile.mkdtemp(prefix="imms_mem_scripts_"))
+    else:
+        db_file = Path(str(db_path))
+        in_project = db_file.resolve().parent == DEFAULT_SCRIPTS_DIR.parent
+        root = DEFAULT_SCRIPTS_DIR if in_project else db_file.resolve().parent / "scripts"
+    conn.execute(
+        "INSERT OR IGNORE INTO db_config(key, value) VALUES('scripts_dir', ?)",
+        (str(root.resolve()),),
+    )
     conn.commit()
     return conn
 
 
-def save_script(conn, onto):
+def scripts_dir(conn):
+    """External YAML directory bound to this connection's database."""
+    row = conn.execute("SELECT value FROM db_config WHERE key='scripts_dir'").fetchone()
+    return Path(row["value"]) if row else DEFAULT_SCRIPTS_DIR
+
+
+def _script_envelope(conn, onto):
+    """Collect DB-shaped metadata for a script into one YAML envelope."""
+    sid = onto["script_id"]
+    row = conn.execute(
+        "SELECT title, source_files_json, created_at FROM scripts WHERE script_id=?", (sid,)
+    ).fetchone()
+    p1 = [dict(r) for r in conn.execute(
+        "SELECT * FROM persona_l1 WHERE script_id=? ORDER BY character_id, key, extraction_version", (sid,)
+    )]
+    reg = conn.execute(
+        "SELECT * FROM script_registry WHERE script_id=?", (sid,)
+    ).fetchone()
+    skel = [dict(r) for r in conn.execute(
+        "SELECT * FROM script_skeletons WHERE script_id=? ORDER BY version", (sid,)
+    )]
+    events = [dict(r) for r in conn.execute(
+        "SELECT * FROM script_events WHERE script_id=? ORDER BY id", (sid,)
+    )]
+    return scriptstore.new_envelope(
+        onto,
+        created_at=(row["created_at"] if row else ""),
+        source_files=json.loads(row["source_files_json"]) if row else onto.get("source_files", []),
+        persona_l1=p1,
+        registry=(dict(reg) if reg else None),
+        skeletons=skel,
+        script_events=events,
+    )
+
+
+def save_script(conn, onto, _seen=None):
+    """Persist an Ontology as a self-contained external YAML envelope.
+
+    ``ontology_json`` stays as a transitional mirror.  The YAML envelope is
+    authoritative and includes persona_l1 / registry / skeletons / events.
+    """
+    sid = onto["script_id"]
+    envelope = _script_envelope(conn, onto)
+    path, _digest = scriptstore.write_script(scripts_dir(conn), envelope)
     conn.execute(
         "INSERT OR REPLACE INTO scripts(script_id, title, ontology_json, source_files_json, created_at) VALUES(?,?,?,?,?)",
         (
-            onto["script_id"],
-            onto.get("title", onto["script_id"]),
+            sid,
+            onto.get("title", sid),
             json.dumps(onto, ensure_ascii=False),
             json.dumps(onto.get("source_files", []), ensure_ascii=False),
-            now(),
+            envelope["created_at"] or now(),
         ),
     )
     conn.commit()
+    return str(path)
 
 
 def get_script(conn, script_id):
-    row = conn.execute("SELECT ontology_json FROM scripts WHERE script_id=?", (script_id,)).fetchone()
+    """Load an Ontology from its YAML envelope, falling back to the mirror."""
+    row = conn.execute(
+        "SELECT ontology_json FROM scripts WHERE script_id=?", (script_id,)
+    ).fetchone()
+    path = scriptstore.script_path(scripts_dir(conn), script_id)
+    if path.exists():
+        return scriptstore.read_script(path)["ontology"]
     if row is None:
         raise ValueError("ERR_SCRIPT_NOT_FOUND")
+    # Transitional fallback: a script stored before YAML externalisation.
     return json.loads(row["ontology_json"])
+
+
+def load_envelope(conn, script_id):
+    """Return the full YAML envelope for a script (GM/CLI use only)."""
+    path = scriptstore.script_path(scripts_dir(conn), script_id)
+    if path.exists():
+        return scriptstore.read_script(path)
+    row = conn.execute(
+        "SELECT ontology_json FROM scripts WHERE script_id=?", (script_id,)
+    ).fetchone()
+    if row is None:
+        raise ValueError("ERR_SCRIPT_NOT_FOUND")
+    return scriptstore.new_envelope(json.loads(row["ontology_json"]))
+
+
+def import_envelope(conn, envelope):
+    """Rehydrate one YAML envelope into the DB tables (migration/repair)."""
+    onto = envelope.get("ontology") or {}
+    sid = onto.get("script_id") or envelope.get("script_id")
+    if not sid:
+        raise ValueError("ERR_SCRIPT_YAML_NO_ID")
+    conn.execute(
+        "INSERT OR REPLACE INTO scripts(script_id, title, ontology_json, source_files_json, created_at) VALUES(?,?,?,?,?)",
+        (sid, onto.get("title", sid), json.dumps(onto, ensure_ascii=False),
+         json.dumps(envelope.get("source_files") or [], ensure_ascii=False),
+         envelope.get("created_at") or now()),
+    )
+    for row in envelope.get("persona_l1") or []:
+        conn.execute(
+            "INSERT OR IGNORE INTO persona_l1(script_id, character_id, key, extraction_version, data_json, created_at) VALUES(?,?,?,?,?,?)",
+            (sid, row.get("character_id"), row.get("key"), row.get("extraction_version", 1),
+             row.get("data_json"), row.get("created_at") or now()),
+        )
+    reg = envelope.get("registry")
+    if reg:
+        conn.execute(
+            "INSERT OR IGNORE INTO script_registry(script_id, title, source_kind, source_sha256, status, skeleton_version, canonical_version, skeleton_file, script_file, notes, created_at, updated_at) VALUES(?,?,?,?,?,?,?,?,?,?,?,?)",
+            tuple(reg.get(k) or "" for k in (
+                "script_id", "title", "source_kind", "source_sha256", "status",
+                "skeleton_version", "canonical_version", "skeleton_file", "script_file",
+                "notes", "created_at", "updated_at")),
+        )
+    for row in envelope.get("skeletons") or []:
+        conn.execute(
+            "INSERT OR IGNORE INTO script_skeletons(script_id, version, skeleton_json, created_at) VALUES(?,?,?,?)",
+            (sid, row.get("version"), row.get("skeleton_json"), row.get("created_at") or now()),
+        )
+    for row in envelope.get("script_events") or []:
+        conn.execute(
+            "INSERT OR IGNORE INTO script_events(id, script_id, action, detail_json, created_at) VALUES(?,?,?,?,?)",
+            (row.get("id"), sid, row.get("action"), row.get("detail_json"), row.get("created_at") or now()),
+        )
+    conn.commit()
 
 
 def list_scripts(conn):

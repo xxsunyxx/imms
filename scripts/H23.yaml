@@ -1,0 +1,374 @@
+envelope_version: '1.0'
+script_id: H23
+title: 阁楼·空箱箧
+created_at: ''
+source_files: &id001
+- refer\mystery-scripts-100\盒装本\H23_阁楼·空箱箧\本盒完整内容.md
+- refer\mystery-scripts-100\盒装本\H23_阁楼·空箱箧\封面.png
+- refer\mystery-scripts-100\盒装本\H23_阁楼·空箱箧\线索卡.png
+- refer\mystery-scripts-100\盒装本\H23_阁楼·空箱箧\角色卡\阁楼·砚生.png
+- refer\mystery-scripts-100\盒装本\H23_阁楼·空箱箧\角色卡\阁楼·章篓.png
+- refer\mystery-scripts-100\盒装本\H23_阁楼·空箱箧\角色卡\阁楼·芮妈.png
+- refer\mystery-scripts-100\盒装本\H23_阁楼·空箱箧\角色卡\阁楼·邬先生.png
+ontology:
+  schema_version: '0.3'
+  script_id: H23
+  title: 阁楼·空箱箧
+  brief: 恐怖本 · 都市传说·阁楼｜4人｜硬核
+  world:
+    mode: truth_reconstruction
+    genre: 恐怖本
+    theme: 都市传说·阁楼
+    writer: 夜枭
+    players: 4
+    duration: 110 分钟
+    difficulty: 硬核
+    player_selectable: h23_r01,h23_r02,h23_r03,h23_r04
+  truth_graph:
+  - 老宅要交割，侄孙砚生头一回上锁了二十年的阁楼。灰积得能写字，正中却摆着一只擦得干净的箱箧，锁扣是新亮的。律师邬先生拿着的遗产清单写「阁楼空置、无物」；老女佣芮妈说昨夜听见阁楼有人拖箱子，可楼梯灰上只有一串「上去」的鞋印、没有下来的；收旧货的章篓则量出箱箧比清单上记的旧箱短了两寸。天窗漏进一道光，灰面那串鞋印旁边，分明还压着半个空了的方印——像原本该有另一只箱子，刚被提走。
+  - 他昨夜先上来过，拖走了与这只配对的那只箱子
+  - 回来办交割的侄孙
+  - 清单是他二十年前代写的，故意漏登了一对箱箧
+  - 经手遗产的律师
+  - 她看见砚生拖箱，却把「下来」的鞋印用灰扫平了
+  - 守了二十年老宅的女佣
+  - 他认出这对箱箧是当年「一分为二」藏契的暗箱，正找另一只
+  - 被叫来估旧货的收旧人
+  facts:
+  - id: f_h23_pub
+    type: background
+    content: 老宅要交割，侄孙砚生头一回上锁了二十年的阁楼。灰积得能写字，正中却摆着一只擦得干净的箱箧，锁扣是新亮的。律师邬先生拿着的遗产清单写「阁楼空置、无物」；老女佣芮妈说昨夜听见阁楼有人拖箱子，可楼梯灰上只有一串「上去」的鞋印、没有下来的；收旧货的章篓则量出箱箧比清单上记的旧箱短了两寸。天窗漏进一道光，灰面那串鞋印旁边，分明还压着半个空了的方印——像原本该有另一只箱子，刚被提走。
+    visibility: public
+    core: true
+    keywords:
+    - 阁楼空置、无物
+    - 上去
+    - 老宅要交割
+    - 侄孙砚生头一回上锁了二十年的阁楼
+    - 灰积得能写字
+    - 正中却摆着一只擦得干净的箱箧
+    - 锁扣是新亮的
+    - 无物」
+    - 可楼梯灰上只有一串「上去」的鞋印
+    - 没有下来的
+  - id: f_h23_s01
+    type: secret
+    content: 他昨夜先上来过，拖走了与这只配对的那只箱子
+    visibility: private
+    core: true
+    keywords:
+    - 他昨夜先上来过
+    - 拖走了与这只配对的那只箱子
+    - 阁楼
+    - 砚生
+    owner: h23_r01
+  - id: f_h23_role01
+    type: identity
+    content: 回来办交割的侄孙
+    visibility: public
+    keywords:
+    - 回来办交割的侄孙
+    owner: h23_r01
+  - id: f_h23_s02
+    type: secret
+    content: 清单是他二十年前代写的，故意漏登了一对箱箧
+    visibility: private
+    core: true
+    keywords:
+    - 清单是他二十年前代写的
+    - 故意漏登了一对箱箧
+    - 阁楼
+    - 邬先生
+    owner: h23_r02
+  - id: f_h23_role02
+    type: identity
+    content: 经手遗产的律师
+    visibility: public
+    keywords:
+    - 经手遗产的律师
+    owner: h23_r02
+  - id: f_h23_s03
+    type: secret
+    content: 她看见砚生拖箱，却把「下来」的鞋印用灰扫平了
+    visibility: private
+    core: true
+    keywords:
+    - 下来
+    - 她看见砚生拖箱
+    - 却把「下来」的鞋印用灰扫平了
+    - 阁楼
+    - 芮妈
+    owner: h23_r03
+  - id: f_h23_role03
+    type: identity
+    content: 守了二十年老宅的女佣
+    visibility: public
+    keywords:
+    - 守了二十年老宅的女佣
+    owner: h23_r03
+  - id: f_h23_s04
+    type: secret
+    content: 他认出这对箱箧是当年「一分为二」藏契的暗箱，正找另一只
+    visibility: private
+    core: true
+    keywords:
+    - 一分为二
+    - 正找另一只
+    - 阁楼
+    - 章篓
+    owner: h23_r04
+  - id: f_h23_role04
+    type: identity
+    content: 被叫来估旧货的收旧人
+    visibility: public
+    keywords:
+    - 被叫来估旧货的收旧人
+    owner: h23_r04
+  - id: f_h23_truth
+    type: truth
+    content: ''
+    visibility: truth
+    core: true
+    keywords: []
+  - id: f_h23_twist
+    type: twist
+    content: ''
+    visibility: truth
+    core: true
+    keywords: []
+  timeline_true: []
+  characters:
+  - id: h23_r01
+    name: 阁楼·砚生
+    role: 回来办交割的侄孙
+    public_identity: 回来办交割的侄孙
+    stance: 头回上阁楼、只想按清单清屋了事
+    secret: 他昨夜先上来过，拖走了与这只配对的那只箱子
+    goals:
+    - 把「阁楼空置」坐实，好独吞被拖走那箱的东西。
+    acts: '- 第一幕：交割开阁楼见净箱，四人聚天窗下，搜灰印、清单、箱箧。
+
+      - 第二幕：验扫帚纹、量箱短两寸、对半枚方印与暗箱图，冲突升级。
+
+      - 第三幕：还原「漏登一对箱—扫平下楼印—拖走藏契箱」，投票是否追另一只。'
+    hide_hunt: '- 隐瞒：他昨夜先上来过，拖走了与这只配对的那只箱子 —— 用对话与搜证周旋，别一上来就摊牌。
+
+      - 追查：与「把「阁楼空置」坐实，好独吞被拖走那箱的东西。」相关的物证、他人证词里的矛盾、时间线缺口。'
+    intro: 「我是 阁楼·砚生，头回上阁楼、只想按清单清屋了事。」
+    personality: 头回上阁楼、只想按清单清屋了事
+    speaking_style: 「我是 阁楼·砚生，头回上阁楼、只想按清单清屋了事。」
+    lexicon: ''
+    canon_evidence: []
+    known_fact_ids:
+    - f_h23_s01
+    is_victim: false
+    is_killer: true
+  - id: h23_r02
+    name: 阁楼·邬先生
+    role: 经手遗产的律师
+    public_identity: 经手遗产的律师
+    stance: 坚持清单写「无物」、说箱箧是后来堆的杂物
+    secret: 清单是他二十年前代写的，故意漏登了一对箱箧
+    goals:
+    - 趁交割把漏登抹平，别牵出当年代笔。
+    acts: '- 第一幕：交割开阁楼见净箱，四人聚天窗下，搜灰印、清单、箱箧。
+
+      - 第二幕：验扫帚纹、量箱短两寸、对半枚方印与暗箱图，冲突升级。
+
+      - 第三幕：还原「漏登一对箱—扫平下楼印—拖走藏契箱」，投票是否追另一只。'
+    hide_hunt: '- 隐瞒：清单是他二十年前代写的，故意漏登了一对箱箧 —— 用对话与搜证周旋，别一上来就摊牌。
+
+      - 追查：与「趁交割把漏登抹平，别牵出当年代笔。」相关的物证、他人证词里的矛盾、时间线缺口。'
+    intro: 「我是 阁楼·邬先生，坚持清单写「无物」、说箱箧是后来堆的杂物。」
+    personality: 坚持清单写「无物」、说箱箧是后来堆的杂物
+    speaking_style: 「我是 阁楼·邬先生，坚持清单写「无物」、说箱箧是后来堆的杂物。」
+    lexicon: ''
+    canon_evidence: []
+    known_fact_ids:
+    - f_h23_s02
+    is_victim: false
+    is_killer: false
+  - id: h23_r03
+    name: 阁楼·芮妈
+    role: 守了二十年老宅的女佣
+    public_identity: 守了二十年老宅的女佣
+    stance: 只说夜里听见拖箱、自己没敢上楼
+    secret: 她看见砚生拖箱，却把「下来」的鞋印用灰扫平了
+    goals:
+    - 护着砚生，换他交割后留她养老。
+    acts: '- 第一幕：交割开阁楼见净箱，四人聚天窗下，搜灰印、清单、箱箧。
+
+      - 第二幕：验扫帚纹、量箱短两寸、对半枚方印与暗箱图，冲突升级。
+
+      - 第三幕：还原「漏登一对箱—扫平下楼印—拖走藏契箱」，投票是否追另一只。'
+    hide_hunt: '- 隐瞒：她看见砚生拖箱，却把「下来」的鞋印用灰扫平了 —— 用对话与搜证周旋，别一上来就摊牌。
+
+      - 追查：与「护着砚生，换他交割后留她养老。」相关的物证、他人证词里的矛盾、时间线缺口。'
+    intro: 「我是 阁楼·芮妈，只说夜里听见拖箱、自己没敢上楼。」
+    personality: 只说夜里听见拖箱、自己没敢上楼
+    speaking_style: 「我是 阁楼·芮妈，只说夜里听见拖箱、自己没敢上楼。」
+    lexicon: ''
+    canon_evidence: []
+    known_fact_ids:
+    - f_h23_s03
+    is_victim: false
+    is_killer: false
+  - id: h23_r04
+    name: 阁楼·章篓
+    role: 被叫来估旧货的收旧人
+    public_identity: 被叫来估旧货的收旧人
+    stance: 量箱说尺寸对不上、只当是旧物损耗
+    secret: 他认出这对箱箧是当年「一分为二」藏契的暗箱，正找另一只
+    goals:
+    - 凑齐两只箱，拿到里头那半张契。
+    acts: '- 第一幕：交割开阁楼见净箱，四人聚天窗下，搜灰印、清单、箱箧。
+
+      - 第二幕：验扫帚纹、量箱短两寸、对半枚方印与暗箱图，冲突升级。
+
+      - 第三幕：还原「漏登一对箱—扫平下楼印—拖走藏契箱」，投票是否追另一只。'
+    hide_hunt: '- 隐瞒：他认出这对箱箧是当年「一分为二」藏契的暗箱，正找另一只 —— 用对话与搜证周旋，别一上来就摊牌。
+
+      - 追查：与「凑齐两只箱，拿到里头那半张契。」相关的物证、他人证词里的矛盾、时间线缺口。'
+    intro: 「我是 阁楼·章篓，量箱说尺寸对不上、只当是旧物损耗。」
+    personality: 量箱说尺寸对不上、只当是旧物损耗
+    speaking_style: 「我是 阁楼·章篓，量箱说尺寸对不上、只当是旧物损耗。」
+    lexicon: ''
+    canon_evidence: []
+    known_fact_ids:
+    - f_h23_s04
+    is_victim: false
+    is_killer: false
+  clue_pool:
+  - h23_c01 楼梯灰上一串只「上去」的鞋印，下楼段灰面有细扫帚纹，是被抹过。|logLR:h23_r01=1.5
+  - h23_c02 现存箱箧锁扣新亮、周边灰被擦净，与满阁楼厚灰反差明显。|logLR:h23_r01=2.0|logLR:h23_r02=2.0|logLR:h23_r03=2.0|logLR:h23_r04=2.0
+  - h23_c03 箱箧旁灰面压着半个方印空位，印宽恰够再摆一只同款箱。|logLR:h23_r01=2.0
+  - h23_c04 遗产清单「阁楼无物」一行墨色与其余不同，是二十年后补写的。|logLR:h23_r01=2.0|logLR:h23_r02=2.0|logLR:h23_r03=2.0|logLR:h23_r04=2.0
+  - h23_c05 章篓旧货簿夹一张暗箱图样，注「一分为二，合则见契」。|logLR:h23_r04=2.0
+  clues:
+  - id: h23_c01
+    title: 线索1
+    content: 楼梯灰上一串只「上去」的鞋印，下楼段灰面有细扫帚纹，是被抹过。
+    type: physical
+    truth_value: true
+    stage: 0
+    reveals_fact_ids:
+    - f_h23_truth
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  - id: h23_c02
+    title: 线索2
+    content: 现存箱箧锁扣新亮、周边灰被擦净，与满阁楼厚灰反差明显。
+    type: physical
+    truth_value: true
+    stage: 1
+    reveals_fact_ids:
+    - f_h23_s01
+    - f_h23_s02
+    - f_h23_s03
+    - f_h23_s04
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  - id: h23_c03
+    title: 线索3
+    content: 箱箧旁灰面压着半个方印空位，印宽恰够再摆一只同款箱。
+    type: physical
+    truth_value: true
+    stage: 2
+    reveals_fact_ids:
+    - f_h23_truth
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  - id: h23_c04
+    title: 线索4
+    content: 遗产清单「阁楼无物」一行墨色与其余不同，是二十年后补写的。
+    type: physical
+    truth_value: true
+    stage: 2
+    reveals_fact_ids:
+    - f_h23_s01
+    - f_h23_s02
+    - f_h23_s03
+    - f_h23_s04
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  - id: h23_c05
+    title: 线索5
+    content: 章篓旧货簿夹一张暗箱图样，注「一分为二，合则见契」。
+    type: physical
+    truth_value: true
+    stage: 2
+    reveals_fact_ids:
+    - f_h23_s04
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  clue_fact_map:
+    h23_c01 楼梯灰上一串只「上去」的鞋印，下楼段灰面有细扫帚纹，是被抹过。|logLR:h23_r01=1.5:
+    - f_h23_truth
+    h23_c01:
+    - f_h23_truth
+    h23_c02 现存箱箧锁扣新亮、周边灰被擦净，与满阁楼厚灰反差明显。|logLR:h23_r01=2.0|logLR:h23_r02=2.0|logLR:h23_r03=2.0|logLR:h23_r04=2.0:
+    - f_h23_s01
+    - f_h23_s02
+    - f_h23_s03
+    - f_h23_s04
+    h23_c02:
+    - f_h23_s01
+    - f_h23_s02
+    - f_h23_s03
+    - f_h23_s04
+    h23_c03 箱箧旁灰面压着半个方印空位，印宽恰够再摆一只同款箱。|logLR:h23_r01=2.0:
+    - f_h23_truth
+    h23_c03:
+    - f_h23_truth
+    h23_c04 遗产清单「阁楼无物」一行墨色与其余不同，是二十年后补写的。|logLR:h23_r01=2.0|logLR:h23_r02=2.0|logLR:h23_r03=2.0|logLR:h23_r04=2.0:
+    - f_h23_s01
+    - f_h23_s02
+    - f_h23_s03
+    - f_h23_s04
+    h23_c04:
+    - f_h23_s01
+    - f_h23_s02
+    - f_h23_s03
+    - f_h23_s04
+    h23_c05 章篓旧货簿夹一张暗箱图样，注「一分为二，合则见契」。|logLR:h23_r04=2.0:
+    - f_h23_s04
+    h23_c05:
+    - f_h23_s04
+  plot_locks:
+  - 第一幕：交割开阁楼见净箱，四人聚天窗下，搜灰印、清单、箱箧。
+  - 第二幕：验扫帚纹、量箱短两寸、对半枚方印与暗箱图，冲突升级。
+  - 第三幕：还原「漏登一对箱—扫平下楼印—拖走藏契箱」，投票是否追另一只。
+  - 第一幕：交割开阁楼见净箱，四人聚天窗下，搜灰印、清单、箱箧。
+  - 第二幕：验扫帚纹、量箱短两寸、对半枚方印与暗箱图，冲突升级。
+  - 第三幕：还原「漏登一对箱—扫平下楼印—拖走藏契箱」，投票是否追另一只。
+  - 第一幕：交割开阁楼见净箱，四人聚天窗下，搜灰印、清单、箱箧。
+  - 第二幕：验扫帚纹、量箱短两寸、对半枚方印与暗箱图，冲突升级。
+  - 第三幕：还原「漏登一对箱—扫平下楼印—拖走藏契箱」，投票是否追另一只。
+  - 第一幕：交割开阁楼见净箱，四人聚天窗下，搜灰印、清单、箱箧。
+  - 第二幕：验扫帚纹、量箱短两寸、对半枚方印与暗箱图，冲突升级。
+  - 第三幕：还原「漏登一对箱—扫平下楼印—拖走藏契箱」，投票是否追另一只。
+  endings:
+  - 主结局：老宅地契当年被一分为二藏进一对暗箱，邬先生代写清单时故意登「阁楼无物」；交割前砚生先上楼拖走一只、想独吞，芮妈替他扫平下楼印，章篓则循暗箱图样来凑两半。证据链：下楼段扫帚纹→锁扣新亮／擦净灰→半枚方印→清单补写墨色→暗箱图「合则见契」。主结局：追回另一箱、两半地契合璧归档。分支：若投票「不追」，阁楼交割成「空置」，灰上那半枚方印再没人提起。
+  - 分支结局：按《结局卡》条件念读
+  evaluation:
+    killer_id: h23_r01
+    required_fact_ids:
+    - f_h23_s01
+    - f_h23_s02
+    - f_h23_s03
+    - f_h23_s04
+    - f_h23_truth
+    - f_h23_twist
+    culprit_basis: truth_text_name_frequency
+    role_kind: core_truth_bearer
+    has_murder: false
+  source_files: *id001
+persona_l1: []
+registry: null
+skeletons: []
+script_events: []

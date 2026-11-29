@@ -1,0 +1,290 @@
+envelope_version: '1.0'
+script_id: H05
+title: 凶宅·租约
+created_at: ''
+source_files: &id001
+- refer\mystery-scripts-100\盒装本\H05_凶宅·租约\本盒完整内容.md
+- refer\mystery-scripts-100\盒装本\H05_凶宅·租约\封面.png
+- refer\mystery-scripts-100\盒装本\H05_凶宅·租约\线索卡.png
+- refer\mystery-scripts-100\盒装本\H05_凶宅·租约\角色卡\凶宅·佟三.png
+- refer\mystery-scripts-100\盒装本\H05_凶宅·租约\角色卡\凶宅·灯伯.png
+- refer\mystery-scripts-100\盒装本\H05_凶宅·租约\角色卡\凶宅·苏蔓.png
+ontology:
+  schema_version: '0.3'
+  script_id: H05
+  title: 凶宅·租约
+  brief: 恐怖本 · 都市传说·凶宅｜3人｜进阶
+  world:
+    mode: truth_reconstruction
+    genre: 恐怖本
+    theme: 都市传说·凶宅
+    writer: 夜枭
+    players: 3
+    duration: 90 分钟
+    difficulty: 进阶
+    player_selectable: h05_r01,h05_r02,h05_r03
+  truth_graph:
+  - 城南一栋三层老洋房，挂了三年「吉屋招租」，租金低得反常，却没一个住客挨过第七夜。中介佟三的登记簿上，退租理由一栏都写着同一句：「夜半有人敲墙。」新客苏蔓不信邪，搬进当晚就听见三下、三下、又三下的敲墙声，节奏和隔壁空了半年的那间一模一样。守灯叟每晚来点楼梯口的灯，说这宅子「空着比住着更热闹」。雨夜里，墙里忽然回敲了第四下——比苏蔓数出的，多了一下。
+  - 三楼夹墙里住着个躲债的旧住客，是他偷偷送饭
+  - 每晚来点楼梯灯的老守灯人
+  - 退租簿是他统一改的，用「敲墙」吓走住客好压低价吃下房产
+  - 经手三年租约的房产中介
+  - 她其实是当年「失踪住客」的妹妹，来查哥哥下落
+  - 新搬进的女房客
+  facts:
+  - id: f_h05_pub
+    type: background
+    content: 城南一栋三层老洋房，挂了三年「吉屋招租」，租金低得反常，却没一个住客挨过第七夜。中介佟三的登记簿上，退租理由一栏都写着同一句：「夜半有人敲墙。」新客苏蔓不信邪，搬进当晚就听见三下、三下、又三下的敲墙声，节奏和隔壁空了半年的那间一模一样。守灯叟每晚来点楼梯口的灯，说这宅子「空着比住着更热闹」。雨夜里，墙里忽然回敲了第四下——比苏蔓数出的，多了一下。
+    visibility: public
+    core: true
+    keywords:
+    - 吉屋招租
+    - 夜半有人敲墙。
+    - 空着比住着更热闹
+    - 城南一栋三层老洋房
+    - 挂了三年「吉屋招租」
+    - 租金低得反常
+    - 却没一个住客挨过第七夜
+    - 中介佟三的登记簿上
+    - 退租理由一栏都写着同一句
+    - 「夜半有人敲墙
+  - id: f_h05_s01
+    type: secret
+    content: 三楼夹墙里住着个躲债的旧住客，是他偷偷送饭
+    visibility: private
+    core: true
+    keywords:
+    - 三楼夹墙里住着个躲债的旧住客
+    - 是他偷偷送饭
+    - 凶宅
+    - 灯伯
+    owner: h05_r01
+  - id: f_h05_role01
+    type: identity
+    content: 每晚来点楼梯灯的老守灯人
+    visibility: public
+    keywords:
+    - 每晚来点楼梯灯的老守灯人
+    owner: h05_r01
+  - id: f_h05_s02
+    type: secret
+    content: 退租簿是他统一改的，用「敲墙」吓走住客好压低价吃下房产
+    visibility: private
+    core: true
+    keywords:
+    - 敲墙
+    - 退租簿是他统一改的
+    - 凶宅
+    - 佟三
+    owner: h05_r02
+  - id: f_h05_role02
+    type: identity
+    content: 经手三年租约的房产中介
+    visibility: public
+    keywords:
+    - 经手三年租约的房产中介
+    owner: h05_r02
+  - id: f_h05_s03
+    type: secret
+    content: 她其实是当年「失踪住客」的妹妹，来查哥哥下落
+    visibility: private
+    core: true
+    keywords:
+    - 失踪住客
+    - 她其实是当年「失踪住客」的妹妹
+    - 来查哥哥下落
+    - 凶宅
+    - 苏蔓
+    owner: h05_r03
+  - id: f_h05_role03
+    type: identity
+    content: 新搬进的女房客
+    visibility: public
+    keywords:
+    - 新搬进的女房客
+    owner: h05_r03
+  - id: f_h05_truth
+    type: truth
+    content: ''
+    visibility: truth
+    core: true
+    keywords: []
+  - id: f_h05_twist
+    type: twist
+    content: ''
+    visibility: truth
+    core: true
+    keywords: []
+  timeline_true: []
+  characters:
+  - id: h05_r01
+    name: 凶宅·灯伯
+    role: 每晚来点楼梯灯的老守灯人
+    public_identity: 每晚来点楼梯灯的老守灯人
+    stance: 只管点灯熄灯、劝人夜里别上三楼
+    secret: 三楼夹墙里住着个躲债的旧住客，是他偷偷送饭
+    goals:
+    - 别让人查到夹墙、保那人性命。
+    acts: '- 第一幕：雨夜苏蔓听敲墙，三人聚一楼，搜租簿、墙纸、灯油账。
+
+      - 第二幕：排时间轴、叩夹墙、比对敲墙节奏，冲突升级。
+
+      - 第三幕：还原「改簿压价—夹墙藏人—暗号敲墙」，投票是否破墙。'
+    hide_hunt: '- 隐瞒：三楼夹墙里住着个躲债的旧住客，是他偷偷送饭 —— 用对话与搜证周旋，别一上来就摊牌。
+
+      - 追查：与「别让人查到夹墙、保那人性命。」相关的物证、他人证词里的矛盾、时间线缺口。'
+    intro: 「我是 凶宅·灯伯，只管点灯熄灯、劝人夜里别上三楼。」
+    personality: 只管点灯熄灯、劝人夜里别上三楼
+    speaking_style: 「我是 凶宅·灯伯，只管点灯熄灯、劝人夜里别上三楼。」
+    lexicon: ''
+    canon_evidence: []
+    known_fact_ids:
+    - f_h05_s01
+    is_victim: false
+    is_killer: true
+  - id: h05_r02
+    name: 凶宅·佟三
+    role: 经手三年租约的房产中介
+    public_identity: 经手三年租约的房产中介
+    stance: 急着把空房租出去拿佣金，对「闹鬼」一口否认
+    secret: 退租簿是他统一改的，用「敲墙」吓走住客好压低价吃下房产
+    goals:
+    - 撑到苏蔓也退租，低价盘下老宅。
+    acts: '- 第一幕：雨夜苏蔓听敲墙，三人聚一楼，搜租簿、墙纸、灯油账。
+
+      - 第二幕：排时间轴、叩夹墙、比对敲墙节奏，冲突升级。
+
+      - 第三幕：还原「改簿压价—夹墙藏人—暗号敲墙」，投票是否破墙。'
+    hide_hunt: '- 隐瞒：退租簿是他统一改的，用「敲墙」吓走住客好压低价吃下房产 —— 用对话与搜证周旋，别一上来就摊牌。
+
+      - 追查：与「撑到苏蔓也退租，低价盘下老宅。」相关的物证、他人证词里的矛盾、时间线缺口。'
+    intro: 「我是 凶宅·佟三，急着把空房租出去拿佣金，对「闹鬼」一口否认。」
+    personality: 急着把空房租出去拿佣金，对「闹鬼」一口否认
+    speaking_style: 「我是 凶宅·佟三，急着把空房租出去拿佣金，对「闹鬼」一口否认。」
+    lexicon: ''
+    canon_evidence: []
+    known_fact_ids:
+    - f_h05_s02
+    is_victim: false
+    is_killer: false
+  - id: h05_r03
+    name: 凶宅·苏蔓
+    role: 新搬进的女房客
+    public_identity: 新搬进的女房客
+    stance: 不信鬼、立志住满七天揭穿谣言
+    secret: 她其实是当年「失踪住客」的妹妹，来查哥哥下落
+    goals:
+    - 找到夹墙里的人，又不打草惊蛇。
+    acts: '- 第一幕：雨夜苏蔓听敲墙，三人聚一楼，搜租簿、墙纸、灯油账。
+
+      - 第二幕：排时间轴、叩夹墙、比对敲墙节奏，冲突升级。
+
+      - 第三幕：还原「改簿压价—夹墙藏人—暗号敲墙」，投票是否破墙。'
+    hide_hunt: '- 隐瞒：她其实是当年「失踪住客」的妹妹，来查哥哥下落 —— 用对话与搜证周旋，别一上来就摊牌。
+
+      - 追查：与「找到夹墙里的人，又不打草惊蛇。」相关的物证、他人证词里的矛盾、时间线缺口。'
+    intro: 「我是 凶宅·苏蔓，不信鬼、立志住满七天揭穿谣言。」
+    personality: 不信鬼、立志住满七天揭穿谣言
+    speaking_style: 「我是 凶宅·苏蔓，不信鬼、立志住满七天揭穿谣言。」
+    lexicon: ''
+    canon_evidence: []
+    known_fact_ids:
+    - f_h05_s03
+    is_victim: false
+    is_killer: false
+  clue_pool:
+  - h05_c01 三年退租簿，「夜半有人敲墙」七字笔迹全同、墨色一致，显系一人补写。|logLR:h05_r02=1.5
+  - h05_c02 三楼墙纸后一块空鼓，轻叩回响发闷，墙根有细绳磨出的浅槽与饭渍。|logLR:h05_r01=2.0
+  - h05_c03 楼梯灯油账：灯伯每晚多领一盏灯的油，账目多出一份「夜饭」支出。|logLR:h05_r01=2.0
+  - h05_c04 苏蔓箱底一张旧合影，背面写着兄长名字与「三楼夹墙」四字。|logLR:h05_r03=2.0
+  clues:
+  - id: h05_c01
+    title: 线索1
+    content: 三年退租簿，「夜半有人敲墙」七字笔迹全同、墨色一致，显系一人补写。
+    type: physical
+    truth_value: true
+    stage: 0
+    reveals_fact_ids:
+    - f_h05_s02
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  - id: h05_c02
+    title: 线索2
+    content: 三楼墙纸后一块空鼓，轻叩回响发闷，墙根有细绳磨出的浅槽与饭渍。
+    type: physical
+    truth_value: true
+    stage: 1
+    reveals_fact_ids:
+    - f_h05_truth
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  - id: h05_c03
+    title: 线索3
+    content: 楼梯灯油账：灯伯每晚多领一盏灯的油，账目多出一份「夜饭」支出。
+    type: physical
+    truth_value: true
+    stage: 2
+    reveals_fact_ids:
+    - f_h05_s01
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  - id: h05_c04
+    title: 线索4
+    content: 苏蔓箱底一张旧合影，背面写着兄长名字与「三楼夹墙」四字。
+    type: physical
+    truth_value: true
+    stage: 2
+    reveals_fact_ids:
+    - f_h05_s03
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  clue_fact_map:
+    h05_c01 三年退租簿，「夜半有人敲墙」七字笔迹全同、墨色一致，显系一人补写。|logLR:h05_r02=1.5:
+    - f_h05_s02
+    h05_c01:
+    - f_h05_s02
+    h05_c02 三楼墙纸后一块空鼓，轻叩回响发闷，墙根有细绳磨出的浅槽与饭渍。|logLR:h05_r01=2.0:
+    - f_h05_truth
+    h05_c02:
+    - f_h05_truth
+    h05_c03 楼梯灯油账：灯伯每晚多领一盏灯的油，账目多出一份「夜饭」支出。|logLR:h05_r01=2.0:
+    - f_h05_s01
+    h05_c03:
+    - f_h05_s01
+    h05_c04 苏蔓箱底一张旧合影，背面写着兄长名字与「三楼夹墙」四字。|logLR:h05_r03=2.0:
+    - f_h05_s03
+    h05_c04:
+    - f_h05_s03
+  plot_locks:
+  - 第一幕：雨夜苏蔓听敲墙，三人聚一楼，搜租簿、墙纸、灯油账。
+  - 第二幕：排时间轴、叩夹墙、比对敲墙节奏，冲突升级。
+  - 第三幕：还原「改簿压价—夹墙藏人—暗号敲墙」，投票是否破墙。
+  - 第一幕：雨夜苏蔓听敲墙，三人聚一楼，搜租簿、墙纸、灯油账。
+  - 第二幕：排时间轴、叩夹墙、比对敲墙节奏，冲突升级。
+  - 第三幕：还原「改簿压价—夹墙藏人—暗号敲墙」，投票是否破墙。
+  - 第一幕：雨夜苏蔓听敲墙，三人聚一楼，搜租簿、墙纸、灯油账。
+  - 第二幕：排时间轴、叩夹墙、比对敲墙节奏，冲突升级。
+  - 第三幕：还原「改簿压价—夹墙藏人—暗号敲墙」，投票是否破墙。
+  endings:
+  - 主结局：旧住客躲债藏进三楼夹墙，灯伯念旧送饭；佟三发现后不声张，反把历任住客都用同一句「敲墙」吓退、压价想吃下房产；苏蔓循兄长合影找来，墙里人用敲墙暗号向她报信。证据链：同笔迹退租簿→夹墙空鼓与绳痕→多一盏灯油／夜饭→旧合影→四下警号。主结局：破墙救出人，佟三吃房落空。分支：若投票「不破墙」，第四下之后再无敲声，簿上添第八条一模一样的退租理由。
+  - 分支结局：按《结局卡》条件念读
+  evaluation:
+    killer_id: h05_r01
+    required_fact_ids:
+    - f_h05_s01
+    - f_h05_s02
+    - f_h05_s03
+    - f_h05_truth
+    - f_h05_twist
+    culprit_basis: truth_text_name_frequency
+    role_kind: core_truth_bearer
+    has_murder: false
+  source_files: *id001
+persona_l1: []
+registry: null
+skeletons: []
+script_events: []

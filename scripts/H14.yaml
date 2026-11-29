@@ -1,0 +1,356 @@
+envelope_version: '1.0'
+script_id: H14
+title: 替身·量衣尺
+created_at: ''
+source_files: &id001
+- refer\mystery-scripts-100\盒装本\H14_替身·量衣尺\本盒完整内容.md
+- refer\mystery-scripts-100\盒装本\H14_替身·量衣尺\封面.png
+- refer\mystery-scripts-100\盒装本\H14_替身·量衣尺\线索卡.png
+- refer\mystery-scripts-100\盒装本\H14_替身·量衣尺\角色卡\替身·涂生.png
+- refer\mystery-scripts-100\盒装本\H14_替身·量衣尺\角色卡\替身·邬三.png
+- refer\mystery-scripts-100\盒装本\H14_替身·量衣尺\角色卡\替身·阿檀.png
+- refer\mystery-scripts-100\盒装本\H14_替身·量衣尺\角色卡\替身·靳娘.png
+ontology:
+  schema_version: '0.3'
+  script_id: H14
+  title: 替身·量衣尺
+  brief: 恐怖本 · 心理惊悚·替身｜4人｜硬核
+  world:
+    mode: truth_reconstruction
+    genre: 恐怖本
+    theme: 心理惊悚·替身
+    writer: 夜枭
+    players: 4
+    duration: 105 分钟
+    difficulty: 硬核
+    player_selectable: h14_r01,h14_r02,h14_r03,h14_r04
+  truth_graph:
+  - 旧戏装铺「云锦记」接了一桩怪活：照着一位从不出门的「柳小姐」身量，做一身全封的素白行头，连面纱带手套，尺寸却要照另一个人的旧衣改。裁缝靳娘量完尺，发现旧衣肩线比柳小姐宽了两寸；送活的管事邬三只催「照旧衣做，别问」；丫鬟阿檀偷偷说，夜里试衣的「小姐」走路声比白天重；而账房涂生翻出三年前的工单，同一副尺寸，做过第二身。三更，铺子后间的衣架自己转了半圈，白行头空荡荡地垂着，袖口里掉出一枚旧顶针。
+  - 她认出旧衣是三年前「已故」的柳家大小姐的，如今有人要照着做替身
+  - 云锦记主裁
+  - 真正要穿这身的是被藏了三年的大小姐本人，他奉命把她「做成」另一个人
+  - 柳府管事、送活催活的人
+  - 夜里试衣的根本不是小姐，是邬三找来顶步数的粗使婆子
+  - 贴身丫鬟
+  - 他在三年前那张工单上添过一笔「改肩两寸」，正是替身计划的起头
+  - 铺子账房
+  facts:
+  - id: f_h14_pub
+    type: background
+    content: 旧戏装铺「云锦记」接了一桩怪活：照着一位从不出门的「柳小姐」身量，做一身全封的素白行头，连面纱带手套，尺寸却要照另一个人的旧衣改。裁缝靳娘量完尺，发现旧衣肩线比柳小姐宽了两寸；送活的管事邬三只催「照旧衣做，别问」；丫鬟阿檀偷偷说，夜里试衣的「小姐」走路声比白天重；而账房涂生翻出三年前的工单，同一副尺寸，做过第二身。三更，铺子后间的衣架自己转了半圈，白行头空荡荡地垂着，袖口里掉出一枚旧顶针。
+    visibility: public
+    core: true
+    keywords:
+    - 云锦记
+    - 柳小姐
+    - 照旧衣做，别问
+    - 小姐
+    - 旧戏装铺「云锦记」接了一桩怪活
+    - 照着一位从不出门的「柳小姐」身量
+    - 做一身全封的素白行头
+    - 连面纱带手套
+    - 尺寸却要照另一个人的旧衣改
+    - 裁缝靳娘量完尺
+  - id: f_h14_s01
+    type: secret
+    content: 她认出旧衣是三年前「已故」的柳家大小姐的，如今有人要照着做替身
+    visibility: private
+    core: true
+    keywords:
+    - 已故
+    - 如今有人要照着做替身
+    - 替身
+    - 靳娘
+    owner: h14_r01
+  - id: f_h14_role01
+    type: identity
+    content: 云锦记主裁
+    visibility: public
+    keywords:
+    - 云锦记主裁
+    owner: h14_r01
+  - id: f_h14_s02
+    type: secret
+    content: 真正要穿这身的是被藏了三年的大小姐本人，他奉命把她「做成」另一个人
+    visibility: private
+    core: true
+    keywords:
+    - 做成
+    - 他奉命把她「做成」另一个人
+    - 替身
+    - 邬三
+    owner: h14_r02
+  - id: f_h14_role02
+    type: identity
+    content: 柳府管事、送活催活的人
+    visibility: public
+    keywords:
+    - 柳府管事
+    - 送活催活的人
+    owner: h14_r02
+  - id: f_h14_s03
+    type: secret
+    content: 夜里试衣的根本不是小姐，是邬三找来顶步数的粗使婆子
+    visibility: private
+    core: true
+    keywords:
+    - 夜里试衣的根本不是小姐
+    - 是邬三找来顶步数的粗使婆子
+    - 替身
+    - 阿檀
+    owner: h14_r03
+  - id: f_h14_role03
+    type: identity
+    content: 贴身丫鬟
+    visibility: public
+    keywords:
+    - 贴身丫鬟
+    owner: h14_r03
+  - id: f_h14_s04
+    type: secret
+    content: 他在三年前那张工单上添过一笔「改肩两寸」，正是替身计划的起头
+    visibility: private
+    core: true
+    keywords:
+    - 改肩两寸
+    - 正是替身计划的起头
+    - 替身
+    - 涂生
+    owner: h14_r04
+  - id: f_h14_role04
+    type: identity
+    content: 铺子账房
+    visibility: public
+    keywords:
+    - 铺子账房
+    owner: h14_r04
+  - id: f_h14_truth
+    type: truth
+    content: ''
+    visibility: truth
+    core: true
+    keywords: []
+  - id: f_h14_twist
+    type: twist
+    content: ''
+    visibility: truth
+    core: true
+    keywords: []
+  timeline_true: []
+  characters:
+  - id: h14_r01
+    name: 替身·靳娘
+    role: 云锦记主裁
+    public_identity: 云锦记主裁
+    stance: 只管按尺寸交货、不问主顾隐私
+    secret: 她认出旧衣是三年前「已故」的柳家大小姐的，如今有人要照着做替身
+    goals:
+    - 把两副尺寸的底单留下来，保自己不背锅。
+    acts: '- 第一幕：三更衣架自转，四人聚后间，搜尺寸单、旧衣、工单。
+
+      - 第二幕：并排两单、点手套件数、验顶针磨痕，冲突升级。
+
+      - 第三幕：还原「改肩—做第二身—顶步数」，投票是否扣下行头。'
+    hide_hunt: '- 隐瞒：她认出旧衣是三年前「已故」的柳家大小姐的，如今有人要照着做替身 —— 用对话与搜证周旋，别一上来就摊牌。
+
+      - 追查：与「把两副尺寸的底单留下来，保自己不背锅。」相关的物证、他人证词里的矛盾、时间线缺口。'
+    intro: 「我是 替身·靳娘，只管按尺寸交货、不问主顾隐私。」
+    personality: 只管按尺寸交货、不问主顾隐私
+    speaking_style: 「我是 替身·靳娘，只管按尺寸交货、不问主顾隐私。」
+    lexicon: ''
+    canon_evidence: []
+    known_fact_ids:
+    - f_h14_s01
+    is_victim: false
+    is_killer: true
+  - id: h14_r02
+    name: 替身·邬三
+    role: 柳府管事、送活催活的人
+    public_identity: 柳府管事、送活催活的人
+    stance: 说小姐怕见人、行头做得严实些是规矩
+    secret: 真正要穿这身的是被藏了三年的大小姐本人，他奉命把她「做成」另一个人
+    goals:
+    - 天亮前取走行头、把旧衣烧掉。
+    acts: '- 第一幕：三更衣架自转，四人聚后间，搜尺寸单、旧衣、工单。
+
+      - 第二幕：并排两单、点手套件数、验顶针磨痕，冲突升级。
+
+      - 第三幕：还原「改肩—做第二身—顶步数」，投票是否扣下行头。'
+    hide_hunt: '- 隐瞒：真正要穿这身的是被藏了三年的大小姐本人，他奉命把她「做成」另一个人 —— 用对话与搜证周旋，别一上来就摊牌。
+
+      - 追查：与「天亮前取走行头、把旧衣烧掉。」相关的物证、他人证词里的矛盾、时间线缺口。'
+    intro: 「我是 替身·邬三，说小姐怕见人、行头做得严实些是规矩。」
+    personality: 说小姐怕见人、行头做得严实些是规矩
+    speaking_style: 「我是 替身·邬三，说小姐怕见人、行头做得严实些是规矩。」
+    lexicon: ''
+    canon_evidence: []
+    known_fact_ids:
+    - f_h14_s02
+    is_victim: false
+    is_killer: false
+  - id: h14_r03
+    name: 替身·阿檀
+    role: 贴身丫鬟
+    public_identity: 贴身丫鬟
+    stance: 怯生生说夜里试衣「脚步声重」、不敢多嘴
+    secret: 夜里试衣的根本不是小姐，是邬三找来顶步数的粗使婆子
+    goals:
+    - 提醒靳娘别把尺寸做错，又不丢饭碗。
+    acts: '- 第一幕：三更衣架自转，四人聚后间，搜尺寸单、旧衣、工单。
+
+      - 第二幕：并排两单、点手套件数、验顶针磨痕，冲突升级。
+
+      - 第三幕：还原「改肩—做第二身—顶步数」，投票是否扣下行头。'
+    hide_hunt: '- 隐瞒：夜里试衣的根本不是小姐，是邬三找来顶步数的粗使婆子 —— 用对话与搜证周旋，别一上来就摊牌。
+
+      - 追查：与「提醒靳娘别把尺寸做错，又不丢饭碗。」相关的物证、他人证词里的矛盾、时间线缺口。'
+    intro: 「我是 替身·阿檀，怯生生说夜里试衣「脚步声重」、不敢多嘴。」
+    personality: 怯生生说夜里试衣「脚步声重」、不敢多嘴
+    speaking_style: 「我是 替身·阿檀，怯生生说夜里试衣「脚步声重」、不敢多嘴。」
+    lexicon: ''
+    canon_evidence: []
+    known_fact_ids:
+    - f_h14_s03
+    is_victim: false
+    is_killer: false
+  - id: h14_r04
+    name: 替身·涂生
+    role: 铺子账房
+    public_identity: 铺子账房
+    stance: 翻旧工单只说对不上账、怕东家查
+    secret: 他在三年前那张工单上添过一笔「改肩两寸」，正是替身计划的起头
+    goals:
+    - 找出自己当年那笔、悄悄抹平。
+    acts: '- 第一幕：三更衣架自转，四人聚后间，搜尺寸单、旧衣、工单。
+
+      - 第二幕：并排两单、点手套件数、验顶针磨痕，冲突升级。
+
+      - 第三幕：还原「改肩—做第二身—顶步数」，投票是否扣下行头。'
+    hide_hunt: '- 隐瞒：他在三年前那张工单上添过一笔「改肩两寸」，正是替身计划的起头 —— 用对话与搜证周旋，别一上来就摊牌。
+
+      - 追查：与「找出自己当年那笔、悄悄抹平。」相关的物证、他人证词里的矛盾、时间线缺口。'
+    intro: 「我是 替身·涂生，翻旧工单只说对不上账、怕东家查。」
+    personality: 翻旧工单只说对不上账、怕东家查
+    speaking_style: 「我是 替身·涂生，翻旧工单只说对不上账、怕东家查。」
+    lexicon: ''
+    canon_evidence: []
+    known_fact_ids:
+    - f_h14_s04
+    is_victim: false
+    is_killer: false
+  clue_pool:
+  - h14_c01 新单尺寸照「旧衣」改，旧衣肩线比柳小姐实量宽两寸，袖口有常年顶针磨痕。|logLR:h14_r01=1.5
+  - h14_c02 三年前工单同一副尺寸写过「第二身」，末尾多一行「改肩两寸」的新墨添笔。|logLR:h14_r04=2.0
+  - h14_c03 素白行头件数清点多出一副手套，是给「另一个人」备的。|logLR:h14_r01=2.0
+  - h14_c04 衣架下掉落的旧顶针，内侧刻「柳大小姐」，与旧衣磨痕吻合。|logLR:h14_r01=2.0
+  - h14_c05 阿檀守夜簿记「夜试者步声沉、着男鞋」，与小姐轻步不符。|logLR:h14_r03=2.0
+  clues:
+  - id: h14_c01
+    title: 线索1
+    content: 新单尺寸照「旧衣」改，旧衣肩线比柳小姐实量宽两寸，袖口有常年顶针磨痕。
+    type: physical
+    truth_value: true
+    stage: 0
+    reveals_fact_ids:
+    - f_h14_truth
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  - id: h14_c02
+    title: 线索2
+    content: 三年前工单同一副尺寸写过「第二身」，末尾多一行「改肩两寸」的新墨添笔。
+    type: physical
+    truth_value: true
+    stage: 1
+    reveals_fact_ids:
+    - f_h14_s04
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  - id: h14_c03
+    title: 线索3
+    content: 素白行头件数清点多出一副手套，是给「另一个人」备的。
+    type: physical
+    truth_value: true
+    stage: 2
+    reveals_fact_ids:
+    - f_h14_truth
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  - id: h14_c04
+    title: 线索4
+    content: 衣架下掉落的旧顶针，内侧刻「柳大小姐」，与旧衣磨痕吻合。
+    type: physical
+    truth_value: true
+    stage: 2
+    reveals_fact_ids:
+    - f_h14_truth
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  - id: h14_c05
+    title: 线索5
+    content: 阿檀守夜簿记「夜试者步声沉、着男鞋」，与小姐轻步不符。
+    type: physical
+    truth_value: true
+    stage: 2
+    reveals_fact_ids:
+    - f_h14_s03
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  clue_fact_map:
+    h14_c01 新单尺寸照「旧衣」改，旧衣肩线比柳小姐实量宽两寸，袖口有常年顶针磨痕。|logLR:h14_r01=1.5:
+    - f_h14_truth
+    h14_c01:
+    - f_h14_truth
+    h14_c02 三年前工单同一副尺寸写过「第二身」，末尾多一行「改肩两寸」的新墨添笔。|logLR:h14_r04=2.0:
+    - f_h14_s04
+    h14_c02:
+    - f_h14_s04
+    h14_c03 素白行头件数清点多出一副手套，是给「另一个人」备的。|logLR:h14_r01=2.0:
+    - f_h14_truth
+    h14_c03:
+    - f_h14_truth
+    h14_c04 衣架下掉落的旧顶针，内侧刻「柳大小姐」，与旧衣磨痕吻合。|logLR:h14_r01=2.0:
+    - f_h14_truth
+    h14_c04:
+    - f_h14_truth
+    h14_c05 阿檀守夜簿记「夜试者步声沉、着男鞋」，与小姐轻步不符。|logLR:h14_r03=2.0:
+    - f_h14_s03
+    h14_c05:
+    - f_h14_s03
+  plot_locks:
+  - 第一幕：三更衣架自转，四人聚后间，搜尺寸单、旧衣、工单。
+  - 第二幕：并排两单、点手套件数、验顶针磨痕，冲突升级。
+  - 第三幕：还原「改肩—做第二身—顶步数」，投票是否扣下行头。
+  - 第一幕：三更衣架自转，四人聚后间，搜尺寸单、旧衣、工单。
+  - 第二幕：并排两单、点手套件数、验顶针磨痕，冲突升级。
+  - 第三幕：还原「改肩—做第二身—顶步数」，投票是否扣下行头。
+  - 第一幕：三更衣架自转，四人聚后间，搜尺寸单、旧衣、工单。
+  - 第二幕：并排两单、点手套件数、验顶针磨痕，冲突升级。
+  - 第三幕：还原「改肩—做第二身—顶步数」，投票是否扣下行头。
+  - 第一幕：三更衣架自转，四人聚后间，搜尺寸单、旧衣、工单。
+  - 第二幕：并排两单、点手套件数、验顶针磨痕，冲突升级。
+  - 第三幕：还原「改肩—做第二身—顶步数」，投票是否扣下行头。
+  endings:
+  - 主结局：柳府三年前把大小姐藏起、另立替身顶名，涂生在工单添「改肩两寸」留下破绽；如今邬三奉命照大小姐旧衣做全封行头，好让她以「另一个人」的身份回府，夜里试衣的只是顶步数的婆子。证据链：两单肩差→三年前「第二身」→多出手套→「柳大小姐」顶针→男鞋步声簿。主结局：行头扣下、底单公开，替身身份被揭。分支：若投票「放行」，天亮云锦记账上多一笔「素白一身，收货人不详」。
+  - 分支结局：按《结局卡》条件念读
+  evaluation:
+    killer_id: h14_r01
+    required_fact_ids:
+    - f_h14_s01
+    - f_h14_s02
+    - f_h14_s03
+    - f_h14_s04
+    - f_h14_truth
+    - f_h14_twist
+    culprit_basis: truth_text_name_frequency
+    role_kind: core_truth_bearer
+    has_murder: false
+  source_files: *id001
+persona_l1: []
+registry: null
+skeletons: []
+script_events: []

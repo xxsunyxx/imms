@@ -465,8 +465,9 @@ def canonicalize(path, detection=None, llm=None):
     return result
 
 
-def validate_canonical(path):
-    onto = read_json(path)
+def validate_canonical_data(onto):
+    """Validate an in-memory Ontology; no file access, no mutation."""
+    onto = onto or {}
     chars = onto.get("characters") or []
     ids = [c.get("id") for c in chars]
     facts = {f.get("id") for f in onto.get("facts") or []}
@@ -481,6 +482,10 @@ def validate_canonical(path):
         ),
         "has_provenance": bool((onto.get("ingest") or {}).get("source_sha256")),
     }
+
+
+def validate_canonical(path):
+    return validate_canonical_data(read_json(path))
 
 
 def write_canonical(path, onto):

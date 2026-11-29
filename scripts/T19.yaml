@@ -1,0 +1,309 @@
+envelope_version: '1.0'
+script_id: T19
+title: 今天又是十七号
+created_at: ''
+source_files: &id001
+- refer\mystery-scripts-100\盒装本\T19_今天又是十七号\本盒完整内容.md
+- refer\mystery-scripts-100\盒装本\T19_今天又是十七号\封面.png
+- refer\mystery-scripts-100\盒装本\T19_今天又是十七号\线索卡.png
+- refer\mystery-scripts-100\盒装本\T19_今天又是十七号\角色卡\循环者·宋瓷.png
+- refer\mystery-scripts-100\盒装本\T19_今天又是十七号\角色卡\循环者·温辞.png
+- refer\mystery-scripts-100\盒装本\T19_今天又是十七号\角色卡\循环者·裴叙.png
+ontology:
+  schema_version: '0.3'
+  script_id: T19
+  title: 今天又是十七号
+  brief: 反转本 · 叙诡·人造循环日｜3人｜进阶
+  world:
+    mode: truth_reconstruction
+    genre: 反转本
+    theme: 叙诡·人造循环日
+    writer: 叙诡生
+    players: 3
+    duration: 建议 60–120 分钟
+    difficulty: 进阶
+    player_selectable: t19_r01,t19_r02,t19_r03
+  truth_graph:
+  - 沉浸式剧场「回声别墅」里，温辞、裴叙、宋瓷一觉醒来，日历都停在十七号：同样的雨声广播、六点座钟、没动过的红茶。三人互问，都记得「昨夜也是十七号」，且已重复三回。可导演闵导十六号深夜就死在道具间，尸体无人认领；三人被反锁别墅，广播一遍遍说「本场循环不设出口」。有人猜撞了时间循环、得找规律逃出去；也有人盯着那杯凉不透的红茶不说话。直到翻出壁炉暗格，才发现「重来」的痕迹早被一笔笔拓下。
+  - 十六号夜里我进过道具间，闵导攥落的那枚袖扣在我口袋里
+  - 剧场男主角，记性最好
+  - 座钟是我每夜拨回六点的，报纸也是我换的同一份
+  - 舞台监督，管道具与钟
+  - 壁炉暗格里的复写纸是我铺的，专拓「每次重来谁去动药瓶」
+  - 场记兼录音，管广播带
+  facts:
+  - id: f_t19_pub
+    type: background
+    content: 沉浸式剧场「回声别墅」里，温辞、裴叙、宋瓷一觉醒来，日历都停在十七号：同样的雨声广播、六点座钟、没动过的红茶。三人互问，都记得「昨夜也是十七号」，且已重复三回。可导演闵导十六号深夜就死在道具间，尸体无人认领；三人被反锁别墅，广播一遍遍说「本场循环不设出口」。有人猜撞了时间循环、得找规律逃出去；也有人盯着那杯凉不透的红茶不说话。直到翻出壁炉暗格，才发现「重来」的痕迹早被一笔笔拓下。
+    visibility: public
+    core: true
+    keywords:
+    - 回声别墅
+    - 昨夜也是十七号
+    - 本场循环不设出口
+    - 重来
+    - 沉浸式剧场「回声别墅」里
+    - 宋瓷一觉醒来
+    - 日历都停在十七号
+    - 同样的雨声广播
+    - 六点座钟
+    - 没动过的红茶
+  - id: f_t19_s01
+    type: secret
+    content: 十六号夜里我进过道具间，闵导攥落的那枚袖扣在我口袋里
+    visibility: private
+    core: true
+    keywords:
+    - 十六号夜里我进过道具间
+    - 闵导攥落的那枚袖扣在我口袋里
+    - 循环者
+    - 温辞
+    owner: t19_r01
+  - id: f_t19_role01
+    type: identity
+    content: 剧场男主角，记性最好
+    visibility: public
+    keywords:
+    - 剧场男主角
+    - 记性最好
+    owner: t19_r01
+  - id: f_t19_s02
+    type: secret
+    content: 座钟是我每夜拨回六点的，报纸也是我换的同一份
+    visibility: private
+    core: true
+    keywords:
+    - 座钟是我每夜拨回六点的
+    - 报纸也是我换的同一份
+    - 循环者
+    - 裴叙
+    owner: t19_r02
+  - id: f_t19_role02
+    type: identity
+    content: 舞台监督，管道具与钟
+    visibility: public
+    keywords:
+    - 舞台监督
+    - 管道具与钟
+    owner: t19_r02
+  - id: f_t19_s03
+    type: secret
+    content: 壁炉暗格里的复写纸是我铺的，专拓「每次重来谁去动药瓶」
+    visibility: private
+    core: true
+    keywords:
+    - 每次重来谁去动药瓶
+    - 壁炉暗格里的复写纸是我铺的
+    - 专拓「每次重来谁去动药瓶」
+    - 循环者
+    - 宋瓷
+    owner: t19_r03
+  - id: f_t19_role03
+    type: identity
+    content: 场记兼录音，管广播带
+    visibility: public
+    keywords:
+    - 场记兼录音
+    - 管广播带
+    owner: t19_r03
+  - id: f_t19_truth
+    type: truth
+    content: ''
+    visibility: truth
+    core: true
+    keywords: []
+  - id: f_t19_twist
+    type: twist
+    content: ''
+    visibility: truth
+    core: true
+    keywords: []
+  timeline_true: []
+  characters:
+  - id: t19_r01
+    name: 循环者·温辞
+    role: 剧场男主角，记性最好
+    public_identity: 剧场男主角，记性最好
+    stance: 我数清了，今天已经是第四遍十七号，得有人说说怎么出去
+    secret: 十六号夜里我进过道具间，闵导攥落的那枚袖扣在我口袋里
+    goals:
+    - 赶紧结束循环，别让人搜我的身。
+    acts: '- 第一幕：三人交换「昨夜」记忆，搜别墅，取得报纸、座钟、广播带、红茶。
+
+      - 第二幕：得出伪解答「陷入时间循环，须找出重置规律才能逃出」，甚至有人提议「以死试重置」；同时陆续发现报纸与钟的人为痕迹。
+
+      - 第三幕：暗格三张复写拓印加上袖扣细节摆出，循环被揭穿为戏，锁定「每次去归位药瓶」的人。'
+    hide_hunt: '- 隐瞒：十六号夜里我进过道具间，闵导攥落的那枚袖扣在我口袋里 —— 用对话与搜证周旋，别一上来就摊牌。
+
+      - 追查：与「赶紧结束循环，别让人搜我的身。」相关的物证、他人证词里的矛盾、时间线缺口。'
+    intro: 「我是 循环者·温辞，我数清了，今天已经是第四遍十七号，得有人说说怎么出去。」
+    personality: 我数清了，今天已经是第四遍十七号，得有人说说怎么出去
+    speaking_style: 「我是 循环者·温辞，我数清了，今天已经是第四遍十七号，得有人说说怎么出去。」
+    lexicon: ''
+    canon_evidence: []
+    known_fact_ids:
+    - f_t19_s01
+    is_victim: false
+    is_killer: true
+  - id: t19_r02
+    name: 循环者·裴叙
+    role: 舞台监督，管道具与钟
+    public_identity: 舞台监督，管道具与钟
+    stance: 循环是布景故障，我负责修钟，别赖我
+    secret: 座钟是我每夜拨回六点的，报纸也是我换的同一份
+    goals:
+    - 把重置做成「天经地义」，让第三个人一直信下去。
+    acts: '- 第一幕：三人交换「昨夜」记忆，搜别墅，取得报纸、座钟、广播带、红茶。
+
+      - 第二幕：得出伪解答「陷入时间循环，须找出重置规律才能逃出」，甚至有人提议「以死试重置」；同时陆续发现报纸与钟的人为痕迹。
+
+      - 第三幕：暗格三张复写拓印加上袖扣细节摆出，循环被揭穿为戏，锁定「每次去归位药瓶」的人。'
+    hide_hunt: '- 隐瞒：座钟是我每夜拨回六点的，报纸也是我换的同一份 —— 用对话与搜证周旋，别一上来就摊牌。
+
+      - 追查：与「把重置做成「天经地义」，让第三个人一直信下去。」相关的物证、他人证词里的矛盾、时间线缺口。'
+    intro: 「我是 循环者·裴叙，循环是布景故障，我负责修钟，别赖我。」
+    personality: 循环是布景故障，我负责修钟，别赖我
+    speaking_style: 「我是 循环者·裴叙，循环是布景故障，我负责修钟，别赖我。」
+    lexicon: ''
+    canon_evidence: []
+    known_fact_ids:
+    - f_t19_s02
+    is_victim: false
+    is_killer: false
+  - id: t19_r03
+    name: 循环者·宋瓷
+    role: 场记兼录音，管广播带
+    public_identity: 场记兼录音，管广播带
+    stance: 我只管放带子，循环跟我没关系
+    secret: 壁炉暗格里的复写纸是我铺的，专拓「每次重来谁去动药瓶」
+    goals:
+    - 等那张多出一道笔压的拓印出现，就收网。
+    acts: '- 第一幕：三人交换「昨夜」记忆，搜别墅，取得报纸、座钟、广播带、红茶。
+
+      - 第二幕：得出伪解答「陷入时间循环，须找出重置规律才能逃出」，甚至有人提议「以死试重置」；同时陆续发现报纸与钟的人为痕迹。
+
+      - 第三幕：暗格三张复写拓印加上袖扣细节摆出，循环被揭穿为戏，锁定「每次去归位药瓶」的人。'
+    hide_hunt: '- 隐瞒：壁炉暗格里的复写纸是我铺的，专拓「每次重来谁去动药瓶」 —— 用对话与搜证周旋，别一上来就摊牌。
+
+      - 追查：与「等那张多出一道笔压的拓印出现，就收网。」相关的物证、他人证词里的矛盾、时间线缺口。'
+    intro: 「我是 循环者·宋瓷，我只管放带子，循环跟我没关系。」
+    personality: 我只管放带子，循环跟我没关系
+    speaking_style: 「我是 循环者·宋瓷，我只管放带子，循环跟我没关系。」
+    lexicon: ''
+    canon_evidence: []
+    known_fact_ids:
+    - f_t19_s03
+    is_victim: false
+    is_killer: false
+  clue_pool:
+  - t19_c01 「十七号」报纸三天是同一份：边角三道折痕、同一滴咖啡渍，日期是印死的。|logLR:t19_r01=1.5
+  - t19_c02 座钟背后有三组拨回六点的划痕，发条缠着裴叙戏服上的蓝线头——钟是人拨的。|logLR:t19_r02=2.0
+  - t19_c03 广播带盒标「循环场·备用」，是闵导十六号前的排练录音，磁带起点有反复倒带的磨损。|logLR:t19_r01=2.0
+  - t19_c04 壁炉暗格复写纸留下三张几乎相同的「摆杯」拓印，唯第三张多一道「把药瓶归位」的笔压。|logLR:t19_r01=2.0
+  - t19_c05 三人证词里只有温辞随口说出「十六号夜下过雨、闵导袖口缺一枚扣」，而另两人的记忆只到「十七号晴天」——道具间那一刻只有凶手|logLR:t19_r01=2.0
+  clues:
+  - id: t19_c01
+    title: 线索1
+    content: 「十七号」报纸三天是同一份：边角三道折痕、同一滴咖啡渍，日期是印死的。
+    type: physical
+    truth_value: true
+    stage: 0
+    reveals_fact_ids:
+    - f_t19_truth
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  - id: t19_c02
+    title: 线索2
+    content: 座钟背后有三组拨回六点的划痕，发条缠着裴叙戏服上的蓝线头——钟是人拨的。
+    type: physical
+    truth_value: true
+    stage: 1
+    reveals_fact_ids:
+    - f_t19_s02
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  - id: t19_c03
+    title: 线索3
+    content: 广播带盒标「循环场·备用」，是闵导十六号前的排练录音，磁带起点有反复倒带的磨损。
+    type: physical
+    truth_value: true
+    stage: 2
+    reveals_fact_ids:
+    - f_t19_truth
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  - id: t19_c04
+    title: 线索4
+    content: 壁炉暗格复写纸留下三张几乎相同的「摆杯」拓印，唯第三张多一道「把药瓶归位」的笔压。
+    type: physical
+    truth_value: true
+    stage: 2
+    reveals_fact_ids:
+    - f_t19_truth
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  - id: t19_c05
+    title: 线索5
+    content: 三人证词里只有温辞随口说出「十六号夜下过雨、闵导袖口缺一枚扣」，而另两人的记忆只到「十七号晴天」——道具间那一刻只有凶手在场。
+    type: physical
+    truth_value: true
+    stage: 2
+    reveals_fact_ids:
+    - f_t19_s01
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  clue_fact_map:
+    t19_c01 「十七号」报纸三天是同一份：边角三道折痕、同一滴咖啡渍，日期是印死的。|logLR:t19_r01=1.5:
+    - f_t19_truth
+    t19_c01:
+    - f_t19_truth
+    t19_c02 座钟背后有三组拨回六点的划痕，发条缠着裴叙戏服上的蓝线头——钟是人拨的。|logLR:t19_r02=2.0:
+    - f_t19_s02
+    t19_c02:
+    - f_t19_s02
+    t19_c03 广播带盒标「循环场·备用」，是闵导十六号前的排练录音，磁带起点有反复倒带的磨损。|logLR:t19_r01=2.0:
+    - f_t19_truth
+    t19_c03:
+    - f_t19_truth
+    t19_c04 壁炉暗格复写纸留下三张几乎相同的「摆杯」拓印，唯第三张多一道「把药瓶归位」的笔压。|logLR:t19_r01=2.0:
+    - f_t19_truth
+    t19_c04:
+    - f_t19_truth
+    t19_c05 三人证词里只有温辞随口说出「十六号夜下过雨、闵导袖口缺一枚扣」，而另两人的记忆只到「十七号晴天」——道具间那一刻只有凶手|logLR:t19_r01=2.0:
+    - f_t19_s01
+    t19_c05:
+    - f_t19_s01
+  plot_locks:
+  - 第一幕：三人交换「昨夜」记忆，搜别墅，取得报纸、座钟、广播带、红茶。
+  - 第二幕：得出伪解答「陷入时间循环，须找出重置规律才能逃出」，甚至有人提议「以死试重置」；同时陆续发现报纸与钟的人为痕迹。
+  - 第三幕：暗格三张复写拓印加上袖扣细节摆出，循环被揭穿为戏，锁定「每次去归位药瓶」的人。
+  - 第一幕：三人交换「昨夜」记忆，搜别墅，取得报纸、座钟、广播带、红茶。
+  - 第二幕：得出伪解答「陷入时间循环，须找出重置规律才能逃出」，甚至有人提议「以死试重置」；同时陆续发现报纸与钟的人为痕迹。
+  - 第三幕：暗格三张复写拓印加上袖扣细节摆出，循环被揭穿为戏，锁定「每次去归位药瓶」的人。
+  - 第一幕：三人交换「昨夜」记忆，搜别墅，取得报纸、座钟、广播带、红茶。
+  - 第二幕：得出伪解答「陷入时间循环，须找出重置规律才能逃出」，甚至有人提议「以死试重置」；同时陆续发现报纸与钟的人为痕迹。
+  - 第三幕：暗格三张复写拓印加上袖扣细节摆出，循环被揭穿为戏，锁定「每次去归位药瓶」的人。
+  endings:
+  - 主结局：闵导十六号夜在道具间被温辞用毒杀，抢走袖扣时没留意落了一枚在对方掌心；裴叙、宋瓷发现尸体后见直接证据被处理干净，索性搭起「十七号循环」，逼真凶一次次重演并去归位药瓶，以复写纸留证。真解答：时间从未循环，温辞是凶手，另两人是搭景者。主结局：拓印与袖扣并呈，温辞落网，别墅拆景报警。分支：若某轮温辞忍住没去动药瓶，第三张拓印便不多那道笔压，证据链断，三人只能困在自造的循环里。
+  - 分支结局：按《结局卡》条件念读
+  evaluation:
+    killer_id: t19_r01
+    required_fact_ids:
+    - f_t19_s01
+    - f_t19_s02
+    - f_t19_s03
+    - f_t19_truth
+    - f_t19_twist
+    culprit_basis: truth_text_name_frequency
+    role_kind: core_truth_bearer
+    has_murder: false
+  source_files: *id001
+persona_l1: []
+registry: null
+skeletons: []
+script_events: []

@@ -12,3 +12,6 @@ output/
 
 # external reference repos
 refer/
+
+# per-test temp script stores
+tests/scripts/

@@ -1,0 +1,277 @@
+envelope_version: '1.0'
+script_id: C13
+title: 十箱纸巾一窝猫
+created_at: ''
+source_files: &id001
+- refer\mystery-scripts-100\盒装本\C13_十箱纸巾一窝猫\本盒完整内容.md
+- refer\mystery-scripts-100\盒装本\C13_十箱纸巾一窝猫\封面.png
+- refer\mystery-scripts-100\盒装本\C13_十箱纸巾一窝猫\线索卡.png
+- refer\mystery-scripts-100\盒装本\C13_十箱纸巾一窝猫\角色卡\广场舞·团嫂.png
+- refer\mystery-scripts-100\盒装本\C13_十箱纸巾一窝猫\角色卡\课代表·算盘响.png
+- refer\mystery-scripts-100\盒装本\C13_十箱纸巾一窝猫\角色卡\铲屎官·囤十箱.png
+ontology:
+  schema_version: '0.3'
+  script_id: C13
+  title: 十箱纸巾一窝猫
+  brief: 搞笑本 · 沙雕·团购接龙猫签收｜3人｜入门
+  world:
+    mode: truth_reconstruction
+    genre: 搞笑本
+    theme: 沙雕·团购接龙猫签收
+    writer: 哈哈镜
+    players: 3
+    duration: 建议 60 分钟
+    difficulty: 入门
+    player_selectable: c13_r01,c13_r02,c13_r03
+  truth_graph:
+  - 三号楼团购群今早炸了：团嫂拿喇叭宣布「纸巾十箱已入库」，可课代表算盘响一复秤，十箱的重量只有一箱。群里立刻分成两派，一派怀疑铲屎官囤十箱想倒卖，一派坚称账本没错。团嫂翻出昨夜录音，背景里分明有猫叫，还有她自己那句「等猫回窝再卸货」。账本收货人一栏按着一枚梅花状的猫爪印，旁边歪歪扭扭写着「已签收」，一场关于十箱纸巾的沙雕公案就此开庭。
+  - 她早看见猫在搬纸，才在录音里喊「等猫回窝」
+  - 拿喇叭管全楼的团购团长，嗓门能盖过广场舞音响
+  - 他家猫把纸巾一包包叼进窝垫窝，签收栏那枚猫爪印就是已入库
+  - 群里下单最猛的住户，外号听着像囤货倒卖
+  - 小票上的差额恰好等于一窝猫垫的重量，他其实已经算出货没丢、是被拆了
+  - 自备电子秤复算每一笔的记账课代表，最信数字
+  facts:
+  - id: f_c13_pub
+    type: background
+    content: 三号楼团购群今早炸了：团嫂拿喇叭宣布「纸巾十箱已入库」，可课代表算盘响一复秤，十箱的重量只有一箱。群里立刻分成两派，一派怀疑铲屎官囤十箱想倒卖，一派坚称账本没错。团嫂翻出昨夜录音，背景里分明有猫叫，还有她自己那句「等猫回窝再卸货」。账本收货人一栏按着一枚梅花状的猫爪印，旁边歪歪扭扭写着「已签收」，一场关于十箱纸巾的沙雕公案就此开庭。
+    visibility: public
+    core: true
+    keywords:
+    - 纸巾十箱已入库
+    - 等猫回窝再卸货
+    - 已签收
+    - 三号楼团购群今早炸了
+    - 团嫂拿喇叭宣布「纸巾十箱已入库」
+    - 可课代表算盘响一复秤
+    - 十箱的重量只有一箱
+    - 群里立刻分成两派
+    - 一派怀疑铲屎官囤十箱想倒卖
+    - 一派坚称账本没错
+  - id: f_c13_s01
+    type: secret
+    content: 她早看见猫在搬纸，才在录音里喊「等猫回窝」
+    visibility: private
+    core: true
+    keywords:
+    - 等猫回窝
+    - 她早看见猫在搬纸
+    - 才在录音里喊「等猫回窝」
+    - 广场舞
+    - 团嫂
+    owner: c13_r01
+  - id: f_c13_role01
+    type: identity
+    content: 拿喇叭管全楼的团购团长，嗓门能盖过广场舞音响
+    visibility: public
+    keywords:
+    - 拿喇叭管全楼的团购团长
+    - 嗓门能盖过广场舞音响
+    owner: c13_r01
+  - id: f_c13_s02
+    type: secret
+    content: 他家猫把纸巾一包包叼进窝垫窝，签收栏那枚猫爪印就是已入库
+    visibility: private
+    core: true
+    keywords:
+    - 他家猫把纸巾一包包叼进窝垫窝
+    - 签收栏那枚猫爪印就是已入库
+    - 铲屎官
+    - 囤十箱
+    owner: c13_r02
+  - id: f_c13_role02
+    type: identity
+    content: 群里下单最猛的住户，外号听着像囤货倒卖
+    visibility: public
+    keywords:
+    - 群里下单最猛的住户
+    - 外号听着像囤货倒卖
+    owner: c13_r02
+  - id: f_c13_s03
+    type: secret
+    content: 小票上的差额恰好等于一窝猫垫的重量，他其实已经算出货没丢、是被拆了
+    visibility: private
+    core: true
+    keywords:
+    - 他其实已经算出货没丢
+    - 是被拆了
+    - 课代表
+    - 算盘响
+    owner: c13_r03
+  - id: f_c13_role03
+    type: identity
+    content: 自备电子秤复算每一笔的记账课代表，最信数字
+    visibility: public
+    keywords:
+    - 自备电子秤复算每一笔的记账课代表
+    - 最信数字
+    owner: c13_r03
+  - id: f_c13_truth
+    type: truth
+    content: ''
+    visibility: truth
+    core: true
+    keywords: []
+  - id: f_c13_twist
+    type: twist
+    content: ''
+    visibility: truth
+    core: true
+    keywords: []
+  timeline_true: []
+  characters:
+  - id: c13_r01
+    name: 广场舞·团嫂
+    role: 拿喇叭管全楼的团购团长，嗓门能盖过广场舞音响
+    public_identity: 拿喇叭管全楼的团购团长，嗓门能盖过广场舞音响
+    stance: 坚称十箱纸巾规规矩矩入了库，账本一个字没错
+    secret: 她早看见猫在搬纸，才在录音里喊「等猫回窝」
+    goals:
+    - 把这场复秤风波压成「团购一切正常」，保住团长威信。
+    acts: '- 第一幕：团嫂报「纸巾十箱已入库」，算盘响当场复秤，接字龙开接，三人把「箱」越接越多。
+
+      - 第二幕：录音与猫爪印被翻出来，接不上字的人轮流学猫叫催款，账本上的十箱开始对不上秤。
+
+      - 第三幕：复算小票摊开，差额与猫垫重量严丝合缝，三人争着证明「十箱到底算谁的」。'
+    hide_hunt: '- 隐瞒：她早看见猫在搬纸，才在录音里喊「等猫回窝」 —— 用对话与搜证周旋，别一上来就摊牌。
+
+      - 追查：与「把这场复秤风波压成「团购一切正常」，保住团长威信。」相关的物证、他人证词里的矛盾、时间线缺口。'
+    intro: 「我是 广场舞·团嫂，坚称十箱纸巾规规矩矩入了库，账本一个字没错。」
+    personality: 坚称十箱纸巾规规矩矩入了库，账本一个字没错
+    speaking_style: 「我是 广场舞·团嫂，坚称十箱纸巾规规矩矩入了库，账本一个字没错。」
+    lexicon: ''
+    canon_evidence: []
+    known_fact_ids:
+    - f_c13_s01
+    is_victim: false
+    is_killer: true
+  - id: c13_r02
+    name: 铲屎官·囤十箱
+    role: 群里下单最猛的住户，外号听着像囤货倒卖
+    public_identity: 群里下单最猛的住户，外号听着像囤货倒卖
+    stance: 喊冤说自己只买了一箱，十箱纯属账本写错
+    secret: 他家猫把纸巾一包包叼进窝垫窝，签收栏那枚猫爪印就是已入库
+    goals:
+    - 别让人发现囤十箱其实是猫囤的，顺手再下一单猫垫。
+    acts: '- 第一幕：团嫂报「纸巾十箱已入库」，算盘响当场复秤，接字龙开接，三人把「箱」越接越多。
+
+      - 第二幕：录音与猫爪印被翻出来，接不上字的人轮流学猫叫催款，账本上的十箱开始对不上秤。
+
+      - 第三幕：复算小票摊开，差额与猫垫重量严丝合缝，三人争着证明「十箱到底算谁的」。'
+    hide_hunt: '- 隐瞒：他家猫把纸巾一包包叼进窝垫窝，签收栏那枚猫爪印就是已入库 —— 用对话与搜证周旋，别一上来就摊牌。
+
+      - 追查：与「别让人发现囤十箱其实是猫囤的，顺手再下一单猫垫。」相关的物证、他人证词里的矛盾、时间线缺口。'
+    intro: 「我是 铲屎官·囤十箱，喊冤说自己只买了一箱，十箱纯属账本写错。」
+    personality: 喊冤说自己只买了一箱，十箱纯属账本写错
+    speaking_style: 「我是 铲屎官·囤十箱，喊冤说自己只买了一箱，十箱纯属账本写错。」
+    lexicon: ''
+    canon_evidence: []
+    known_fact_ids:
+    - f_c13_s02
+    is_victim: false
+    is_killer: false
+  - id: c13_r03
+    name: 课代表·算盘响
+    role: 自备电子秤复算每一笔的记账课代表，最信数字
+    public_identity: 自备电子秤复算每一笔的记账课代表，最信数字
+    stance: 咬定重量对不上，必有人虚报数量
+    secret: 小票上的差额恰好等于一窝猫垫的重量，他其实已经算出货没丢、是被拆了
+    goals:
+    - 把十箱的去向做成一张能贴群公告的对照表。
+    acts: '- 第一幕：团嫂报「纸巾十箱已入库」，算盘响当场复秤，接字龙开接，三人把「箱」越接越多。
+
+      - 第二幕：录音与猫爪印被翻出来，接不上字的人轮流学猫叫催款，账本上的十箱开始对不上秤。
+
+      - 第三幕：复算小票摊开，差额与猫垫重量严丝合缝，三人争着证明「十箱到底算谁的」。'
+    hide_hunt: '- 隐瞒：小票上的差额恰好等于一窝猫垫的重量，他其实已经算出货没丢、是被拆了 —— 用对话与搜证周旋，别一上来就摊牌。
+
+      - 追查：与「把十箱的去向做成一张能贴群公告的对照表。」相关的物证、他人证词里的矛盾、时间线缺口。'
+    intro: 「我是 课代表·算盘响，咬定重量对不上，必有人虚报数量。」
+    personality: 咬定重量对不上，必有人虚报数量
+    speaking_style: 「我是 课代表·算盘响，咬定重量对不上，必有人虚报数量。」
+    lexicon: ''
+    canon_evidence: []
+    known_fact_ids:
+    - f_c13_s03
+    is_victim: false
+    is_killer: false
+  clue_pool:
+  - c13_c01 接龙账本上「纸巾十箱」一栏的收货人画着一枚猫爪印，旁边写着「已入库」。|logLR:c13_r01=1.5
+  - c13_c02 团嫂的喇叭录音里反复出现「三号楼的货先别卸，等猫回窝」，背景有猫叫。|logLR:c13_r01=2.0
+  - c13_c03 算盘响的复算小票显示：十箱纸巾的实际重量只有一箱，差额恰好等于一窝猫垫的重量。|logLR:c13_r03=2.0
+  clues:
+  - id: c13_c01
+    title: 线索1
+    content: 接龙账本上「纸巾十箱」一栏的收货人画着一枚猫爪印，旁边写着「已入库」。
+    type: physical
+    truth_value: true
+    stage: 0
+    reveals_fact_ids:
+    - f_c13_truth
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  - id: c13_c02
+    title: 线索2
+    content: 团嫂的喇叭录音里反复出现「三号楼的货先别卸，等猫回窝」，背景有猫叫。
+    type: physical
+    truth_value: true
+    stage: 1
+    reveals_fact_ids:
+    - f_c13_s01
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  - id: c13_c03
+    title: 线索3
+    content: 算盘响的复算小票显示：十箱纸巾的实际重量只有一箱，差额恰好等于一窝猫垫的重量。
+    type: physical
+    truth_value: true
+    stage: 2
+    reveals_fact_ids:
+    - f_c13_s03
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  clue_fact_map:
+    c13_c01 接龙账本上「纸巾十箱」一栏的收货人画着一枚猫爪印，旁边写着「已入库」。|logLR:c13_r01=1.5:
+    - f_c13_truth
+    c13_c01:
+    - f_c13_truth
+    c13_c02 团嫂的喇叭录音里反复出现「三号楼的货先别卸，等猫回窝」，背景有猫叫。|logLR:c13_r01=2.0:
+    - f_c13_s01
+    c13_c02:
+    - f_c13_s01
+    c13_c03 算盘响的复算小票显示：十箱纸巾的实际重量只有一箱，差额恰好等于一窝猫垫的重量。|logLR:c13_r03=2.0:
+    - f_c13_s03
+    c13_c03:
+    - f_c13_s03
+  plot_locks:
+  - 第一幕：团嫂报「纸巾十箱已入库」，算盘响当场复秤，接字龙开接，三人把「箱」越接越多。
+  - 第二幕：录音与猫爪印被翻出来，接不上字的人轮流学猫叫催款，账本上的十箱开始对不上秤。
+  - 第三幕：复算小票摊开，差额与猫垫重量严丝合缝，三人争着证明「十箱到底算谁的」。
+  - 第一幕：团嫂报「纸巾十箱已入库」，算盘响当场复秤，接字龙开接，三人把「箱」越接越多。
+  - 第二幕：录音与猫爪印被翻出来，接不上字的人轮流学猫叫催款，账本上的十箱开始对不上秤。
+  - 第三幕：复算小票摊开，差额与猫垫重量严丝合缝，三人争着证明「十箱到底算谁的」。
+  - 第一幕：团嫂报「纸巾十箱已入库」，算盘响当场复秤，接字龙开接，三人把「箱」越接越多。
+  - 第二幕：录音与猫爪印被翻出来，接不上字的人轮流学猫叫催款，账本上的十箱开始对不上秤。
+  - 第三幕：复算小票摊开，差额与猫垫重量严丝合缝，三人争着证明「十箱到底算谁的」。
+  endings:
+  - 主结局：第一条线索把签收人换成猫，第二条线索把「等猫回窝」还原成团长心照不宣的默契，第三条线索用重量把十箱精确还原成一箱加一窝猫垫，三条合起来证明：数量没虚报，是计量单位被猫换了。真相闭合后，团嫂在团购清单里新增一栏「猫窝专用纸巾」，算盘响被迫给猫办了一张「团宠会员卡」，囤十箱从此每天负责替猫在收货栏按爪印——沙雕余味。
+  - 分支结局：按《结局卡》条件念读
+  evaluation:
+    killer_id: c13_r01
+    required_fact_ids:
+    - f_c13_s01
+    - f_c13_s02
+    - f_c13_s03
+    - f_c13_truth
+    - f_c13_twist
+    culprit_basis: truth_text_name_frequency
+    role_kind: core_truth_bearer
+    has_murder: false
+  source_files: *id001
+persona_l1: []
+registry: null
+skeletons: []
+script_events: []

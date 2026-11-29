@@ -1,0 +1,304 @@
+envelope_version: '1.0'
+script_id: H20
+title: 蜡像馆·指温
+created_at: ''
+source_files: &id001
+- refer\mystery-scripts-100\盒装本\H20_蜡像馆·指温\本盒完整内容.md
+- refer\mystery-scripts-100\盒装本\H20_蜡像馆·指温\封面.png
+- refer\mystery-scripts-100\盒装本\H20_蜡像馆·指温\线索卡.png
+- refer\mystery-scripts-100\盒装本\H20_蜡像馆·指温\角色卡\蜡像·柯娘.png
+- refer\mystery-scripts-100\盒装本\H20_蜡像馆·指温\角色卡\蜡像·贺翁.png
+- refer\mystery-scripts-100\盒装本\H20_蜡像馆·指温\角色卡\蜡像·阿炉.png
+ontology:
+  schema_version: '0.3'
+  script_id: H20
+  title: 蜡像馆·指温
+  brief: 恐怖本 · 心理惊悚·蜡像馆｜3人｜进阶
+  world:
+    mode: truth_reconstruction
+    genre: 恐怖本
+    theme: 心理惊悚·蜡像馆
+    writer: 夜枭
+    players: 3
+    duration: 95 分钟
+    difficulty: 进阶
+    player_selectable: h20_r01,h20_r02,h20_r03
+  truth_graph:
+  - 城边「留形馆」陈列十来尊等身蜡像，馆主贺翁立规矩：入夜只点一盏壁灯，谁也不许摸像，说是「蜡记人温，摸了会还」。入夏后怪事连出：靠窗那尊「撑伞女像」的伞柄，每夜都偏半寸；闭馆的更鼓敲过，守夜的阿炉说听见展厅里有布鞋蹭地；塑师柯娘补蜡时却发现，女像右手指腹有一处没凝实的软凹，像刚被人按过。今夜壁灯又暗，三尊像的影子，比像本身长了一截——可灯，只有一盏。
+  - 他把一纸旧契封进了撑伞女像的底座，借「蜡还人温」的传闻挡人近前
+  - 留形馆馆主
+  - 那处软凹是她昨夜按的——她在验像里是不是封了空腔
+  - 馆里补蜡的塑师
+  - 他每夜替人把撑伞女像的伞柄拨偏半寸当暗号，报「契还在」
+  - 守夜打更的杂役
+  facts:
+  - id: f_h20_pub
+    type: background
+    content: 城边「留形馆」陈列十来尊等身蜡像，馆主贺翁立规矩：入夜只点一盏壁灯，谁也不许摸像，说是「蜡记人温，摸了会还」。入夏后怪事连出：靠窗那尊「撑伞女像」的伞柄，每夜都偏半寸；闭馆的更鼓敲过，守夜的阿炉说听见展厅里有布鞋蹭地；塑师柯娘补蜡时却发现，女像右手指腹有一处没凝实的软凹，像刚被人按过。今夜壁灯又暗，三尊像的影子，比像本身长了一截——可灯，只有一盏。
+    visibility: public
+    core: true
+    keywords:
+    - 留形馆
+    - 蜡记人温，摸了会还
+    - 撑伞女像
+    - 城边「留形馆」陈列十来尊等身蜡像
+    - 馆主贺翁立规矩
+    - 入夜只点一盏壁灯
+    - 谁也不许摸像
+    - 说是「蜡记人温
+    - 摸了会还」
+    - 入夏后怪事连出
+  - id: f_h20_s01
+    type: secret
+    content: 他把一纸旧契封进了撑伞女像的底座，借「蜡还人温」的传闻挡人近前
+    visibility: private
+    core: true
+    keywords:
+    - 蜡还人温
+    - 他把一纸旧契封进了撑伞女像的底座
+    - 借「蜡还人温」的传闻挡人近前
+    - 蜡像
+    - 贺翁
+    owner: h20_r01
+  - id: f_h20_role01
+    type: identity
+    content: 留形馆馆主
+    visibility: public
+    keywords:
+    - 留形馆馆主
+    owner: h20_r01
+  - id: f_h20_s02
+    type: secret
+    content: 那处软凹是她昨夜按的——她在验像里是不是封了空腔
+    visibility: private
+    core: true
+    keywords:
+    - 蜡像
+    - 柯娘
+    owner: h20_r02
+  - id: f_h20_role02
+    type: identity
+    content: 馆里补蜡的塑师
+    visibility: public
+    keywords:
+    - 馆里补蜡的塑师
+    owner: h20_r02
+  - id: f_h20_s03
+    type: secret
+    content: 他每夜替人把撑伞女像的伞柄拨偏半寸当暗号，报「契还在」
+    visibility: private
+    core: true
+    keywords:
+    - 契还在
+    - 报「契还在」
+    - 蜡像
+    - 阿炉
+    owner: h20_r03
+  - id: f_h20_role03
+    type: identity
+    content: 守夜打更的杂役
+    visibility: public
+    keywords:
+    - 守夜打更的杂役
+    owner: h20_r03
+  - id: f_h20_truth
+    type: truth
+    content: ''
+    visibility: truth
+    core: true
+    keywords: []
+  - id: f_h20_twist
+    type: twist
+    content: ''
+    visibility: truth
+    core: true
+    keywords: []
+  timeline_true: []
+  characters:
+  - id: h20_r01
+    name: 蜡像·贺翁
+    role: 留形馆馆主
+    public_identity: 留形馆馆主
+    stance: 死守「入夜不摸像」的规矩、把异状说成蜡像记温
+    secret: 他把一纸旧契封进了撑伞女像的底座，借「蜡还人温」的传闻挡人近前
+    goals:
+    - 趁补蜡前把底座里的东西取走。
+    acts: '- 第一幕：壁灯暗、影长一截，三人聚展厅，搜蜡像、伞柄、底座。
+
+      - 第二幕：验软凹指纹、量伞柄刻度、撬底座，冲突升级。
+
+      - 第三幕：还原「封契入像—拨伞报信—按温验腔」，投票是否当众开底座。'
+    hide_hunt: '- 隐瞒：他把一纸旧契封进了撑伞女像的底座，借「蜡还人温」的传闻挡人近前 —— 用对话与搜证周旋，别一上来就摊牌。
+
+      - 追查：与「趁补蜡前把底座里的东西取走。」相关的物证、他人证词里的矛盾、时间线缺口。'
+    intro: 「我是 蜡像·贺翁，死守「入夜不摸像」的规矩、把异状说成蜡像记温。」
+    personality: 死守「入夜不摸像」的规矩、把异状说成蜡像记温
+    speaking_style: 「我是 蜡像·贺翁，死守「入夜不摸像」的规矩、把异状说成蜡像记温。」
+    lexicon: ''
+    canon_evidence: []
+    known_fact_ids:
+    - f_h20_s01
+    is_victim: false
+    is_killer: true
+  - id: h20_r02
+    name: 蜡像·柯娘
+    role: 馆里补蜡的塑师
+    public_identity: 馆里补蜡的塑师
+    stance: 只管补裂调色、说软凹是天热没凝好
+    secret: 那处软凹是她昨夜按的——她在验像里是不是封了空腔
+    goals:
+    - 弄清馆主到底往像里藏了什么，保自己不背「毁像」的锅。
+    acts: '- 第一幕：壁灯暗、影长一截，三人聚展厅，搜蜡像、伞柄、底座。
+
+      - 第二幕：验软凹指纹、量伞柄刻度、撬底座，冲突升级。
+
+      - 第三幕：还原「封契入像—拨伞报信—按温验腔」，投票是否当众开底座。'
+    hide_hunt: '- 隐瞒：那处软凹是她昨夜按的——她在验像里是不是封了空腔 —— 用对话与搜证周旋，别一上来就摊牌。
+
+      - 追查：与「弄清馆主到底往像里藏了什么，保自己不背「毁像」的锅。」相关的物证、他人证词里的矛盾、时间线缺口。'
+    intro: 「我是 蜡像·柯娘，只管补裂调色、说软凹是天热没凝好。」
+    personality: 只管补裂调色、说软凹是天热没凝好
+    speaking_style: 「我是 蜡像·柯娘，只管补裂调色、说软凹是天热没凝好。」
+    lexicon: ''
+    canon_evidence: []
+    known_fact_ids:
+    - f_h20_s02
+    is_victim: false
+    is_killer: false
+  - id: h20_r03
+    name: 蜡像·阿炉
+    role: 守夜打更的杂役
+    public_identity: 守夜打更的杂役
+    stance: 一口咬定夜里「布鞋蹭地」是老鼠、说自己没进展厅
+    secret: 他每夜替人把撑伞女像的伞柄拨偏半寸当暗号，报「契还在」
+    goals:
+    - 等接头人取信，领那笔跑腿钱又不露脸。
+    acts: '- 第一幕：壁灯暗、影长一截，三人聚展厅，搜蜡像、伞柄、底座。
+
+      - 第二幕：验软凹指纹、量伞柄刻度、撬底座，冲突升级。
+
+      - 第三幕：还原「封契入像—拨伞报信—按温验腔」，投票是否当众开底座。'
+    hide_hunt: '- 隐瞒：他每夜替人把撑伞女像的伞柄拨偏半寸当暗号，报「契还在」 —— 用对话与搜证周旋，别一上来就摊牌。
+
+      - 追查：与「等接头人取信，领那笔跑腿钱又不露脸。」相关的物证、他人证词里的矛盾、时间线缺口。'
+    intro: 「我是 蜡像·阿炉，一口咬定夜里「布鞋蹭地」是老鼠、说自己没进展厅。」
+    personality: 一口咬定夜里「布鞋蹭地」是老鼠、说自己没进展厅
+    speaking_style: 「我是 蜡像·阿炉，一口咬定夜里「布鞋蹭地」是老鼠、说自己没进展厅。」
+    lexicon: ''
+    canon_evidence: []
+    known_fact_ids:
+    - f_h20_s03
+    is_victim: false
+    is_killer: false
+  clue_pool:
+  - h20_c01 撑伞女像右手指腹一处软凹，边缘有指纹旋纹，是按温不是凝裂。|logLR:h20_r01=1.5
+  - h20_c02 伞柄根部有细刻度，三夜各偏半寸，刻度是刀尖新划的。|logLR:h20_r01=2.0
+  - h20_c03 壁灯只一盏，展厅地面却有一道被踩亮的布鞋印，正落在「多一截影」处。|logLR:h20_r01=2.0
+  - h20_c04 女像底座螺丝新拧过，撬开见空腔，里头一纸折起的旧契。|logLR:h20_r01=2.0
+  - h20_c05 阿炉更房一张字条：「伞偏则契在，勿点二灯」，笔迹与馆主稿纸不同。|logLR:h20_r03=2.0
+  clues:
+  - id: h20_c01
+    title: 线索1
+    content: 撑伞女像右手指腹一处软凹，边缘有指纹旋纹，是按温不是凝裂。
+    type: physical
+    truth_value: true
+    stage: 0
+    reveals_fact_ids:
+    - f_h20_truth
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  - id: h20_c02
+    title: 线索2
+    content: 伞柄根部有细刻度，三夜各偏半寸，刻度是刀尖新划的。
+    type: physical
+    truth_value: true
+    stage: 1
+    reveals_fact_ids:
+    - f_h20_truth
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  - id: h20_c03
+    title: 线索3
+    content: 壁灯只一盏，展厅地面却有一道被踩亮的布鞋印，正落在「多一截影」处。
+    type: physical
+    truth_value: true
+    stage: 2
+    reveals_fact_ids:
+    - f_h20_truth
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  - id: h20_c04
+    title: 线索4
+    content: 女像底座螺丝新拧过，撬开见空腔，里头一纸折起的旧契。
+    type: physical
+    truth_value: true
+    stage: 2
+    reveals_fact_ids:
+    - f_h20_truth
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  - id: h20_c05
+    title: 线索5
+    content: 阿炉更房一张字条：「伞偏则契在，勿点二灯」，笔迹与馆主稿纸不同。
+    type: physical
+    truth_value: true
+    stage: 2
+    reveals_fact_ids:
+    - f_h20_s03
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  clue_fact_map:
+    h20_c01 撑伞女像右手指腹一处软凹，边缘有指纹旋纹，是按温不是凝裂。|logLR:h20_r01=1.5:
+    - f_h20_truth
+    h20_c01:
+    - f_h20_truth
+    h20_c02 伞柄根部有细刻度，三夜各偏半寸，刻度是刀尖新划的。|logLR:h20_r01=2.0:
+    - f_h20_truth
+    h20_c02:
+    - f_h20_truth
+    h20_c03 壁灯只一盏，展厅地面却有一道被踩亮的布鞋印，正落在「多一截影」处。|logLR:h20_r01=2.0:
+    - f_h20_truth
+    h20_c03:
+    - f_h20_truth
+    h20_c04 女像底座螺丝新拧过，撬开见空腔，里头一纸折起的旧契。|logLR:h20_r01=2.0:
+    - f_h20_truth
+    h20_c04:
+    - f_h20_truth
+    h20_c05 阿炉更房一张字条：「伞偏则契在，勿点二灯」，笔迹与馆主稿纸不同。|logLR:h20_r03=2.0:
+    - f_h20_s03
+    h20_c05:
+    - f_h20_s03
+  plot_locks:
+  - 第一幕：壁灯暗、影长一截，三人聚展厅，搜蜡像、伞柄、底座。
+  - 第二幕：验软凹指纹、量伞柄刻度、撬底座，冲突升级。
+  - 第三幕：还原「封契入像—拨伞报信—按温验腔」，投票是否当众开底座。
+  - 第一幕：壁灯暗、影长一截，三人聚展厅，搜蜡像、伞柄、底座。
+  - 第二幕：验软凹指纹、量伞柄刻度、撬底座，冲突升级。
+  - 第三幕：还原「封契入像—拨伞报信—按温验腔」，投票是否当众开底座。
+  - 第一幕：壁灯暗、影长一截，三人聚展厅，搜蜡像、伞柄、底座。
+  - 第二幕：验软凹指纹、量伞柄刻度、撬底座，冲突升级。
+  - 第三幕：还原「封契入像—拨伞报信—按温验腔」，投票是否当众开底座。
+  endings:
+  - 主结局：贺翁把一纸旧契封进撑伞女像底座，立「入夜不摸像」的规矩挡人；阿炉受接头人之托，每夜拨伞偏半寸报「契还在」，柯娘补蜡时按出指腹软凹、疑心像里封了空腔。证据链：指纹软凹→伞柄半寸刻度→单灯布鞋印→底座新拧螺丝与旧契→「勿点二灯」字条。主结局：底座当众开、旧契曝光，馆规作废。分支：若投票「不开」，次晨伞柄回正，字条多一行「已取」。
+  - 分支结局：按《结局卡》条件念读
+  evaluation:
+    killer_id: h20_r01
+    required_fact_ids:
+    - f_h20_s01
+    - f_h20_s02
+    - f_h20_s03
+    - f_h20_truth
+    - f_h20_twist
+    culprit_basis: truth_text_name_frequency
+    role_kind: core_truth_bearer
+    has_murder: false
+  source_files: *id001
+persona_l1: []
+registry: null
+skeletons: []
+script_events: []

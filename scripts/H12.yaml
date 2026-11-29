@@ -1,0 +1,307 @@
+envelope_version: '1.0'
+script_id: H12
+title: 封印·井泥
+created_at: ''
+source_files: &id001
+- refer\mystery-scripts-100\盒装本\H12_封印·井泥\本盒完整内容.md
+- refer\mystery-scripts-100\盒装本\H12_封印·井泥\封面.png
+- refer\mystery-scripts-100\盒装本\H12_封印·井泥\线索卡.png
+- refer\mystery-scripts-100\盒装本\H12_封印·井泥\角色卡\封印·槐公.png
+- refer\mystery-scripts-100\盒装本\H12_封印·井泥\角色卡\封印·章篓.png
+- refer\mystery-scripts-100\盒装本\H12_封印·井泥\角色卡\封印·阿岩.png
+ontology:
+  schema_version: '0.3'
+  script_id: H12
+  title: 封印·井泥
+  brief: 恐怖本 · 民俗怪谈·封印｜3人｜进阶
+  world:
+    mode: truth_reconstruction
+    genre: 恐怖本
+    theme: 民俗怪谈·封印
+    writer: 夜枭
+    players: 3
+    duration: 90 分钟
+    difficulty: 进阶
+    player_selectable: h12_r01,h12_r02,h12_r03
+  truth_graph:
+  - 浙西古村当心有口老井，井栏缠着七道褪红布条，族谱写「镇物在底，启封必殃」。今年清淤，井底捞上一只朽木匣，匣面朱砂画的符被井泥糊了半边。守祠的槐公说符一破村里就要出事，石匠阿岩却认出那木匣的榫口是自家祖传手法，货郎章篓则半夜想拿走匣里那枚铜环。当夜，井栏七道红布齐齐断了最外一道，断口齐整，不像风吹。井水没涨，可全村灯芯都矮了一截。
+  - 最外那道红布是他自己割断的，好逼村里凑钱重做「镇物」法事
+  - 守祠堂、管井栏布条的老人
+  - 他祖上正是「封匣」的匠人，族谱里夹着一张记载匣中所镇为何物的残页
+  - 被请来辨木匣的石匠
+  - 他受外村人之托，专来取匣里那枚能「换回一样东西」的铜环
+  - 走村收旧货的货郎
+  facts:
+  - id: f_h12_pub
+    type: background
+    content: 浙西古村当心有口老井，井栏缠着七道褪红布条，族谱写「镇物在底，启封必殃」。今年清淤，井底捞上一只朽木匣，匣面朱砂画的符被井泥糊了半边。守祠的槐公说符一破村里就要出事，石匠阿岩却认出那木匣的榫口是自家祖传手法，货郎章篓则半夜想拿走匣里那枚铜环。当夜，井栏七道红布齐齐断了最外一道，断口齐整，不像风吹。井水没涨，可全村灯芯都矮了一截。
+    visibility: public
+    core: true
+    keywords:
+    - 镇物在底，启封必殃
+    - 浙西古村当心有口老井
+    - 井栏缠着七道褪红布条
+    - 族谱写「镇物在底
+    - 启封必殃」
+    - 今年清淤
+    - 井底捞上一只朽木匣
+    - 匣面朱砂画的符被井泥糊了半边
+    - 守祠的槐公说符一破村里就要出事
+    - 货郎章篓则半夜想拿走匣里那枚铜环
+  - id: f_h12_s01
+    type: secret
+    content: 最外那道红布是他自己割断的，好逼村里凑钱重做「镇物」法事
+    visibility: private
+    core: true
+    keywords:
+    - 镇物
+    - 最外那道红布是他自己割断的
+    - 好逼村里凑钱重做「镇物」法事
+    - 封印
+    - 槐公
+    owner: h12_r01
+  - id: f_h12_role01
+    type: identity
+    content: 守祠堂、管井栏布条的老人
+    visibility: public
+    keywords:
+    - 守祠堂
+    - 管井栏布条的老人
+    owner: h12_r01
+  - id: f_h12_s02
+    type: secret
+    content: 他祖上正是「封匣」的匠人，族谱里夹着一张记载匣中所镇为何物的残页
+    visibility: private
+    core: true
+    keywords:
+    - 封匣
+    - 他祖上正是「封匣」的匠人
+    - 封印
+    - 阿岩
+    owner: h12_r02
+  - id: f_h12_role02
+    type: identity
+    content: 被请来辨木匣的石匠
+    visibility: public
+    keywords:
+    - 被请来辨木匣的石匠
+    owner: h12_r02
+  - id: f_h12_s03
+    type: secret
+    content: 他受外村人之托，专来取匣里那枚能「换回一样东西」的铜环
+    visibility: private
+    core: true
+    keywords:
+    - 换回一样东西
+    - 他受外村人之托
+    - 封印
+    - 章篓
+    owner: h12_r03
+  - id: f_h12_role03
+    type: identity
+    content: 走村收旧货的货郎
+    visibility: public
+    keywords:
+    - 走村收旧货的货郎
+    owner: h12_r03
+  - id: f_h12_truth
+    type: truth
+    content: ''
+    visibility: truth
+    core: true
+    keywords: []
+  - id: f_h12_twist
+    type: twist
+    content: ''
+    visibility: truth
+    core: true
+    keywords: []
+  timeline_true: []
+  characters:
+  - id: h12_r01
+    name: 封印·槐公
+    role: 守祠堂、管井栏布条的老人
+    public_identity: 守祠堂、管井栏布条的老人
+    stance: 死守「镇物不可启」的祖训、不许人碰木匣
+    secret: 最外那道红布是他自己割断的，好逼村里凑钱重做「镇物」法事
+    goals:
+    - 把旧符说成已破、揽下这桩法事。
+    acts: '- 第一幕：红布断、灯芯矮，三人聚祠堂，搜布条、木匣、族谱。
+
+      - 第二幕：验断口、刮井泥、对残页与铜环，冲突升级。
+
+      - 第三幕：还原「割布造殃—封契于匣—取环换契」，投票是否开匣验底。'
+    hide_hunt: '- 隐瞒：最外那道红布是他自己割断的，好逼村里凑钱重做「镇物」法事 —— 用对话与搜证周旋，别一上来就摊牌。
+
+      - 追查：与「把旧符说成已破、揽下这桩法事。」相关的物证、他人证词里的矛盾、时间线缺口。'
+    intro: 「我是 封印·槐公，死守「镇物不可启」的祖训、不许人碰木匣。」
+    personality: 死守「镇物不可启」的祖训、不许人碰木匣
+    speaking_style: 「我是 封印·槐公，死守「镇物不可启」的祖训、不许人碰木匣。」
+    lexicon: ''
+    canon_evidence: []
+    known_fact_ids:
+    - f_h12_s01
+    is_victim: false
+    is_killer: true
+  - id: h12_r02
+    name: 封印·阿岩
+    role: 被请来辨木匣的石匠
+    public_identity: 被请来辨木匣的石匠
+    stance: 只认榫口手艺、说匣子是寻常旧物
+    secret: 他祖上正是「封匣」的匠人，族谱里夹着一张记载匣中所镇为何物的残页
+    goals:
+    - 弄清祖上到底镇了什么，又不敢公开。
+    acts: '- 第一幕：红布断、灯芯矮，三人聚祠堂，搜布条、木匣、族谱。
+
+      - 第二幕：验断口、刮井泥、对残页与铜环，冲突升级。
+
+      - 第三幕：还原「割布造殃—封契于匣—取环换契」，投票是否开匣验底。'
+    hide_hunt: '- 隐瞒：他祖上正是「封匣」的匠人，族谱里夹着一张记载匣中所镇为何物的残页 —— 用对话与搜证周旋，别一上来就摊牌。
+
+      - 追查：与「弄清祖上到底镇了什么，又不敢公开。」相关的物证、他人证词里的矛盾、时间线缺口。'
+    intro: 「我是 封印·阿岩，只认榫口手艺、说匣子是寻常旧物。」
+    personality: 只认榫口手艺、说匣子是寻常旧物
+    speaking_style: 「我是 封印·阿岩，只认榫口手艺、说匣子是寻常旧物。」
+    lexicon: ''
+    canon_evidence: []
+    known_fact_ids:
+    - f_h12_s02
+    is_victim: false
+    is_killer: false
+  - id: h12_r03
+    name: 封印·章篓
+    role: 走村收旧货的货郎
+    public_identity: 走村收旧货的货郎
+    stance: 笑嘻嘻说铜环值几个钱、想买去
+    secret: 他受外村人之托，专来取匣里那枚能「换回一样东西」的铜环
+    goals:
+    - 天亮前把铜环带出村。
+    acts: '- 第一幕：红布断、灯芯矮，三人聚祠堂，搜布条、木匣、族谱。
+
+      - 第二幕：验断口、刮井泥、对残页与铜环，冲突升级。
+
+      - 第三幕：还原「割布造殃—封契于匣—取环换契」，投票是否开匣验底。'
+    hide_hunt: '- 隐瞒：他受外村人之托，专来取匣里那枚能「换回一样东西」的铜环 —— 用对话与搜证周旋，别一上来就摊牌。
+
+      - 追查：与「天亮前把铜环带出村。」相关的物证、他人证词里的矛盾、时间线缺口。'
+    intro: 「我是 封印·章篓，笑嘻嘻说铜环值几个钱、想买去。」
+    personality: 笑嘻嘻说铜环值几个钱、想买去
+    speaking_style: 「我是 封印·章篓，笑嘻嘻说铜环值几个钱、想买去。」
+    lexicon: ''
+    canon_evidence: []
+    known_fact_ids:
+    - f_h12_s03
+    is_victim: false
+    is_killer: false
+  clue_pool:
+  - h12_c01 井栏最外一道红布断口平齐、纤维是利器割断，非风雨磨断的毛边。|logLR:h12_r01=1.5
+  - h12_c02 木匣朱砂符大半被井泥糊住，刮开见符文完整、根本未「破」。|logLR:h12_r01=2.0
+  - h12_c03 阿岩族谱夹的残页：「某年以铜环为质，封争井之契于匣底」。|logLR:h12_r02=2.0
+  - h12_c04 章篓货担暗层一张外村字条，写明「取环来，换旧契一观」。|logLR:h12_r03=2.0
+  - h12_c05 铜环内壁刻着一个「质」字，与残页用词相合。|logLR:h12_r01=2.0
+  clues:
+  - id: h12_c01
+    title: 线索1
+    content: 井栏最外一道红布断口平齐、纤维是利器割断，非风雨磨断的毛边。
+    type: physical
+    truth_value: true
+    stage: 0
+    reveals_fact_ids:
+    - f_h12_truth
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  - id: h12_c02
+    title: 线索2
+    content: 木匣朱砂符大半被井泥糊住，刮开见符文完整、根本未「破」。
+    type: physical
+    truth_value: true
+    stage: 1
+    reveals_fact_ids:
+    - f_h12_truth
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  - id: h12_c03
+    title: 线索3
+    content: 阿岩族谱夹的残页：「某年以铜环为质，封争井之契于匣底」。
+    type: physical
+    truth_value: true
+    stage: 2
+    reveals_fact_ids:
+    - f_h12_s02
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  - id: h12_c04
+    title: 线索4
+    content: 章篓货担暗层一张外村字条，写明「取环来，换旧契一观」。
+    type: physical
+    truth_value: true
+    stage: 2
+    reveals_fact_ids:
+    - f_h12_s03
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  - id: h12_c05
+    title: 线索5
+    content: 铜环内壁刻着一个「质」字，与残页用词相合。
+    type: physical
+    truth_value: true
+    stage: 2
+    reveals_fact_ids:
+    - f_h12_truth
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  clue_fact_map:
+    h12_c01 井栏最外一道红布断口平齐、纤维是利器割断，非风雨磨断的毛边。|logLR:h12_r01=1.5:
+    - f_h12_truth
+    h12_c01:
+    - f_h12_truth
+    h12_c02 木匣朱砂符大半被井泥糊住，刮开见符文完整、根本未「破」。|logLR:h12_r01=2.0:
+    - f_h12_truth
+    h12_c02:
+    - f_h12_truth
+    h12_c03 阿岩族谱夹的残页：「某年以铜环为质，封争井之契于匣底」。|logLR:h12_r02=2.0:
+    - f_h12_s02
+    h12_c03:
+    - f_h12_s02
+    h12_c04 章篓货担暗层一张外村字条，写明「取环来，换旧契一观」。|logLR:h12_r03=2.0:
+    - f_h12_s03
+    h12_c04:
+    - f_h12_s03
+    h12_c05 铜环内壁刻着一个「质」字，与残页用词相合。|logLR:h12_r01=2.0:
+    - f_h12_truth
+    h12_c05:
+    - f_h12_truth
+  plot_locks:
+  - 第一幕：红布断、灯芯矮，三人聚祠堂，搜布条、木匣、族谱。
+  - 第二幕：验断口、刮井泥、对残页与铜环，冲突升级。
+  - 第三幕：还原「割布造殃—封契于匣—取环换契」，投票是否开匣验底。
+  - 第一幕：红布断、灯芯矮，三人聚祠堂，搜布条、木匣、族谱。
+  - 第二幕：验断口、刮井泥、对残页与铜环，冲突升级。
+  - 第三幕：还原「割布造殃—封契于匣—取环换契」，投票是否开匣验底。
+  - 第一幕：红布断、灯芯矮，三人聚祠堂，搜布条、木匣、族谱。
+  - 第二幕：验断口、刮井泥、对残页与铜环，冲突升级。
+  - 第三幕：还原「割布造殃—封契于匣—取环换契」，投票是否开匣验底。
+  endings:
+  - 主结局：当年两村争井，以铜环为质把赔偿契封进匣底、缠七布「镇」住旧账；槐公想重揽法事，割断最外布造「启封必殃」的恐慌；章篓受外村托来取环换契，阿岩则想弄清祖上封的到底是什么。证据链：刀割断口→符文完整→族谱残页→「质」字铜环→外村字条。主结局：开匣见旧契，法事作罢、旧账重议。分支：若投票「不开匣」，七布重缠，井栏又多一道新红。
+  - 分支结局：按《结局卡》条件念读
+  evaluation:
+    killer_id: h12_r01
+    required_fact_ids:
+    - f_h12_s01
+    - f_h12_s02
+    - f_h12_s03
+    - f_h12_truth
+    - f_h12_twist
+    culprit_basis: truth_text_name_frequency
+    role_kind: core_truth_bearer
+    has_murder: false
+  source_files: *id001
+persona_l1: []
+registry: null
+skeletons: []
+script_events: []

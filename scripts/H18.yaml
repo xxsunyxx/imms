@@ -1,0 +1,255 @@
+envelope_version: '1.0'
+script_id: H18
+title: 渡口·船钱
+created_at: ''
+source_files: &id001
+- refer\mystery-scripts-100\盒装本\H18_渡口·船钱\本盒完整内容.md
+- refer\mystery-scripts-100\盒装本\H18_渡口·船钱\封面.png
+- refer\mystery-scripts-100\盒装本\H18_渡口·船钱\线索卡.png
+- refer\mystery-scripts-100\盒装本\H18_渡口·船钱\角色卡\渡口·章篓.png
+- refer\mystery-scripts-100\盒装本\H18_渡口·船钱\角色卡\渡口·艄姑.png
+ontology:
+  schema_version: '0.3'
+  script_id: H18
+  title: 渡口·船钱
+  brief: 恐怖本 · 民俗怪谈·渡船｜2人｜进阶
+  world:
+    mode: truth_reconstruction
+    genre: 恐怖本
+    theme: 民俗怪谈·渡船
+    writer: 夜枭
+    players: 2
+    duration: 80 分钟
+    difficulty: 进阶
+    player_selectable: h18_r01,h18_r02
+  truth_graph:
+  - 雾河渡口有条老规矩：末班渡只载「数得清」的人，艄姑收船钱一人一枚，多一枚不收、少一枚不开。可连着三夜，钱匣里天亮总多出一枚湿漉漉的铜钱，压着一张没写名的渡条；而渡客名册上，那三夜都只记了一个人。货郎章篓偏赶末班过河，说昨夜分明看见船尾还坐着个低头的不肯抬头。今夜雾比往常稠，艄姑解缆前数了数钱匣——还是多一枚。河面没风，船却自己往河心偏了半尺，像那边有人在拉。
+  - 她在船板下藏了个躲债的旧客，每夜替他多投一枚钱凑「数得清」
+  - 撑了三十年末班渡的女艄公
+  - 他其实是债主派来探那个「消失的人」下落的
+  - 赶末班过河的货郎
+  facts:
+  - id: f_h18_pub
+    type: background
+    content: 雾河渡口有条老规矩：末班渡只载「数得清」的人，艄姑收船钱一人一枚，多一枚不收、少一枚不开。可连着三夜，钱匣里天亮总多出一枚湿漉漉的铜钱，压着一张没写名的渡条；而渡客名册上，那三夜都只记了一个人。货郎章篓偏赶末班过河，说昨夜分明看见船尾还坐着个低头的不肯抬头。今夜雾比往常稠，艄姑解缆前数了数钱匣——还是多一枚。河面没风，船却自己往河心偏了半尺，像那边有人在拉。
+    visibility: public
+    core: true
+    keywords:
+    - 数得清
+    - 雾河渡口有条老规矩
+    - 末班渡只载「数得清」的人
+    - 艄姑收船钱一人一枚
+    - 多一枚不收
+    - 少一枚不开
+    - 可连着三夜
+    - 钱匣里天亮总多出一枚湿漉漉的铜钱
+    - 压着一张没写名的渡条
+    - 而渡客名册上
+  - id: f_h18_s01
+    type: secret
+    content: 她在船板下藏了个躲债的旧客，每夜替他多投一枚钱凑「数得清」
+    visibility: private
+    core: true
+    keywords:
+    - 数得清
+    - 她在船板下藏了个躲债的旧客
+    - 每夜替他多投一枚钱凑「数得清」
+    - 渡口
+    - 艄姑
+    owner: h18_r01
+  - id: f_h18_role01
+    type: identity
+    content: 撑了三十年末班渡的女艄公
+    visibility: public
+    keywords:
+    - 撑了三十年末班渡的女艄公
+    owner: h18_r01
+  - id: f_h18_s02
+    type: secret
+    content: 他其实是债主派来探那个「消失的人」下落的
+    visibility: private
+    core: true
+    keywords:
+    - 消失的人
+    - 渡口
+    - 章篓
+    owner: h18_r02
+  - id: f_h18_role02
+    type: identity
+    content: 赶末班过河的货郎
+    visibility: public
+    keywords:
+    - 赶末班过河的货郎
+    owner: h18_r02
+  - id: f_h18_truth
+    type: truth
+    content: ''
+    visibility: truth
+    core: true
+    keywords: []
+  - id: f_h18_twist
+    type: twist
+    content: ''
+    visibility: truth
+    core: true
+    keywords: []
+  timeline_true: []
+  characters:
+  - id: h18_r01
+    name: 渡口·艄姑
+    role: 撑了三十年末班渡的女艄公
+    public_identity: 撑了三十年末班渡的女艄公
+    stance: 死守「钱数对人才开船」的老例、说多钱是河鬼搭渡
+    secret: 她在船板下藏了个躲债的旧客，每夜替他多投一枚钱凑「数得清」
+    goals:
+    - 撑到对方上岸远走，别让人查船板。
+    acts: '- 第一幕：雾夜解缆、钱匣又多一枚，二人聚船头，搜钱匣、名册、船板。
+
+      - 第二幕：对钱数、验单面水锈、查暗舱钉痕，冲突升级。
+
+      - 第三幕：还原「暗舱藏人—多投一枚凑数—债主探踪」，投票是否掀船板。'
+    hide_hunt: '- 隐瞒：她在船板下藏了个躲债的旧客，每夜替他多投一枚钱凑「数得清」 —— 用对话与搜证周旋，别一上来就摊牌。
+
+      - 追查：与「撑到对方上岸远走，别让人查船板。」相关的物证、他人证词里的矛盾、时间线缺口。'
+    intro: 「我是 渡口·艄姑，死守「钱数对人才开船」的老例、说多钱是河鬼搭渡。」
+    personality: 死守「钱数对人才开船」的老例、说多钱是河鬼搭渡
+    speaking_style: 「我是 渡口·艄姑，死守「钱数对人才开船」的老例、说多钱是河鬼搭渡。」
+    lexicon: ''
+    canon_evidence: []
+    known_fact_ids:
+    - f_h18_s01
+    is_victim: false
+    is_killer: true
+  - id: h18_r02
+    name: 渡口·章篓
+    role: 赶末班过河的货郎
+    public_identity: 赶末班过河的货郎
+    stance: 自称昨夜见船尾多个人、吓得今夜特意来壮胆
+    secret: 他其实是债主派来探那个「消失的人」下落的
+    goals:
+    - 借「河鬼搭渡」的乱，逼艄姑开船板验人。
+    acts: '- 第一幕：雾夜解缆、钱匣又多一枚，二人聚船头，搜钱匣、名册、船板。
+
+      - 第二幕：对钱数、验单面水锈、查暗舱钉痕，冲突升级。
+
+      - 第三幕：还原「暗舱藏人—多投一枚凑数—债主探踪」，投票是否掀船板。'
+    hide_hunt: '- 隐瞒：他其实是债主派来探那个「消失的人」下落的 —— 用对话与搜证周旋，别一上来就摊牌。
+
+      - 追查：与「借「河鬼搭渡」的乱，逼艄姑开船板验人。」相关的物证、他人证词里的矛盾、时间线缺口。'
+    intro: 「我是 渡口·章篓，自称昨夜见船尾多个人、吓得今夜特意来壮胆。」
+    personality: 自称昨夜见船尾多个人、吓得今夜特意来壮胆
+    speaking_style: 「我是 渡口·章篓，自称昨夜见船尾多个人、吓得今夜特意来壮胆。」
+    lexicon: ''
+    canon_evidence: []
+    known_fact_ids:
+    - f_h18_s02
+    is_victim: false
+    is_killer: false
+  clue_pool:
+  - h18_c01 钱匣天亮多出的铜钱，水锈只糊一面、另一面干燥，非整枚浸过河水。|logLR:h18_r01=1.5
+  - h18_c02 渡客名册三夜均只一人，渡条却用的是艄姑钱匣里同一种毛边纸。|logLR:h18_r01=2.0
+  - h18_c03 船板靠近船尾一块新钉过、钉眼发亮，下头是能容一人蜷身的暗舱。|logLR:h18_r01=2.0
+  - h18_c04 章篓货担夹层一张债主字条：「寻某人，末班渡，见船尾低头者即报」。|logLR:h18_r02=2.0
+  - h18_c05 缆桩绳结打的是「重载」扣，比名册一人的分量紧得多。|logLR:h18_r01=2.0
+  clues:
+  - id: h18_c01
+    title: 线索1
+    content: 钱匣天亮多出的铜钱，水锈只糊一面、另一面干燥，非整枚浸过河水。
+    type: physical
+    truth_value: true
+    stage: 0
+    reveals_fact_ids:
+    - f_h18_truth
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  - id: h18_c02
+    title: 线索2
+    content: 渡客名册三夜均只一人，渡条却用的是艄姑钱匣里同一种毛边纸。
+    type: physical
+    truth_value: true
+    stage: 1
+    reveals_fact_ids:
+    - f_h18_s01
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  - id: h18_c03
+    title: 线索3
+    content: 船板靠近船尾一块新钉过、钉眼发亮，下头是能容一人蜷身的暗舱。
+    type: physical
+    truth_value: true
+    stage: 2
+    reveals_fact_ids:
+    - f_h18_truth
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  - id: h18_c04
+    title: 线索4
+    content: 章篓货担夹层一张债主字条：「寻某人，末班渡，见船尾低头者即报」。
+    type: physical
+    truth_value: true
+    stage: 2
+    reveals_fact_ids:
+    - f_h18_s02
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  - id: h18_c05
+    title: 线索5
+    content: 缆桩绳结打的是「重载」扣，比名册一人的分量紧得多。
+    type: physical
+    truth_value: true
+    stage: 2
+    reveals_fact_ids:
+    - f_h18_truth
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  clue_fact_map:
+    h18_c01 钱匣天亮多出的铜钱，水锈只糊一面、另一面干燥，非整枚浸过河水。|logLR:h18_r01=1.5:
+    - f_h18_truth
+    h18_c01:
+    - f_h18_truth
+    h18_c02 渡客名册三夜均只一人，渡条却用的是艄姑钱匣里同一种毛边纸。|logLR:h18_r01=2.0:
+    - f_h18_s01
+    h18_c02:
+    - f_h18_s01
+    h18_c03 船板靠近船尾一块新钉过、钉眼发亮，下头是能容一人蜷身的暗舱。|logLR:h18_r01=2.0:
+    - f_h18_truth
+    h18_c03:
+    - f_h18_truth
+    h18_c04 章篓货担夹层一张债主字条：「寻某人，末班渡，见船尾低头者即报」。|logLR:h18_r02=2.0:
+    - f_h18_s02
+    h18_c04:
+    - f_h18_s02
+    h18_c05 缆桩绳结打的是「重载」扣，比名册一人的分量紧得多。|logLR:h18_r01=2.0:
+    - f_h18_truth
+    h18_c05:
+    - f_h18_truth
+  plot_locks:
+  - 第一幕：雾夜解缆、钱匣又多一枚，二人聚船头，搜钱匣、名册、船板。
+  - 第二幕：对钱数、验单面水锈、查暗舱钉痕，冲突升级。
+  - 第三幕：还原「暗舱藏人—多投一枚凑数—债主探踪」，投票是否掀船板。
+  - 第一幕：雾夜解缆、钱匣又多一枚，二人聚船头，搜钱匣、名册、船板。
+  - 第二幕：对钱数、验单面水锈、查暗舱钉痕，冲突升级。
+  - 第三幕：还原「暗舱藏人—多投一枚凑数—债主探踪」，投票是否掀船板。
+  endings:
+  - 主结局：艄姑把躲债旧客藏在船尾暗舱，按老例「一人一钱」替他多投一枚、好让末班渡「数得清」照常开；章篓受债主之托探踪，编「船尾低头人」的鬼话逼她掀板。证据链：钱多一枚→单面水锈→名册一人／同纸渡条→新钉暗舱→债主字条→重载缆扣。主结局：船板当众掀开、旧客趁雾上岸，艄姑认下破例。分支：若投票「不掀」，明晨钱匣里变成多两枚湿钱。
+  - 分支结局：按《结局卡》条件念读
+  evaluation:
+    killer_id: h18_r01
+    required_fact_ids:
+    - f_h18_s01
+    - f_h18_s02
+    - f_h18_truth
+    - f_h18_twist
+    culprit_basis: truth_text_name_frequency
+    role_kind: core_truth_bearer
+    has_murder: false
+  source_files: *id001
+persona_l1: []
+registry: null
+skeletons: []
+script_events: []

@@ -1,0 +1,241 @@
+envelope_version: '1.0'
+script_id: H10
+title: 童谣·数到七
+created_at: ''
+source_files: &id001
+- refer\mystery-scripts-100\盒装本\H10_童谣·数到七\本盒完整内容.md
+- refer\mystery-scripts-100\盒装本\H10_童谣·数到七\封面.png
+- refer\mystery-scripts-100\盒装本\H10_童谣·数到七\线索卡.png
+- refer\mystery-scripts-100\盒装本\H10_童谣·数到七\角色卡\童谣·全叔.png
+- refer\mystery-scripts-100\盒装本\H10_童谣·数到七\角色卡\童谣·晚姑.png
+ontology:
+  schema_version: '0.3'
+  script_id: H10
+  title: 童谣·数到七
+  brief: 恐怖本 · 都市传说·童谣｜2人｜入门
+  world:
+    mode: truth_reconstruction
+    genre: 恐怖本
+    theme: 都市传说·童谣
+    writer: 夜枭
+    players: 2
+    duration: 75 分钟
+    difficulty: 入门
+    player_selectable: h10_r01,h10_r02
+  truth_graph:
+  - 城郊新村的旧幼儿园要拆，围挡里头还留着一架锈秋千。附近小孩传唱一首没人教过的顺口溜：「一数梯，二数梯……数到七，别回头。」传得邪乎：谁在秋千上数到七，身后就会多一级本不存在的台阶。代课老师晚姑小时候唱过这歌，如今回来清点旧物；看工地的更夫全叔说，昨夜分明听见围挡里有小孩数数，数到七就停了，可这园子封了整十年。风推秋千，铁链一声、一声，像在替谁打拍子。秋千座底下，压着半张泛黄的点名册。
+  - 十年前那场「少了一个孩子」的事故，是她当年点名漏数造成的
+  - 曾在此代课、如今回来清点的女先生
+  - 他每晚在围挡里用铁皮敲出「数到七」的节拍，吓人别近秋千
+  - 看守拆迁工地的老更夫
+  facts:
+  - id: f_h10_pub
+    type: background
+    content: 城郊新村的旧幼儿园要拆，围挡里头还留着一架锈秋千。附近小孩传唱一首没人教过的顺口溜：「一数梯，二数梯……数到七，别回头。」传得邪乎：谁在秋千上数到七，身后就会多一级本不存在的台阶。代课老师晚姑小时候唱过这歌，如今回来清点旧物；看工地的更夫全叔说，昨夜分明听见围挡里有小孩数数，数到七就停了，可这园子封了整十年。风推秋千，铁链一声、一声，像在替谁打拍子。秋千座底下，压着半张泛黄的点名册。
+    visibility: public
+    core: true
+    keywords:
+    - 城郊新村的旧幼儿园要拆
+    - 围挡里头还留着一架锈秋千
+    - 附近小孩传唱一首没人教过的顺口溜
+    - 「一数梯
+    - 二数梯……数到七
+    - 别回头
+    - 」传得邪乎
+    - 谁在秋千上数到七
+    - 身后就会多一级本不存在的台阶
+    - 代课老师晚姑小时候唱过这歌
+  - id: f_h10_s01
+    type: secret
+    content: 十年前那场「少了一个孩子」的事故，是她当年点名漏数造成的
+    visibility: private
+    core: true
+    keywords:
+    - 少了一个孩子
+    - 十年前那场「少了一个孩子」的事故
+    - 是她当年点名漏数造成的
+    - 童谣
+    - 晚姑
+    owner: h10_r01
+  - id: f_h10_role01
+    type: identity
+    content: 曾在此代课、如今回来清点的女先生
+    visibility: public
+    keywords:
+    - 曾在此代课
+    - 如今回来清点的女先生
+    owner: h10_r01
+  - id: f_h10_s02
+    type: secret
+    content: 他每晚在围挡里用铁皮敲出「数到七」的节拍，吓人别近秋千
+    visibility: private
+    core: true
+    keywords:
+    - 数到七
+    - 吓人别近秋千
+    - 童谣
+    - 全叔
+    owner: h10_r02
+  - id: f_h10_role02
+    type: identity
+    content: 看守拆迁工地的老更夫
+    visibility: public
+    keywords:
+    - 看守拆迁工地的老更夫
+    owner: h10_r02
+  - id: f_h10_truth
+    type: truth
+    content: ''
+    visibility: truth
+    core: true
+    keywords: []
+  - id: f_h10_twist
+    type: twist
+    content: ''
+    visibility: truth
+    core: true
+    keywords: []
+  timeline_true: []
+  characters:
+  - id: h10_r01
+    name: 童谣·晚姑
+    role: 曾在此代课、如今回来清点的女先生
+    public_identity: 曾在此代课、如今回来清点的女先生
+    stance: 说是收拾旧教具、顺便看看老园子
+    secret: 十年前那场「少了一个孩子」的事故，是她当年点名漏数造成的
+    goals:
+    - 找回点名册，把「七个」改成「六个」好让旧账合上。
+    acts: '- 第一幕：风推秋千，二人入园，第一轮搜册子、铁链、围挡。
+
+      - 第二幕：数童谣层数、比笔迹、验敲痕，冲突升级。
+
+      - 第三幕：还原「漏点—补名—敲七护册」，投票是否把册子交出去。'
+    hide_hunt: '- 隐瞒：十年前那场「少了一个孩子」的事故，是她当年点名漏数造成的 —— 用对话与搜证周旋，别一上来就摊牌。
+
+      - 追查：与「找回点名册，把「七个」改成「六个」好让旧账合上。」相关的物证、他人证词里的矛盾、时间线缺口。'
+    intro: 「我是 童谣·晚姑，说是收拾旧教具、顺便看看老园子。」
+    personality: 说是收拾旧教具、顺便看看老园子
+    speaking_style: 「我是 童谣·晚姑，说是收拾旧教具、顺便看看老园子。」
+    lexicon: ''
+    canon_evidence: []
+    known_fact_ids:
+    - f_h10_s01
+    is_victim: false
+    is_killer: true
+  - id: h10_r02
+    name: 童谣·全叔
+    role: 看守拆迁工地的老更夫
+    public_identity: 看守拆迁工地的老更夫
+    stance: 只管巡夜、说闹小孩哭全是风声
+    secret: 他每晚在围挡里用铁皮敲出「数到七」的节拍，吓人别近秋千
+    goals:
+    - 护住秋千座下那半张册子，等当年家长来寻。
+    acts: '- 第一幕：风推秋千，二人入园，第一轮搜册子、铁链、围挡。
+
+      - 第二幕：数童谣层数、比笔迹、验敲痕，冲突升级。
+
+      - 第三幕：还原「漏点—补名—敲七护册」，投票是否把册子交出去。'
+    hide_hunt: '- 隐瞒：他每晚在围挡里用铁皮敲出「数到七」的节拍，吓人别近秋千 —— 用对话与搜证周旋，别一上来就摊牌。
+
+      - 追查：与「护住秋千座下那半张册子，等当年家长来寻。」相关的物证、他人证词里的矛盾、时间线缺口。'
+    intro: 「我是 童谣·全叔，只管巡夜、说闹小孩哭全是风声。」
+    personality: 只管巡夜、说闹小孩哭全是风声
+    speaking_style: 「我是 童谣·全叔，只管巡夜、说闹小孩哭全是风声。」
+    lexicon: ''
+    canon_evidence: []
+    known_fact_ids:
+    - f_h10_s02
+    is_victim: false
+    is_killer: false
+  clue_pool:
+  - h10_c01 秋千座下半张点名册：六个名字墨色一致，末行「第七个」墨色发亮、是后补的。|logLR:h10_r01=1.5
+  - h10_c02 秋千铁链正好七道锈环，最上一环有铁皮反复敲出的亮痕。|logLR:h10_r01=2.0
+  - h10_c03 围挡内侧一处铁皮，边缘有规律的七下敲痕，与更夫巡夜簿时辰吻合。|logLR:h10_r01=2.0
+  - h10_c04 晚姑旧教案夹着一张十年前的点名草稿，写着「实到六，漏点一」。|logLR:h10_r01=2.0
+  clues:
+  - id: h10_c01
+    title: 线索1
+    content: 秋千座下半张点名册：六个名字墨色一致，末行「第七个」墨色发亮、是后补的。
+    type: physical
+    truth_value: true
+    stage: 0
+    reveals_fact_ids:
+    - f_h10_truth
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  - id: h10_c02
+    title: 线索2
+    content: 秋千铁链正好七道锈环，最上一环有铁皮反复敲出的亮痕。
+    type: physical
+    truth_value: true
+    stage: 1
+    reveals_fact_ids:
+    - f_h10_truth
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  - id: h10_c03
+    title: 线索3
+    content: 围挡内侧一处铁皮，边缘有规律的七下敲痕，与更夫巡夜簿时辰吻合。
+    type: physical
+    truth_value: true
+    stage: 2
+    reveals_fact_ids:
+    - f_h10_truth
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  - id: h10_c04
+    title: 线索4
+    content: 晚姑旧教案夹着一张十年前的点名草稿，写着「实到六，漏点一」。
+    type: physical
+    truth_value: true
+    stage: 2
+    reveals_fact_ids:
+    - f_h10_s01
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  clue_fact_map:
+    h10_c01 秋千座下半张点名册：六个名字墨色一致，末行「第七个」墨色发亮、是后补的。|logLR:h10_r01=1.5:
+    - f_h10_truth
+    h10_c01:
+    - f_h10_truth
+    h10_c02 秋千铁链正好七道锈环，最上一环有铁皮反复敲出的亮痕。|logLR:h10_r01=2.0:
+    - f_h10_truth
+    h10_c02:
+    - f_h10_truth
+    h10_c03 围挡内侧一处铁皮，边缘有规律的七下敲痕，与更夫巡夜簿时辰吻合。|logLR:h10_r01=2.0:
+    - f_h10_truth
+    h10_c03:
+    - f_h10_truth
+    h10_c04 晚姑旧教案夹着一张十年前的点名草稿，写着「实到六，漏点一」。|logLR:h10_r01=2.0:
+    - f_h10_s01
+    h10_c04:
+    - f_h10_s01
+  plot_locks:
+  - 第一幕：风推秋千，二人入园，第一轮搜册子、铁链、围挡。
+  - 第二幕：数童谣层数、比笔迹、验敲痕，冲突升级。
+  - 第三幕：还原「漏点—补名—敲七护册」，投票是否把册子交出去。
+  - 第一幕：风推秋千，二人入园，第一轮搜册子、铁链、围挡。
+  - 第二幕：数童谣层数、比笔迹、验敲痕，冲突升级。
+  - 第三幕：还原「漏点—补名—敲七护册」，投票是否把册子交出去。
+  endings:
+  - 主结局：十年前晚姑点名漏数，一个孩子被关在园里出事；全叔把半张真实点名册压在秋千下，用「数到七」的节拍吓人别近，等家长来认；晚姑如今想补名合账、把「六」改回「七」。证据链：末行补墨→旧教案「漏点一」→七道锈环亮痕→围挡七下敲痕→巡夜簿。主结局：册子交出，旧账重见、漏点被认下。分支：若投票「不交」，秋千在拆园那天自己晃了七下，册子不知所终。
+  - 分支结局：按《结局卡》条件念读
+  evaluation:
+    killer_id: h10_r01
+    required_fact_ids:
+    - f_h10_s01
+    - f_h10_s02
+    - f_h10_truth
+    - f_h10_twist
+    culprit_basis: truth_text_name_frequency
+    role_kind: core_truth_bearer
+    has_murder: false
+  source_files: *id001
+persona_l1: []
+registry: null
+skeletons: []
+script_events: []

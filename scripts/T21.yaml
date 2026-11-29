@@ -1,0 +1,314 @@
+envelope_version: '1.0'
+script_id: T21
+title: 空屋在回答
+created_at: ''
+source_files: &id001
+- refer\mystery-scripts-100\盒装本\T21_空屋在回答\本盒完整内容.md
+- refer\mystery-scripts-100\盒装本\T21_空屋在回答\封面.png
+- refer\mystery-scripts-100\盒装本\T21_空屋在回答\线索卡.png
+- refer\mystery-scripts-100\盒装本\T21_空屋在回答\角色卡\空屋·闻笛.png
+- refer\mystery-scripts-100\盒装本\T21_空屋在回答\角色卡\空屋·阮青.png
+- refer\mystery-scripts-100\盒装本\T21_空屋在回答\角色卡\空屋·顾行.png
+ontology:
+  schema_version: '0.3'
+  script_id: T21
+  title: 空屋在回答
+  brief: 反转本 · 叙诡·传声筒留声伪人声｜3人｜进阶
+  world:
+    mode: truth_reconstruction
+    genre: 反转本
+    theme: 叙诡·传声筒留声伪人声
+    writer: 叙诡生
+    players: 3
+    duration: 建议 60–120 分钟
+    difficulty: 进阶
+    player_selectable: t21_r01,t21_r02,t21_r03
+  truth_graph:
+  - 山间「回声宅」空置多年，与守林站间留着一截矿上喊话用的铁皮传声筒。富商简翁约三人中一位当夜来谈遗产，酉时却在宅后天井坠井身亡。顾行、阮青、闻笛都作证：戌时分听见空宅里简翁与人说话，还清楚喊了句「钥匙在井栏」。既然戌时人还活着，死亡便该在戌时之后，谁有戌时不在场谁就干净。可那宅子戌时根本空着，门封未启、灯也没点；三人被大雪困在守林站，各执一词，怀里那块停在酉正的怀表却没人肯先掏出来。
+  - 传声筒站房那头的筒口，是我刚用松脂重新封过的
+  - 守林人，管着传声筒那头的站房
+  - 我贴着墙只听见嗡嗡尾音，一个字也没听清，却跟着别人说了「听清了」
+  - 简翁远亲，候选继承人
+  - 我刻过一枚标「井栏·酉正」的蜡筒，里头正是那句喊话
+  - 钟表匠兼录音师，替简翁修过怀表
+  facts:
+  - id: f_t21_pub
+    type: background
+    content: 山间「回声宅」空置多年，与守林站间留着一截矿上喊话用的铁皮传声筒。富商简翁约三人中一位当夜来谈遗产，酉时却在宅后天井坠井身亡。顾行、阮青、闻笛都作证：戌时分听见空宅里简翁与人说话，还清楚喊了句「钥匙在井栏」。既然戌时人还活着，死亡便该在戌时之后，谁有戌时不在场谁就干净。可那宅子戌时根本空着，门封未启、灯也没点；三人被大雪困在守林站，各执一词，怀里那块停在酉正的怀表却没人肯先掏出来。
+    visibility: public
+    core: true
+    keywords:
+    - 回声宅
+    - 钥匙在井栏
+    - 山间「回声宅」空置多年
+    - 富商简翁约三人中一位当夜来谈遗产
+    - 酉时却在宅后天井坠井身亡
+    - 闻笛都作证
+    - 戌时分听见空宅里简翁与人说话
+    - 还清楚喊了句「钥匙在井栏」
+    - 既然戌时人还活着
+    - 死亡便该在戌时之后
+  - id: f_t21_s01
+    type: secret
+    content: 传声筒站房那头的筒口，是我刚用松脂重新封过的
+    visibility: private
+    core: true
+    keywords:
+    - 传声筒站房那头的筒口
+    - 是我刚用松脂重新封过的
+    - 空屋
+    - 顾行
+    owner: t21_r01
+  - id: f_t21_role01
+    type: identity
+    content: 守林人，管着传声筒那头的站房
+    visibility: public
+    keywords:
+    - 守林人
+    - 管着传声筒那头的站房
+    owner: t21_r01
+  - id: f_t21_s02
+    type: secret
+    content: 我贴着墙只听见嗡嗡尾音，一个字也没听清，却跟着别人说了「听清了」
+    visibility: private
+    core: true
+    keywords:
+    - 听清了
+    - 我贴着墙只听见嗡嗡尾音
+    - 一个字也没听清
+    - 却跟着别人说了「听清了」
+    - 空屋
+    - 阮青
+    owner: t21_r02
+  - id: f_t21_role02
+    type: identity
+    content: 简翁远亲，候选继承人
+    visibility: public
+    keywords:
+    - 简翁远亲
+    - 候选继承人
+    owner: t21_r02
+  - id: f_t21_s03
+    type: secret
+    content: 我刻过一枚标「井栏·酉正」的蜡筒，里头正是那句喊话
+    visibility: private
+    core: true
+    keywords:
+    - 井栏·酉正
+    - 我刻过一枚标「井栏·酉正」的蜡筒
+    - 里头正是那句喊话
+    - 空屋
+    - 闻笛
+    owner: t21_r03
+  - id: f_t21_role03
+    type: identity
+    content: 钟表匠兼录音师，替简翁修过怀表
+    visibility: public
+    keywords:
+    - 钟表匠兼录音师
+    - 替简翁修过怀表
+    owner: t21_r03
+  - id: f_t21_truth
+    type: truth
+    content: ''
+    visibility: truth
+    core: true
+    keywords: []
+  - id: f_t21_twist
+    type: twist
+    content: ''
+    visibility: truth
+    core: true
+    keywords: []
+  timeline_true: []
+  characters:
+  - id: t21_r01
+    name: 空屋·顾行
+    role: 守林人，管着传声筒那头的站房
+    public_identity: 守林人，管着传声筒那头的站房
+    stance: 我戌时在院里巡山，只听见屋里有人说话，没进过宅
+    secret: 传声筒站房那头的筒口，是我刚用松脂重新封过的
+    goals:
+    - 让「戌时屋里有人」坐实，好把死亡时间往后挪。
+    acts: '- 第一幕：三人各述「戌时听见的对话」，搜空宅与天井，取得传声筒、蜡筒、井栏钥匙、怀表。
+
+      - 第二幕：得出伪解答「戌时简翁仍在谈遗产，死亡在戌时后，有戌时不在场者排除」。
+
+      - 第三幕：传声筒新蜡、蜡筒两拍回响、井栏钥匙、定向听音差异与怀表酉正并呈，翻案。'
+    hide_hunt: '- 隐瞒：传声筒站房那头的筒口，是我刚用松脂重新封过的 —— 用对话与搜证周旋，别一上来就摊牌。
+
+      - 追查：与「让「戌时屋里有人」坐实，好把死亡时间往后挪。」相关的物证、他人证词里的矛盾、时间线缺口。'
+    intro: 「我是 空屋·顾行，我戌时在院里巡山，只听见屋里有人说话，没进过宅。」
+    personality: 我戌时在院里巡山，只听见屋里有人说话，没进过宅
+    speaking_style: 「我是 空屋·顾行，我戌时在院里巡山，只听见屋里有人说话，没进过宅。」
+    lexicon: ''
+    canon_evidence: []
+    known_fact_ids:
+    - f_t21_s01
+    is_victim: false
+    is_killer: true
+  - id: t21_r02
+    name: 空屋·阮青
+    role: 简翁远亲，候选继承人
+    public_identity: 简翁远亲，候选继承人
+    stance: 我戌时在守林站烤火，听见喊话才跑去看，人已经没了
+    secret: 我贴着墙只听见嗡嗡尾音，一个字也没听清，却跟着别人说了「听清了」
+    goals:
+    - 别让人发现我的证词是附和的。
+    acts: '- 第一幕：三人各述「戌时听见的对话」，搜空宅与天井，取得传声筒、蜡筒、井栏钥匙、怀表。
+
+      - 第二幕：得出伪解答「戌时简翁仍在谈遗产，死亡在戌时后，有戌时不在场者排除」。
+
+      - 第三幕：传声筒新蜡、蜡筒两拍回响、井栏钥匙、定向听音差异与怀表酉正并呈，翻案。'
+    hide_hunt: '- 隐瞒：我贴着墙只听见嗡嗡尾音，一个字也没听清，却跟着别人说了「听清了」 —— 用对话与搜证周旋，别一上来就摊牌。
+
+      - 追查：与「别让人发现我的证词是附和的。」相关的物证、他人证词里的矛盾、时间线缺口。'
+    intro: 「我是 空屋·阮青，我戌时在守林站烤火，听见喊话才跑去看，人已经没了。」
+    personality: 我戌时在守林站烤火，听见喊话才跑去看，人已经没了
+    speaking_style: 「我是 空屋·阮青，我戌时在守林站烤火，听见喊话才跑去看，人已经没了。」
+    lexicon: ''
+    canon_evidence: []
+    known_fact_ids:
+    - f_t21_s02
+    is_victim: false
+    is_killer: false
+  - id: t21_r03
+    name: 空屋·闻笛
+    role: 钟表匠兼录音师，替简翁修过怀表
+    public_identity: 钟表匠兼录音师，替简翁修过怀表
+    stance: 我只管修表，戌时那句话是简翁自己喊的
+    secret: 我刻过一枚标「井栏·酉正」的蜡筒，里头正是那句喊话
+    goals:
+    - 弄清是谁把酉正的录音在戌时放了出去。
+    acts: '- 第一幕：三人各述「戌时听见的对话」，搜空宅与天井，取得传声筒、蜡筒、井栏钥匙、怀表。
+
+      - 第二幕：得出伪解答「戌时简翁仍在谈遗产，死亡在戌时后，有戌时不在场者排除」。
+
+      - 第三幕：传声筒新蜡、蜡筒两拍回响、井栏钥匙、定向听音差异与怀表酉正并呈，翻案。'
+    hide_hunt: '- 隐瞒：我刻过一枚标「井栏·酉正」的蜡筒，里头正是那句喊话 —— 用对话与搜证周旋，别一上来就摊牌。
+
+      - 追查：与「弄清是谁把酉正的录音在戌时放了出去。」相关的物证、他人证词里的矛盾、时间线缺口。'
+    intro: 「我是 空屋·闻笛，我只管修表，戌时那句话是简翁自己喊的。」
+    personality: 我只管修表，戌时那句话是简翁自己喊的
+    speaking_style: 「我是 空屋·闻笛，我只管修表，戌时那句话是简翁自己喊的。」
+    lexicon: ''
+    canon_evidence: []
+    known_fact_ids:
+    - f_t21_s03
+    is_victim: false
+    is_killer: false
+  clue_pool:
+  - t21_c01 空宅与守林站之间那截锈死铁皮传声筒，筒口内壁有新封的松脂与蜡，显系刚被人启用过。|logLR:t21_r01=1.5
+  - t21_c02 闻笛的蜡筒刻着「井栏·酉正」，内容正是「钥匙在井栏」，末尾带着天井穹顶特有的两拍空响——是「放出来」的，不是活人当场说的|logLR:t21_r03=2.0
+  - t21_c03 井栏石缝里卡着一把黄铜钥匙，与那句喊话吻合：话是酉正临终留的，井栏下也真有物，戌时无人再需交代它。|logLR:t21_r01=2.0
+  - t21_c04 三人证词里，站在院中回声焦点的顾行「字字听清」，贴墙的阮青只听见嗡嗡尾音——合定向传声加回声，不合屋里面对面说话。|logLR:t21_r01=2.0|logLR:t21_r02=2.0
+  - t21_c05 简翁怀表撞停在酉正，与「戌时仍活」直接冲突；表盖内侧还压着井栏青苔。|logLR:t21_r01=2.0
+  clues:
+  - id: t21_c01
+    title: 线索1
+    content: 空宅与守林站之间那截锈死铁皮传声筒，筒口内壁有新封的松脂与蜡，显系刚被人启用过。
+    type: physical
+    truth_value: true
+    stage: 0
+    reveals_fact_ids:
+    - f_t21_truth
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  - id: t21_c02
+    title: 线索2
+    content: 闻笛的蜡筒刻着「井栏·酉正」，内容正是「钥匙在井栏」，末尾带着天井穹顶特有的两拍空响——是「放出来」的，不是活人当场说的。
+    type: physical
+    truth_value: true
+    stage: 1
+    reveals_fact_ids:
+    - f_t21_s03
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  - id: t21_c03
+    title: 线索3
+    content: 井栏石缝里卡着一把黄铜钥匙，与那句喊话吻合：话是酉正临终留的，井栏下也真有物，戌时无人再需交代它。
+    type: physical
+    truth_value: true
+    stage: 2
+    reveals_fact_ids:
+    - f_t21_truth
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  - id: t21_c04
+    title: 线索4
+    content: 三人证词里，站在院中回声焦点的顾行「字字听清」，贴墙的阮青只听见嗡嗡尾音——合定向传声加回声，不合屋里面对面说话。
+    type: physical
+    truth_value: true
+    stage: 2
+    reveals_fact_ids:
+    - f_t21_s01
+    - f_t21_s02
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  - id: t21_c05
+    title: 线索5
+    content: 简翁怀表撞停在酉正，与「戌时仍活」直接冲突；表盖内侧还压着井栏青苔。
+    type: physical
+    truth_value: true
+    stage: 2
+    reveals_fact_ids:
+    - f_t21_truth
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  clue_fact_map:
+    t21_c01 空宅与守林站之间那截锈死铁皮传声筒，筒口内壁有新封的松脂与蜡，显系刚被人启用过。|logLR:t21_r01=1.5:
+    - f_t21_truth
+    t21_c01:
+    - f_t21_truth
+    t21_c02 闻笛的蜡筒刻着「井栏·酉正」，内容正是「钥匙在井栏」，末尾带着天井穹顶特有的两拍空响——是「放出来」的，不是活人当场说的|logLR:t21_r03=2.0:
+    - f_t21_s03
+    t21_c02:
+    - f_t21_s03
+    t21_c03 井栏石缝里卡着一把黄铜钥匙，与那句喊话吻合：话是酉正临终留的，井栏下也真有物，戌时无人再需交代它。|logLR:t21_r01=2.0:
+    - f_t21_truth
+    t21_c03:
+    - f_t21_truth
+    t21_c04 三人证词里，站在院中回声焦点的顾行「字字听清」，贴墙的阮青只听见嗡嗡尾音——合定向传声加回声，不合屋里面对面说话。|logLR:t21_r01=2.0|logLR:t21_r02=2.0:
+    - f_t21_s01
+    - f_t21_s02
+    t21_c04:
+    - f_t21_s01
+    - f_t21_s02
+    t21_c05 简翁怀表撞停在酉正，与「戌时仍活」直接冲突；表盖内侧还压着井栏青苔。|logLR:t21_r01=2.0:
+    - f_t21_truth
+    t21_c05:
+    - f_t21_truth
+  plot_locks:
+  - 第一幕：三人各述「戌时听见的对话」，搜空宅与天井，取得传声筒、蜡筒、井栏钥匙、怀表。
+  - 第二幕：得出伪解答「戌时简翁仍在谈遗产，死亡在戌时后，有戌时不在场者排除」。
+  - 第三幕：传声筒新蜡、蜡筒两拍回响、井栏钥匙、定向听音差异与怀表酉正并呈，翻案。
+  - 第一幕：三人各述「戌时听见的对话」，搜空宅与天井，取得传声筒、蜡筒、井栏钥匙、怀表。
+  - 第二幕：得出伪解答「戌时简翁仍在谈遗产，死亡在戌时后，有戌时不在场者排除」。
+  - 第三幕：传声筒新蜡、蜡筒两拍回响、井栏钥匙、定向听音差异与怀表酉正并呈，翻案。
+  - 第一幕：三人各述「戌时听见的对话」，搜空宅与天井，取得传声筒、蜡筒、井栏钥匙、怀表。
+  - 第二幕：得出伪解答「戌时简翁仍在谈遗产，死亡在戌时后，有戌时不在场者排除」。
+  - 第三幕：传声筒新蜡、蜡筒两拍回响、井栏钥匙、定向听音差异与怀表酉正并呈，翻案。
+  endings:
+  - 主结局：简翁酉正在天井失足前，对着井口喊出藏钥匙处，声经传声筒被闻笛的蜡筒录下；顾行戌时在站房那头重播这段录音，借穹顶回声造出「屋里仍在谈遗产」的假象，把死亡推后以洗自己的戌时行踪。真解答：戌时无人，酉正已死，伪造回声者即凶手。主结局：蜡筒与怀表对质，顾行认罪，遗产按酉正遗嘱处置。分支：若玩家把「听见声音」直接当成「有人在」，便落入伪解答、真凶脱身。
+  - 分支结局：按《结局卡》条件念读
+  evaluation:
+    killer_id: t21_r01
+    required_fact_ids:
+    - f_t21_s01
+    - f_t21_s02
+    - f_t21_s03
+    - f_t21_truth
+    - f_t21_twist
+    culprit_basis: truth_text_name_frequency
+    role_kind: core_truth_bearer
+    has_murder: false
+  source_files: *id001
+persona_l1: []
+registry: null
+skeletons: []
+script_events: []

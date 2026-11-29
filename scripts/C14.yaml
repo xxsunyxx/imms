@@ -1,0 +1,228 @@
+envelope_version: '1.0'
+script_id: C14
+title: 越不去越续卡
+created_at: ''
+source_files: &id001
+- refer\mystery-scripts-100\盒装本\C14_越不去越续卡\本盒完整内容.md
+- refer\mystery-scripts-100\盒装本\C14_越不去越续卡\封面.png
+- refer\mystery-scripts-100\盒装本\C14_越不去越续卡\线索卡.png
+- refer\mystery-scripts-100\盒装本\C14_越不去越续卡\角色卡\甲方·办卡张.png
+- refer\mystery-scripts-100\盒装本\C14_越不去越续卡\角色卡\非酋·年卡空.png
+ontology:
+  schema_version: '0.3'
+  script_id: C14
+  title: 越不去越续卡
+  brief: 搞笑本 · 沙雕·缺席续卡存钱罐｜2人｜入门
+  world:
+    mode: truth_reconstruction
+    genre: 搞笑本
+    theme: 沙雕·缺席续卡存钱罐
+    writer: 哈哈镜
+    players: 2
+    duration: 建议 60 分钟
+    difficulty: 入门
+    player_selectable: c14_r01,c14_r02
+  truth_graph:
+  - 健身房年底冲业绩，销售办卡张把「办一年送一年」喊得震天响，非酋年卡空当场刷卡，从此再没踏进过器械区一步。转眼又到续费日，年卡空抱着一叠签到机吐出来的小票来讨说法：每张都盖着「已打卡」，可他分明连门锁密码都背不全。办卡张一边递鸡汤卡一边往后缩，两人隔着前台把年卡背面那行蚂蚁大的小字凑到灯下，越读越觉得这卡不去反而更划算。
+  - 他一次都没去过，那些章是签到机自动盖的安慰票
+  - 办卡当天最踊跃、此后全年隐身的会员，运气差到抽奖只中过谢谢参与
+  - 培训手册夹页写着「卖出去就别提醒，续期靠自动」
+  - 把年卡当方案卖的金牌销售，话术里从没有「不来」二字
+  facts:
+  - id: f_c14_pub
+    type: background
+    content: 健身房年底冲业绩，销售办卡张把「办一年送一年」喊得震天响，非酋年卡空当场刷卡，从此再没踏进过器械区一步。转眼又到续费日，年卡空抱着一叠签到机吐出来的小票来讨说法：每张都盖着「已打卡」，可他分明连门锁密码都背不全。办卡张一边递鸡汤卡一边往后缩，两人隔着前台把年卡背面那行蚂蚁大的小字凑到灯下，越读越觉得这卡不去反而更划算。
+    visibility: public
+    core: true
+    keywords:
+    - 办一年送一年
+    - 已打卡
+    - 健身房年底冲业绩
+    - 非酋年卡空当场刷卡
+    - 从此再没踏进过器械区一步
+    - 转眼又到续费日
+    - 每张都盖着「已打卡」
+    - 可他分明连门锁密码都背不全
+    - 办卡张一边递鸡汤卡一边往后缩
+    - 越读越觉得这卡不去反而更划算
+  - id: f_c14_s01
+    type: secret
+    content: 他一次都没去过，那些章是签到机自动盖的安慰票
+    visibility: private
+    core: true
+    keywords:
+    - 他一次都没去过
+    - 那些章是签到机自动盖的安慰票
+    - 非酋
+    - 年卡空
+    owner: c14_r01
+  - id: f_c14_role01
+    type: identity
+    content: 办卡当天最踊跃、此后全年隐身的会员，运气差到抽奖只中过谢谢参与
+    visibility: public
+    keywords:
+    - 办卡当天最踊跃
+    - 此后全年隐身的会员
+    - 运气差到抽奖只中过谢谢参与
+    owner: c14_r01
+  - id: f_c14_s02
+    type: secret
+    content: 培训手册夹页写着「卖出去就别提醒，续期靠自动」
+    visibility: private
+    core: true
+    keywords:
+    - 卖出去就别提醒，续期靠自动
+    - 培训手册夹页写着「卖出去就别提醒
+    - 续期靠自动」
+    - 甲方
+    - 办卡张
+    owner: c14_r02
+  - id: f_c14_role02
+    type: identity
+    content: 把年卡当方案卖的金牌销售，话术里从没有「不来」二字
+    visibility: public
+    keywords:
+    - 不来
+    - 把年卡当方案卖的金牌销售
+    - 话术里从没有「不来」二字
+    owner: c14_r02
+  - id: f_c14_truth
+    type: truth
+    content: ''
+    visibility: truth
+    core: true
+    keywords: []
+  - id: f_c14_twist
+    type: twist
+    content: ''
+    visibility: truth
+    core: true
+    keywords: []
+  timeline_true: []
+  characters:
+  - id: c14_r01
+    name: 非酋·年卡空
+    role: 办卡当天最踊跃、此后全年隐身的会员，运气差到抽奖只中过谢谢参与
+    public_identity: 办卡当天最踊跃、此后全年隐身的会员，运气差到抽奖只中过谢谢参与
+    stance: 举着一叠「已打卡」小票，坚称自己天天来练、要求退钱
+    secret: 他一次都没去过，那些章是签到机自动盖的安慰票
+    goals:
+    - 把「没去」说成「去了」，好理直气壮再蹭一年。
+    acts: '- 第一幕：年卡空抱着小票来讨说法，办卡张递鸡汤卡打太极，两人对着「已打卡」章互相恭喜。
+
+      - 第二幕：缺席存钱罐开投，硬币越投越多，小票越摞越厚，玩家轮流朗读鸡汤卡，谁先念错谁盖「再来一年」。
+
+      - 第三幕：卡背小字与培训夹页同时凑到灯下，两人争着证明「自己才是没去的那一方」，章盖得停不下来。'
+    hide_hunt: '- 隐瞒：他一次都没去过，那些章是签到机自动盖的安慰票 —— 用对话与搜证周旋，别一上来就摊牌。
+
+      - 追查：与「把「没去」说成「去了」，好理直气壮再蹭一年。」相关的物证、他人证词里的矛盾、时间线缺口。'
+    intro: 「我是 非酋·年卡空，举着一叠「已打卡」小票，坚称自己天天来练、要求退钱。」
+    personality: 举着一叠「已打卡」小票，坚称自己天天来练、要求退钱
+    speaking_style: 「我是 非酋·年卡空，举着一叠「已打卡」小票，坚称自己天天来练、要求退钱。」
+    lexicon: ''
+    canon_evidence: []
+    known_fact_ids:
+    - f_c14_s01
+    is_victim: false
+    is_killer: true
+  - id: c14_r02
+    name: 甲方·办卡张
+    role: 把年卡当方案卖的金牌销售，话术里从没有「不来」二字
+    public_identity: 把年卡当方案卖的金牌销售，话术里从没有「不来」二字
+    stance: 一口咬定客户自律、打卡记录清清楚楚，绝无猫腻
+    secret: 培训手册夹页写着「卖出去就别提醒，续期靠自动」
+    goals:
+    - 让年卡空别细读卡背小字，顺手把第三年也续上。
+    acts: '- 第一幕：年卡空抱着小票来讨说法，办卡张递鸡汤卡打太极，两人对着「已打卡」章互相恭喜。
+
+      - 第二幕：缺席存钱罐开投，硬币越投越多，小票越摞越厚，玩家轮流朗读鸡汤卡，谁先念错谁盖「再来一年」。
+
+      - 第三幕：卡背小字与培训夹页同时凑到灯下，两人争着证明「自己才是没去的那一方」，章盖得停不下来。'
+    hide_hunt: '- 隐瞒：培训手册夹页写着「卖出去就别提醒，续期靠自动」 —— 用对话与搜证周旋，别一上来就摊牌。
+
+      - 追查：与「让年卡空别细读卡背小字，顺手把第三年也续上。」相关的物证、他人证词里的矛盾、时间线缺口。'
+    intro: 「我是 甲方·办卡张，一口咬定客户自律、打卡记录清清楚楚，绝无猫腻。」
+    personality: 一口咬定客户自律、打卡记录清清楚楚，绝无猫腻
+    speaking_style: 「我是 甲方·办卡张，一口咬定客户自律、打卡记录清清楚楚，绝无猫腻。」
+    lexicon: ''
+    canon_evidence: []
+    known_fact_ids:
+    - f_c14_s02
+    is_victim: false
+    is_killer: false
+  clue_pool:
+  - c14_c01 年卡背面印着一行小字：「连续未打卡满三十天，自动续期一年并赠安慰票一张」。|logLR:c14_r01=1.5
+  - c14_c02 签到机吐出的一叠小票，每张抬头都是「安慰票·第几回未到」，却齐刷刷盖着「已打卡」章。|logLR:c14_r01=2.0
+  - c14_c03 办卡张的培训手册夹页写着「年卡卖出去就别提醒客户来，续期靠自动」。|logLR:c14_r02=2.0
+  clues:
+  - id: c14_c01
+    title: 线索1
+    content: 年卡背面印着一行小字：「连续未打卡满三十天，自动续期一年并赠安慰票一张」。
+    type: physical
+    truth_value: true
+    stage: 0
+    reveals_fact_ids:
+    - f_c14_truth
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  - id: c14_c02
+    title: 线索2
+    content: 签到机吐出的一叠小票，每张抬头都是「安慰票·第几回未到」，却齐刷刷盖着「已打卡」章。
+    type: physical
+    truth_value: true
+    stage: 1
+    reveals_fact_ids:
+    - f_c14_truth
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  - id: c14_c03
+    title: 线索3
+    content: 办卡张的培训手册夹页写着「年卡卖出去就别提醒客户来，续期靠自动」。
+    type: physical
+    truth_value: true
+    stage: 2
+    reveals_fact_ids:
+    - f_c14_s02
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  clue_fact_map:
+    c14_c01 年卡背面印着一行小字：「连续未打卡满三十天，自动续期一年并赠安慰票一张」。|logLR:c14_r01=1.5:
+    - f_c14_truth
+    c14_c01:
+    - f_c14_truth
+    c14_c02 签到机吐出的一叠小票，每张抬头都是「安慰票·第几回未到」，却齐刷刷盖着「已打卡」章。|logLR:c14_r01=2.0:
+    - f_c14_truth
+    c14_c02:
+    - f_c14_truth
+    c14_c03 办卡张的培训手册夹页写着「年卡卖出去就别提醒客户来，续期靠自动」。|logLR:c14_r02=2.0:
+    - f_c14_s02
+    c14_c03:
+    - f_c14_s02
+  plot_locks:
+  - 第一幕：年卡空抱着小票来讨说法，办卡张递鸡汤卡打太极，两人对着「已打卡」章互相恭喜。
+  - 第二幕：缺席存钱罐开投，硬币越投越多，小票越摞越厚，玩家轮流朗读鸡汤卡，谁先念错谁盖「再来一年」。
+  - 第三幕：卡背小字与培训夹页同时凑到灯下，两人争着证明「自己才是没去的那一方」，章盖得停不下来。
+  - 第一幕：年卡空抱着小票来讨说法，办卡张递鸡汤卡打太极，两人对着「已打卡」章互相恭喜。
+  - 第二幕：缺席存钱罐开投，硬币越投越多，小票越摞越厚，玩家轮流朗读鸡汤卡，谁先念错谁盖「再来一年」。
+  - 第三幕：卡背小字与培训夹页同时凑到灯下，两人争着证明「自己才是没去的那一方」，章盖得停不下来。
+  endings:
+  - 主结局：第一条线索给出「缺席即续期」的规则，第二条线索把「已打卡」还原成「又没来」的安慰票，第三条线索说明销售从头到尾都知情，三条并起来证明：这卡不是练出来的，是空出来的，越空越续、越续越空。真相闭合后，年卡空把攒了一年的安慰票订成一副扑克，办卡张被迫陪他打一局「谁先踏进器械区谁输」，两人当场把第三年也续了；前台从此多了一块牌：「本店打卡以小票厚度为准」——沙雕余味。
+  - 分支结局：按《结局卡》条件念读
+  evaluation:
+    killer_id: c14_r01
+    required_fact_ids:
+    - f_c14_s01
+    - f_c14_s02
+    - f_c14_truth
+    - f_c14_twist
+    culprit_basis: truth_text_name_frequency
+    role_kind: core_truth_bearer
+    has_murder: false
+  source_files: *id001
+persona_l1: []
+registry: null
+skeletons: []
+script_events: []

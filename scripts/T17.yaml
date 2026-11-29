@@ -1,0 +1,244 @@
+envelope_version: '1.0'
+script_id: T17
+title: 第七行少了一个「不」
+created_at: ''
+source_files: &id001
+- refer\mystery-scripts-100\盒装本\T17_第七行少了一个「不」\本盒完整内容.md
+- refer\mystery-scripts-100\盒装本\T17_第七行少了一个「不」\封面.png
+- refer\mystery-scripts-100\盒装本\T17_第七行少了一个「不」\线索卡.png
+- refer\mystery-scripts-100\盒装本\T17_第七行少了一个「不」\角色卡\翻译·岑遥.png
+- refer\mystery-scripts-100\盒装本\T17_第七行少了一个「不」\角色卡\翻译·沈砚.png
+ontology:
+  schema_version: '0.3'
+  script_id: T17
+  title: 第七行少了一个「不」
+  brief: 反转本 · 叙诡·漏译否定语尾｜2人｜入门
+  world:
+    mode: truth_reconstruction
+    genre: 反转本
+    theme: 叙诡·漏译否定语尾
+    writer: 叙诡生
+    players: 2
+    duration: 建议 60–120 分钟
+    difficulty: 入门
+    player_selectable: t17_r01,t17_r02
+  truth_graph:
+  - 边城同文馆的译员岑遥与沈砚受雇，为藏书家韩牧译一部日文战时手记。韩牧疑心手记被人抽页盗卖，只信自己用日文写下的笔记。某夜暴雨，他在书房中毒身亡，临终攥着一张便笺，用日文草草写下指认凶手的一行字。岑遥当夜译出官方译本，读作「凶手是先端茶的那个人」，矛头直指先到、先奉茶的沈砚；沈砚却咬定译文少了一个字，可原笺那处墨迹已被指腹蹭花，谁也辨不清。两人各执一稿，被反锁在书房里只等天亮验尸。
+  - 手记缺页是我抽去倒卖的，韩牧察觉后我下了乌头碱，又故意漏译那句否定
+  - 同文馆首席译员，负责手记定稿
+  - 我私藏了韩牧生前口述的一张中文便条，一直没敢亮出来
+  - 同文馆校对，负责核原文
+  facts:
+  - id: f_t17_pub
+    type: background
+    content: 边城同文馆的译员岑遥与沈砚受雇，为藏书家韩牧译一部日文战时手记。韩牧疑心手记被人抽页盗卖，只信自己用日文写下的笔记。某夜暴雨，他在书房中毒身亡，临终攥着一张便笺，用日文草草写下指认凶手的一行字。岑遥当夜译出官方译本，读作「凶手是先端茶的那个人」，矛头直指先到、先奉茶的沈砚；沈砚却咬定译文少了一个字，可原笺那处墨迹已被指腹蹭花，谁也辨不清。两人各执一稿，被反锁在书房里只等天亮验尸。
+    visibility: public
+    core: true
+    keywords:
+    - 凶手是先端茶的那个人
+    - 边城同文馆的译员岑遥与沈砚受雇
+    - 为藏书家韩牧译一部日文战时手记
+    - 韩牧疑心手记被人抽页盗卖
+    - 只信自己用日文写下的笔记
+    - 某夜暴雨
+    - 他在书房中毒身亡
+    - 临终攥着一张便笺
+    - 用日文草草写下指认凶手的一行字
+    - 岑遥当夜译出官方译本
+  - id: f_t17_s01
+    type: secret
+    content: 手记缺页是我抽去倒卖的，韩牧察觉后我下了乌头碱，又故意漏译那句否定
+    visibility: private
+    core: true
+    keywords:
+    - 手记缺页是我抽去倒卖的
+    - 韩牧察觉后我下了乌头碱
+    - 又故意漏译那句否定
+    - 翻译
+    - 岑遥
+    owner: t17_r01
+  - id: f_t17_role01
+    type: identity
+    content: 同文馆首席译员，负责手记定稿
+    visibility: public
+    keywords:
+    - 同文馆首席译员
+    - 负责手记定稿
+    owner: t17_r01
+  - id: f_t17_s02
+    type: secret
+    content: 我私藏了韩牧生前口述的一张中文便条，一直没敢亮出来
+    visibility: private
+    core: true
+    keywords:
+    - 一直没敢亮出来
+    - 翻译
+    - 沈砚
+    owner: t17_r02
+  - id: f_t17_role02
+    type: identity
+    content: 同文馆校对，负责核原文
+    visibility: public
+    keywords:
+    - 同文馆校对
+    - 负责核原文
+    owner: t17_r02
+  - id: f_t17_truth
+    type: truth
+    content: ''
+    visibility: truth
+    core: true
+    keywords: []
+  - id: f_t17_twist
+    type: twist
+    content: ''
+    visibility: truth
+    core: true
+    keywords: []
+  timeline_true: []
+  characters:
+  - id: t17_r01
+    name: 翻译·岑遥
+    role: 同文馆首席译员，负责手记定稿
+    public_identity: 同文馆首席译员，负责手记定稿
+    stance: 我按原文直译，凶手分明是先奉茶的沈砚
+    secret: 手记缺页是我抽去倒卖的，韩牧察觉后我下了乌头碱，又故意漏译那句否定
+    goals:
+    - 让官方译本成为铁证，把罪名坐实在沈砚身上。
+    acts: '- 第一幕：两人分别陈述当夜经过，搜书房，取得临终便笺、两份译稿、两只茶杯与药柜钥匙。
+
+      - 第二幕：比对译本与原文，得出伪解答「按官方译本，先奉茶的沈砚下毒」，两人围绕译本互相质证。
+
+      - 第三幕：用紫外灯还原被蹭的否定词、验杯、亮出口述便条，推翻译本，锁定漏译者。'
+    hide_hunt: '- 隐瞒：手记缺页是我抽去倒卖的，韩牧察觉后我下了乌头碱，又故意漏译那句否定 —— 用对话与搜证周旋，别一上来就摊牌。
+
+      - 追查：与「让官方译本成为铁证，把罪名坐实在沈砚身上。」相关的物证、他人证词里的矛盾、时间线缺口。'
+    intro: 「我是 翻译·岑遥，我按原文直译，凶手分明是先奉茶的沈砚。」
+    personality: 我按原文直译，凶手分明是先奉茶的沈砚
+    speaking_style: 「我是 翻译·岑遥，我按原文直译，凶手分明是先奉茶的沈砚。」
+    lexicon: ''
+    canon_evidence: []
+    known_fact_ids:
+    - f_t17_s01
+    is_victim: false
+    is_killer: true
+  - id: t17_r02
+    name: 翻译·沈砚
+    role: 同文馆校对，负责核原文
+    public_identity: 同文馆校对，负责核原文
+    stance: 译文漏了字，请先别定我的罪
+    secret: 我私藏了韩牧生前口述的一张中文便条，一直没敢亮出来
+    goals:
+    - 证明译文被动过手脚，洗清自己并保住那张便条。
+    acts: '- 第一幕：两人分别陈述当夜经过，搜书房，取得临终便笺、两份译稿、两只茶杯与药柜钥匙。
+
+      - 第二幕：比对译本与原文，得出伪解答「按官方译本，先奉茶的沈砚下毒」，两人围绕译本互相质证。
+
+      - 第三幕：用紫外灯还原被蹭的否定词、验杯、亮出口述便条，推翻译本，锁定漏译者。'
+    hide_hunt: '- 隐瞒：我私藏了韩牧生前口述的一张中文便条，一直没敢亮出来 —— 用对话与搜证周旋，别一上来就摊牌。
+
+      - 追查：与「证明译文被动过手脚，洗清自己并保住那张便条。」相关的物证、他人证词里的矛盾、时间线缺口。'
+    intro: 「我是 翻译·沈砚，译文漏了字，请先别定我的罪。」
+    personality: 译文漏了字，请先别定我的罪
+    speaking_style: 「我是 翻译·沈砚，译文漏了字，请先别定我的罪。」
+    lexicon: ''
+    canon_evidence: []
+    known_fact_ids:
+    - f_t17_s02
+    is_victim: false
+    is_killer: false
+  clue_pool:
+  - t17_c01 临终便笺句末有一片指腹蹭花的墨痕，紫外灯下压痕完整可辨一个表否定的日文语尾，相当于「不是」——那个否定词确曾在场。|logLR:t17_r01=1.5
+  - t17_c02 岑遥译稿的初稿写的是「凶手并非端茶在先者」，定稿才抹去「并非」；涂改用的鸢尾蓝墨，与便笺蹭花处的墨成分一致。|logLR:t17_r01=2.0
+  - t17_c03 两只茶杯送检：沈砚先奉的那杯无毒，岑遥后奉的杯沿检出乌头碱；而药柜钥匙只沾到岑遥译稿上的鸢尾蓝墨指印。|logLR:t17_r01=2.0|logLR:t17_r02=2.0
+  - t17_c04 沈砚藏着的韩牧中文口述便条写：「译稿第七行，若少了『不』字，便是要害我的人动的手」——直接点出第七行与那个被吞掉的字。|logLR:t17_r02=2.0
+  clues:
+  - id: t17_c01
+    title: 线索1
+    content: 临终便笺句末有一片指腹蹭花的墨痕，紫外灯下压痕完整可辨一个表否定的日文语尾，相当于「不是」——那个否定词确曾在场。
+    type: physical
+    truth_value: true
+    stage: 0
+    reveals_fact_ids:
+    - f_t17_truth
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  - id: t17_c02
+    title: 线索2
+    content: 岑遥译稿的初稿写的是「凶手并非端茶在先者」，定稿才抹去「并非」；涂改用的鸢尾蓝墨，与便笺蹭花处的墨成分一致。
+    type: physical
+    truth_value: true
+    stage: 1
+    reveals_fact_ids:
+    - f_t17_s01
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  - id: t17_c03
+    title: 线索3
+    content: 两只茶杯送检：沈砚先奉的那杯无毒，岑遥后奉的杯沿检出乌头碱；而药柜钥匙只沾到岑遥译稿上的鸢尾蓝墨指印。
+    type: physical
+    truth_value: true
+    stage: 2
+    reveals_fact_ids:
+    - f_t17_s01
+    - f_t17_s02
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  - id: t17_c04
+    title: 线索4
+    content: 沈砚藏着的韩牧中文口述便条写：「译稿第七行，若少了『不』字，便是要害我的人动的手」——直接点出第七行与那个被吞掉的字。
+    type: physical
+    truth_value: true
+    stage: 2
+    reveals_fact_ids:
+    - f_t17_s02
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  clue_fact_map:
+    t17_c01 临终便笺句末有一片指腹蹭花的墨痕，紫外灯下压痕完整可辨一个表否定的日文语尾，相当于「不是」——那个否定词确曾在场。|logLR:t17_r01=1.5:
+    - f_t17_truth
+    t17_c01:
+    - f_t17_truth
+    t17_c02 岑遥译稿的初稿写的是「凶手并非端茶在先者」，定稿才抹去「并非」；涂改用的鸢尾蓝墨，与便笺蹭花处的墨成分一致。|logLR:t17_r01=2.0:
+    - f_t17_s01
+    t17_c02:
+    - f_t17_s01
+    t17_c03 两只茶杯送检：沈砚先奉的那杯无毒，岑遥后奉的杯沿检出乌头碱；而药柜钥匙只沾到岑遥译稿上的鸢尾蓝墨指印。|logLR:t17_r01=2.0|logLR:t17_r02=2.0:
+    - f_t17_s01
+    - f_t17_s02
+    t17_c03:
+    - f_t17_s01
+    - f_t17_s02
+    t17_c04 沈砚藏着的韩牧中文口述便条写：「译稿第七行，若少了『不』字，便是要害我的人动的手」——直接点出第七行与那个被吞掉的字。|logLR:t17_r02=2.0:
+    - f_t17_s02
+    t17_c04:
+    - f_t17_s02
+  plot_locks:
+  - 第一幕：两人分别陈述当夜经过，搜书房，取得临终便笺、两份译稿、两只茶杯与药柜钥匙。
+  - 第二幕：比对译本与原文，得出伪解答「按官方译本，先奉茶的沈砚下毒」，两人围绕译本互相质证。
+  - 第三幕：用紫外灯还原被蹭的否定词、验杯、亮出口述便条，推翻译本，锁定漏译者。
+  - 第一幕：两人分别陈述当夜经过，搜书房，取得临终便笺、两份译稿、两只茶杯与药柜钥匙。
+  - 第二幕：比对译本与原文，得出伪解答「按官方译本，先奉茶的沈砚下毒」，两人围绕译本互相质证。
+  - 第三幕：用紫外灯还原被蹭的否定词、验杯、亮出口述便条，推翻译本，锁定漏译者。
+  endings:
+  - 主结局：韩牧发现手记缺页系岑遥倒卖，当夜对质；岑遥在韩牧后奉的茶里下乌头碱，又趁译字条时漏掉那个否定语尾，把「不是先端茶者」翻成「是先端茶者」栽赃沈砚。真解答：沈砚清白，岑遥是凶手。主结局：译本被当众重译，岑遥伏法，手记缺页追回归档。分支：若玩家始终没照紫外灯，沈砚蒙冤、岑遥携稿脱身（伪解答结局）；若提前验杯，第二幕即可翻案。
+  - 分支结局：按《结局卡》条件念读
+  evaluation:
+    killer_id: t17_r01
+    required_fact_ids:
+    - f_t17_s01
+    - f_t17_s02
+    - f_t17_truth
+    - f_t17_twist
+    culprit_basis: truth_text_name_frequency
+    role_kind: core_truth_bearer
+    has_murder: false
+  source_files: *id001
+persona_l1: []
+registry: null
+skeletons: []
+script_events: []

@@ -1,0 +1,258 @@
+envelope_version: '1.0'
+script_id: H17
+title: 枯井·绳上结
+created_at: ''
+source_files: &id001
+- refer\mystery-scripts-100\盒装本\H17_枯井·绳上结\本盒完整内容.md
+- refer\mystery-scripts-100\盒装本\H17_枯井·绳上结\封面.png
+- refer\mystery-scripts-100\盒装本\H17_枯井·绳上结\线索卡.png
+- refer\mystery-scripts-100\盒装本\H17_枯井·绳上结\角色卡\枯井·禄嫂.png
+- refer\mystery-scripts-100\盒装本\H17_枯井·绳上结\角色卡\枯井·篾叔.png
+ontology:
+  schema_version: '0.3'
+  script_id: H17
+  title: 枯井·绳上结
+  brief: 恐怖本 · 民俗怪谈·枯井｜2人｜入门
+  world:
+    mode: truth_reconstruction
+    genre: 恐怖本
+    theme: 民俗怪谈·枯井
+    writer: 夜枭
+    players: 2
+    duration: 80 分钟
+    difficulty: 入门
+    player_selectable: h17_r01,h17_r02
+  truth_graph:
+  - 晋中旱塬上一口废了二十年的枯井，井台石绳槽磨得发亮，老人说「井里住着个等水的人」。今年秋旱，村里的禄嫂夜夜来井边坐着，说梦见井底有人喊她打水；管井的篾叔却把井绳收了，说绳一放就「多一个结」。今晨井台果真搁着一桶浑水，桶梁上系着七个死结，而篾叔的绳匣里，昨夜少了整整七圈绳。风卷着枯叶打旋落进井口，半天没听见底下的回响——可井，明明是旱透了的。桶沿一圈新水痕，还没干。
+  - 她二十年前把一样东西沉进井底，如今借「托梦」名头想再吊上来
+  - 夜夜来井边守着的寡妇
+  - 他每晚偷偷收短井绳、在绳上打结记数，防有人趁夜下井
+  - 管井绳、修井台的老匠
+  facts:
+  - id: f_h17_pub
+    type: background
+    content: 晋中旱塬上一口废了二十年的枯井，井台石绳槽磨得发亮，老人说「井里住着个等水的人」。今年秋旱，村里的禄嫂夜夜来井边坐着，说梦见井底有人喊她打水；管井的篾叔却把井绳收了，说绳一放就「多一个结」。今晨井台果真搁着一桶浑水，桶梁上系着七个死结，而篾叔的绳匣里，昨夜少了整整七圈绳。风卷着枯叶打旋落进井口，半天没听见底下的回响——可井，明明是旱透了的。桶沿一圈新水痕，还没干。
+    visibility: public
+    core: true
+    keywords:
+    - 井里住着个等水的人
+    - 多一个结
+    - 晋中旱塬上一口废了二十年的枯井
+    - 井台石绳槽磨得发亮
+    - 老人说「井里住着个等水的人」
+    - 今年秋旱
+    - 村里的禄嫂夜夜来井边坐着
+    - 说梦见井底有人喊她打水
+    - 管井的篾叔却把井绳收了
+    - 说绳一放就「多一个结」
+  - id: f_h17_s01
+    type: secret
+    content: 她二十年前把一样东西沉进井底，如今借「托梦」名头想再吊上来
+    visibility: private
+    core: true
+    keywords:
+    - 托梦
+    - 她二十年前把一样东西沉进井底
+    - 如今借「托梦」名头想再吊上来
+    - 枯井
+    - 禄嫂
+    owner: h17_r01
+  - id: f_h17_role01
+    type: identity
+    content: 夜夜来井边守着的寡妇
+    visibility: public
+    keywords:
+    - 夜夜来井边守着的寡妇
+    owner: h17_r01
+  - id: f_h17_s02
+    type: secret
+    content: 他每晚偷偷收短井绳、在绳上打结记数，防有人趁夜下井
+    visibility: private
+    core: true
+    keywords:
+    - 他每晚偷偷收短井绳
+    - 在绳上打结记数
+    - 防有人趁夜下井
+    - 枯井
+    - 篾叔
+    owner: h17_r02
+  - id: f_h17_role02
+    type: identity
+    content: 管井绳、修井台的老匠
+    visibility: public
+    keywords:
+    - 管井绳
+    - 修井台的老匠
+    owner: h17_r02
+  - id: f_h17_truth
+    type: truth
+    content: ''
+    visibility: truth
+    core: true
+    keywords: []
+  - id: f_h17_twist
+    type: twist
+    content: ''
+    visibility: truth
+    core: true
+    keywords: []
+  timeline_true: []
+  characters:
+  - id: h17_r01
+    name: 枯井·禄嫂
+    role: 夜夜来井边守着的寡妇
+    public_identity: 夜夜来井边守着的寡妇
+    stance: 说亡夫托梦喊她打水、只想了了这桩念想
+    secret: 她二十年前把一样东西沉进井底，如今借「托梦」名头想再吊上来
+    goals:
+    - 趁旱天井浅，把井底那只木匣起出来。
+    acts: '- 第一幕：晨见井台浑水桶，二人各执一词，搜绳匣、桶、旧箱。
+
+      - 第二幕：量绳槽、数结、验水痕与朽木，冲突升级。
+
+      - 第三幕：还原「沉匣为质—收绳记结—借梦起匣」，投票是否下井起匣。'
+    hide_hunt: '- 隐瞒：她二十年前把一样东西沉进井底，如今借「托梦」名头想再吊上来 —— 用对话与搜证周旋，别一上来就摊牌。
+
+      - 追查：与「趁旱天井浅，把井底那只木匣起出来。」相关的物证、他人证词里的矛盾、时间线缺口。'
+    intro: 「我是 枯井·禄嫂，说亡夫托梦喊她打水、只想了了这桩念想。」
+    personality: 说亡夫托梦喊她打水、只想了了这桩念想
+    speaking_style: 「我是 枯井·禄嫂，说亡夫托梦喊她打水、只想了了这桩念想。」
+    lexicon: ''
+    canon_evidence: []
+    known_fact_ids:
+    - f_h17_s01
+    is_victim: false
+    is_killer: true
+  - id: h17_r02
+    name: 枯井·篾叔
+    role: 管井绳、修井台的老匠
+    public_identity: 管井绳、修井台的老匠
+    stance: 一口咬定绳不能放、说井邪门放了要出事
+    secret: 他每晚偷偷收短井绳、在绳上打结记数，防有人趁夜下井
+    goals:
+    - 守住井底那桩旧事，别让匣子见天。
+    acts: '- 第一幕：晨见井台浑水桶，二人各执一词，搜绳匣、桶、旧箱。
+
+      - 第二幕：量绳槽、数结、验水痕与朽木，冲突升级。
+
+      - 第三幕：还原「沉匣为质—收绳记结—借梦起匣」，投票是否下井起匣。'
+    hide_hunt: '- 隐瞒：他每晚偷偷收短井绳、在绳上打结记数，防有人趁夜下井 —— 用对话与搜证周旋，别一上来就摊牌。
+
+      - 追查：与「守住井底那桩旧事，别让匣子见天。」相关的物证、他人证词里的矛盾、时间线缺口。'
+    intro: 「我是 枯井·篾叔，一口咬定绳不能放、说井邪门放了要出事。」
+    personality: 一口咬定绳不能放、说井邪门放了要出事
+    speaking_style: 「我是 枯井·篾叔，一口咬定绳不能放、说井邪门放了要出事。」
+    lexicon: ''
+    canon_evidence: []
+    known_fact_ids:
+    - f_h17_s02
+    is_victim: false
+    is_killer: false
+  clue_pool:
+  - h17_c01 桶梁上七个死结，打法与篾叔绳匣里余绳的收头结完全一致。|logLR:h17_r02=1.5
+  - h17_c02 绳匣余绳比井台绳槽该配的长度短七圈，匣盖有新开合的指痕。|logLR:h17_r01=2.0
+  - h17_c03 桶里浑水只半桶、带井底红泥，桶沿一圈水痕未干，非今晨从河里挑来。|logLR:h17_r01=2.0
+  - h17_c04 禄嫂箱底一张二十年前的旧当票，写着「木匣一只，沉井为质」。|logLR:h17_r01=2.0
+  - h17_c05 井台石缝卡着半片朽木，木色与当票所记匣料相同。|logLR:h17_r01=2.0
+  clues:
+  - id: h17_c01
+    title: 线索1
+    content: 桶梁上七个死结，打法与篾叔绳匣里余绳的收头结完全一致。
+    type: physical
+    truth_value: true
+    stage: 0
+    reveals_fact_ids:
+    - f_h17_s02
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  - id: h17_c02
+    title: 线索2
+    content: 绳匣余绳比井台绳槽该配的长度短七圈，匣盖有新开合的指痕。
+    type: physical
+    truth_value: true
+    stage: 1
+    reveals_fact_ids:
+    - f_h17_truth
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  - id: h17_c03
+    title: 线索3
+    content: 桶里浑水只半桶、带井底红泥，桶沿一圈水痕未干，非今晨从河里挑来。
+    type: physical
+    truth_value: true
+    stage: 2
+    reveals_fact_ids:
+    - f_h17_truth
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  - id: h17_c04
+    title: 线索4
+    content: 禄嫂箱底一张二十年前的旧当票，写着「木匣一只，沉井为质」。
+    type: physical
+    truth_value: true
+    stage: 2
+    reveals_fact_ids:
+    - f_h17_s01
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  - id: h17_c05
+    title: 线索5
+    content: 井台石缝卡着半片朽木，木色与当票所记匣料相同。
+    type: physical
+    truth_value: true
+    stage: 2
+    reveals_fact_ids:
+    - f_h17_truth
+    visibility: finder
+    source_images:
+    - 线索卡.png
+  clue_fact_map:
+    h17_c01 桶梁上七个死结，打法与篾叔绳匣里余绳的收头结完全一致。|logLR:h17_r02=1.5:
+    - f_h17_s02
+    h17_c01:
+    - f_h17_s02
+    h17_c02 绳匣余绳比井台绳槽该配的长度短七圈，匣盖有新开合的指痕。|logLR:h17_r01=2.0:
+    - f_h17_truth
+    h17_c02:
+    - f_h17_truth
+    h17_c03 桶里浑水只半桶、带井底红泥，桶沿一圈水痕未干，非今晨从河里挑来。|logLR:h17_r01=2.0:
+    - f_h17_truth
+    h17_c03:
+    - f_h17_truth
+    h17_c04 禄嫂箱底一张二十年前的旧当票，写着「木匣一只，沉井为质」。|logLR:h17_r01=2.0:
+    - f_h17_s01
+    h17_c04:
+    - f_h17_s01
+    h17_c05 井台石缝卡着半片朽木，木色与当票所记匣料相同。|logLR:h17_r01=2.0:
+    - f_h17_truth
+    h17_c05:
+    - f_h17_truth
+  plot_locks:
+  - 第一幕：晨见井台浑水桶，二人各执一词，搜绳匣、桶、旧箱。
+  - 第二幕：量绳槽、数结、验水痕与朽木，冲突升级。
+  - 第三幕：还原「沉匣为质—收绳记结—借梦起匣」，投票是否下井起匣。
+  - 第一幕：晨见井台浑水桶，二人各执一词，搜绳匣、桶、旧箱。
+  - 第二幕：量绳槽、数结、验水痕与朽木，冲突升级。
+  - 第三幕：还原「沉匣为质—收绳记结—借梦起匣」，投票是否下井起匣。
+  endings:
+  - 主结局：二十年前禄嫂把一只装了凭据的木匣沉井「为质」，篾叔受托看井、夜夜收短井绳打结防人下井；今年大旱井浅，禄嫂编「托梦讨水」想名正言顺起匣，篾叔越收越紧，反被她提了半桶井底水做「显灵」证。证据链：七结同款→绳短七圈→桶沿未干水痕→当票→井缝朽木。主结局：下井起匣，旧凭据归主，两人各认其私。分支：若投票「不下井」，绳匣次日多出第八个结。
+  - 分支结局：按《结局卡》条件念读
+  evaluation:
+    killer_id: h17_r01
+    required_fact_ids:
+    - f_h17_s01
+    - f_h17_s02
+    - f_h17_truth
+    - f_h17_twist
+    culprit_basis: truth_text_name_frequency
+    role_kind: core_truth_bearer
+    has_murder: false
+  source_files: *id001
+persona_l1: []
+registry: null
+skeletons: []
+script_events: []
