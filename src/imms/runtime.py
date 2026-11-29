@@ -618,6 +618,7 @@ def _run_pre_discussion(conn, session_id, scripted, speaker, gm_agent, gm_voice,
         conn, session_id, 0, "gm:host", "gm_phase_narration",
         _public_narration(report), ["public"],
     )
+    db.set_game_state(conn, session_id, "opening_narrated", True)
     log.append({"round": 0, "actor": "gm:host", "act": "phase:intro",
                 "phase": "intro", "status": report["status"]})
 
@@ -707,6 +708,39 @@ def _run_pre_discussion(conn, session_id, scripted, speaker, gm_agent, gm_voice,
     log.append({"round": 0, "actor": "gm:host", "act": "phase:investigate",
                 "phase": "investigate", "status": report["status"]})
     return log
+
+
+def _ensure_opening(conn, session_id, first_round, gm_agent, seat_names, seed=42,
+                    gm_voice=None):
+    """Emit one public story opening before the first discussion round.
+
+    ``run_session`` is also used directly by headless drivers, so the opening
+    cannot live only in ``run_phased_session``.  The flag/phase check keeps a
+    stepped replay from emitting a second opening on every round call.
+    """
+    if db.get_game_state(conn, session_id, "opening_narrated", False):
+        return []
+    if any(p.get("phase") == "intro" for p in phases.phase_log(conn, session_id)):
+        db.set_game_state(conn, session_id, "opening_narrated", True)
+        return []
+    round_no = max(1, int(first_round or 1))
+    if gm_agent is None or getattr(gm_agent, "name", "") == "template":
+        report = gm_narrator.fallback_narration(conn, session_id, round_no)
+    else:
+        voice_fp = gm_narrator.pick_voice_fp(
+            conn, session_id, db.get_game_state(conn, session_id, "runtime") or {},
+            gm_voice, 0, seed=seed)
+        report = phases.narrate_phase(
+            conn, session_id, "intro", gm_agent, 0, seat_names, voice_fp)
+    report["phase"] = "intro"
+    db.append_game_event(
+        conn, session_id, round_no, "gm:host", "gm_opening",
+        _public_narration(report), ["public"],
+    )
+    db.set_game_state(conn, session_id, "opening_narrated", True)
+    return [{"round": round_no, "actor": "gm:host", "act": "gm_opening",
+             "phase": "intro", "status": report["status"],
+             "narration": report.get("narration")}]
 
 
 def run_phased_session(conn, session_id, rounds=3, scripted=None, seed=42, llm_name=None,
@@ -815,7 +849,31 @@ def run_session(conn, session_id, rounds=3, scripted=None, seed=42, llm_name=Non
             reason="g22:init", actor="gm:host",
         )
     first_round = start_round if start_round is not None else current_round + 1
+    # Direct run_session callers (headless drivers / 4-AI tests) get the same
+    # story opening as the phased flow.  The flag prevents stepped replays from
+    # emitting one opening per round.
+    log.extend(_ensure_opening(
+        conn, session_id, first_round, gm_agent, seat_names, seed, gm_voice))
     for round_no in range(first_round, rounds + 1):
+        # GM narrator (output side): ONE scene per round, emitted before any
+        # seat speaks.  It sets the scene and the public objective; a stampede
+        # detected in the previous round is folded into this same scene as a
+        # natural transition, never a second host utterance.
+        if gm_agent is not None and getattr(gm_agent, "name", "") != "template":
+            voice_fp = gm_narrator.pick_voice_fp(
+                conn, session_id, runtime, gm_voice, round_no, seed=seed)
+            drift = (gm_narrator.detect_drift(conn, session_id, round_no - 1)
+                     if round_no > 1 else {})
+            report = gm_narrator.narrate(
+                conn, session_id, round_no, gm_agent, rounds, seat_names,
+                voice_fp=voice_fp, drift=drift)
+            db.append_game_event(
+                conn, session_id, round_no, "gm:host", "gm_narration",
+                _public_narration(report), ["public"],
+            )
+            log.append({"round": round_no, "actor": "gm:host", "act": "gm_narration",
+                        "status": report["status"], "narration": report.get("narration"),
+                        "drift": sorted(drift)})
         prior_suppressed = [
             e for e in db.visible_game_events(conn, session_id, "gm", round_no - 1)
             if e["act_type"] == "suppressed_burst"
@@ -1071,6 +1129,15 @@ def run_session(conn, session_id, rounds=3, scripted=None, seed=42, llm_name=Non
                     if gm_agent is not None:
                         guides += gm_narrator.build_stage_guides(
                             conn, session_id, round_no, rounds)
+                    # Public act objective from the script: tells the seat what
+                    # this round is for.  It is a behavioural guide, not a new
+                    # fact, and it never carries private motives.
+                    objective = gm_narrator.round_objective(
+                        conn, session_id, round_no, planned_total)
+                    if objective:
+                        guides.append(
+                            f"本轮桌上该推进：{objective['objective']}；"
+                            "只顺着自己的角色去说，不照念主持词。")
                     act["performance_guides"] = guides
                     prompt = llm.build_prompt(
                         state, intent, target_name, clue, round_no,
@@ -1420,23 +1487,8 @@ def run_session(conn, session_id, rounds=3, scripted=None, seed=42, llm_name=Non
                 _log_changes(conn, session_id, round_no, change_seat, change_char, [change])
         log.append({"round": round_no, "actor": "gm:host", "act": "pacing", "result": gm_result})
 
-        # GM narrator (output side): one scene per round.  A detected stampede
-        # is wording guidance inside this narration, never a second host
-        # utterance or a separate redirect event.
-        if gm_agent is not None and getattr(gm_agent, "name", "") != "template":
-            voice_fp = gm_narrator.pick_voice_fp(
-                conn, session_id, runtime, gm_voice, round_no, seed=seed)
-            drift = gm_narrator.detect_drift(conn, session_id, round_no)
-            report = gm_narrator.narrate(
-                conn, session_id, round_no, gm_agent, rounds, seat_names,
-                voice_fp=voice_fp, drift=drift)
-            db.append_game_event(
-                conn, session_id, round_no, "gm:host", "gm_narration",
-                _public_narration(report), ["public"],
-            )
-            log.append({"round": round_no, "actor": "gm:host", "act": "gm_narration",
-                        "status": report["status"], "narration": report.get("narration"),
-                        "drift": sorted(drift)})
+        # GM narration now happens at the START of the round (see above): one
+        # scene sets the table before anybody speaks.
 
         timeline.update_session(
             conn, session_id, onto, round_no,

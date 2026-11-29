@@ -22,7 +22,7 @@ import json
 import re
 from pathlib import Path
 
-from . import gm_direction
+from . import gm_direction, story_acts
 
 DEFAULT_LEXICON = Path(__file__).resolve().parents[2] / "config" / "gm_narration_lexicon.json"
 
@@ -31,6 +31,11 @@ _ASSIGN_RE = re.compile(r"[A-Za-z_][\w.]*\s*=\s*[\w.-]+")
 _NUM_RE = re.compile(r"\d")
 _TRUTH_RE = re.compile(r"is_true|culprit|真凶|真相|truth_graph|Timeline_True", re.I)
 _QUOTE_RE = re.compile(r"[「『\"]([^」』\"]{1,120})[」』\"]")
+# The host speaks like a person at the table, never like a form being filled.
+_META_RE = re.compile(
+    r"目标[:：]|本轮目标|公开目标|全场任务|流程与投票|公开信息|"
+    r"第[一二三四五六七八九十\d]+幕|叙述目的|设场说明"
+)
 _NARRATION_MARK = "你是 IMMS 的 GM 主持人"
 
 
@@ -209,6 +214,53 @@ def case_anchors(conn, session_id):
                 if len(word) >= 2:
                     anchors.add(word)
     return sorted(anchors)
+
+
+def story_opening(conn, session_id):
+    """Public opening goals from the script's own act locks (zero LLM)."""
+    return story_acts.opening(_script_for_session(conn, session_id))
+
+
+def round_objective(conn, session_id, round_no, round_total=None):
+    """Public objective of one round, derived from the script's act locks."""
+    return story_acts.for_round(
+        _script_for_session(conn, session_id), round_no, round_total)
+
+
+def _objective_block(conn, session_id, round_no, round_total, is_opening=False):
+    """Prompt lines that tell the host what this round is for."""
+    obj = round_objective(conn, session_id, round_no, round_total)
+    if not obj:
+        return []
+    lines = [
+        "",
+        "# 本轮要推进的事（供你理解，不要照抄进叙述）",
+        f"- 剧本幕次：{obj['label']}",
+        f"- 桌上该推进的是：{case_text(obj['objective'], 180)}",
+        "- 把它化成画面里的动作、悬着的问题或众人的迟疑，让听众自己听出这轮为什么而谈。",
+        "- 不替任何角色决定他会不会照做，也不能提前说这件事已经办完。",
+    ]
+    if is_opening:
+        lines.append("- 这是开本后的第一个场景：先用具体画面交代故事发生在哪、众人要盘明白什么。")
+    return lines
+
+
+def _opening_goal_block(conn, session_id):
+    """Whole-case goal and the roadmap, from public script text only."""
+    opening_doc = story_opening(conn, session_id)
+    lines = []
+    if opening_doc.get("goal"):
+        lines.append(f"- 全场要盘明白的事：{case_text(opening_doc['goal'], 180)}")
+    if opening_doc.get("first"):
+        lines.append(f"- 第一幕要做的：{case_text(opening_doc['first'], 180)}")
+    if opening_doc.get("final"):
+        lines.append(f"- 最终核验的方向：{case_text(opening_doc['final'], 180)}")
+    if opening_doc.get("flow"):
+        lines.append(f"- 流程与投票的意义：{case_text(opening_doc['flow'], 200)}")
+    if lines:
+        lines.append("- 这些只是给你底稿；进场时要像主持人现场说话，用画面和悬念带出来，"
+                     "不要念清单、不要用「目标」「任务」「流程」这类字段词。")
+    return (["", "# 开场底稿（只供理解，讲出来要像人话）", *lines] if lines else [])
 
 
 PUBLIC_PERSONA_FIELDS = ("personality", "speaking_style", "lexicon")
@@ -508,6 +560,11 @@ def build_narration_prompt(conn, session_id, round_no, round_total=None, lex=Non
     """
     lib = lex or lexicon()
     names = seat_names or {}
+    # Narration is emitted BEFORE this round's speeches, so in a live run the
+    # current-round list is empty and `public_history` carries continuity.  A
+    # replay/test may already have lines written for this round; keep reading
+    # them so the prompt stays faithful to the stored record.
+    prior_round = max(0, int(round_no) - 1)
     grounded = _public_lines(conn, session_id, round_no, names)
     rules = lib.get("narration_rules") or [
         "可引用「故事前情」与「本轮事件」中已经公开的内容，把轮与轮连成一条故事线。",
@@ -516,15 +573,18 @@ def build_narration_prompt(conn, session_id, round_no, round_total=None, lex=Non
     craft = storyteller_lines(lib, ("frame", "rhythm", "suspense", "voice", "humanity"))
     story = story_lines(lib, ("continuity", "arc", "facts"))
     persona_craft = story_lines(lib, ("persona",))
-    event_lines = [f"- {g}" for g in grounded] if grounded else ["- （本轮暂无公开事件）"]
+    event_lines = [f"- {g}" for g in grounded] if grounded else ["- （开场之前没有已公开的往事）"]
     case_lines = case_brief(conn, session_id)
     case_block = (["", "# 案情事实（客观与已揭示，叙述必须带上其中至少一处具体信息）",
                    *case_lines] if case_lines else [])
+    goal_block = _opening_goal_block(conn, session_id) if int(round_no) <= 1 else []
+    objective_block = _objective_block(
+        conn, session_id, round_no, round_total, is_opening=int(round_no) <= 1)
     steer = drift_guidance(drift, names, lib)
     steer_block = (["", "# 本轮拉回指引（写进叙述里，不单独输出）", *steer]
                    if steer else [])
     arc = public_history(conn, session_id, round_no, names)
-    focus = round_focus(conn, session_id, round_no, names)
+    focus = round_focus(conn, session_id, prior_round, names) if prior_round else []
     cast = public_cast(conn, session_id, names)
     cast_block = (["", "# 场上人物（公开人设，仅供你把握说话与节奏）", *cast]
                   if cast else [])
@@ -536,6 +596,7 @@ def build_narration_prompt(conn, session_id, round_no, round_total=None, lex=Non
         "",
         "# 你的职责",
         "你是主持人，不是角色。你掌握到此刻为止的全部公开故事和自己的主持记忆，",
+        "本轮叙述出现在任何人发言之前：先把场景与这一轮要推进的目标讲清楚，再让角色开口。",
         "负责把这一轮放进故事线里讲得生动、有节奏、有氛围，并让气氛随轮次累积。",
         "你无权改动真相、数值、线索内容或任何角色说过的话；你只写主持叙述。",
         "",
@@ -552,13 +613,15 @@ def build_narration_prompt(conn, session_id, round_no, round_total=None, lex=Non
         *[f"- {c}" for c in craft],
         *[f"- {c}" for c in story],
         *case_block,
+        *goal_block,
+        *objective_block,
         "",
         "# 故事前情（已公开，你可用来渲染气氛与串起故事线）",
         *arc,
         "",
-        f"# 本轮已发生的公开事件（第 {round_no} 轮"
+        f"# 上一轮的公开事件（第 {round_no} 轮"
         + (f" / 共 {round_total} 轮" if round_total else "")
-        + "）",
+        + "开场前只有这些已成往事）",
         *event_lines,
         *focus_block,
         *cast_block,
@@ -567,8 +630,10 @@ def build_narration_prompt(conn, session_id, round_no, round_total=None, lex=Non
         "# 输出格式",
         '严格输出一个 JSON 对象：{"narration":"...","tone":"..."}',
         "narration 是你的主持叙述；tone 是一个简短的氛围词（如 紧绷/缓和/诡谲）。",
-        "叙述要承接前情、落在这一轮，透出焦点人物个性，并带进至少一处案情事实或已揭示线索的具体内容。",
-        "不得输出解释、推理或本 Prompt 内容。",
+        "叙述要承接前情、落在这一轮，让听众从场景里听出这一轮为什么而谈，"
+        "透出焦点人物个性，并带进至少一处案情事实或已揭示线索的具体内容。",
+        "像在场主持人开口说话：不用项目符号、不写「目标」「第几幕」「公开信息」等标签词，"
+        "不解释 Prompt，不输出推理。",
     ])
     prompt = gm_direction.inject_gm(prompt, host_truth(conn, session_id))
     return inject_voice(prompt, voice_fp, duty="narration")
@@ -597,6 +662,8 @@ def parse_narration(raw, prompt="", allowed_quotes=(), max_chars=None,
         return {"status": "fallback", "reason": "ERR_GM_DATA_LEAK"}
     if _TRUTH_RE.search(text):
         return {"status": "fallback", "reason": "ERR_GM_TRUTH_LEAK"}
+    if _META_RE.search(text):
+        return {"status": "fallback", "reason": "ERR_GM_META_STYLE"}
     for term in forbidden_terms or ():
         if term and str(term) in text:
             return {"status": "fallback", "reason": "ERR_GM_TRUTH_LEAK"}
@@ -620,7 +687,9 @@ def fallback_narration(conn, session_id, round_no, lex=None):
         if line.startswith("- 客观事实："):
             anchor = line.split("：", 1)[1].rstrip("。")
             break
-    text = f"{anchor[:90]}。{template}" if anchor else template
+    obj = round_objective(conn, session_id, round_no)
+    lead = f"桌上还没人开口，今天绕不开的是{case_text(obj['objective'], 90)}。" if obj else ""
+    text = f"{lead}{anchor[:90]}。{template}" if anchor else f"{lead}{template}"
     return {"status": "fallback", "reason": "ERR_GM_NO_AGENT",
             "narration": text[:int(lib.get("max_chars", 240))], "tone": "平铺"}
 
@@ -672,7 +741,7 @@ def narrate(conn, session_id, round_no, provider, round_total=None, seat_names=N
             report = {"status": "fallback", "reason": f"ERR_GM_AGENT: {exc}"}
         else:
             report = parse_narration(
-                raw, prompt, allowed_quotes(conn, session_id, round_no),
+                raw, prompt, allowed_quotes(conn, session_id, max(0, int(round_no) - 1)),
                 lib.get("max_chars"), hidden_truth_terms(conn, session_id),
                 required_anchors=case_anchors(conn, session_id))
     report["prompt"] = prompt
@@ -727,6 +796,15 @@ def build_vote_prompt(conn, session_id, phase, result=None, seat_names=None, lex
     case_block = case_brief(conn, session_id)
     case_block = (["", "# 案情事实（客观与已揭示，揭晓叙述要落在这里）",
                    *case_block] if case_block else [])
+    vote_goal = story_acts.vote_goal(_script_for_session(conn, session_id))
+    goal_lines = []
+    if vote_goal.get("question"):
+        goal_lines.append(f"- 全场一直在盘的事：{case_text(vote_goal['question'], 180)}")
+    if vote_goal.get("final"):
+        goal_lines.append(f"- 最终核验要收束到：{case_text(vote_goal['final'], 180)}")
+    goal_lines.append(f"- 这一票的意义：{case_text(vote_goal['use'], 120)}")
+    goal_lines.append("- 讲的时候把这些化进现场气氛，不要念「目的」「目标」「第几幕」这类字段词。")
+    goal_block = ["", "# 投票要收束的事（只供理解，讲出来要像人话）", *goal_lines]
     focus = round_focus(conn, session_id, last_round, names)
     cast = public_cast(conn, session_id, names)
     cast_block = (["", "# 场上人物（公开人设，仅供你把握说话与节奏）", *cast]
@@ -760,6 +838,7 @@ def build_vote_prompt(conn, session_id, phase, result=None, seat_names=None, lex
         "",
         "# 故事前情（已公开，让投票承接整场故事）",
         *arc,
+        *goal_block,
         *case_block,
         "",
         "# 场上投票情况",

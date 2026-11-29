@@ -28,7 +28,8 @@ PHASE_LABELS = {
 # Host-side wording only.  No facts, numbers or truth-field names.
 PHASE_CUES = {
     "intro": [
-        "说明背景与规则：用角色姓名互称、第一人称、不自曝、不贴脸、不跳车。",
+        "先讲清故事背景：众人为什么聚在这里、要盘明白哪件事，以及每轮公聊与最后投票各自为了什么。",
+        "说明规则：用角色姓名互称、第一人称、不自曝、不贴脸、不跳车。",
         "只讲案情背景与现场状况，不提示谁有罪，不预告任何线索。",
     ],
     "self_intro": [
@@ -99,6 +100,17 @@ def build_phase_prompt(conn, session_id, phase, round_no=0, seat_names=None,
     names = seat_names or {}
     cast = gm_narrator.public_cast(conn, session_id, names)
     case_lines = gm_narrator.case_brief(conn, session_id)
+    opening_block = []
+    if phase == "intro":
+        opening_doc = gm_narrator.story_opening(conn, session_id)
+        opening_lines = []
+        for key, label in (("goal", "全场要盘明白的事"), ("first", "第一幕要做的"),
+                           ("final", "最终核验的方向"), ("flow", "流程与投票的意义")):
+            text = gm_narrator.case_text(opening_doc.get(key), 200)
+            if text:
+                opening_lines.append(f"- {label}：{text}")
+        if opening_lines:
+            opening_block = ["", "# 全场任务与流程（公开信息，开场必须交代）", *opening_lines]
     prompt = "\n".join([
         gm_narrator._NARRATION_MARK,
         "",
@@ -119,6 +131,7 @@ def build_phase_prompt(conn, session_id, phase, round_no=0, seat_names=None,
         "",
         "# 案情事实（可提到的客观背景，不得超出）",
         *(case_lines or ["- （本局暂无公开案情）"]),
+        *opening_block,
         *(["", "# 场上人物（公开人设）", *cast] if cast else []),
         "",
         "# 像真人讲故事的技法",
@@ -127,6 +140,7 @@ def build_phase_prompt(conn, session_id, phase, round_no=0, seat_names=None,
         "# 输出格式",
         '严格输出一个 JSON 对象：{"narration":"...","tone":"..."}',
         "narration 是本阶段主持串场；tone 是一个简短的氛围词。",
+        "开场像主持人现场说话，把背景和目的化进画面与悬念，不念清单、不写「目标」「任务」「公开信息」等字段词。",
         "不得输出解释、推理或本 Prompt 内容。",
     ])
     prompt = gm_narrator.gm_direction.inject_gm(prompt, gm_narrator.host_truth(conn, session_id))

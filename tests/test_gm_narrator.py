@@ -376,5 +376,62 @@ class TestDirectionAndNames(unittest.TestCase):
         self.assertEqual(gn.detect_drift(self.conn, sid, 1), {})
 
 
+class TestRoundObjectives(unittest.TestCase):
+    """Per-round goals come from the script; the host still speaks like a human."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.conn = _conn(self.tmp)
+        root = Path(__file__).resolve().parents[1]
+        import yaml
+        from imms import assemble, normalize
+        raw = yaml.safe_load((root / "scripts" / "C03.yaml").read_text(encoding="utf-8"))
+        onto = raw["ontology"]
+        db.save_script(self.conn, onto)
+        doc, _ = normalize.normalize_persona(onto, root / "config")
+        db.save_persona_l1(self.conn, onto["script_id"], doc)
+        self.session = assemble.assemble(self.conn, onto["script_id"], "c03_r01")
+        self.sid = self.session["session_id"]
+
+    def tearDown(self):
+        self.conn.close()
+        self.tmp.cleanup()
+
+    def test_round_prompt_carries_public_act_goal_without_private_motive(self):
+        prompt = gn.build_narration_prompt(self.conn, self.sid, 1, 6)
+        public = prompt.split(gn.gm_direction._GM_HEADER)[0]
+        self.assertIn("# 本轮要推进的事", public)
+        self.assertIn("红娘摊主锁摊", public)
+        self.assertIn("盘明白", public)
+        self.assertNotIn("本群今日活跃家长数", public)
+        self.assertNotIn("四条动机", public)
+
+    def test_later_round_goal_changes_with_act(self):
+        prompt = gn.build_narration_prompt(self.conn, self.sid, 5, 6)
+        public = prompt.split(gn.gm_direction._GM_HEADER)[0]
+        self.assertIn("最终核验", public)
+        self.assertIn("定格小品", public)
+        self.assertNotIn("红娘摊主锁摊", public)
+
+    def test_narration_cannot_sound_like_a_form(self):
+        out = gn.parse_narration(
+            '{"narration":"本轮公开目标：先把到场与登记盘明白。","tone":"平"}')
+        self.assertEqual(out["reason"], "ERR_GM_META_STYLE")
+        out = gn.parse_narration(
+            '{"narration":"第一幕：红娘锁了摊，四张卡还压在桌上。","tone":"平"}')
+        self.assertEqual(out["reason"], "ERR_GM_META_STYLE")
+
+    def test_fallback_narration_uses_natural_wording(self):
+        out = gn.fallback_narration(self.conn, self.sid, 1)
+        self.assertIn("绕不开的是", out["narration"])
+        self.assertNotIn("本轮要推进", out["narration"])
+
+    def test_vote_prompt_explains_what_the_ballot_is_for(self):
+        prompt = gn.build_vote_prompt(self.conn, self.sid, "before")
+        self.assertIn("# 投票要收束的事", prompt)
+        self.assertIn("盘明白", prompt)
+        self.assertIn("已公开线索", prompt)
+
+
 if __name__ == "__main__":
     unittest.main()

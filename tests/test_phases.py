@@ -184,5 +184,47 @@ class TestInvestigation(unittest.TestCase):
         self.assertFalse(any(e["act_type"] == "private_say" for e in outside))
 
 
+class TestOpeningAndRoundOrder(unittest.TestCase):
+    def setUp(self):
+        self.td = tempfile.TemporaryDirectory()
+        self.conn, self.session = make_session_db(Path(self.td.name) / "db")
+        self.sid = self.session["session_id"]
+
+    def tearDown(self):
+        self.conn.close()
+        self.td.cleanup()
+
+    def test_opening_and_scene_come_before_any_speech(self):
+        provider = FakeProvider()
+        runtime.run_session(
+            self.conn, self.sid, rounds=1,
+            scripted={"utterances": ["我先说。"], "vote": "ai:lin_wanqiu"},
+            seed=7, llm_name="http", speaker=provider, gm_agent=provider,
+        )
+        events = journal.audit_events(self.conn, self.sid)
+        opening = min(e["seq"] for e in events if e["act_type"] == "gm_opening")
+        scene = min(e["seq"] for e in events if e["act_type"] == "gm_narration")
+        speeches = [e["seq"] for e in events
+                    if (e["actor"].startswith("ai:") or e["actor"].startswith("human:"))
+                    and e["payload"].get("utterance")]
+        self.assertTrue(speeches)
+        self.assertLess(opening, scene)
+        self.assertLess(scene, min(speeches))
+
+    def test_stepped_replay_emits_only_one_opening(self):
+        provider = FakeProvider()
+        scripted = {"utterances": ["我先说。", "我补一句。"],
+                    "vote": "ai:lin_wanqiu"}
+        runtime.run_session(
+            self.conn, self.sid, rounds=1, scripted=scripted, seed=7,
+            finalize=False, speaker=provider, gm_agent=provider)
+        runtime.run_session(
+            self.conn, self.sid, rounds=2, start_round=2, scripted=scripted,
+            seed=7, speaker=provider, gm_agent=provider)
+        openings = [e for e in journal.audit_events(self.conn, self.sid)
+                    if e["act_type"] == "gm_opening"]
+        self.assertEqual(len(openings), 1)
+
+
 if __name__ == "__main__":
     unittest.main()
