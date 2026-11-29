@@ -268,8 +268,13 @@ def _deliberate(runtime, tally, rules, seat_ids):
 
 
 def run_vote(conn, session_id, scripted=None, runtime=None, session_doc=None,
-             onto=None, seed=42, rules=None, persist=True):
-    """Run the complete voting phase and persist a ballot ledger."""
+             onto=None, seed=42, rules=None, persist=True, ai_human=False):
+    """Run the complete voting phase and persist a ballot ledger.
+
+    ``ai_human`` lets a human-labelled seat cast an AI-generated ballot (for
+    headless four-AI tests).  The seat id and ``is_human`` flag stay unchanged,
+    so IPS/L4/guard boundaries still treat it as the player seat.
+    """
     session_doc = session_doc or db.get_session(conn, session_id)
     onto = onto or db.get_script(conn, session_doc["script_id"])
     runtime = runtime if runtime is not None else db.get_game_state(conn, session_id, "runtime", {})
@@ -292,7 +297,7 @@ def run_vote(conn, session_id, scripted=None, runtime=None, session_doc=None,
     for ballot_no in range(1, resolved["rounds"] + 1):
         ballots = []
         for seat_id, state in runtime.items():
-            if state.get("is_human"):
+            if state.get("is_human") and not ai_human:
                 ballots.extend(_human_ballots(
                     scripted, ballot_no, seat_id, runtime, to_seat, seat_ids, resolved
                 ))

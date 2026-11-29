@@ -631,3 +631,15 @@
 - **G16 不动的前提下，真正可排期的尾巴只有两条**：§8.2 `ap_penalty`/`clue_decay_multiplier` 只写入 game_state、搜证与衰减流程未消费（停电 AP−2、天气线索衰减×2 目前只记审计不改玩法）；§10.3 防冷场扶弱（沉默>2轮点名、被围攻非凶手救援、僵局强制矛盾）无触发逻辑。其余（truth_graph 三元组、线索 forgeable/decay/chain、小模型事件分类、meta_bias 配置表、HTTP API）属主动不做或 G16 冻结。本次只登记、不实现。
 - 核查结论：`ap_penalty`/`clue_decay_multiplier` 确实无消费方（grep 全仓仅 events.py 写入）；`normalize.envelope` 落库 8 个信封字段，`volatility`/`decay` 从未写入。
 - 测试：CLI `--version` 输出 `imms 1.0.0`；README 全部 `docs/*.md` 链接存在；全量 419 unittest 通过。
+
+## 2026-11-29（G37：core prompt 调试入口对齐真实对局提示词）
+- 用户「测试一下用算法生成 agent 提示词」后发现：`core prompt` 渲染的是骨架 prompt，`prompt_engine_bridge` 没传 `style_parts`，缺 `[ANCHOR]/[DRIFT]/[BOUNDARY]` 风格三段——调试入口与 agent 在局内实际看到的提示词不一致。
+- 修法：`prompt_engine_bridge` 增加 `style_parts` 参数透传给 `build_from_state`；`core prompt` handler 默认调 `runtime._style_for_seat()`（只读，不写 drift ledger）生成风格块，与真实对局同一路径。
+- CLI 新增 `--seed N`（默认 42，与 `play` 一致，控制漂移可复现）与 `--no-style`（回退旧骨架视图，便于对照数据块）。guide/perceived 可与风格块叠加，仍守措辞与可见性边界。
+- 验证：真实临时库 `silent-dinner` 开本后，默认输出 2356 字符含三段风格块，`--no-style` 为 1165 字符骨架；新增 3 项 CLI 测试（默认含风格块 / no-style 回退 / 长度对照）。全量 422 unittest 通过。
+- 文档：`docs/CORE_MODULES.md` 更新 prompt_engine 职责表、CLI 示例与 G37 小节。
+
+## 2026-11-29（ai_human：4 席位全 AI 代打 + 真实跑暴露问题）
+- 用户要求 4 人本实测不要生造人类发言、4 席位全 AI 且其中一席标记人类。新增 `run_session(ai_human=True)` / `vote.run_vote(ai_human=True)` / CLI `play --ai-human`：人类标记席位的发言与投票走 AI 策略，但 seat id 与 `is_human` 标志不变，IPS/L4/guard 仍按玩家边界处理；默认 False 不影响真实玩家模式。
+- 4 人本 C03 六轮真实跑（agent 作 LLM provider，逐轮 shadow 收集 prompt → 生成响应 → 真实库重跑）：24 发言 + 6 段 GM 场景 + 投票揭晓，投票 3:1 solved=true；全量 426 unittest 通过。
+- **暴露问题（详见临时目录 06_PROBLEMS_FOUND.md，本次只记录未改）**：①GM 禁词表 `hidden_truth_terms` 把角色姓名误当真相禁词，导致点名叙述一律 `ERR_GM_TRUTH_LEAK` 回退（最该修）；②GM 叙述锚点要求逐字命中，语义等价也判 `ERR_GM_UNGROUNDED`；③stage_gate rewrite 文案单一；④parse_speech 无语言一致性校验（agent 手写响应混入英文被原样采纳）；⑤故事前情摘要疑似重复待查。

@@ -483,6 +483,8 @@ def build_parser():
     play_p.add_argument("--seed", type=int, default=42)
     play_p.add_argument("--llm", choices=["auto", "template", "http"], default=None,
                         help="Speech provider; auto uses http when IMMS_LLM_URL is set")
+    play_p.add_argument("--ai-human", action="store_true",
+                        help="Drive the human-labelled seat with AI too (headless four-AI tests)")
     play_p.add_argument("--phased", action="store_true",
                         help="Run the full 剧本杀 flow: intro → self-intro → investigate → discuss → vote")
 
@@ -502,6 +504,9 @@ def build_parser():
     cpm.add_argument("--guide", action="append", default=[], help="Wording guide (facts/numbers stripped)")
     cpm.add_argument("--guide-purpose", action="append", default=[], help="Fetch a guide from the library by purpose")
     cpm.add_argument("--perceived", action="store_true", help="Include the L4 projection of other seats")
+    cpm.add_argument("--seed", type=int, default=42, help="Seed for speech-style drift (matches play)")
+    cpm.add_argument("--no-style", action="store_true",
+                     help="Omit the [ANCHOR]/[DRIFT]/[BOUNDARY] blocks (legacy skeleton view)")
     cj = core_sp.add_parser("journal", help="Unified session state/event view with audit trail")
     cj.add_argument("--session", required=True)
     cj.add_argument("--seat", default="gm", help="Seat whose event view is rendered")
@@ -555,14 +560,19 @@ def build_parser():
     return p
 
 
-def prompt_engine_bridge(state, intent, guides=None, perceived=None):
-    """Render a prompt for a stored seat without invoking any LLM provider."""
+def prompt_engine_bridge(state, intent, guides=None, perceived=None, style_parts=None):
+    """Render a prompt for a stored seat without invoking any LLM provider.
+
+    ``style_parts`` carries the [ANCHOR]/[DRIFT]/[BOUNDARY] blocks built by the
+    runtime speech-style engine; when supplied the debug view matches the real
+    in-game prompt.  Left ``None`` it falls back to the legacy skeleton.
+    """
     allowed = sorted(set(state.get("beliefs", {})))
     seat_names = {}
     return prompt_mod.build_from_state(
         state, intent, "在座各位", allowed[0] if allowed else "现有线索",
         state.get("round", 0), allowed, seat_names=seat_names, guides=guides,
-        perceived=perceived,
+        perceived=perceived, style_parts=style_parts,
     )
 
 
@@ -1164,7 +1174,13 @@ def main(argv=None):
             scripted = read_json(args.scripted) if args.scripted else None
             runner = runtime_mod.run_phased_session if getattr(args, "phased", False) \
                 else runtime_mod.run_session
-            print_json(runner(conn, args.session, args.rounds, scripted, args.seed, args.llm))
+            if getattr(args, "ai_human", False):
+                print_json(runtime_mod.run_session(
+                    conn, args.session, args.rounds, scripted, args.seed, args.llm,
+                    ai_human=True,
+                ))
+            else:
+                print_json(runner(conn, args.session, args.rounds, scripted, args.seed, args.llm))
 
         elif args.cmd == "core":
             if args.core_action == "profile":
@@ -1221,8 +1237,17 @@ def main(argv=None):
                             runtime, args.session, args.round
                         ).get(args.seat, {})
                         perceived = seen
+                    style_parts = None
+                    if not args.no_style:
+                        session_doc = db_mod.get_session(conn, args.session)
+                        allowed_facts = sorted(set(state.get("beliefs", {})))
+                        style_parts, _ = runtime_mod._style_for_seat(
+                            conn, args.session, args.seat, state, args.round,
+                            args.seed, "", "在座各位", allowed_facts,
+                            session_doc["script_id"],
+                        )
                     print_json({"prompt": prompt_engine_bridge(
-                        state, args.intent, guides, perceived,
+                        state, args.intent, guides, perceived, style_parts,
                     )})
         elif args.cmd == "guides":
             if args.guides_action == "import":

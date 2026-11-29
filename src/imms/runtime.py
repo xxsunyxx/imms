@@ -567,10 +567,10 @@ def _gm_step(conn, session_id, round_no, onto, runtime, guard=None, seat_map=Non
     }
 
 
-def _vote(conn, session_id, runtime, session_doc, scripted, seed=42):
+def _vote(conn, session_id, runtime, session_doc, scripted, seed=42, ai_human=False):
     result = vote.run_vote(
         conn, session_id, scripted=scripted, runtime=runtime,
-        session_doc=session_doc, seed=seed,
+        session_doc=session_doc, seed=seed, ai_human=ai_human,
     )
     for change in result.pop("_changes", []):
         if change.get("seat_id"):
@@ -745,11 +745,16 @@ def run_phased_session(conn, session_id, rounds=3, scripted=None, seed=42, llm_n
 
 def run_session(conn, session_id, rounds=3, scripted=None, seed=42, llm_name=None,
                 start_round=None, gm_policy=None, speaker=None, gm_agent=None,
-                gm_voice=None, finalize=True):
+                gm_voice=None, finalize=True, ai_human=False):
     """Run discussion rounds.  ``finalize=False`` skips vote/scoring/settlement.
 
     Used by the headless driver to advance one round at a time; all per-round
     formulas, IPS, InfoGuard and event writes are unchanged.
+
+    ``ai_human=True`` drives the human-labelled seat with the same AI policy as
+    the other seats (utterances and ballot) while keeping its ``human:`` id and
+    ``is_human`` flag, so IPS/L4/guard boundaries are unchanged.  For headless
+    four-AI tests; default ``False`` keeps the real player-input behaviour.
     """
     session_doc = db.get_session(conn, session_id)
     init_runtime(conn, session_doc)
@@ -936,7 +941,7 @@ def run_session(conn, session_id, rounds=3, scripted=None, seed=42, llm_name=Non
             recalled = []
             pending = contradiction.pending_for_round(state, round_no)
             raised_conflict = None
-            if state["is_human"]:
+            if state["is_human"] and not ai_human:
                 raw = _user_act(scripted, user_index, names.get(state["character_id"], state["character_id"]))
                 user_index += 1
                 if raw["claimed_facts"]:
@@ -1468,7 +1473,7 @@ def run_session(conn, session_id, rounds=3, scripted=None, seed=42, llm_name=Non
     settled_scoring = {}
     settled_locks = {}
     if finalize:
-        result = _vote(conn, session_id, runtime, session_doc, scripted, seed)
+        result = _vote(conn, session_id, runtime, session_doc, scripted, seed, ai_human=ai_human)
         db.set_game_state(conn, session_id, "result", result)
         # GM narrator: host the vote reveal.  The winner/solved flags come from
         # the deterministic tally; the agent only supplies atmosphere and wording.

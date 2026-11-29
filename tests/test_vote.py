@@ -121,5 +121,80 @@ class TestVotingSystem(unittest.TestCase):
         self.assertEqual(replay["ballots"], 1)
 
 
+class TestAiHumanSeat(unittest.TestCase):
+    """The human-labelled seat can be driven by AI without changing its id/flag."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.conn, self.session = make_session_db(Path(self.tmp.name) / "t.db")
+        self.sid = self.session["session_id"]
+        runtime.init_runtime(self.conn, self.session)
+
+    def tearDown(self):
+        self.conn.close()
+        self.tmp.cleanup()
+
+    def test_ai_human_ballot_is_generated_not_manual(self):
+        result = vote.run_vote(
+            self.conn, self.sid, runtime=db.get_game_state(self.conn, self.sid, "runtime"),
+            session_doc=self.session, seed=7, ai_human=True,
+        )
+        ledger = vote.replay_tally(self.conn, self.sid)
+        self.assertGreaterEqual(ledger["ballots"], 1)
+        state = db.get_game_state(self.conn, self.sid, "vote_state")
+        human_ids = [k for k in state.get("seats", {}) if k.startswith("human:")] or ["human:lin_wanqiu"]
+        ballots = state.get("ballots") or []
+        human_ballots = [b for b in ballots if str(b.get("voter", "")).startswith("human:")]
+        if human_ballots:
+            self.assertTrue(all(b.get("kind") == "ai" for b in human_ballots))
+            self.assertTrue(all(b.get("strategy") == "argmax" for b in human_ballots))
+
+    def test_default_vote_keeps_human_seat_manual(self):
+        scripted = {"vote": "zhou_muchen"}
+        vote.run_vote(
+            self.conn, self.sid, scripted=scripted,
+            runtime=db.get_game_state(self.conn, self.sid, "runtime"),
+            session_doc=self.session, seed=7,
+        )
+        state = db.get_game_state(self.conn, self.sid, "vote_state")
+        human_ballots = [b for b in (state.get("ballots") or [])
+                         if str(b.get("voter", "")).startswith("human:")]
+        if human_ballots:
+            self.assertTrue(any(b.get("kind") == "human" for b in human_ballots))
+
+
+class TestAiHumanDiscussion(unittest.TestCase):
+    """run_session(ai_human=True) drives all seats with the AI policy."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.conn, self.session = make_session_db(Path(self.tmp.name) / "t.db")
+        self.sid = self.session["session_id"]
+
+    def tearDown(self):
+        self.conn.close()
+        self.tmp.cleanup()
+
+    def test_all_four_seats_speak_with_ai_human(self):
+        runtime.run_session(self.conn, self.sid, rounds=2, scripted=None, seed=11,
+                            llm_name="template", ai_human=True, finalize=False)
+        state = db.get_game_state(self.conn, self.sid, "runtime", {})
+        human_seat = next(k for k in state if k.startswith("human:"))
+        self.assertTrue(state[human_seat].get("is_human"))
+        rows = db.visible_game_events(self.conn, self.sid, "gm")
+        speech = [r for r in rows if r["actor"] == human_seat
+                  and "utterance" in (json.loads(r["payload_json"]) or {})]
+        self.assertGreaterEqual(len(speech), 2)
+        # AI-generated utterances come from the deterministic template pool,
+        # not from a human author; the actor id still marks the human seat.
+        for r in speech:
+            self.assertTrue(json.loads(r["payload_json"])["utterance"])
+
+    def test_default_requires_scripted_human_input(self):
+        with self.assertRaises(ValueError):
+            runtime.run_session(self.conn, self.sid, rounds=1, scripted={"utterances": []},
+                                seed=11, llm_name="template", finalize=False)
+
+
 if __name__ == "__main__":
     unittest.main()

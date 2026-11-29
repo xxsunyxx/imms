@@ -8,7 +8,7 @@
 | 模块 | 职责 | 关键约束 |
 |---|---|---|
 | `profile.py` | 人物抽取：从 `persona_l1` + Ontology 编排成结构化人物档案（canon / abilities / evidence / gaps） | 缺证据 `value=None + missing_evidence`；L1 只读；无 LLM、无随机 |
-| `prompt_engine.py` | 提示词生成引擎：命名块注册表 + guide 注入 | guide 只改措辞/语气；事实 id 与 `key=value` 注入被清洗掉；块可注册扩展 |
+| `prompt_engine.py` | 提示词生成引擎：命名块注册表 + guide 注入 | guide 只改措辞/语气；事实 id 与 `key=value` 注入被清洗掉；块可注册扩展；`style_parts` 传入时渲染 `[ANCHOR]/[DRIFT]/[BOUNDARY]` 风格三段 |
 | `variables.py` | 情绪与变量计算编排：从席位状态算出 PAD、泄露 σ、决策温度、怀疑分布、关系焦点、张力 | 纯函数、无副作用、同输入同输出；缺失值回退中性并记账 |
 | `random_source.py` | 确定性随机源：从 `(session, seat, round, event_seq, purpose, base_seed)` 派生种子 | 禁止全局未种子 RNG；分叉可复现；模块只给种子不做决定 |
 | `guides.py` | guide 提示词库：`config/guides.yaml` 导入 `guide_rules` 表，按 purpose/tag 确定性选取 | 导入与渲染双重闸门拦事实 id / `key=value`；只注入措辞，不改 claimed_facts/intent/数值 |
@@ -52,6 +52,12 @@ uv run imms --db imms.db guides list --purpose improv
 uv run imms --db imms.db guides select --purpose aftermath --session S --seat ai:char_02 --round 2
 uv run imms --db imms.db core prompt --session S --seat ai:char_02 --guide-purpose tone
 ```
+
+### `core prompt` 与对局提示词一致（G37）
+
+- 默认走真实对局的风格块路径：`runtime._style_for_seat()` 按 session/seat/round/seed 只读生成 `[ANCHOR]/[DRIFT]/[BOUNDARY]`，再交给渲染引擎；调试输出与 agent 在局内看到的提示词一致。风格块由 OCEAN 派生句式/节奏/语气，叠加 IPS/关系本轮 20% 漂移，并带余弦硬边界；随机种子只改「怎么说」，不碰 `claimed_facts`/数值。
+- `--seed N`（默认 42，与 `play` 一致）控制漂移可复现；`--no-style` 回退到旧的骨架视图（无风格三段），便于对照检查数据块本身。两者都只渲染、不写 drift ledger。
+- `--guide-purpose` / `--perceived` 与风格块可叠加：guide 仍只改措辞，L4 投影仍走可见性门控。
 
 ## 谎言账本的私有边界（G26）
 

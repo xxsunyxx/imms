@@ -2,11 +2,15 @@
 variable computation and deterministic random source.
 """
 
+import contextlib
+import io
+import json
 import os
 import tempfile
 import unittest
+from pathlib import Path
 
-from imms import llm, profile, prompt_engine, random_source, variables
+from imms import cli, db, llm, profile, prompt_engine, random_source, runtime, variables
 from tests._fixture import ROOT, make_session_db
 
 
@@ -98,6 +102,52 @@ class PromptEngineTest(unittest.TestCase):
             prompt_engine.BLOCKS.clear()
             prompt_engine.BLOCKS.update(saved_blocks)
             prompt_engine.BLOCK_ORDER[:] = saved_order
+
+
+class CorePromptCliTest(unittest.TestCase):
+    """The debug prompt entry point must match the real in-game prompt."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.db_path = str(Path(self.tmp.name) / "t.db")
+        self.conn, self.session = make_session_db(self.db_path)
+        self.sid = self.session["session_id"]
+        runtime.init_runtime(self.conn, self.session)
+        seats = db.get_game_state(self.conn, self.sid, "runtime", {})
+        self.seat = next(k for k in seats if k.startswith("ai:"))
+
+    def tearDown(self):
+        self.conn.close()
+        self.tmp.cleanup()
+
+    def _prompt(self, *extra):
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            cli.main([
+                "--db", self.db_path, "core", "prompt",
+                "--session", self.sid, "--seat", self.seat,
+                "--intent", "assert", "--round", "0", *extra,
+            ])
+        return json.loads(buf.getvalue())["prompt"]
+
+    def test_default_prompt_includes_style_blocks(self):
+        text = self._prompt()
+        self.assertIn("[ANCHOR]", text)
+        self.assertIn("[DRIFT]", text)
+        self.assertIn("[BOUNDARY]", text)
+        self.assertIn("句式（OCEAN 派生）", text)
+        self.assertIn("风格结构比", text)
+
+    def test_no_style_falls_back_to_legacy_skeleton(self):
+        text = self._prompt("--no-style")
+        self.assertNotIn("[ANCHOR]", text)
+        self.assertNotIn("句式（OCEAN 派生）", text)
+        self.assertIn("# 玩家规则", text)
+
+    def test_style_blocks_shorter_than_full_prompt(self):
+        full = self._prompt()
+        skeleton = self._prompt("--no-style")
+        self.assertGreater(len(full), len(skeleton))
 
 
 class VariablesTest(unittest.TestCase):
