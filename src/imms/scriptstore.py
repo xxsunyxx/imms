@@ -84,7 +84,9 @@ def write_script(root, envelope):
     """Write one envelope to YAML; return (path, sha256)."""
     path = script_path(root, envelope.get("script_id"))
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(dump_yaml(envelope), encoding="utf-8")
+    # .gitattributes enforces LF; write it explicitly so Windows checkouts
+    # do not churn every line on the next git add.
+    path.write_text(dump_yaml(envelope), encoding="utf-8", newline="\n")
     return path, content_hash(envelope["ontology"])
 
 
