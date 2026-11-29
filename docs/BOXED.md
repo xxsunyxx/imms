@@ -3,6 +3,8 @@
 来源：`refer/mystery-scripts-100/盒装本/`（外部参考仓库，不纳入版本控制）。
 100 套，四类各 25 套：搞笑 C01–C25、恐怖 H01–H25、职场 O01–O25、反转 T01–T25；角色数 2/3/4。
 
+> 当前权威源是外挂 `scripts/*.yaml`；本页的 `import-boxed` 是历史入库路径，仅在从原始 Markdown 重新生成剧本时使用。日常读取、修改、迁移走 `imms repo`（见 `docs/SCRIPT_REPO.md`）。
+
 ## 导入命令
 
 ```bash

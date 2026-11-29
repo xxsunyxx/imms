@@ -340,6 +340,11 @@ def _script_envelope(conn, onto):
     )
 
 
+def collect_metadata(conn, onto):
+    """Collect DB-side envelope rows for an Ontology without reading YAML."""
+    return _script_envelope(conn, onto)
+
+
 def save_script(conn, onto, _seen=None):
     """Persist an Ontology as a self-contained external YAML envelope.
 
@@ -387,7 +392,10 @@ def load_envelope(conn, script_id):
     ).fetchone()
     if row is None:
         raise ValueError("ERR_SCRIPT_NOT_FOUND")
-    return scriptstore.new_envelope(json.loads(row["ontology_json"]))
+    # Transitional fallback: a script stored before YAML externalisation.
+    # Keep DB-side metadata rows so rebuilding from this mirror does not
+    # silently drop persona_l1 / registry / skeletons / script_events.
+    return _script_envelope(conn, json.loads(row["ontology_json"]))
 
 
 def import_envelope(conn, envelope):

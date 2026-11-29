@@ -13,6 +13,7 @@ Public API
     import_from(conn, envelope)    rehydrate a YAML envelope into DB tables
     sync_to_db(conn, script_id)    pull envelope rows back into DB
     migrate_all(conn, src_conns)   export legacy DB scripts to YAML
+    backfill_from_db(conn, ...)    fill missing envelope metadata rows from DB
     validate(conn, script_id)      report gaps without mutating anything
 """
 
@@ -20,7 +21,15 @@ import json
 from pathlib import Path
 
 from . import db, ingest, scriptstore, timeline_infer
-from .script_quality import classify
+from .script_quality import TIERS, classify
+
+
+def _tier_rank(tier):
+    """Numeric quality rank (lower is better); unknown tiers rank last."""
+    try:
+        return TIERS.index(tier)
+    except ValueError:
+        return len(TIERS)
 
 
 DEFAULT_SKILLS_NOTE = ""
@@ -91,6 +100,46 @@ def sync_to_db(conn, script_id):
     }
 
 
+def backfill_from_db(conn, script_id=None, dry_run=False):
+    """Copy missing DB metadata rows into existing YAML envelopes.
+
+    Early migrations wrote ontology-only envelopes, leaving persona_l1 and
+    other metadata in SQLite.  Rebuilding a DB from those YAML files silently
+    lost the rows.  This only fills empty envelope fields; it never replaces
+    the authoritative YAML ontology or overwrites rows already in the file.
+    """
+    ids = [script_id] if script_id else [
+        item["script_id"] for item in db.list_scripts(conn)
+    ]
+    written, unchanged, missing = [], [], []
+    for sid in ids:
+        path = scriptstore.script_path(root(conn), sid)
+        if not path.exists():
+            missing.append(sid)
+            continue
+        env = scriptstore.read_script(path)
+        rows = db.collect_metadata(conn, env["ontology"])
+        merged = dict(env)
+        changed = False
+        for key in ("persona_l1", "registry", "skeletons", "script_events"):
+            if not env.get(key) and rows.get(key):
+                merged[key] = rows[key]
+                changed = True
+        if changed:
+            if not dry_run:
+                scriptstore.write_script(root(conn), merged)
+            written.append({
+                "script_id": sid,
+                "persona_l1_rows": len(rows["persona_l1"]),
+            })
+        else:
+            unchanged.append(sid)
+    return {
+        "written": written, "unchanged": len(unchanged),
+        "missing": missing, "dry_run": bool(dry_run),
+    }
+
+
 def migrate_all(conn, sources=()):
     """Export every legacy DB script into the unified external YAML store.
 
@@ -104,9 +153,10 @@ def migrate_all(conn, sources=()):
             sid = item["script_id"]
             onto = db.get_script(src, sid)
             quality = classify(onto).get("tier", "")
-            if sid in seen and seen[sid] >= quality:
+            rank = _tier_rank(quality)
+            if sid in seen and seen[sid] <= rank:
                 continue
-            seen[sid] = quality
+            seen[sid] = rank
             try:
                 env = db.load_envelope(conn if src is conn else src, sid)
             except ValueError:

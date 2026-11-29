@@ -186,7 +186,85 @@ ontology:
   - 指认苏医生则冤案
   source_files: *id001
   title: 雨夜山庄
-persona_l1: []
+persona_l1:
+- script_id: 雨夜山庄
+  character_id: char_01
+  key: OCEAN.A
+  extraction_version: 1
+  data_json: '{"key": "OCEAN.A", "value": 0.2, "layer": "L1", "scope": "self", "domain": [0, 1], "visibility": "self", "confidence": 0.3333, "source": "canon_extract", "evidence": [{"source_id": "ev_char_01_001", "quote": "她当场反驳管家的提议", "locator": "ch1:p2", "weight": 1.0, "anchor_bin": 0.3}, {"source_id": "ev_char_01_002", "quote": "她拒绝为仆人求情", "locator": "ch3:p1", "weight": 1.0, "anchor_bin": 0.1}], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": null}'
+  created_at: '2026-11-25T03:00:39+00:00'
+- script_id: 雨夜山庄
+  character_id: char_01
+  key: OCEAN.C
+  extraction_version: 1
+  data_json: '{"key": "OCEAN.C", "value": 0.8, "layer": "L1", "scope": "self", "domain": [0, 1], "visibility": "self", "confidence": 0.3333, "source": "canon_extract", "evidence": [{"source_id": "ev_char_01_001", "quote": "她把每一笔账都记两遍", "locator": "ch1:p1", "weight": 1.0, "anchor_bin": 0.7}, {"source_id": "ev_char_01_002", "quote": "她列出三天的用度清单", "locator": "ch2:p3", "weight": 1.0, "anchor_bin": 0.9}], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": null}'
+  created_at: '2026-11-25T03:00:39+00:00'
+- script_id: 雨夜山庄
+  character_id: char_01
+  key: OCEAN.O
+  extraction_version: 1
+  data_json: '{"key": "OCEAN.O", "value": 0.8, "layer": "L1", "scope": "self", "domain": [0, 1], "visibility": "self", "confidence": 0.3333, "source": "canon_extract", "evidence": [{"source_id": "ev_char_01_001", "quote": "她常追问账目之外的细节", "locator": "ch1:p6", "weight": 1.0, "anchor_bin": 0.7}, {"source_id": "ev_char_01_002", "quote": "她提出三种可能", "locator": "ch4:p6", "weight": 1.0, "anchor_bin": 0.9}], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": null}'
+  created_at: '2026-11-25T03:00:39+00:00'
+- script_id: 雨夜山庄
+  character_id: char_01
+  key: health
+  extraction_version: 1
+  data_json: '{"key": "health", "value": 0.4, "layer": "L1", "scope": "self", "domain": [0, 1], "visibility": "self", "confidence": 0.3333, "source": "canon_extract", "evidence": [{"source_id": "ev_char_01_001", "quote": "她常年服药", "locator": "ch2:p1", "weight": 1.0, "anchor_bin": 0.5}, {"source_id": "ev_char_01_002", "quote": "她爬楼时气喘", "locator": "ch3:p2", "weight": 1.0, "anchor_bin": 0.3}], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": null}'
+  created_at: '2026-11-25T03:00:39+00:00'
+- script_id: 雨夜山庄
+  character_id: char_01
+  key: skill_set.observation
+  extraction_version: 1
+  data_json: '{"key": "skill_set.observation", "value": 7.0, "layer": "L1", "scope": "self", "domain": [0, 10], "visibility": "self", "confidence": 0.5, "source": "canon_extract", "evidence": [{"source_id": "ev_char_01_001", "quote": "她注意到烛台的蜡油", "locator": "ch3:p4", "weight": 1.0, "anchor_bin": 0.7}, {"source_id": "ev_char_01_002", "quote": "她发现门闩有划痕", "locator": "ch4:p2", "weight": 1.0, "anchor_bin": 0.7}], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": null}'
+  created_at: '2026-11-25T03:00:39+00:00'
+- script_id: 雨夜山庄
+  character_id: char_02
+  key: OCEAN.A
+  extraction_version: 1
+  data_json: '{"key": "OCEAN.A", "value": 0.8, "layer": "L1", "scope": "self", "domain": [0, 1], "visibility": "self", "confidence": 0.3333, "source": "canon_extract", "evidence": [{"source_id": "ev_char_02_001", "quote": "他主动替众人倒酒", "locator": "ch1:p5", "weight": 1.0, "anchor_bin": 0.7}, {"source_id": "ev_char_02_002", "quote": "他从不与人争执", "locator": "ch3:p3", "weight": 1.0, "anchor_bin": 0.9}], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": null}'
+  created_at: '2026-11-25T03:00:39+00:00'
+- script_id: 雨夜山庄
+  character_id: char_02
+  key: OCEAN.C
+  extraction_version: 1
+  data_json: '{"key": "OCEAN.C", "value": 0.8, "layer": "L1", "scope": "self", "domain": [0, 1], "visibility": "self", "confidence": 0.3333, "source": "canon_extract", "evidence": [{"source_id": "ev_char_02_001", "quote": "他每天核对两遍账本", "locator": "ch1:p4", "weight": 1.0, "anchor_bin": 0.7}, {"source_id": "ev_char_02_002", "quote": "他提前锁好账房", "locator": "ch2:p2", "weight": 1.0, "anchor_bin": 0.9}], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": null}'
+  created_at: '2026-11-25T03:00:39+00:00'
+- script_id: 雨夜山庄
+  character_id: char_02
+  key: health
+  extraction_version: 1
+  data_json: '{"key": "health", "value": 0.8, "layer": "L1", "scope": "self", "domain": [0, 1], "visibility": "self", "confidence": 0.3333, "source": "canon_extract", "evidence": [{"source_id": "ev_char_02_001", "quote": "他常年晨跑", "locator": "ch2:p4", "weight": 1.0, "anchor_bin": 0.9}, {"source_id": "ev_char_02_002", "quote": "他搬运重物不喘", "locator": "ch3:p5", "weight": 1.0, "anchor_bin": 0.7}], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": null}'
+  created_at: '2026-11-25T03:00:39+00:00'
+- script_id: 雨夜山庄
+  character_id: char_02
+  key: skill_set.observation
+  extraction_version: 1
+  data_json: '{"key": "skill_set.observation", "value": 6.0, "layer": "L1", "scope": "self", "domain": [0, 10], "visibility": "self", "confidence": 0.3333, "source": "canon_extract", "evidence": [{"source_id": "ev_char_02_001", "quote": "他记得每个人的座位", "locator": "ch2:p5", "weight": 1.0, "anchor_bin": 0.5}, {"source_id": "ev_char_02_002", "quote": "他发现书房灯灭了", "locator": "ch4:p1", "weight": 1.0, "anchor_bin": 0.7}], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": null}'
+  created_at: '2026-11-25T03:00:39+00:00'
+- script_id: 雨夜山庄
+  character_id: char_03
+  key: OCEAN.N
+  extraction_version: 1
+  data_json: '{"key": "OCEAN.N", "value": 0.2, "layer": "L1", "scope": "self", "domain": [0, 1], "visibility": "self", "confidence": 0.3333, "source": "canon_extract", "evidence": [{"source_id": "ev_char_03_001", "quote": "她在停电时仍保持冷静", "locator": "ch2:p1", "weight": 1.0, "anchor_bin": 0.3}, {"source_id": "ev_char_03_002", "quote": "她面对尸体没有慌乱", "locator": "ch4:p3", "weight": 1.0, "anchor_bin": 0.1}], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": null}'
+  created_at: '2026-11-25T03:00:39+00:00'
+- script_id: 雨夜山庄
+  character_id: char_03
+  key: OCEAN.O
+  extraction_version: 1
+  data_json: '{"key": "OCEAN.O", "value": 0.8, "layer": "L1", "scope": "self", "domain": [0, 1], "visibility": "self", "confidence": 0.3333, "source": "canon_extract", "evidence": [{"source_id": "ev_char_03_001", "quote": "她总追问病因的另一种可能", "locator": "ch1:p3", "weight": 1.0, "anchor_bin": 0.7}, {"source_id": "ev_char_03_002", "quote": "她画出的症状图超出常规", "locator": "ch3:p2", "weight": 1.0, "anchor_bin": 0.9}], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": null}'
+  created_at: '2026-11-25T03:00:39+00:00'
+- script_id: 雨夜山庄
+  character_id: char_03
+  key: health
+  extraction_version: 1
+  data_json: '{"key": "health", "value": 0.8, "layer": "L1", "scope": "self", "domain": [0, 1], "visibility": "self", "confidence": 0.3333, "source": "canon_extract", "evidence": [{"source_id": "ev_char_03_001", "quote": "她体检各项正常", "locator": "ch2:p3", "weight": 1.0, "anchor_bin": 0.7}, {"source_id": "ev_char_03_002", "quote": "她连续值夜无疲态", "locator": "ch4:p5", "weight": 1.0, "anchor_bin": 0.9}], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": null}'
+  created_at: '2026-11-25T03:00:39+00:00'
+- script_id: 雨夜山庄
+  character_id: char_03
+  key: skill_set.reasoning
+  extraction_version: 1
+  data_json: '{"key": "skill_set.reasoning", "value": 8.0, "layer": "L1", "scope": "self", "domain": [0, 10], "visibility": "self", "confidence": 0.3333, "source": "canon_extract", "evidence": [{"source_id": "ev_char_03_001", "quote": "她从药瓶推断服药时间", "locator": "ch3:p4", "weight": 1.0, "anchor_bin": 0.9}, {"source_id": "ev_char_03_002", "quote": "她还原了中毒剂量", "locator": "ch4:p4", "weight": 1.0, "anchor_bin": 0.7}], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": null}'
+  created_at: '2026-11-25T03:00:39+00:00'
 registry: null
 skeletons: []
 script_events: []

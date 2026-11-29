@@ -74,6 +74,32 @@ class TestScriptRepo(unittest.TestCase):
         self.assertTrue(scriptstore.script_path(
             scriptrepo.root(self.conn), "foreign_only").exists())
 
+    def test_migrate_keeps_higher_quality_tier(self):
+        def _onto(full):
+            return {
+                "script_id": "rank_case", "title": "rank_case",
+                "characters": [{"id": "k", "name": "K"}],
+                "clues": [{"id": "c1", "content": "线索"}],
+                "facts": [{"id": "f1", "content": "事实"}],
+                "evaluation": {
+                    "killer_id": "k",
+                    "required_fact_ids": ["f1"] if full else [],
+                },
+                "timeline_true": ["21:00 事件"] if full else [],
+            }
+        db.save_script(self.conn, _onto(full=True))
+        sub = Path(self.tmp.name) / "rank_src"
+        sub.mkdir()
+        src = db.connect(str(sub / "rank_src.db"))
+        self.addCleanup(src.close)
+        db.save_script(src, _onto(full=False))
+
+        scriptrepo.migrate_all(self.conn, [src])
+        self.assertEqual(
+            scriptrepo.get(self.conn, "rank_case")["timeline_true"],
+            ["21:00 事件"],
+        )
+
     def test_lift_timeline_marks_provenance_and_preserves_source(self):
         onto = scriptrepo.get(self.conn, self.sid)
         onto["timeline_true"] = []
@@ -136,6 +162,53 @@ class TestScriptRepo(unittest.TestCase):
         self.assertTrue(report["yaml_ok"])
         self.assertEqual(report["envelope_version"], "1.0")
         self.assertIsInstance(report["gaps"], list)
+
+    def _seed_l1_row(self):
+        self.conn.execute(
+            "INSERT INTO persona_l1(script_id,character_id,key,extraction_version,data_json,created_at)"
+            " VALUES(?,?,?,?,?,?)",
+            (self.sid, "lin_wanqiu", "OCEAN.O", 77, "{}", "t"),
+        )
+        self.conn.commit()
+
+    def test_load_envelope_fallback_keeps_db_metadata(self):
+        self._seed_l1_row()
+        scriptstore.script_path(scriptrepo.root(self.conn), self.sid).unlink()
+        env = db.load_envelope(self.conn, self.sid)
+        versions = [r["extraction_version"] for r in env["persona_l1"]]
+        self.assertIn(77, versions)
+        self.assertGreater(len(versions), 1)
+
+    def test_backfill_fills_only_empty_rows_and_keeps_yaml_ontology(self):
+        self._seed_l1_row()
+        path = scriptstore.script_path(scriptrepo.root(self.conn), self.sid)
+        env = scriptstore.read_script(path)
+        env["ontology"]["title"] = "YAML 权威标题"
+        env["persona_l1"] = []
+        path.write_text(scriptstore.dump_yaml(env), encoding="utf-8")
+
+        result = scriptrepo.backfill_from_db(self.conn, self.sid)
+        self.assertGreater(result["written"][0]["persona_l1_rows"], 1)
+        after = scriptstore.read_script(path)
+        self.assertEqual(after["ontology"]["title"], "YAML 权威标题")
+        self.assertIn(77, [r["extraction_version"] for r in after["persona_l1"]])
+
+        again = scriptrepo.backfill_from_db(self.conn, self.sid)
+        self.assertEqual(again["written"], [])
+        self.assertEqual(again["unchanged"], 1)
+
+    def test_yaml_round_trip_restores_l1_rows(self):
+        self._seed_l1_row()
+        scriptrepo.backfill_from_db(self.conn, self.sid)
+        rebuilt = db.connect(str(Path(self.tmp.name) / "rebuilt.db"))
+        self.addCleanup(rebuilt.close)
+        path = scriptstore.script_path(scriptrepo.root(self.conn), self.sid)
+        scriptrepo.import_from(rebuilt, path)
+        rows = rebuilt.execute(
+            "SELECT extraction_version FROM persona_l1 WHERE script_id=?",
+            (self.sid,),
+        ).fetchall()
+        self.assertIn(77, [r["extraction_version"] for r in rows])
 
     def test_sync_rehydrates_envelope_rows_into_db(self):
         env = scriptrepo.envelope(self.conn, self.sid)

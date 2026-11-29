@@ -22,7 +22,8 @@
 
 - `repo get` 先读 YAML；文件不存在时回退 DB 镜像（迁移期兼容）；两者都没有才抛 `ERR_SCRIPT_NOT_FOUND`。
 - 直接改 YAML 文件，下一次读取立即反映，DB 镜像不变——`test_yaml_is_authoritative_over_db_mirror` 锁住了这条。
-- `repo sync` 把信封里的 persona/registry/skeleton/event 行回灌 DB；`repo validate` 只读不改。
+- `repo sync` 把信封里的 persona/registry/skeleton/event 行回灌 DB；`repo validate` 只读不改。L1 受只读触发器保护，sync 只补缺失行，不会覆盖已有值。
+- 早期迁移只写了 ontology，L1 等元数据留在 DB；从这种 YAML 重建 DB 会静默丢行。`load_envelope` 的 DB 兜底现在走完整信封，`repo backfill` 把 DB 里缺的元数据行补进已有 YAML——只填空字段，不覆盖 YAML 本体或已有行。回填前先用 `--dry-run` 看清单。
 
 ## 目录隔离
 
@@ -56,5 +57,6 @@ imms repo export --script-id C01 [--out DIR]
 imms repo import --file scripts/C01.yaml
 imms repo validate [--script-id C01]
 imms repo sync --script-id C01
+imms repo backfill [--script-id C01] [--dry-run]
 imms repo timeline --all [--dry-run] [--redo]
 ```

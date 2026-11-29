@@ -31,6 +31,15 @@ APPRAISAL = {
 }
 INTENTS = ["assert", "ask", "accuse", "defend", "ally", "deflect", "confess", "provoke"]
 
+# GM narration reports carry the full prompt (director brief with truth) for
+# debugging.  Only these fields may be persisted as a public game event.
+_PUBLIC_NARRATION_KEYS = ("round", "phase", "status", "reason", "narration", "tone", "drift")
+
+
+def _public_narration(report):
+    """Strip the full GM prompt before writing a public narration event."""
+    return {key: report[key] for key in _PUBLIC_NARRATION_KEYS if key in report}
+
 
 def _attrs(state):
     return state.get("l1", {})
@@ -588,7 +597,10 @@ def _run_pre_discussion(conn, session_id, scripted, speaker, gm_agent, gm_voice,
     phases.set_phase(conn, session_id, "intro", round_no=0)
     voice = gm_narrator.pick_voice_fp(conn, session_id, runtime, gm_voice, 0, seed=seed)
     report = phases.narrate_phase(conn, session_id, "intro", gm_agent, 0, seat_names, voice)
-    db.append_game_event(conn, session_id, 0, "gm:host", "gm_phase_narration", report, ["public"])
+    db.append_game_event(
+        conn, session_id, 0, "gm:host", "gm_phase_narration",
+        _public_narration(report), ["public"],
+    )
     log.append({"round": 0, "actor": "gm:host", "act": "phase:intro",
                 "phase": "intro", "status": report["status"]})
 
@@ -617,7 +629,10 @@ def _run_pre_discussion(conn, session_id, scripted, speaker, gm_agent, gm_voice,
         seq = db.append_game_event(conn, session_id, 0, seat_id, "self_intro", payload, ["public"])
         log.append({"round": 0, "actor": seat_id, "act": "self_intro", "seq": seq})
     report = phases.narrate_phase(conn, session_id, "self_intro", gm_agent, 0, seat_names, voice)
-    db.append_game_event(conn, session_id, 0, "gm:host", "gm_phase_narration", report, ["public"])
+    db.append_game_event(
+        conn, session_id, 0, "gm:host", "gm_phase_narration",
+        _public_narration(report), ["public"],
+    )
     log.append({"round": 0, "actor": "gm:host", "act": "phase:self_intro",
                 "phase": "self_intro", "status": report["status"]})
 
@@ -668,7 +683,10 @@ def _run_pre_discussion(conn, session_id, scripted, speaker, gm_agent, gm_voice,
         log.append({"round": 0, "actor": "gm:host", "act": "private_room",
                     "room_id": opened["room_id"], "participants": participants})
     report = phases.narrate_phase(conn, session_id, "investigate", gm_agent, 0, seat_names, voice)
-    db.append_game_event(conn, session_id, 0, "gm:host", "gm_phase_narration", report, ["public"])
+    db.append_game_event(
+        conn, session_id, 0, "gm:host", "gm_phase_narration",
+        _public_narration(report), ["public"],
+    )
     log.append({"round": 0, "actor": "gm:host", "act": "phase:investigate",
                 "phase": "investigate", "status": report["status"]})
     return log
@@ -1391,7 +1409,8 @@ def run_session(conn, session_id, rounds=3, scripted=None, seed=42, llm_name=Non
                 conn, session_id, round_no, gm_agent, rounds, seat_names,
                 voice_fp=voice_fp, drift=drift)
             db.append_game_event(
-                conn, session_id, round_no, "gm:host", "gm_narration", report, ["public"],
+                conn, session_id, round_no, "gm:host", "gm_narration",
+                _public_narration(report), ["public"],
             )
             log.append({"round": round_no, "actor": "gm:host", "act": "gm_narration",
                         "status": report["status"], "narration": report.get("narration"),
@@ -1452,7 +1471,8 @@ def run_session(conn, session_id, rounds=3, scripted=None, seed=42, llm_name=Non
                 vote_report = {"status": "fallback", "reason": f"ERR_GM_VOTE: {exc}"}
             vote_report["phase"] = phase
             db.append_game_event(
-                conn, session_id, rounds, "gm:host", "gm_vote_narration", vote_report, ["public"],
+                conn, session_id, rounds, "gm:host", "gm_vote_narration",
+                _public_narration(vote_report), ["public"],
             )
             log.append({"round": rounds, "actor": "gm:host", "act": "gm_vote_narration",
                         "status": vote_report["status"], "narration": vote_report.get("narration")})

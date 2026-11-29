@@ -303,7 +303,187 @@ ontology:
     role_kind: core_truth_bearer
     has_murder: false
   source_files: *id001
-persona_l1: []
+persona_l1:
+- script_id: T03
+  character_id: t03_r01
+  key: OCEAN.A
+  extraction_version: 1
+  data_json: '{"key": "OCEAN.A", "value": null, "layer": "L1", "scope": "self", "domain": [0, 1], "visibility": "self", "confidence": 0.0, "source": "canon_extract", "evidence": [], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": "missing_evidence"}'
+  created_at: '2026-11-25T04:03:49+00:00'
+- script_id: T03
+  character_id: t03_r01
+  key: OCEAN.C
+  extraction_version: 1
+  data_json: '{"key": "OCEAN.C", "value": null, "layer": "L1", "scope": "self", "domain": [0, 1], "visibility": "self", "confidence": 0.0, "source": "canon_extract", "evidence": [], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": "missing_evidence"}'
+  created_at: '2026-11-25T04:03:49+00:00'
+- script_id: T03
+  character_id: t03_r01
+  key: OCEAN.E
+  extraction_version: 1
+  data_json: '{"key": "OCEAN.E", "value": null, "layer": "L1", "scope": "self", "domain": [0, 1], "visibility": "self", "confidence": 0.0, "source": "canon_extract", "evidence": [], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": "missing_evidence"}'
+  created_at: '2026-11-25T04:03:49+00:00'
+- script_id: T03
+  character_id: t03_r01
+  key: OCEAN.N
+  extraction_version: 1
+  data_json: '{"key": "OCEAN.N", "value": null, "layer": "L1", "scope": "self", "domain": [0, 1], "visibility": "self", "confidence": 0.0, "source": "canon_extract", "evidence": [], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": "missing_evidence"}'
+  created_at: '2026-11-25T04:03:49+00:00'
+- script_id: T03
+  character_id: t03_r01
+  key: OCEAN.O
+  extraction_version: 1
+  data_json: '{"key": "OCEAN.O", "value": null, "layer": "L1", "scope": "self", "domain": [0, 1], "visibility": "self", "confidence": 0.0, "source": "canon_extract", "evidence": [], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": "missing_evidence"}'
+  created_at: '2026-11-25T04:03:49+00:00'
+- script_id: T03
+  character_id: t03_r01
+  key: health
+  extraction_version: 1
+  data_json: '{"key": "health", "value": null, "layer": "L1", "scope": "self", "domain": [0, 1], "visibility": "self", "confidence": 0.0, "source": "canon_extract", "evidence": [], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": "missing_evidence"}'
+  created_at: '2026-11-25T04:03:49+00:00'
+- script_id: T03
+  character_id: t03_r01
+  key: physique
+  extraction_version: 1
+  data_json: '{"key": "physique", "value": null, "layer": "L1", "scope": "self", "domain": [0, 1], "visibility": "self", "confidence": 0.0, "source": "canon_extract", "evidence": [], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": "missing_evidence"}'
+  created_at: '2026-11-25T04:03:49+00:00'
+- script_id: T03
+  character_id: t03_r01
+  key: skill_set.observation
+  extraction_version: 1
+  data_json: '{"key": "skill_set.observation", "value": null, "layer": "L1", "scope": "self", "domain": [0, 10], "visibility": "self", "confidence": 0.0, "source": "canon_extract", "evidence": [], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": "missing_evidence"}'
+  created_at: '2026-11-25T04:03:49+00:00'
+- script_id: T03
+  character_id: t03_r01
+  key: skill_set.reasoning
+  extraction_version: 1
+  data_json: '{"key": "skill_set.reasoning", "value": null, "layer": "L1", "scope": "self", "domain": [0, 10], "visibility": "self", "confidence": 0.0, "source": "canon_extract", "evidence": [], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": "missing_evidence"}'
+  created_at: '2026-11-25T04:03:49+00:00'
+- script_id: T03
+  character_id: t03_r01
+  key: values.honesty
+  extraction_version: 1
+  data_json: '{"key": "values.honesty", "value": null, "layer": "L1", "scope": "self", "domain": [0, 1], "visibility": "self", "confidence": 0.0, "source": "canon_extract", "evidence": [], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": "missing_evidence"}'
+  created_at: '2026-11-25T04:03:49+00:00'
+- script_id: T03
+  character_id: t03_r02
+  key: OCEAN.A
+  extraction_version: 1
+  data_json: '{"key": "OCEAN.A", "value": null, "layer": "L1", "scope": "self", "domain": [0, 1], "visibility": "self", "confidence": 0.0, "source": "canon_extract", "evidence": [], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": "missing_evidence"}'
+  created_at: '2026-11-25T04:03:49+00:00'
+- script_id: T03
+  character_id: t03_r02
+  key: OCEAN.C
+  extraction_version: 1
+  data_json: '{"key": "OCEAN.C", "value": null, "layer": "L1", "scope": "self", "domain": [0, 1], "visibility": "self", "confidence": 0.0, "source": "canon_extract", "evidence": [], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": "missing_evidence"}'
+  created_at: '2026-11-25T04:03:49+00:00'
+- script_id: T03
+  character_id: t03_r02
+  key: OCEAN.E
+  extraction_version: 1
+  data_json: '{"key": "OCEAN.E", "value": null, "layer": "L1", "scope": "self", "domain": [0, 1], "visibility": "self", "confidence": 0.0, "source": "canon_extract", "evidence": [], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": "missing_evidence"}'
+  created_at: '2026-11-25T04:03:49+00:00'
+- script_id: T03
+  character_id: t03_r02
+  key: OCEAN.N
+  extraction_version: 1
+  data_json: '{"key": "OCEAN.N", "value": null, "layer": "L1", "scope": "self", "domain": [0, 1], "visibility": "self", "confidence": 0.0, "source": "canon_extract", "evidence": [], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": "missing_evidence"}'
+  created_at: '2026-11-25T04:03:49+00:00'
+- script_id: T03
+  character_id: t03_r02
+  key: OCEAN.O
+  extraction_version: 1
+  data_json: '{"key": "OCEAN.O", "value": null, "layer": "L1", "scope": "self", "domain": [0, 1], "visibility": "self", "confidence": 0.0, "source": "canon_extract", "evidence": [], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": "missing_evidence"}'
+  created_at: '2026-11-25T04:03:49+00:00'
+- script_id: T03
+  character_id: t03_r02
+  key: health
+  extraction_version: 1
+  data_json: '{"key": "health", "value": null, "layer": "L1", "scope": "self", "domain": [0, 1], "visibility": "self", "confidence": 0.0, "source": "canon_extract", "evidence": [], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": "missing_evidence"}'
+  created_at: '2026-11-25T04:03:49+00:00'
+- script_id: T03
+  character_id: t03_r02
+  key: physique
+  extraction_version: 1
+  data_json: '{"key": "physique", "value": null, "layer": "L1", "scope": "self", "domain": [0, 1], "visibility": "self", "confidence": 0.0, "source": "canon_extract", "evidence": [], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": "missing_evidence"}'
+  created_at: '2026-11-25T04:03:49+00:00'
+- script_id: T03
+  character_id: t03_r02
+  key: skill_set.observation
+  extraction_version: 1
+  data_json: '{"key": "skill_set.observation", "value": null, "layer": "L1", "scope": "self", "domain": [0, 10], "visibility": "self", "confidence": 0.0, "source": "canon_extract", "evidence": [], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": "missing_evidence"}'
+  created_at: '2026-11-25T04:03:49+00:00'
+- script_id: T03
+  character_id: t03_r02
+  key: skill_set.reasoning
+  extraction_version: 1
+  data_json: '{"key": "skill_set.reasoning", "value": null, "layer": "L1", "scope": "self", "domain": [0, 10], "visibility": "self", "confidence": 0.0, "source": "canon_extract", "evidence": [], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": "missing_evidence"}'
+  created_at: '2026-11-25T04:03:49+00:00'
+- script_id: T03
+  character_id: t03_r02
+  key: values.honesty
+  extraction_version: 1
+  data_json: '{"key": "values.honesty", "value": null, "layer": "L1", "scope": "self", "domain": [0, 1], "visibility": "self", "confidence": 0.0, "source": "canon_extract", "evidence": [], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": "missing_evidence"}'
+  created_at: '2026-11-25T04:03:49+00:00'
+- script_id: T03
+  character_id: t03_r03
+  key: OCEAN.A
+  extraction_version: 1
+  data_json: '{"key": "OCEAN.A", "value": null, "layer": "L1", "scope": "self", "domain": [0, 1], "visibility": "self", "confidence": 0.0, "source": "canon_extract", "evidence": [], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": "missing_evidence"}'
+  created_at: '2026-11-25T04:03:49+00:00'
+- script_id: T03
+  character_id: t03_r03
+  key: OCEAN.C
+  extraction_version: 1
+  data_json: '{"key": "OCEAN.C", "value": null, "layer": "L1", "scope": "self", "domain": [0, 1], "visibility": "self", "confidence": 0.0, "source": "canon_extract", "evidence": [], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": "missing_evidence"}'
+  created_at: '2026-11-25T04:03:49+00:00'
+- script_id: T03
+  character_id: t03_r03
+  key: OCEAN.E
+  extraction_version: 1
+  data_json: '{"key": "OCEAN.E", "value": null, "layer": "L1", "scope": "self", "domain": [0, 1], "visibility": "self", "confidence": 0.0, "source": "canon_extract", "evidence": [], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": "missing_evidence"}'
+  created_at: '2026-11-25T04:03:49+00:00'
+- script_id: T03
+  character_id: t03_r03
+  key: OCEAN.N
+  extraction_version: 1
+  data_json: '{"key": "OCEAN.N", "value": null, "layer": "L1", "scope": "self", "domain": [0, 1], "visibility": "self", "confidence": 0.0, "source": "canon_extract", "evidence": [], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": "missing_evidence"}'
+  created_at: '2026-11-25T04:03:49+00:00'
+- script_id: T03
+  character_id: t03_r03
+  key: OCEAN.O
+  extraction_version: 1
+  data_json: '{"key": "OCEAN.O", "value": null, "layer": "L1", "scope": "self", "domain": [0, 1], "visibility": "self", "confidence": 0.0, "source": "canon_extract", "evidence": [], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": "missing_evidence"}'
+  created_at: '2026-11-25T04:03:49+00:00'
+- script_id: T03
+  character_id: t03_r03
+  key: health
+  extraction_version: 1
+  data_json: '{"key": "health", "value": null, "layer": "L1", "scope": "self", "domain": [0, 1], "visibility": "self", "confidence": 0.0, "source": "canon_extract", "evidence": [], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": "missing_evidence"}'
+  created_at: '2026-11-25T04:03:49+00:00'
+- script_id: T03
+  character_id: t03_r03
+  key: physique
+  extraction_version: 1
+  data_json: '{"key": "physique", "value": null, "layer": "L1", "scope": "self", "domain": [0, 1], "visibility": "self", "confidence": 0.0, "source": "canon_extract", "evidence": [], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": "missing_evidence"}'
+  created_at: '2026-11-25T04:03:49+00:00'
+- script_id: T03
+  character_id: t03_r03
+  key: skill_set.observation
+  extraction_version: 1
+  data_json: '{"key": "skill_set.observation", "value": null, "layer": "L1", "scope": "self", "domain": [0, 10], "visibility": "self", "confidence": 0.0, "source": "canon_extract", "evidence": [], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": "missing_evidence"}'
+  created_at: '2026-11-25T04:03:49+00:00'
+- script_id: T03
+  character_id: t03_r03
+  key: skill_set.reasoning
+  extraction_version: 1
+  data_json: '{"key": "skill_set.reasoning", "value": null, "layer": "L1", "scope": "self", "domain": [0, 10], "visibility": "self", "confidence": 0.0, "source": "canon_extract", "evidence": [], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": "missing_evidence"}'
+  created_at: '2026-11-25T04:03:49+00:00'
+- script_id: T03
+  character_id: t03_r03
+  key: values.honesty
+  extraction_version: 1
+  data_json: '{"key": "values.honesty", "value": null, "layer": "L1", "scope": "self", "domain": [0, 1], "visibility": "self", "confidence": 0.0, "source": "canon_extract", "evidence": [], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": "missing_evidence"}'
+  created_at: '2026-11-25T04:03:49+00:00'
 registry: null
 skeletons: []
 script_events: []

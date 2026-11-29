@@ -36,13 +36,17 @@ class GuideLibraryTest(unittest.TestCase):
             "rules": [
                 {"id": "ok", "purpose": "tone", "text": "语气更冷。"},
                 {"id": "bad_fact", "purpose": "tone", "text": "提到 f_secret_01 即可。"},
+                {"id": "bad_t", "purpose": "tone", "text": "提到 t_secret_01 即可。"},
+                {"id": "bad_p", "purpose": "tone", "text": "提到 p_secret_01 即可。"},
+                {"id": "bad_c", "purpose": "tone", "text": "提到 c_secret_01 即可。"},
                 {"id": "bad_assign", "purpose": "tone", "text": "arousal=0.9 时这么说。"},
             ],
         }
         source.write_text(yaml.safe_dump(doc, allow_unicode=True), encoding="utf-8")
         result = guides.import_guides(self.conn, source)
         reasons = {r["id"]: r["reason"] for r in result["rejected"]}
-        self.assertEqual(reasons["bad_fact"], "contains_fact_id")
+        for key in ("bad_fact", "bad_t", "bad_p", "bad_c"):
+            self.assertEqual(reasons[key], "contains_fact_id", key)
         self.assertEqual(reasons["bad_assign"], "contains_assignment")
         self.assertIn("ok", result["imported"])
         self.assertEqual([r["guide_id"] for r in guides.list_guides(self.conn)], ["ok"])

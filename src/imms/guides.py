@@ -23,7 +23,7 @@ from . import db, prompt_engine, random_source
 
 DEFAULT_SOURCE = Path(__file__).resolve().parents[2] / "config" / "guides.yaml"
 
-_FACT_ID = re.compile(r"\b(?:f|clue|ev)_[\w-]+")
+_FACT_ID = re.compile(r"\b(?:f|clue|ev|t|p|c)_[\w-]+")
 _ASSIGN = re.compile(r"[A-Za-z_][\w.]*\s*=\s*[\w.-]+")
 
 

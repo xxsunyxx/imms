@@ -1,5 +1,6 @@
 """Tests for the phased session skeleton and investigation visibility."""
 
+import json
 import tempfile
 import unittest
 from pathlib import Path
@@ -30,6 +31,25 @@ class TestPhases(unittest.TestCase):
     def tearDown(self):
         self.conn.close()
         self.td.cleanup()
+
+    def test_public_narration_events_strip_director_prompt(self):
+        provider = FakeProvider()
+        runtime.run_phased_session(
+            self.conn, self.sid, rounds=2, scripted={
+                "utterances": ["我先说，门禁记录摆着。", "我也补一句。"],
+                "vote": "ai:lin_wanqiu",
+            }, seed=7, speaker=provider, gm_agent=provider,
+        )
+        events = []
+        for act in ("gm_narration", "gm_phase_narration", "gm_vote_narration"):
+            events.extend(journal.audit_events(self.conn, self.sid, act_type=act))
+        self.assertTrue(events)
+        for event in events:
+            payload = event.get("payload")
+            if isinstance(payload, str):
+                payload = json.loads(payload)
+            self.assertNotIn("prompt", payload)
+            self.assertNotIn("导演视角", json.dumps(payload, ensure_ascii=False))
 
     def test_phase_prompt_has_dm_conduct_and_case_facts(self):
         prompt = phases.build_phase_prompt(self.conn, self.sid, "intro")

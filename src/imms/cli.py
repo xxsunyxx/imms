@@ -193,7 +193,8 @@ def build_parser():
     r_migrate = repo_sp.add_parser("migrate", help="Export legacy DB scripts into YAML envelopes")
     r_migrate.add_argument("--from-db", action="append", default=[],
                            help="Additional legacy DB to merge (repeatable)")
-    r_migrate.add_argument("--limit", type=int)
+    r_migrate.add_argument("--limit", type=int,
+                           help="Limit reported scripts only; migration writes all")
     r_export = repo_sp.add_parser("export", help="Write one script envelope to YAML")
     r_export.add_argument("--script-id", required=True)
     r_export.add_argument("--out")
@@ -209,6 +210,9 @@ def build_parser():
                       help="Discard earlier inferred timelines before re-lifting")
     r_sync = repo_sp.add_parser("sync", help="Rehydrate one envelope's rows into the DB")
     r_sync.add_argument("--script-id", required=True)
+    r_backfill = repo_sp.add_parser("backfill", help="Copy DB metadata rows into existing YAML envelopes")
+    r_backfill.add_argument("--script-id")
+    r_backfill.add_argument("--dry-run", action="store_true")
 
     seats_p = sub.add_parser("seats", help="List assembled seats")
     seats_p.add_argument("--session", required=True)
@@ -703,6 +707,9 @@ def main(argv=None):
                     dry_run=args.dry_run, redo=args.redo))
             elif action == "sync":
                 print_json(scriptrepo_mod.sync_to_db(conn, args.script_id))
+            elif action == "backfill":
+                print_json(scriptrepo_mod.backfill_from_db(
+                    conn, script_id=args.script_id, dry_run=args.dry_run))
 
         elif args.cmd == "seats":
             print_json(db_mod.get_session(conn, args.session)["participants"])

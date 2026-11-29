@@ -373,10 +373,6 @@ _DISPATCH = {
 }
 
 
-def _reject(reason):
-    return {"round": None, "data": None, "gaps": [reason]}
-
-
 def query(conn, role, views, session_id=None, seat=None, script=None,
           since_round=None, purpose=None, tag=None):
     """Batch-fetch views for one role.  Returns data, rejections and gaps."""

@@ -565,3 +565,14 @@
 - 实测结果：100 套盒装本中 10 套有真时钟 → `explicit_full`；90 套保持空 + `no_timeline_true` → `explicit_partial`。无一本留伪时间线。
 - 新增 `tests/test_scriptrepo.py` 13 项（信封形状、权威性、缺失回退、内存隔离、去重迁移、来源标记、散文排除、redo 回滚等）；全量 381 unittest 通过。
 - 文档：README 增「外挂剧本仓库」节与索引；新增 `docs/SCRIPT_REPO.md`；`.gitignore` 排除 `tests/scripts/`。
+
+## 2026-11-29 · #152–#156 仓库体检、清理与信息边界修复
+
+- 全量 381 unittest 通过后做只读体检：清理 21 个无引用的 gitignored 产物（12 个根目录 smoke/实验 DB、8 个 output 带时间戳 DB、1 个 tests/scripts 临时 YAML）与 2 个 `__pycache__`；保留 `imms.db` / `corpus.db` 与 output 里的 harness、验收报告。清理后相关 39 项测试通过，git 仍干净。
+- **严重（信息边界）**：GM 叙述报告含完整 prompt（导演视角真相简报）被当作 `["public"]` 事件落库，可被席位读到。根因 `gm_narrator.narrate()` / `phases.narrate_phase()` 把 prompt 塞进 report，runtime 又整包写事件。新增 `runtime._public_narration()` 白名单，4 处叙述事件（阶段串场 3 处 + 按轮 1 处 + 投票揭晓）只保留 `round/phase/status/reason/narration/tone/drift`；端到端测试断言 public 事件无 `prompt`、无「导演视角」。以后新增 GM 事件写入点必须走这个 helper。
+- **严重（数据完整性）**：YAML 外挂仓库声称「信封与 DB 一致、完整权威」，但 109 个文件的 `persona_l1` 全空；实测从 YAML 重建 C01 只剩 0 行 L1（原库 20 行）。根因 `db.load_envelope` 的 DB 兜底直接 `new_envelope()`，丢掉 L1/registry/skeletons/events。改为走 `_script_envelope()`；新增 `scriptrepo.backfill_from_db()` 与 `repo backfill`（只填空字段，不覆盖 YAML 本体或已有行）；从 imms.db（102 本 3477 行）与 corpus.db（6 本 1080 行）回填共 108 本 / 4557 行，逐文件对比 ontology 零改动。
+- 中等：`migrate_all` 质量分级用字符串比较 tier，`explicit_partial` 字典序大于 `explicit_full`，导致低质本覆盖高质本；改按 `script_quality.TIERS` 数字序，并加双源回归测试。踩坑：同目录的两个 DB 共享 `scripts/`，构造该测试时源库要放子目录，否则 YAML 互相覆盖、测不出真实问题。
+- 中等：`guides.validate_text` 的 fact id 正则只覆盖 `f_/clue_/ev_`，漏 `t_/p_/c_`；补齐到与 narrator 一致，防止内部 id 进措辞库再进 agent prompt。
+- 中等：`repo migrate --limit` 只截断报告、实际全量迁移，help 文本明确说明。L1 只读触发器决定 `repo sync` 只能补缺行，文档写清。
+- 文档与死代码：GM 计划 P5 标已完成；BOXED/CORPUS 指向 YAML 外挂为运行时权威；SCRIPT_REPO 增 backfill 说明；删 `engine._reject` 死代码。
+- 新增 5 项回归测试（scriptrepo 4、phases 1，guides 扩样例）；全量 386 unittest 通过。

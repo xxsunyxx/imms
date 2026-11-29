@@ -590,7 +590,463 @@ ontology:
     role_kind: core_truth_bearer
     has_murder: false
   source_files: *id001
-persona_l1: []
+persona_l1:
+- script_id: O09
+  character_id: o09_r01
+  key: OCEAN.A
+  extraction_version: 1
+  data_json: '{"key": "OCEAN.A", "value": null, "layer": "L1", "scope": "self", "domain": [0, 1], "visibility": "self", "confidence": 0.0, "source": "canon_extract", "evidence": [], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": "missing_evidence"}'
+  created_at: '2026-11-25T04:03:45+00:00'
+- script_id: O09
+  character_id: o09_r01
+  key: OCEAN.A
+  extraction_version: 2
+  data_json: '{"key": "OCEAN.A", "value": 0.6, "layer": "L1", "scope": "self", "domain": [0, 1], "visibility": "self", "confidence": 0.3333, "source": "canon_extract", "evidence": [{"source_id": "ev_o09_r01_001", "quote": "不动老人", "locator": "stance", "weight": 1.0, "anchor_bin": 0.7}, {"source_id": "ev_o09_r01_002", "quote": "温和表态", "locator": "personality", "weight": 1.0, "anchor_bin": 0.5}], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": null}'
+  created_at: '2026-11-26T04:26:29+00:00'
+- script_id: O09
+  character_id: o09_r01
+  key: OCEAN.C
+  extraction_version: 1
+  data_json: '{"key": "OCEAN.C", "value": null, "layer": "L1", "scope": "self", "domain": [0, 1], "visibility": "self", "confidence": 0.0, "source": "canon_extract", "evidence": [], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": "missing_evidence"}'
+  created_at: '2026-11-25T04:03:45+00:00'
+- script_id: O09
+  character_id: o09_r01
+  key: OCEAN.C
+  extraction_version: 2
+  data_json: '{"key": "OCEAN.C", "value": 0.9, "layer": "L1", "scope": "self", "domain": [0, 1], "visibility": "self", "confidence": 0.5, "source": "canon_extract", "evidence": [{"source_id": "ev_o09_r01_001", "quote": "新官上任、只带一支录音笔", "locator": "role", "weight": 1.0, "anchor_bin": 0.9}, {"source_id": "ev_o09_r01_002", "quote": "先听大家讲", "locator": "stance", "weight": 1.0, "anchor_bin": 0.9}], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": null}'
+  created_at: '2026-11-26T04:26:29+00:00'
+- script_id: O09
+  character_id: o09_r01
+  key: OCEAN.E
+  extraction_version: 1
+  data_json: '{"key": "OCEAN.E", "value": null, "layer": "L1", "scope": "self", "domain": [0, 1], "visibility": "self", "confidence": 0.0, "source": "canon_extract", "evidence": [], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": "missing_evidence"}'
+  created_at: '2026-11-25T04:03:45+00:00'
+- script_id: O09
+  character_id: o09_r01
+  key: OCEAN.E
+  extraction_version: 2
+  data_json: '{"key": "OCEAN.E", "value": 0.5, "layer": "L1", "scope": "self", "domain": [0, 1], "visibility": "self", "confidence": 0.5, "source": "canon_extract", "evidence": [{"source_id": "ev_o09_r01_001", "quote": "温和表态", "locator": "stance", "weight": 1.0, "anchor_bin": 0.5}, {"source_id": "ev_o09_r01_002", "quote": "先听大家讲", "locator": "intro", "weight": 1.0, "anchor_bin": 0.5}], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": null}'
+  created_at: '2026-11-26T04:26:29+00:00'
+- script_id: O09
+  character_id: o09_r01
+  key: OCEAN.N
+  extraction_version: 1
+  data_json: '{"key": "OCEAN.N", "value": null, "layer": "L1", "scope": "self", "domain": [0, 1], "visibility": "self", "confidence": 0.0, "source": "canon_extract", "evidence": [], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": "missing_evidence"}'
+  created_at: '2026-11-25T04:03:45+00:00'
+- script_id: O09
+  character_id: o09_r01
+  key: OCEAN.N
+  extraction_version: 2
+  data_json: '{"key": "OCEAN.N", "value": 0.3, "layer": "L1", "scope": "self", "domain": [0, 1], "visibility": "self", "confidence": 0.5, "source": "canon_extract", "evidence": [{"source_id": "ev_o09_r01_001", "quote": "温和表态", "locator": "stance", "weight": 1.0, "anchor_bin": 0.3}, {"source_id": "ev_o09_r01_002", "quote": "先听大家讲", "locator": "intro", "weight": 1.0, "anchor_bin": 0.3}], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": null}'
+  created_at: '2026-11-26T04:26:29+00:00'
+- script_id: O09
+  character_id: o09_r01
+  key: OCEAN.O
+  extraction_version: 1
+  data_json: '{"key": "OCEAN.O", "value": null, "layer": "L1", "scope": "self", "domain": [0, 1], "visibility": "self", "confidence": 0.0, "source": "canon_extract", "evidence": [], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": "missing_evidence"}'
+  created_at: '2026-11-25T04:03:45+00:00'
+- script_id: O09
+  character_id: o09_r01
+  key: OCEAN.O
+  extraction_version: 2
+  data_json: '{"key": "OCEAN.O", "value": 0.7, "layer": "L1", "scope": "self", "domain": [0, 1], "visibility": "self", "confidence": 0.5, "source": "canon_extract", "evidence": [{"source_id": "ev_o09_r01_001", "quote": "温和表态「我不动老人，先听大家讲」", "locator": "stance", "weight": 1.0, "anchor_bin": 0.7}, {"source_id": "ev_o09_r01_002", "quote": "一周内收齐四份自评与互相补刀，交一份「诊断结论」回去交差。", "locator": "goals", "weight": 1.0, "anchor_bin": 0.7}], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": null}'
+  created_at: '2026-11-26T04:26:29+00:00'
+- script_id: O09
+  character_id: o09_r01
+  key: health
+  extraction_version: 1
+  data_json: '{"key": "health", "value": null, "layer": "L1", "scope": "self", "domain": [0, 1], "visibility": "self", "confidence": 0.0, "source": "canon_extract", "evidence": [], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": "missing_evidence"}'
+  created_at: '2026-11-25T04:03:45+00:00'
+- script_id: O09
+  character_id: o09_r01
+  key: lexicon
+  extraction_version: 2
+  data_json: '{"key": "lexicon", "value": null, "layer": "L1", "scope": "self", "domain": null, "visibility": "self", "confidence": 0.0, "source": "script_text", "evidence": [], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": "missing_evidence"}'
+  created_at: '2026-11-26T04:26:29+00:00'
+- script_id: O09
+  character_id: o09_r01
+  key: personality
+  extraction_version: 2
+  data_json: '{"key": "personality", "value": "温和表态「我不动老人，先听大家讲」", "layer": "L1", "scope": "self", "domain": null, "visibility": "self", "confidence": 1.0, "source": "script_text", "evidence": [{"source_id": "txt_characters[o09_r01].personality", "quote": "温和表态「我不动老人，先听大家讲」", "locator": "characters[o09_r01].personality", "weight": 1.0}], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": null}'
+  created_at: '2026-11-26T04:26:29+00:00'
+- script_id: O09
+  character_id: o09_r01
+  key: physique
+  extraction_version: 1
+  data_json: '{"key": "physique", "value": null, "layer": "L1", "scope": "self", "domain": [0, 1], "visibility": "self", "confidence": 0.0, "source": "canon_extract", "evidence": [], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": "missing_evidence"}'
+  created_at: '2026-11-25T04:03:45+00:00'
+- script_id: O09
+  character_id: o09_r01
+  key: skill_set.observation
+  extraction_version: 1
+  data_json: '{"key": "skill_set.observation", "value": null, "layer": "L1", "scope": "self", "domain": [0, 10], "visibility": "self", "confidence": 0.0, "source": "canon_extract", "evidence": [], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": "missing_evidence"}'
+  created_at: '2026-11-25T04:03:45+00:00'
+- script_id: O09
+  character_id: o09_r01
+  key: skill_set.reasoning
+  extraction_version: 1
+  data_json: '{"key": "skill_set.reasoning", "value": null, "layer": "L1", "scope": "self", "domain": [0, 10], "visibility": "self", "confidence": 0.0, "source": "canon_extract", "evidence": [], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": "missing_evidence"}'
+  created_at: '2026-11-25T04:03:45+00:00'
+- script_id: O09
+  character_id: o09_r01
+  key: speaking_style
+  extraction_version: 2
+  data_json: '{"key": "speaking_style", "value": "「我是 空降·严总监，温和表态「我不动老人，先听大家讲」。」", "layer": "L1", "scope": "self", "domain": null, "visibility": "self", "confidence": 1.0, "source": "script_text", "evidence": [{"source_id": "txt_characters[o09_r01].speaking_style", "quote": "「我是 空降·严总监，温和表态「我不动老人，先听大家讲」。」", "locator": "characters[o09_r01].speaking_style", "weight": 1.0}], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": null}'
+  created_at: '2026-11-26T04:26:29+00:00'
+- script_id: O09
+  character_id: o09_r01
+  key: values.honesty
+  extraction_version: 1
+  data_json: '{"key": "values.honesty", "value": null, "layer": "L1", "scope": "self", "domain": [0, 1], "visibility": "self", "confidence": 0.0, "source": "canon_extract", "evidence": [], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": "missing_evidence"}'
+  created_at: '2026-11-25T04:03:45+00:00'
+- script_id: O09
+  character_id: o09_r01
+  key: values.honesty
+  extraction_version: 2
+  data_json: '{"key": "values.honesty", "value": 0.4, "layer": "L1", "scope": "self", "domain": [0, 1], "visibility": "self", "confidence": 0.3333, "source": "canon_extract", "evidence": [{"source_id": "ev_o09_r01_001", "quote": "自评表就是成本排序表，报得越「不可替代」的人越先被列进精简名单", "locator": "secret", "weight": 1.0, "anchor_bin": 0.3}, {"source_id": "ev_o09_r01_002", "quote": "我不动老人，先听大家讲", "locator": "stance", "weight": 1.0, "anchor_bin": 0.5}], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": null}'
+  created_at: '2026-11-26T04:26:29+00:00'
+- script_id: O09
+  character_id: o09_r02
+  key: OCEAN.A
+  extraction_version: 1
+  data_json: '{"key": "OCEAN.A", "value": null, "layer": "L1", "scope": "self", "domain": [0, 1], "visibility": "self", "confidence": 0.0, "source": "canon_extract", "evidence": [], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": "missing_evidence"}'
+  created_at: '2026-11-25T04:03:45+00:00'
+- script_id: O09
+  character_id: o09_r02
+  key: OCEAN.A
+  extraction_version: 2
+  data_json: '{"key": "OCEAN.A", "value": 0.1, "layer": "L1", "scope": "self", "domain": [0, 1], "visibility": "self", "confidence": 0.5, "source": "canon_extract", "evidence": [{"source_id": "ev_o09_r02_001", "quote": "理直气壮", "locator": "stance", "weight": 1.0, "anchor_bin": 0.1}, {"source_id": "ev_o09_r02_002", "quote": "开口就要加薪 30%", "locator": "role", "weight": 1.0, "anchor_bin": 0.1}], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": null}'
+  created_at: '2026-11-26T04:26:29+00:00'
+- script_id: O09
+  character_id: o09_r02
+  key: OCEAN.C
+  extraction_version: 1
+  data_json: '{"key": "OCEAN.C", "value": null, "layer": "L1", "scope": "self", "domain": [0, 1], "visibility": "self", "confidence": 0.0, "source": "canon_extract", "evidence": [], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": "missing_evidence"}'
+  created_at: '2026-11-25T04:03:45+00:00'
+- script_id: O09
+  character_id: o09_r02
+  key: OCEAN.C
+  extraction_version: 2
+  data_json: '{"key": "OCEAN.C", "value": 0.6, "layer": "L1", "scope": "self", "domain": [0, 1], "visibility": "self", "confidence": 0.3333, "source": "canon_extract", "evidence": [{"source_id": "ev_o09_r02_001", "quote": "把「不可替代」报成最高价，换留用 + 加薪", "locator": "goals", "weight": 1.0, "anchor_bin": 0.7}, {"source_id": "ev_o09_r02_002", "quote": "开口就要加薪 30%", "locator": "role", "weight": 1.0, "anchor_bin": 0.5}], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": null}'
+  created_at: '2026-11-26T04:26:29+00:00'
+- script_id: O09
+  character_id: o09_r02
+  key: OCEAN.E
+  extraction_version: 1
+  data_json: '{"key": "OCEAN.E", "value": null, "layer": "L1", "scope": "self", "domain": [0, 1], "visibility": "self", "confidence": 0.0, "source": "canon_extract", "evidence": [], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": "missing_evidence"}'
+  created_at: '2026-11-25T04:03:45+00:00'
+- script_id: O09
+  character_id: o09_r02
+  key: OCEAN.E
+  extraction_version: 2
+  data_json: '{"key": "OCEAN.E", "value": 0.7, "layer": "L1", "scope": "self", "domain": [0, 1], "visibility": "self", "confidence": 0.5, "source": "canon_extract", "evidence": [{"source_id": "ev_o09_r02_001", "quote": "理直气壮「这块没我真转不动」", "locator": "stance", "weight": 1.0, "anchor_bin": 0.7}, {"source_id": "ev_o09_r02_002", "quote": "顺手压掉另三人", "locator": "goals", "weight": 1.0, "anchor_bin": 0.7}], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": null}'
+  created_at: '2026-11-26T04:26:29+00:00'
+- script_id: O09
+  character_id: o09_r02
+  key: OCEAN.N
+  extraction_version: 1
+  data_json: '{"key": "OCEAN.N", "value": null, "layer": "L1", "scope": "self", "domain": [0, 1], "visibility": "self", "confidence": 0.0, "source": "canon_extract", "evidence": [], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": "missing_evidence"}'
+  created_at: '2026-11-25T04:03:45+00:00'
+- script_id: O09
+  character_id: o09_r02
+  key: OCEAN.N
+  extraction_version: 2
+  data_json: '{"key": "OCEAN.N", "value": 0.5, "layer": "L1", "scope": "self", "domain": [0, 1], "visibility": "self", "confidence": 0.5, "source": "canon_extract", "evidence": [{"source_id": "ev_o09_r02_001", "quote": "理直气壮", "locator": "stance", "weight": 1.0, "anchor_bin": 0.5}, {"source_id": "ev_o09_r02_002", "quote": "把「不可替代」报成最高价", "locator": "goals", "weight": 1.0, "anchor_bin": 0.5}], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": null}'
+  created_at: '2026-11-26T04:26:29+00:00'
+- script_id: O09
+  character_id: o09_r02
+  key: OCEAN.O
+  extraction_version: 1
+  data_json: '{"key": "OCEAN.O", "value": null, "layer": "L1", "scope": "self", "domain": [0, 1], "visibility": "self", "confidence": 0.0, "source": "canon_extract", "evidence": [], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": "missing_evidence"}'
+  created_at: '2026-11-25T04:03:45+00:00'
+- script_id: O09
+  character_id: o09_r02
+  key: OCEAN.O
+  extraction_version: 2
+  data_json: '{"key": "OCEAN.O", "value": 0.3, "layer": "L1", "scope": "self", "domain": [0, 1], "visibility": "self", "confidence": 0.5, "source": "canon_extract", "evidence": [{"source_id": "ev_o09_r02_001", "quote": "业务最强、开口就要加薪 30%", "locator": "role", "weight": 1.0, "anchor_bin": 0.3}, {"source_id": "ev_o09_r02_002", "quote": "这块没我真转不动", "locator": "stance", "weight": 1.0, "anchor_bin": 0.3}], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": null}'
+  created_at: '2026-11-26T04:26:29+00:00'
+- script_id: O09
+  character_id: o09_r02
+  key: health
+  extraction_version: 1
+  data_json: '{"key": "health", "value": null, "layer": "L1", "scope": "self", "domain": [0, 1], "visibility": "self", "confidence": 0.0, "source": "canon_extract", "evidence": [], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": "missing_evidence"}'
+  created_at: '2026-11-25T04:03:45+00:00'
+- script_id: O09
+  character_id: o09_r02
+  key: lexicon
+  extraction_version: 2
+  data_json: '{"key": "lexicon", "value": null, "layer": "L1", "scope": "self", "domain": null, "visibility": "self", "confidence": 0.0, "source": "script_text", "evidence": [], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": "missing_evidence"}'
+  created_at: '2026-11-26T04:26:29+00:00'
+- script_id: O09
+  character_id: o09_r02
+  key: personality
+  extraction_version: 2
+  data_json: '{"key": "personality", "value": "理直气壮「这块没我真转不动」", "layer": "L1", "scope": "self", "domain": null, "visibility": "self", "confidence": 1.0, "source": "script_text", "evidence": [{"source_id": "txt_characters[o09_r02].personality", "quote": "理直气壮「这块没我真转不动」", "locator": "characters[o09_r02].personality", "weight": 1.0}], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": null}'
+  created_at: '2026-11-26T04:26:29+00:00'
+- script_id: O09
+  character_id: o09_r02
+  key: physique
+  extraction_version: 1
+  data_json: '{"key": "physique", "value": null, "layer": "L1", "scope": "self", "domain": [0, 1], "visibility": "self", "confidence": 0.0, "source": "canon_extract", "evidence": [], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": "missing_evidence"}'
+  created_at: '2026-11-25T04:03:45+00:00'
+- script_id: O09
+  character_id: o09_r02
+  key: skill_set.observation
+  extraction_version: 1
+  data_json: '{"key": "skill_set.observation", "value": null, "layer": "L1", "scope": "self", "domain": [0, 10], "visibility": "self", "confidence": 0.0, "source": "canon_extract", "evidence": [], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": "missing_evidence"}'
+  created_at: '2026-11-25T04:03:45+00:00'
+- script_id: O09
+  character_id: o09_r02
+  key: skill_set.reasoning
+  extraction_version: 1
+  data_json: '{"key": "skill_set.reasoning", "value": null, "layer": "L1", "scope": "self", "domain": [0, 10], "visibility": "self", "confidence": 0.0, "source": "canon_extract", "evidence": [], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": "missing_evidence"}'
+  created_at: '2026-11-25T04:03:45+00:00'
+- script_id: O09
+  character_id: o09_r02
+  key: speaking_style
+  extraction_version: 2
+  data_json: '{"key": "speaking_style", "value": "「我是 述职·华 P7，理直气壮「这块没我真转不动」。」", "layer": "L1", "scope": "self", "domain": null, "visibility": "self", "confidence": 1.0, "source": "script_text", "evidence": [{"source_id": "txt_characters[o09_r02].speaking_style", "quote": "「我是 述职·华 P7，理直气壮「这块没我真转不动」。」", "locator": "characters[o09_r02].speaking_style", "weight": 1.0}], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": null}'
+  created_at: '2026-11-26T04:26:29+00:00'
+- script_id: O09
+  character_id: o09_r02
+  key: values.honesty
+  extraction_version: 1
+  data_json: '{"key": "values.honesty", "value": null, "layer": "L1", "scope": "self", "domain": [0, 1], "visibility": "self", "confidence": 0.0, "source": "canon_extract", "evidence": [], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": "missing_evidence"}'
+  created_at: '2026-11-25T04:03:45+00:00'
+- script_id: O09
+  character_id: o09_r02
+  key: values.honesty
+  extraction_version: 2
+  data_json: '{"key": "values.honesty", "value": 0.2, "layer": "L1", "scope": "self", "domain": [0, 1], "visibility": "self", "confidence": 0.3333, "source": "canon_extract", "evidence": [{"source_id": "ev_o09_r02_001", "quote": "他所谓「独有」的客户接口其实是共享账号，四个人都能登，他一直没拆穿是怕被压价", "locator": "secret", "weight": 1.0, "anchor_bin": 0.1}, {"source_id": "ev_o09_r02_002", "quote": "这块没我真转不动", "locator": "stance", "weight": 1.0, "anchor_bin": 0.3}], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": null}'
+  created_at: '2026-11-26T04:26:29+00:00'
+- script_id: O09
+  character_id: o09_r03
+  key: OCEAN.A
+  extraction_version: 1
+  data_json: '{"key": "OCEAN.A", "value": null, "layer": "L1", "scope": "self", "domain": [0, 1], "visibility": "self", "confidence": 0.0, "source": "canon_extract", "evidence": [], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": "missing_evidence"}'
+  created_at: '2026-11-25T04:03:45+00:00'
+- script_id: O09
+  character_id: o09_r03
+  key: OCEAN.A
+  extraction_version: 2
+  data_json: '{"key": "OCEAN.A", "value": 0.9, "layer": "L1", "scope": "self", "domain": [0, 1], "visibility": "self", "confidence": 0.5, "source": "canon_extract", "evidence": [{"source_id": "ev_o09_r03_001", "quote": "低姿态", "locator": "stance", "weight": 1.0, "anchor_bin": 0.9}, {"source_id": "ev_o09_r03_002", "quote": "报价压到最低求「留」", "locator": "goals", "weight": 1.0, "anchor_bin": 0.9}], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": null}'
+  created_at: '2026-11-26T04:26:29+00:00'
+- script_id: O09
+  character_id: o09_r03
+  key: OCEAN.C
+  extraction_version: 1
+  data_json: '{"key": "OCEAN.C", "value": null, "layer": "L1", "scope": "self", "domain": [0, 1], "visibility": "self", "confidence": 0.0, "source": "canon_extract", "evidence": [], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": "missing_evidence"}'
+  created_at: '2026-11-25T04:03:45+00:00'
+- script_id: O09
+  character_id: o09_r03
+  key: OCEAN.C
+  extraction_version: 2
+  data_json: '{"key": "OCEAN.C", "value": 0.7, "layer": "L1", "scope": "self", "domain": [0, 1], "visibility": "self", "confidence": 0.5, "source": "canon_extract", "evidence": [{"source_id": "ev_o09_r03_001", "quote": "他手里有一份历年事故台账", "locator": "secret", "weight": 1.0, "anchor_bin": 0.7}, {"source_id": "ev_o09_r03_002", "quote": "工龄八年、最熟历史包袱", "locator": "role", "weight": 1.0, "anchor_bin": 0.7}], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": null}'
+  created_at: '2026-11-26T04:26:29+00:00'
+- script_id: O09
+  character_id: o09_r03
+  key: OCEAN.E
+  extraction_version: 1
+  data_json: '{"key": "OCEAN.E", "value": null, "layer": "L1", "scope": "self", "domain": [0, 1], "visibility": "self", "confidence": 0.0, "source": "canon_extract", "evidence": [], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": "missing_evidence"}'
+  created_at: '2026-11-25T04:03:45+00:00'
+- script_id: O09
+  character_id: o09_r03
+  key: OCEAN.E
+  extraction_version: 2
+  data_json: '{"key": "OCEAN.E", "value": 0.2, "layer": "L1", "scope": "self", "domain": [0, 1], "visibility": "self", "confidence": 0.3333, "source": "canon_extract", "evidence": [{"source_id": "ev_o09_r03_001", "quote": "低姿态「我啥都行，听安排」", "locator": "stance", "weight": 1.0, "anchor_bin": 0.1}, {"source_id": "ev_o09_r03_002", "quote": "我啥都行，听安排", "locator": "intro", "weight": 1.0, "anchor_bin": 0.3}], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": null}'
+  created_at: '2026-11-26T04:26:29+00:00'
+- script_id: O09
+  character_id: o09_r03
+  key: OCEAN.N
+  extraction_version: 1
+  data_json: '{"key": "OCEAN.N", "value": null, "layer": "L1", "scope": "self", "domain": [0, 1], "visibility": "self", "confidence": 0.0, "source": "canon_extract", "evidence": [], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": "missing_evidence"}'
+  created_at: '2026-11-25T04:03:45+00:00'
+- script_id: O09
+  character_id: o09_r03
+  key: OCEAN.N
+  extraction_version: 2
+  data_json: '{"key": "OCEAN.N", "value": 0.3, "layer": "L1", "scope": "self", "domain": [0, 1], "visibility": "self", "confidence": 0.5, "source": "canon_extract", "evidence": [{"source_id": "ev_o09_r03_001", "quote": "低姿态", "locator": "stance", "weight": 1.0, "anchor_bin": 0.3}, {"source_id": "ev_o09_r03_002", "quote": "听安排", "locator": "intro", "weight": 1.0, "anchor_bin": 0.3}], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": null}'
+  created_at: '2026-11-26T04:26:29+00:00'
+- script_id: O09
+  character_id: o09_r03
+  key: OCEAN.O
+  extraction_version: 1
+  data_json: '{"key": "OCEAN.O", "value": null, "layer": "L1", "scope": "self", "domain": [0, 1], "visibility": "self", "confidence": 0.0, "source": "canon_extract", "evidence": [], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": "missing_evidence"}'
+  created_at: '2026-11-25T04:03:45+00:00'
+- script_id: O09
+  character_id: o09_r03
+  key: OCEAN.O
+  extraction_version: 2
+  data_json: '{"key": "OCEAN.O", "value": 0.3, "layer": "L1", "scope": "self", "domain": [0, 1], "visibility": "self", "confidence": 0.5, "source": "canon_extract", "evidence": [{"source_id": "ev_o09_r03_001", "quote": "工龄八年、最熟历史包袱", "locator": "role", "weight": 1.0, "anchor_bin": 0.3}, {"source_id": "ev_o09_r03_002", "quote": "我啥都行，听安排", "locator": "stance", "weight": 1.0, "anchor_bin": 0.3}], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": null}'
+  created_at: '2026-11-26T04:26:29+00:00'
+- script_id: O09
+  character_id: o09_r03
+  key: health
+  extraction_version: 1
+  data_json: '{"key": "health", "value": null, "layer": "L1", "scope": "self", "domain": [0, 1], "visibility": "self", "confidence": 0.0, "source": "canon_extract", "evidence": [], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": "missing_evidence"}'
+  created_at: '2026-11-25T04:03:45+00:00'
+- script_id: O09
+  character_id: o09_r03
+  key: lexicon
+  extraction_version: 2
+  data_json: '{"key": "lexicon", "value": null, "layer": "L1", "scope": "self", "domain": null, "visibility": "self", "confidence": 0.0, "source": "script_text", "evidence": [], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": "missing_evidence"}'
+  created_at: '2026-11-26T04:26:29+00:00'
+- script_id: O09
+  character_id: o09_r03
+  key: personality
+  extraction_version: 2
+  data_json: '{"key": "personality", "value": "低姿态「我啥都行，听安排」", "layer": "L1", "scope": "self", "domain": null, "visibility": "self", "confidence": 1.0, "source": "script_text", "evidence": [{"source_id": "txt_characters[o09_r03].personality", "quote": "低姿态「我啥都行，听安排」", "locator": "characters[o09_r03].personality", "weight": 1.0}], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": null}'
+  created_at: '2026-11-26T04:26:29+00:00'
+- script_id: O09
+  character_id: o09_r03
+  key: physique
+  extraction_version: 1
+  data_json: '{"key": "physique", "value": null, "layer": "L1", "scope": "self", "domain": [0, 1], "visibility": "self", "confidence": 0.0, "source": "canon_extract", "evidence": [], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": "missing_evidence"}'
+  created_at: '2026-11-25T04:03:45+00:00'
+- script_id: O09
+  character_id: o09_r03
+  key: skill_set.observation
+  extraction_version: 1
+  data_json: '{"key": "skill_set.observation", "value": null, "layer": "L1", "scope": "self", "domain": [0, 10], "visibility": "self", "confidence": 0.0, "source": "canon_extract", "evidence": [], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": "missing_evidence"}'
+  created_at: '2026-11-25T04:03:45+00:00'
+- script_id: O09
+  character_id: o09_r03
+  key: skill_set.reasoning
+  extraction_version: 1
+  data_json: '{"key": "skill_set.reasoning", "value": null, "layer": "L1", "scope": "self", "domain": [0, 10], "visibility": "self", "confidence": 0.0, "source": "canon_extract", "evidence": [], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": "missing_evidence"}'
+  created_at: '2026-11-25T04:03:45+00:00'
+- script_id: O09
+  character_id: o09_r03
+  key: speaking_style
+  extraction_version: 2
+  data_json: '{"key": "speaking_style", "value": "「我是 老臣·金 P7，低姿态「我啥都行，听安排」。」", "layer": "L1", "scope": "self", "domain": null, "visibility": "self", "confidence": 1.0, "source": "script_text", "evidence": [{"source_id": "txt_characters[o09_r03].speaking_style", "quote": "「我是 老臣·金 P7，低姿态「我啥都行，听安排」。」", "locator": "characters[o09_r03].speaking_style", "weight": 1.0}], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": null}'
+  created_at: '2026-11-26T04:26:29+00:00'
+- script_id: O09
+  character_id: o09_r03
+  key: values.honesty
+  extraction_version: 1
+  data_json: '{"key": "values.honesty", "value": null, "layer": "L1", "scope": "self", "domain": [0, 1], "visibility": "self", "confidence": 0.0, "source": "canon_extract", "evidence": [], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": "missing_evidence"}'
+  created_at: '2026-11-25T04:03:45+00:00'
+- script_id: O09
+  character_id: o09_r03
+  key: values.honesty
+  extraction_version: 2
+  data_json: '{"key": "values.honesty", "value": 0.6, "layer": "L1", "scope": "self", "domain": [0, 1], "visibility": "self", "confidence": 0.3333, "source": "canon_extract", "evidence": [{"source_id": "ev_o09_r03_001", "quote": "他手里有一份历年事故台账，能证明好几笔「业绩」是全组擦屁股擦出来的", "locator": "secret", "weight": 1.0, "anchor_bin": 0.7}, {"source_id": "ev_o09_r03_002", "quote": "我啥都行，听安排", "locator": "stance", "weight": 1.0, "anchor_bin": 0.5}], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": null}'
+  created_at: '2026-11-26T04:26:29+00:00'
+- script_id: O09
+  character_id: o09_r04
+  key: OCEAN.A
+  extraction_version: 1
+  data_json: '{"key": "OCEAN.A", "value": null, "layer": "L1", "scope": "self", "domain": [0, 1], "visibility": "self", "confidence": 0.0, "source": "canon_extract", "evidence": [], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": "missing_evidence"}'
+  created_at: '2026-11-25T04:03:45+00:00'
+- script_id: O09
+  character_id: o09_r04
+  key: OCEAN.A
+  extraction_version: 2
+  data_json: '{"key": "OCEAN.A", "value": 0.9, "layer": "L1", "scope": "self", "domain": [0, 1], "visibility": "self", "confidence": 0.5, "source": "canon_extract", "evidence": [{"source_id": "ev_o09_r04_001", "quote": "严总指哪我打哪，不要条件", "locator": "stance", "weight": 1.0, "anchor_bin": 0.9}, {"source_id": "ev_o09_r04_002", "quote": "用零条件换「留」", "locator": "goals", "weight": 1.0, "anchor_bin": 0.9}], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": null}'
+  created_at: '2026-11-26T04:26:29+00:00'
+- script_id: O09
+  character_id: o09_r04
+  key: OCEAN.C
+  extraction_version: 1
+  data_json: '{"key": "OCEAN.C", "value": null, "layer": "L1", "scope": "self", "domain": [0, 1], "visibility": "self", "confidence": 0.0, "source": "canon_extract", "evidence": [], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": "missing_evidence"}'
+  created_at: '2026-11-25T04:03:45+00:00'
+- script_id: O09
+  character_id: o09_r04
+  key: OCEAN.C
+  extraction_version: 2
+  data_json: '{"key": "OCEAN.C", "value": 0.9, "layer": "L1", "scope": "self", "domain": [0, 1], "visibility": "self", "confidence": 0.5, "source": "canon_extract", "evidence": [{"source_id": "ev_o09_r04_001", "quote": "他提前看过诊断会模板", "locator": "secret", "weight": 1.0, "anchor_bin": 0.9}, {"source_id": "ev_o09_r04_002", "quote": "用零条件换「留」，并把自己挂到新总监的实线汇报下", "locator": "goals", "weight": 1.0, "anchor_bin": 0.9}], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": null}'
+  created_at: '2026-11-26T04:26:29+00:00'
+- script_id: O09
+  character_id: o09_r04
+  key: OCEAN.E
+  extraction_version: 1
+  data_json: '{"key": "OCEAN.E", "value": null, "layer": "L1", "scope": "self", "domain": [0, 1], "visibility": "self", "confidence": 0.0, "source": "canon_extract", "evidence": [], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": "missing_evidence"}'
+  created_at: '2026-11-25T04:03:45+00:00'
+- script_id: O09
+  character_id: o09_r04
+  key: OCEAN.E
+  extraction_version: 2
+  data_json: '{"key": "OCEAN.E", "value": 0.8, "layer": "L1", "scope": "self", "domain": [0, 1], "visibility": "self", "confidence": 0.3333, "source": "canon_extract", "evidence": [{"source_id": "ev_o09_r04_001", "quote": "满口「严总指哪我打哪，不要条件」", "locator": "stance", "weight": 1.0, "anchor_bin": 0.9}, {"source_id": "ev_o09_r04_002", "quote": "最年轻、最会来事", "locator": "role", "weight": 1.0, "anchor_bin": 0.7}], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": null}'
+  created_at: '2026-11-26T04:26:29+00:00'
+- script_id: O09
+  character_id: o09_r04
+  key: OCEAN.N
+  extraction_version: 1
+  data_json: '{"key": "OCEAN.N", "value": null, "layer": "L1", "scope": "self", "domain": [0, 1], "visibility": "self", "confidence": 0.0, "source": "canon_extract", "evidence": [], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": "missing_evidence"}'
+  created_at: '2026-11-25T04:03:45+00:00'
+- script_id: O09
+  character_id: o09_r04
+  key: OCEAN.N
+  extraction_version: 2
+  data_json: '{"key": "OCEAN.N", "value": 0.3, "layer": "L1", "scope": "self", "domain": [0, 1], "visibility": "self", "confidence": 0.5, "source": "canon_extract", "evidence": [{"source_id": "ev_o09_r04_001", "quote": "满口", "locator": "stance", "weight": 1.0, "anchor_bin": 0.3}, {"source_id": "ev_o09_r04_002", "quote": "不要条件", "locator": "intro", "weight": 1.0, "anchor_bin": 0.3}], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": null}'
+  created_at: '2026-11-26T04:26:29+00:00'
+- script_id: O09
+  character_id: o09_r04
+  key: OCEAN.O
+  extraction_version: 1
+  data_json: '{"key": "OCEAN.O", "value": null, "layer": "L1", "scope": "self", "domain": [0, 1], "visibility": "self", "confidence": 0.0, "source": "canon_extract", "evidence": [], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": "missing_evidence"}'
+  created_at: '2026-11-25T04:03:45+00:00'
+- script_id: O09
+  character_id: o09_r04
+  key: OCEAN.O
+  extraction_version: 2
+  data_json: '{"key": "OCEAN.O", "value": 0.7, "layer": "L1", "scope": "self", "domain": [0, 1], "visibility": "self", "confidence": 0.5, "source": "canon_extract", "evidence": [{"source_id": "ev_o09_r04_001", "quote": "最年轻、最会来事", "locator": "role", "weight": 1.0, "anchor_bin": 0.7}, {"source_id": "ev_o09_r04_002", "quote": "严总指哪我打哪，不要条件", "locator": "stance", "weight": 1.0, "anchor_bin": 0.7}], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": null}'
+  created_at: '2026-11-26T04:26:29+00:00'
+- script_id: O09
+  character_id: o09_r04
+  key: health
+  extraction_version: 1
+  data_json: '{"key": "health", "value": null, "layer": "L1", "scope": "self", "domain": [0, 1], "visibility": "self", "confidence": 0.0, "source": "canon_extract", "evidence": [], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": "missing_evidence"}'
+  created_at: '2026-11-25T04:03:45+00:00'
+- script_id: O09
+  character_id: o09_r04
+  key: lexicon
+  extraction_version: 2
+  data_json: '{"key": "lexicon", "value": null, "layer": "L1", "scope": "self", "domain": null, "visibility": "self", "confidence": 0.0, "source": "script_text", "evidence": [], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": "missing_evidence"}'
+  created_at: '2026-11-26T04:26:29+00:00'
+- script_id: O09
+  character_id: o09_r04
+  key: personality
+  extraction_version: 2
+  data_json: '{"key": "personality", "value": "满口「严总指哪我打哪，不要条件」", "layer": "L1", "scope": "self", "domain": null, "visibility": "self", "confidence": 1.0, "source": "script_text", "evidence": [{"source_id": "txt_characters[o09_r04].personality", "quote": "满口「严总指哪我打哪，不要条件」", "locator": "characters[o09_r04].personality", "weight": 1.0}], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": null}'
+  created_at: '2026-11-26T04:26:29+00:00'
+- script_id: O09
+  character_id: o09_r04
+  key: physique
+  extraction_version: 1
+  data_json: '{"key": "physique", "value": null, "layer": "L1", "scope": "self", "domain": [0, 1], "visibility": "self", "confidence": 0.0, "source": "canon_extract", "evidence": [], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": "missing_evidence"}'
+  created_at: '2026-11-25T04:03:45+00:00'
+- script_id: O09
+  character_id: o09_r04
+  key: skill_set.observation
+  extraction_version: 1
+  data_json: '{"key": "skill_set.observation", "value": null, "layer": "L1", "scope": "self", "domain": [0, 10], "visibility": "self", "confidence": 0.0, "source": "canon_extract", "evidence": [], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": "missing_evidence"}'
+  created_at: '2026-11-25T04:03:45+00:00'
+- script_id: O09
+  character_id: o09_r04
+  key: skill_set.reasoning
+  extraction_version: 1
+  data_json: '{"key": "skill_set.reasoning", "value": null, "layer": "L1", "scope": "self", "domain": [0, 10], "visibility": "self", "confidence": 0.0, "source": "canon_extract", "evidence": [], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": "missing_evidence"}'
+  created_at: '2026-11-25T04:03:45+00:00'
+- script_id: O09
+  character_id: o09_r04
+  key: speaking_style
+  extraction_version: 2
+  data_json: '{"key": "speaking_style", "value": "「我是 表忠·魏 P6，满口「严总指哪我打哪，不要条件」。」", "layer": "L1", "scope": "self", "domain": null, "visibility": "self", "confidence": 1.0, "source": "script_text", "evidence": [{"source_id": "txt_characters[o09_r04].speaking_style", "quote": "「我是 表忠·魏 P6，满口「严总指哪我打哪，不要条件」。」", "locator": "characters[o09_r04].speaking_style", "weight": 1.0}], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": null}'
+  created_at: '2026-11-26T04:26:29+00:00'
+- script_id: O09
+  character_id: o09_r04
+  key: values.honesty
+  extraction_version: 1
+  data_json: '{"key": "values.honesty", "value": null, "layer": "L1", "scope": "self", "domain": [0, 1], "visibility": "self", "confidence": 0.0, "source": "canon_extract", "evidence": [], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": "missing_evidence"}'
+  created_at: '2026-11-25T04:03:45+00:00'
+- script_id: O09
+  character_id: o09_r04
+  key: values.honesty
+  extraction_version: 2
+  data_json: '{"key": "values.honesty", "value": 0.2, "layer": "L1", "scope": "self", "domain": [0, 1], "visibility": "self", "confidence": 0.3333, "source": "canon_extract", "evidence": [{"source_id": "ev_o09_r04_001", "quote": "他提前看过诊断会模板，知道「不要条件」在表上会被自动归为「可替代性高、成本敏感」，所以故意反着填", "locator": "secret", "weight": 1.0, "anchor_bin": 0.1}, {"source_id": "ev_o09_r04_002", "quote": "严总指哪我打哪，不要条件", "locator": "stance", "weight": 1.0, "anchor_bin": 0.3}], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": null}'
+  created_at: '2026-11-26T04:26:29+00:00'
 registry: null
 skeletons: []
 script_events: []

@@ -2,6 +2,8 @@
 
 `refer/` 目录是可丢弃的外部参考。本项目不依赖它运行：可用剧本先被转换成项目内的标准 Ontology JSON，再导入 SQLite。这样即使 `refer/` 被删除，`corpus/` + 数据库仍能重建与复核。
 
+> 当前运行时的权威源是外挂 `scripts/*.yaml`（含 L1 等元数据），不是 `corpus/scripts/*.json`；本页命令只用于从原始来源重建语料。重建后用 `imms --db corpus.db repo backfill` 把元数据补进 YAML，再用 `imms repo` 统一读取（见 `docs/SCRIPT_REPO.md`）。
+
 ## 1. 存储布局
 
 ```text
