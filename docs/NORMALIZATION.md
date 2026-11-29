@@ -169,6 +169,18 @@ imms core state --session C01-s001 --key persona_blend_trace --as gm:host
 - 老会话没有 cast 计划时保持原 L1 不变；配置里没有原型卡时 `assemble` 记 `persona_cast_status=unavailable` 并跳过注入，行为零变化。
 - 席位姓名始终是剧本角色名；卡只借行为锚点和 verbatim 用语，卡的来源身份不进角色卡。
 
+### 6.1 OCEAN 风格种子（只改措辞，不改机制）
+
+赋予层缺 OCEAN 证据的角色若只用底座，借同一张卡的不同席位说话会完全一样。`compose(variants=True)`（默认）因此对**每个缺证据的 OCEAN 维度**按 `random_source.rng_for(session_id, seat_id=cid, purpose=persona_variant)` 从五档锚点抽一个风格种子，与底座 70/30 加权吸附后，放进独立的 `trace["style_ocean"][cid]`（有证据的维度直接复用机制值，标 `style=evidence`）。它经 `init_runtime` 写到席位 `state["style_ocean"]`，只由 `speech_style.extract_fingerprint` 在派生 `tone_baseline / syntax / rhythm / ocean_anchor` 时覆盖 OCEAN 读取。
+
+| 项 | 机制值（`state["l1"]`） | 风格值（`state["style_ocean"]`） |
+|---|---|---|
+| OCEAN 来源 | 底座 + 证据的 70/30，`base_only` 不重取整 | 缺证据时叠加确定性种子 |
+| 读取方 | `ips.new_accumulator`（`theta`/`rho`）、`formulas.nu` | `speech_style` 的语气/句式/节奏派生 |
+| 是否被随机 | 否 | 是（缺证据时） |
+
+关键边界（踩过的坑）：`OCEAN.N/C` 同时驱动 IPS 的情绪阈值——早期把风格种子直接写进 `state["l1"]` 会拉低 `theta`、触发额外 `breakout`、改变游戏事件序列。因此种子必须与机制值分离到独立字段；`values.*`（信念锚）、health、技能数值和文本槽从不参与随机。种子标 `source=seeded_not_evidence`、`scope=speech_style_only`，只进 GM 轨迹与运行时，不写 L1/YAML。同 `(session_id, seat_id)` 稳定可复现（replay/GM 分支一致），换场或换席位重抽。传 `variants=False` 关闭（回到纯 `base_only`）。`engine query --view persona` 的 GM-only 视图返回 `variant_policy` 供审计。
+
 **不要用 `persona-cast` 写 L1**。早期版本曾把原型卡值以新版本写入角色 `persona_l1`（C01 v2 的 6 个文本槽），已用 `imms persona-restore --script-id C01` 重建为纯证据层（v4）；旧版本留作审计，最新层已无原型卡值。
 
 ## 7. 剧本证据提取（赋予层的写入路径）

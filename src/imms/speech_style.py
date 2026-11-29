@@ -257,14 +257,26 @@ def extract_catchphrase(*texts):
 
 
 def extract_fingerprint(view, ctx=None):
-    """Read-only fingerprint built entirely from stored IMMS fields."""
+    """Read-only fingerprint built entirely from stored IMMS fields.
+
+    OCEAN tone derivation reads the seat's ``style_ocean`` (evidence value or
+    runtime seeded variant) when present, so seats sharing one archetype can
+    interpret the same line differently.  The mechanism l1 OCEAN is left
+    untouched -- ips.py/nu() read that for leak thresholds.  Values anchors,
+    catchphrases and text slots still come from l1 only.
+    """
     ctx = ctx or {}
     l1 = dict(view.get("l1") or {})
+    style_ocean = view.get("style_ocean") or {}
+    style_l1 = dict(l1)
+    for key in ("OCEAN.O", "OCEAN.C", "OCEAN.E", "OCEAN.A", "OCEAN.N"):
+        if key in style_ocean:
+            style_l1[key] = style_ocean[key]
     l0 = dict(view.get("l0") or {})
     lexicon = l1.get("lexicon") or l1.get("speaking_style")
-    ocean = {k: l1.get(k) for k in (
+    ocean = {k: style_l1.get(k) for k in (
         "OCEAN.O", "OCEAN.C", "OCEAN.E", "OCEAN.A", "OCEAN.N"
-    ) if isinstance(l1.get(k), (int, float))}
+    ) if isinstance(style_l1.get(k), (int, float))}
     honesty = l1.get("values.honesty")
     quotes = [str(q).strip() for q in (
         ctx.get("evidence_quotes") or view.get("evidence_quotes") or []
@@ -285,13 +297,13 @@ def extract_fingerprint(view, ctx=None):
         "public_identity": view.get("public_identity")
         or l1.get("public_identity") or l1.get("L2.public_identity"),
         "lexicon": lexicon,
-        "syntax": derive_syntax(l1),
-        "rhythm": derive_rhythm(l1, l0),
+        "syntax": derive_syntax(style_l1),
+        "rhythm": derive_rhythm(style_l1, l0),
         "catchphrase": catchphrase,
         "taboo_words": [],
         "values_anchor": {"values.honesty": honesty} if isinstance(honesty, (int, float)) else {},
         "ocean_anchor": ocean,
-        "tone_baseline": derive_tone(l1),
+        "tone_baseline": derive_tone(style_l1),
         "l0_terms": l0_terms(view),
         "ips_terms": ips_terms(view),
         "sample_lines": sample_lines,

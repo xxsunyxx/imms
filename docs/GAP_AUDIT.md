@@ -1,7 +1,8 @@
 # IMMS v1.0 原始设定 · 现状审计与待办
 
 > 基线：`docs/ORIGINAL_SPEC.md`（用户 2026-11-26 提供的长文本，逐字归档，未删改）。  
-> 代码快照：`c6b107a`，83 个 unittest 全通过（本文件只做审计，不改运行时）。  
+> 代码快照：`5e61bf1` + 工作区（人格两层模型与 OCEAN 风格种子，2026-11-29 尚未提交）；包版本 `1.0.0`（口径＝冻结范围内的完整产品，非 G16 全设定）；**419 个 unittest 全通过**（本文件只做审计，不改运行时）。  
+> 本次同步（2026-11-29）：修正 §6 的 L4/G2 过期状态、§13 的 API 口径，补记 G31–G36（人格两层 / 风格种子 / YAML 权威仓库 / engine 查询面 / GM 连续叙事 / 时间线精确锚点），并新增 §6「审计自身缺口」列出此前漏掉的设定项。  
 > 图例：✅ 已落地｜◐ 部分实现 / 仅登记为纯函数或静态检查｜❌ 未实现｜⚠ 与既有工程决策冲突。
 
 
@@ -21,21 +22,21 @@
 | 原始设定章节              | 状态 | 现有实现                                                                                                                        | 主要缺口                                                                                                                   |
 | ------------------- | -- | --------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
 | §1 目标与五条铁律          | ✅  | R1 白名单 + InfoGuard；R2 L4 投影 + 人格余弦护栏；R3 `lie.py` 账本闭环；R4 `script_locks` 输出侧硬检查与终幕审计；R5 GM 单一真相写入 + 事件溯源                | 五条铁律均有运行时落点；信息不对称破口见 C2（已修）                                                                     |
-| §2 总体架构             | ◐  | Content（ingest/corpus/registry）、Agent（persona/runtime/llm/memory）、Adjudication（vote/gm/infoguard）、复盘（replay/retro）均有模块      | 无表现层/Web；EventBus 是 SQLite `game_events` 轮询而非推送；无小模型事件分类层                                                              |
-| §3 五层人格             | ◐  | L1 Canon 只读 + 证据化打分（F29）；L2/L3 信封与变更审计；L0 `session.l0`；L4 `l4.py` 表演投影 + 余弦护栏（G05）；显式 `script_locks` 装配（G09）           | `meta_bias` 仍只在配置说明，未进元层配置表                                                                          |
+| §2 总体架构             | ◐  | Content（ingest/corpus/registry/YAML 仓库）、Agent（profile/runtime/llm/memory/人格两层复合）、Adjudication（vote/gm/infoguard）、复盘（replay/retro）、只读查询面（engine CLI）均有模块 | 表现层/Web 属 G16 冻结；EventBus 是 SQLite `game_events` 轮询而非推送；小模型事件分类层主动不做（数值归公式） |
+| §3 五层人格             | ✅  | L1 Canon 只读 + 证据化打分（F29）+ 匿名原型卡底座 70% / 剧本赋予 30% 开本复合；L2/L3 信封与变更审计；L0 `session.l0`；L4 `l4.py` 表演投影 + 余弦护栏（G05）；显式 `script_locks`（G09）；OCEAN 风格种子与机制值隔离 | 属性信封的 `volatility`/`decay` 字段未落库（其余六字段在 `normalize.envelope`）；`meta_bias` 未进元层配置表 |
 | §4 关系场与情绪           | ✅  | F02–F05 + F06 信任不对称（负向 β×2.5、λ⁻>λ⁺）进入 `_appraise`；F07–F11 创伤、离散情绪、矛盾事件、阵营滞回均接 runtime；关系域 clip 与审计齐全       | 未声明的 trauma/faction 保持空，不编造（按设计如此，不是缺口）                                              |
 | §5 信念图与怀疑           | ◐  | log-odds 怀疑更新、sigmoid、证据权重、投票分布；按可见性初始化（C2）；F17 `contradiction_event` 归因生成（G10）；双轨 `Timeline_Narrated` + `alibi_gap`（G07）      | `is_true` 分离存储未建立（真相只留引擎与审计，席位信念不写）                                                      |
-| §6 表演与说谎            | ◐  | `src/imms/lie.py`：F20 决策、F21 heat、谎言创建/修订；每个 agent 有 `reasoning_log`，被相信/被揭穿都追加自洽记录；Prompt 与 replay 可见                      | L4 表演投影与 `shown_attitude` 噪声未接；G2 人格余弦护栏仍缺                                                                             |
-| §7 世界状态与本体          | ◐  | Ontology 九槽位 + solver 门禁；`endings[].condition` 参与裁决（G08）；线索可见性与 AP 搜证已建模（G06）                                          | `truth_graph` 仍是字符串列表而非 `(s,p,o,t,visibility)` 三元组；线索 `forgeable/decay_rounds/chain` 属性未建模（补造会违反缺证据不编造）    |
+| §6 表演与说谎            | ✅  | `src/imms/lie.py`：F20 决策、F21 heat、谎言创建/修订 + `reasoning_log` 双分支（G03）；L4 `shown_attitude` + F18 泄露 σ + G2 余弦护栏（G05）；Prompt 与 replay 可见           | 无阻断项；小模型意图分类主动不做（见 §6 审计自身缺口）                                                                     |
+| §7 世界状态与本体          | ◐  | Ontology 九槽位 + solver 门禁；`endings[].condition` 参与裁决（G08）；线索可见性与 AP 搜证已建模（G06）；时间线只认精确时钟锚点（G36）                              | `truth_graph` 仍是字符串列表而非 `(s,p,o,t,visibility)` 三元组；线索 `forgeable/decay_rounds/chain` 属性未建模（补造会违反缺证据不编造）    |
 | §8 回合流程与节奏          | ✅  | `phases` 阶段状态机 + AP/搜证/质询 token；GM `advance_stage/private_allowed` 消费为状态；F22 用 `T_total`；F23 热度调控；阶段化 `play` 与 headless 逐轮驱动（G06/G13）    | 时限未建模（纯文本回合制按设计不需要）                                                                         |
 | §8.2 GM 事件注入库       | ✅  | `src/imms/events.py` 七类事件 + 多变量触发 + `gm inject` / `gm branch --inject-event` + `attribute_events` 审计 + retro 注入审计           | `ap_penalty` / `clue_decay_multiplier` 已入局势层但搜证与衰减流程尚未消费（G06/G14）；默认回合不隐式注入                                            |
 | §9 Agent 决策循环       | ◐  | 感知→评价→F26 三层召回→效用 F24→softmax F25→模板/LLM→护栏→落库；语义/反思记忆已实现（G11）；F01 张力调温                                             | `appraise` 是按 `act_type` 的固定映射，不是小模型分类 + 归因；意图集合固定 8 个；人类发言由输入脚本提供                                |
 | §10 三重护栏            | ◐  | G1 白名单 + InfoGuard；G2 `l4.persona_guard` 余弦护栏 + 锚点重注入（G05）；G3 `lie.py` 谎言账本闭环；G4 输入传闻化 + 输出改写 + 角色化拒绝                        | G4 的提示注入只做传闻化与改写，不做意图分类级判定                                                                      |
 | §11 原书→剧本自动生成       | ⚠  | 只做"用户给现成剧本 → 解析/归一化/装配/准入"；solver 做可解性校验；`oracle` 做盲测与 5 局平衡冒烟                                                             | 与项目既定边界冲突（C1）：原书抽取、案件模板匹配、UGC 发布均未实现且当前不在范围                                                                  |
 | §12 变量总表            | ◐  | SCHEMA.md 已登记 L1/L2/L3；`formulas.py` 覆盖 F01–F28；`variables.situation_snapshot` 计算全部 8 项局势层变量（GM 专用，不暴露玩家）                         | L0 `meta_bias` 与 60+ 参数未做成可编辑配置表                                                                        |
-| §13 数据模型/API/Prompt | ◐  | SQLite 事件溯源；LLM Prompt 分块注入且裁剪事实；CLI 替代 HTTP API；记忆段统一写 F26                                                            | 无 HTTP/WebSocket API；`state_snapshots` 只服务分叉；无 `claim/rewrite` 字段级留痕                                                          |
+| §13 数据模型/API/Prompt | ◐  | SQLite 事件溯源 + `journal.py` 统一读写与审计；LLM Prompt 分块注入且裁剪事实；CLI（`drive` / `engine` 四档角色）替代 HTTP API；记忆段统一写 F26；`engine` 批量/增量查询 | 无 HTTP/WebSocket API（G16 冻结）；`state_snapshots` 只服务分叉；无 `claim/rewrite` 字段级留痕；`event appraisal` Prompt 的分类/归因由固定映射替代（G34） |
 | §14 评分与复盘           | ✅  | `retro` lockedroom 5 指标、转折点、时间线/投票/分支审计；`scoring` F27 与玩家六维；`degradation.audit` 覆盖 §14.3 全部 9 项风险并进 replay 第 16 节                             | 纯文本个人目标无机读判据时记 unscored（按设计如此，不按措辞猜）                                                        |
-| §15 路线与扩展           | ⚠  | MVP 的纯文本对局已可跑；V1 的投票/记忆/分叉已补                                                                                                | 三阶段时间表不适用；Web/TTS/赛季化 Meta-Persona/导演模式未实现；末尾三个选项未显式记录（C9）                                                             |
+| §15 路线与扩展           | ⚠  | MVP 的纯文本对局已可跑；V1 的投票/记忆/分叉已补；IPS 即兴九段（G17–G25）已并入                                                                          | 三阶段时间表不适用；Web/TTS/赛季化 Meta-Persona/原书抽取属 G16 冻结；导演模式以 `director` 五旋钮部分实现；扩展清单的推理教练/对抗训练未做；末尾三个选项见 C9 |
 
 ---
 
@@ -177,6 +178,17 @@
 | G29 | ~~真凶专用栽赃系统~~ **已完成**：`frame.py` 只为真凶席位从公开事件/已揭示线索/自身怀疑计算他人破绽候选与可引用片段，agent 按私有 prompt 段自行措辞；引擎不编造事实 | 用户 2026-11-28「真凶专用栽赃系统…提示词驱动的伪代码也可以」 | 仅真凶席位可见；候选有依据；无内部 id/真相文本进 prompt；replay/retro 可审计 | G08/G10 |
 | ✅ G30 | ~~规则闭环补漏~~ **已完成**：F06 信任不对称（β⁻×2.5、λ⁻>λ⁺）、F01 张力入决策温度与 L4 泄露 σ；`variables.situation_snapshot` 计算 §12.5 全部局势层变量；`degradation.audit` 覆盖 §14.3 九类风险并进 replay 第 16 节与 retro | §12.5 / §14.3 / F01 / F06 | F06 负向跌幅大于正向回补；张力调温/泄露有数值；局势层纯函数不暴露玩家；防退化按证据判 `ok/warn/no_data` | G05/G10 |
 
+> **2026-11-29 补记**：以下 G31–G36 是旧审计（停在 `c6b107a` / 83 项测试快照）之后落地的能力，此前漏记于任务表。它们不改变 G01–G30 的状态，只补上「已做但没写进审计」的部分。
+
+| ID | 任务 | 依据 | 验收口径 | 前置 |
+|---|---|---|---|---|
+| ✅ G31 | 人格两层模型：**底座**（`config/archetypes.json` 匿名原型卡，70%）+ **赋予**（剧本 `canon_evidence`，30%）开本复合；`evidence_seed` / `l1_extract` 保守补证据，文本槽 verbatim 去重复合；合成只进 session runtime + GM trace，不写 L1/YAML | 用户 2026-11-29「原始数据只读，赋予在开本时注入复合」 | 开本前后 L1 版本不变；引文逐字命中才写值；缺证据标 `insufficient_verbatim_quotes`；未知卡进 `gaps`；`base_only` 不再吸附锚点 | G05/F29 |
+| ✅ G32 | OCEAN 风格种子：缺证据维度按 `session_id+seat_id` 抽五档种子，只供 `speech_style` 派生语气/句式/节奏；机制 OCEAN 保持证据/底座值 | 用户 2026-11-29「没有 ocean 的随机一套用于说话风格」 | 同场可复现、换场换席位重抽；4 席位 4 种语气；`ips` 阈值/事件序列不变；种子不写 L1/YAML、标 `seeded_not_evidence` | G31 |
+| ✅ G33 | 外挂 YAML 权威信封：`scripts/*.yaml` 为权威源，DB `ontology_json` 降为镜像；`repo migrate/import/export/sync/validate/timeline` 统一入口；`export --latest-only` 防历史污染复活 | 审计 C1 边界内的存量治理 | YAML 与 DB 信封一致；`:memory:` 隔离；108 本 L1 回填；旧污染版本不被导出 | — |
+| ✅ G34 | 只读 Engine 查询面：`engine manifest/query`，四档角色（gm/seat/qc/debrief）、批量 `--all` / `--views` / `--since-round` / `gaps`；GM-only `persona` 视图 | §13.2 API 在纯文本 CLI 下的等价替代 | 越权 `role_not_allowed`；席位视图过 InfoGuard；增量游标不误伤静态视图；缺证据标 `gaps` | G26/G33 |
+| ✅ G35 | GM 按轮连续叙事 + 导演视角：真相只进 GM prompt 导演段；公开叙述经 `_public_narration()` 白名单；拉回只在「人类误导且 ≥2 席位跟随」时并入同一轮叙述 | §10.2 / 用户 2026-11-26 多轮纠正 | 真相/票数/数值/内部 id 不进公开事件；每轮一条叙述、不另起主持词；叙述必带案情锚点 | G05/G12 |
+| ✅ G36 | 时间线只提升精确时钟锚点（`21:52` / `19点`）为 `timeline_true`；散文式相对时间标缺口 | 用户 2026-11-26「时间线是不是故事的障碍」 | 100 盒装本只有 10 本有真时钟，其余 90 本明确标缺口；求解器不再把背景修辞当倒挂 | G33 |
+
 ### 执行顺序（2026-11-26 定；G17–G28 全部完成）
 
 1. ~~**G27 guide 库**~~ — 已完成，四个核心模块可用。
@@ -212,6 +224,25 @@
 
 ---
 
+## 6. 审计自身缺口（2026-11-29 复核补记）
+
+上一节列的是**按既定边界主动不做**的设定项；本节列的是**旧审计漏掉、应当如实登记**的设定项与实现差距。G16 仍冻结，本节不解锁任何冻结项。
+
+| 原始设定条目 | 复核结论 | 处理 |
+|---|---|---|
+| §3.5 属性五元组 `key/value/layer/visibility/confidence/evidence/volatility/decay/updated_at_round/locked` | `normalize.envelope` 落库 8 项（含 `confidence`/`evidence`/`locked`/`updated_at_round`），但 `volatility` 与 `decay` 从未写入信封；`SCHEMA.md` 把它们列为「可选」，运行时不消费 | 部分实现，已写入 §1 对照表。补齐需作者显式给出易变性与衰减参数，否则违反「缺证据不编造」 |
+| §7.2 线索三性（指向性非零 `log_lr`、关键结论 ≥2 独立路径、≥30% 可伪） | `logLR` 权重与 `solver` 双路径校验已有；`forgeable` 比率只是设定目标，存量本无该字段，无法验证 ≥30% | 前两性已落地，第三性未建模；不补造属性 |
+| §8.2 `ap_penalty` / `clue_decay_multiplier` 事件效果 | `events.py` 写入 `game_state`，但搜证 AP 流程与线索衰减流程没有读取方——事件有账、效果不生效 | 真实尾巴（非冻结）。影响：停电的「AP−2」与天气的「线索衰减×2」目前只记审计不改玩法；需接 `phases` / 搜证计算 |
+| §10.3 防冷场与扶弱（沉默 >2 轮点名、被围攻非凶手注入救援线索、僵局强制矛盾事件） | 代码里没有 `silence_rounds` / `n_accuse_target` 的消费者；`formulas.BETA_MATRIX` 有 `rescue` 事件影响系数但无触发逻辑；GM 注入库有 7 类事件但未含这三条 | 真实缺口（非冻结）。当前靠 GM 策略与 `contradiction` 兜底，不是设定里的硬触发 |
+| §13.4 事件评价 Prompt（LLM 只分类/归因，不算数值） | 未走 LLM Prompt；`runtime._appraise` 按 `act_type` 固定映射 η 与归因，可复算可审计 | 主动不做，已在「当前不做」表登记；口径是数值归公式 |
+| §15.3 扩展清单（可解释推理教练、对抗训练、导演模式、赛季化 Meta-Persona、语音情绪层） | `director` 五旋钮部分覆盖导演模式；跨局长期记忆（G23）≠赛季化 Meta-Persona；其余三项无实现 | 除导演拨盘外均属 G16 冻结或未做；不写入「已完成」 |
+| §14.2 谎言全景图与反事实推演 | replay/retro 已有投票、时间线、分支审计与谎言计数；未做独立的「谎言全景图」可视化与「若第 3 轮相信他」的反事实叙述 | 部分实现：事件级数据齐全、展示层未做；不编造未记录的反事实 |
+| 属性信封的 `volatility` / `decay` | 见上，落库缺字段 | 与 §3.5 合并登记，不重复计数 |
+
+> 小结：G16 不动的前提下，**真正可排期的尾巴只有两条**——§8.2 事件效果消费、§10.3 防冷场扶弱。其余要么主动不做（数值归公式 / 缺证据不编造），要么属冻结范围。本次只登记、不实现；是否排期由用户决定。
+
+---
+
 ## 5. 执行约束（不可退让）
 
 1. **数值归公式，语言归模型，真相归引擎**：任何新事件只能由规则/阈值触发，LLM 不做数值裁决。
@@ -219,4 +250,4 @@
 3. **可回放**：所有新状态入 `game_events` / `attribute_events` / 快照；分叉能确定性复原。
 4. **信息隔离**：新增线索/事件必须同步 InfoGuard 的 detector 与 context guard 两侧豁免。
 5. **不依赖 `refer/`**：语料自持在 `corpus/`。
-6. **回归基线**：每加一项补对应 unittest；83 项既有测试不得回归。
+6. **回归基线**：每加一项补对应 unittest；419 项既有测试不得回归（2026-11-29 快照；原 83 项为旧基线）。

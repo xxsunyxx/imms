@@ -1,6 +1,6 @@
 [project]
 name = "imms"
-version = "0.1.0"
+version = "1.0.0"
 description = "Assemble a playable murder-mystery session from a user-provided script"
 requires-python = ">=3.11"
 dependencies = [

@@ -615,3 +615,19 @@
 - 关键取舍：`hide_hunt` 全库都是同一句模板套话，用它等于给所有角色编造相同证据，明确排除。规则覆盖率刻意保守——全库只有 8 本（C01/C02/C03/C04/C08/O01/O10/O19）确有独立行为句可提取，已写入新版本并同步 YAML；其余在 `gaps` 标 `insufficient_verbatim_quotes` 保持 null，不为了覆盖率编造。
 - 实测：8 本最新层均有非 null 的 canon_extract 值（如 C02 OCEAN.A=0.3、O19 OCEAN.C=0.9），YAML 信封与 DB 版本一致。新增 3 项回归。
 - 全量 411 unittest 通过。
+
+## 2026-11-29（OCEAN 风格种子：无证据角色也能各有说法，且不碰 IPS 机制）
+- 用户方案：有明确 OCEAN 的角色直接叠加；没有的按随机数抽一套 OCEAN 用于叠加，让 agent 对同一句话的解释/措辞完全不同。
+- `persona_blend.seeded_ocean()`：用 `random_source.rng_for(session_id, seat_id, purpose=persona_variant)` 从五档锚点抽 OCEAN 五维，同场稳定、换场/换席位重抽。`compose(variants=True)` 默认把缺证据维度抽的种子与底座 70/30 加权。
+- 关键坑（排查）：最初把种子写进 `state["l1"]` 的 OCEAN，导致 2 项 IPS delivery 测试失败——`ips.new_accumulator` 用 `OCEAN.N/C` 算 `theta`/`rho`，随机值拉低阈值触发额外 `breakout`，改变了游戏事件序列。修法：种子隔离到 `trace["style_ocean"]` → 席位 `state["style_ocean"]`，只由 `speech_style.extract_fingerprint` 覆盖语气/句式/节奏派生；`state["l1"]` 的 OCEAN 保持机制值供 IPS/`nu()` 读取。用 git stash 对比基线确认 0 breakout，隔离后恢复。
+- 边界：只随机 OCEAN 五维；`values.*`/health/技能/文本槽一律不动；种子标 `source=seeded_not_evidence`、`scope=speech_style_only`，只进 GM 轨迹与运行时，不写 L1/YAML。`engine._view_persona` 增 `variant_policy`（GM-only）。
+- 测试：persona_cast 20 项（新增种子隔离、会话稳定、同卡多席位不同、非 OCEAN 不受影响）、speech_style 27 项（新增风格种子改语气不改 values）；端到端 4 席位 4 种语气、theta 稳定。全量 419 unittest 通过。
+- 文档：README、docs/NORMALIZATION.md 新增「OCEAN 风格种子」说明与机制/风格值对照表。
+
+## 2026-11-29（版本对齐 1.0.0：README 虚拟角色主线 + GAP_AUDIT 当前快照）
+- 用户定案「G16 不整」，按建议把版本显式升到 1.0.0：`pyproject.toml` / `src/imms/__init__.py` / `uv.lock` 同步；CLI 新增 `imms --version`（`argparse action=version`，读包内 `__version__`）。口径＝**冻结范围内的完整产品**，不是原始设定全量完成；G16 仍条件冻结，解冻唯一前置是决定做客户端运行。
+- README 重写（用户明确要求「着重说明虚拟角色的采集、归一化、调用、拟合人性的算子叠加」）：第一章即四段主线——采集（匿名原型卡底座 / 剧本行为证据赋予 / ingest 统一管线）→ 归一化（F29 五档锚点、缺证留空、独立行为句≠台词）→ 调用（cast + 70/30 开本复合、只进 runtime）→ 算子叠加（风格种子/说话风格/IPS/L4 投影/关系情绪/怀疑记忆谎言/长期人格面/真凶栽赃，一张表列模块+作用+边界）。其余按对局机制、剧本仓库、Engine CLI、测试文档收敛，去掉原文档的重复段；CLI 示例核对过真实参数（`facets register --kind` 而非 `--family`）。
+- GAP_AUDIT 从 `c6b107a`/83 项旧快照更新到 `5e61bf1`+工作区/419 项：包版本与口径写进表头；修正 §2/§3/§6/§7/§13/§15 的过期状态（§6 曾误标 L4/G2 仍缺，实际 G05 已完成）；补 G31–G36（人格两层 / OCEAN 风格种子 / YAML 权威仓库 / engine 查询面 / GM 连续叙事 / 时间线精确锚点）——这些是旧审计漏记的已落地能力；新增 §6「审计自身缺口」如实登记旧审计漏掉的设定项。
+- **G16 不动的前提下，真正可排期的尾巴只有两条**：§8.2 `ap_penalty`/`clue_decay_multiplier` 只写入 game_state、搜证与衰减流程未消费（停电 AP−2、天气线索衰减×2 目前只记审计不改玩法）；§10.3 防冷场扶弱（沉默>2轮点名、被围攻非凶手救援、僵局强制矛盾）无触发逻辑。其余（truth_graph 三元组、线索 forgeable/decay/chain、小模型事件分类、meta_bias 配置表、HTTP API）属主动不做或 G16 冻结。本次只登记、不实现。
+- 核查结论：`ap_penalty`/`clue_decay_multiplier` 确实无消费方（grep 全仓仅 events.py 写入）；`normalize.envelope` 落库 8 个信封字段，`volatility`/`decay` 从未写入。
+- 测试：CLI `--version` 输出 `imms 1.0.0`；README 全部 `docs/*.md` 链接存在；全量 419 unittest 通过。

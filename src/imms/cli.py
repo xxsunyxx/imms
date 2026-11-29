@@ -4,6 +4,7 @@ import argparse
 import json
 from pathlib import Path
 
+from . import __version__
 from . import archetypes as archetypes_mod
 from . import assemble as assemble_mod
 from . import boxed as boxed_mod
@@ -75,6 +76,7 @@ def audit_all_with_gate(conn, limit=None):
 
 def build_parser():
     p = argparse.ArgumentParser(prog="imms", description="Assemble a playable murder-mystery session")
+    p.add_argument("--version", action="version", version=f"imms {__version__}")
     p.add_argument("--db", default="imms.db", help="SQLite database path")
     sub = p.add_subparsers(dest="cmd", required=True)
 

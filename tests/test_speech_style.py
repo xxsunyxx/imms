@@ -83,6 +83,32 @@ class TestFingerprintFromExistingData(unittest.TestCase):
         self.assertIn("C:", fp["tone_baseline"])
         self.assertEqual(len(fp["tone_baseline"].split("；")), 5)
 
+    def test_style_ocean_changes_tone_without_touching_values(self):
+        """Same l1, different style seed -> different interpretation/voice."""
+        base = _view()
+        calm = dict(base, style_ocean={
+            "OCEAN.O": 0.1, "OCEAN.C": 0.3, "OCEAN.E": 0.1,
+            "OCEAN.A": 0.7, "OCEAN.N": 0.1,
+        })
+        fiery = dict(base, style_ocean={
+            "OCEAN.O": 0.9, "OCEAN.C": 0.7, "OCEAN.E": 0.9,
+            "OCEAN.A": 0.1, "OCEAN.N": 0.9,
+        })
+        a = speech_style.extract_fingerprint(calm)
+        b = speech_style.extract_fingerprint(fiery)
+        self.assertNotEqual(a["tone_baseline"], b["tone_baseline"])
+        self.assertNotEqual(a["ocean_anchor"], b["ocean_anchor"])
+        # Mechanism l1 values.honesty stays the anchor in both voices.
+        self.assertEqual(a["values_anchor"], b["values_anchor"])
+        self.assertEqual(a["values_anchor"]["values.honesty"], 0.4)
+        # Verbatim text slots are unchanged by a style seed.
+        self.assertEqual(a["catchphrase"], b["catchphrase"])
+
+    def test_no_style_ocean_falls_back_to_l1(self):
+        view = _view()
+        fp = speech_style.extract_fingerprint(view)
+        self.assertEqual(fp["ocean_anchor"]["OCEAN.O"], 0.7)
+
     def test_lexicon_covers_all_relation_and_emotion_dimensions(self):
         lib = speech_style.lexicon()
         self.assertEqual(len(lib["relations"]), 11)

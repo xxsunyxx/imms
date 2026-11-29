@@ -66,6 +66,10 @@ def init_runtime(conn, session_doc):
     blended, blend_trace = persona_blend.compose(conn, session_doc)
     for cid, merged in blended.items():
         l1map.setdefault(cid, {}).update(merged)
+    # Style-only OCEAN (evidence or seeded variant) is kept off the mechanism
+    # l1 -- ips.py/nu() must read the stable blend above.  It is attached here
+    # per character so speech_style can derive tone from it in isolation.
+    style_by_char = blend_trace.get("style_ocean") or {}
     # L2 assigned values are session-scoped; reload them into the seat view so
     # prompt blocks (public_identity/mask) read assigned data, not canon. Only
     # keys absent from L1 are bridged -- L1 canon stays authoritative.
@@ -109,6 +113,7 @@ def init_runtime(conn, session_doc):
         runtime[p["id"]] = {
             "character_id": cid,
             "l1": attrs,
+            "style_ocean": dict(style_by_char.get(cid) or {}),
             "l0": {**(p.get("l0") or {}), "dials": dials} if dials else dict(p.get("l0") or {}),
             "relations": {o: dict(REL_DEFAULT) for o in others if o != p["id"]},
             "emotion": {

@@ -381,6 +381,7 @@ def _view_persona(conn, ctx, **_):
         "assigned_weight": trace.get("assigned_weight"),
         "cast": ctx["session_doc"].get("persona_cast") or {},
         "seats": trace.get("seats") or {},
+        "variant_policy": trace.get("variant_policy") or {},
     }
     return _wrap(ctx["round"], data, gaps)
 

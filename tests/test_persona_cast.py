@@ -133,13 +133,94 @@ class TestPersonaBlend(unittest.TestCase):
         self.assertEqual(views[seats[0]]["OCEAN.C"], result)
 
     def test_base_only_keeps_digitised_score_unchanged(self):
+        # With style variants off, an evidence-less OCEAN slot keeps the
+        # card's digitised score verbatim (0.4 stays 0.4, not re-rounded).
+        self._import_base()
+        seats = list(persona_cast._seat_ids(scriptrepo.get(self.conn, self.sid)))
+        self.session["persona_cast"] = {seats[0]: "arch_02"}
+        views, trace = persona_blend.compose(self.conn, self.session, variants=False)
+        detail = trace["seats"][seats[0]]["keys"]["OCEAN.O"]
+        self.assertEqual(detail["mode"], "base_only")
+        self.assertEqual(detail["result"], detail["base"])
+        self.assertEqual(trace["variant_policy"]["enabled"], False)
+
+    def test_missing_ocean_gets_seeded_style_only_by_default(self):
         self._import_base()
         seats = list(persona_cast._seat_ids(scriptrepo.get(self.conn, self.sid)))
         self.session["persona_cast"] = {seats[0]: "arch_02"}
         views, trace = persona_blend.compose(self.conn, self.session)
-        detail = trace["seats"][seats[0]]["keys"]["OCEAN.O"]
-        self.assertEqual(detail["mode"], "base_only")
-        self.assertEqual(detail["result"], detail["base"])  # 0.4 stays 0.4, not re-rounded to 0.5
+        keys = trace["seats"][seats[0]]["keys"]
+        # Mechanism view stays base_only -- IPS/nu must not see the seed.
+        for k in persona_blend.OCEAN_KEYS:
+            self.assertEqual(keys[k]["mode"], "base_only")
+            self.assertEqual(views[seats[0]][k], keys[k]["base"])
+        # Style map is seeded and isolated.
+        self.assertEqual(trace["variant_policy"]["source"], "seeded_not_evidence")
+        self.assertEqual(trace["variant_policy"]["scope"], "speech_style_only")
+        style = trace["style_ocean"][seats[0]]
+        self.assertEqual(set(style), set(persona_blend.OCEAN_KEYS))
+        for k in persona_blend.OCEAN_KEYS:
+            detail = keys[k]
+            self.assertIn(detail["seeded"], persona_blend.ANCHORS)
+            self.assertIn(style[k], persona_blend.ANCHORS)
+            self.assertEqual(detail["style"], "seeded_not_evidence")
+            self.assertEqual(detail["style_result"], style[k])
+
+    def test_seed_is_stable_per_session_and_differs_across_sessions(self):
+        self._import_base()
+        seats = list(persona_cast._seat_ids(scriptrepo.get(self.conn, self.sid)))
+        self.session["persona_cast"] = {seats[0]: "arch_02"}
+        _, ta = persona_blend.compose(self.conn, self.session)
+        _, tb = persona_blend.compose(self.conn, self.session)
+        self.assertEqual(ta["style_ocean"][seats[0]], tb["style_ocean"][seats[0]])
+        other = dict(self.session)
+        other["session_id"] = self.session["session_id"] + "-alt"
+        _, tc = persona_blend.compose(self.conn, other)
+        self.assertNotEqual(ta["style_ocean"][seats[0]], tc["style_ocean"][seats[0]])
+
+    def test_style_seed_differs_across_seats_on_same_card(self):
+        self._import_base()
+        seats = list(persona_cast._seat_ids(scriptrepo.get(self.conn, self.sid)))
+        self.session["persona_cast"] = {s: "arch_02" for s in seats}
+        _, trace = persona_blend.compose(self.conn, self.session)
+        styles = [tuple(sorted(trace["style_ocean"][s].items())) for s in seats]
+        self.assertGreater(len(set(styles)), 1, "seats sharing a card must differ")
+
+    def test_seed_does_not_touch_non_ocean_slots(self):
+        self._import_base()
+        seats = list(persona_cast._seat_ids(scriptrepo.get(self.conn, self.sid)))
+        self.session["persona_cast"] = {seats[0]: "arch_02"}
+        views, trace = persona_blend.compose(self.conn, self.session)
+        keys = trace["seats"][seats[0]]["keys"]
+        for k in ("values.honesty", "values.loyalty", "health",
+                  "skill_set.reasoning", "speech.habit_phrases"):
+            if k in keys:
+                self.assertNotIn("seeded", keys[k])
+                self.assertNotIn("style", keys[k])
+        self.assertNotIn("values.honesty", trace["style_ocean"][seats[0]])
+
+    def test_evidence_ocean_still_blends_without_seed(self):
+        self._import_base()
+        seats = list(persona_cast._seat_ids(scriptrepo.get(self.conn, self.sid)))
+        doc = {"personas": [{"character_id": seats[0], "attributes": [
+            {"key": "OCEAN.C", "value": 0.1, "source": "canon_extract",
+             "evidence": [{"source_id": "t", "quote": "q", "locator": "stance"}],
+             "extraction_version": 1},
+        ]}]}
+        db.save_persona_l1(self.conn, self.sid, doc)
+        self.session["persona_cast"] = {seats[0]: "arch_03"}
+        _, trace = persona_blend.compose(self.conn, self.session)
+        detail = trace["seats"][seats[0]]["keys"]["OCEAN.C"]
+        self.assertEqual(detail["mode"], "blended")
+        self.assertNotIn("seeded", detail)
+
+    def test_variant_does_not_write_l1(self):
+        self._import_base()
+        before = db.latest_version(self.conn, self.sid)
+        seats = list(persona_cast._seat_ids(scriptrepo.get(self.conn, self.sid)))
+        self.session["persona_cast"] = {seats[0]: "arch_02"}
+        persona_blend.compose(self.conn, self.session)
+        self.assertEqual(db.latest_version(self.conn, self.sid), before)
 
     def test_blend_does_not_write_l1(self):
         self._import_base()
