@@ -14,7 +14,7 @@ import re
 import urllib.error
 import urllib.request
 
-SPEECH_BUDGET = 120
+SPEECH_BUDGET = 360
 
 
 class LLMError(RuntimeError):

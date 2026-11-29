@@ -1,3 +1,4 @@
+import json
 import unittest
 
 from imms import llm
@@ -103,6 +104,24 @@ class TestLLM(unittest.TestCase):
             self.assertIn(rule, prompt)
         # Behaviour rules never smuggle internal ids into the seat prompt.
         self.assertNotIn("ai:zhou_muchen", prompt)
+
+    def test_seat_prompt_asks_for_a_full_utterance(self):
+        state = {
+            "l1": {"OCEAN.C": 0.8, "lexicon": "反问句"},
+            "emotion": {"arousal": 0.4, "stress": 0.2, "valence": -0.1},
+            "relations": {}, "suspicion": {}, "lie_ledger": [], "beliefs": {},
+        }
+        prompt = llm.build_prompt(state, "assert", "赵管事", "clue_01", 1, ["clue_01"])
+        self.assertIn("把话说完整", prompt)
+        self.assertIn(f"不超过 {llm.SPEECH_BUDGET} 字", prompt)
+        self.assertGreaterEqual(llm.SPEECH_BUDGET, 300)
+
+    def test_long_utterance_is_not_truncated_short(self):
+        text = "我先把话说明白，" + "这是我亲眼看见的那一处细节。" * 20
+        out = llm.parse_speech(
+            json.dumps({"utterance": text, "emotion_shown": "平静"}, ensure_ascii=False),
+            [], "assert")
+        self.assertEqual(len(out["utterance"]), text[:llm.SPEECH_BUDGET].__len__())
 
     def test_template_provider_is_offline(self):
         self.assertIsNone(llm.TemplateProvider().generate("prompt"))

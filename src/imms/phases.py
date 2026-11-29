@@ -28,7 +28,10 @@ PHASE_LABELS = {
 # Host-side wording only.  No facts, numbers or truth-field names.
 PHASE_CUES = {
     "intro": [
-        "先讲清故事背景：众人为什么聚在这里、要盘明白哪件事，以及每轮公聊与最后投票各自为了什么。",
+        "先讲清故事背景：众人为什么聚在这里、桌上摆着什么、彼此之间明面上是什么关系、"
+        "要盘明白哪件事；用一段能看见的画面把现场铺开，别只报一句设定。",
+        "把六轮公聊和最后那一票各自为了什么讲成一条线：每一轮在积累什么说法，"
+        "投票要拿这些说法回答哪个问题。",
         "说明规则：用角色姓名互称、第一人称、不自曝、不贴脸、不跳车。",
         "只讲案情背景与现场状况，不提示谁有罪，不预告任何线索。",
     ],
@@ -131,7 +134,9 @@ def build_phase_prompt(conn, session_id, phase, round_no=0, seat_names=None,
         *[f"- {r}" for r in (lib.get("narration_rules") or [])],
         "- 不写事实编号、阿拉伯数字、真相字段名、数值或参数赋值。",
         "- 不新增引号台词；不替任何角色说话，不宣布票数、赢家或真凶。",
-        f"- 叙述不超过 {int(lib.get('max_chars', 240))} 字，中文。",
+        f"- 叙述写足 {int(lib.get('opening_min_chars', 420) if phase == 'intro' else lib.get('min_chars', 180))}"
+        f" 到 {int(lib.get('opening_max_chars', 1200) if phase == 'intro' else lib.get('max_chars', 720))} 字，中文；"
+        "开场把现场、人物和要盘的事讲完整，不要三两句就收。",
         "",
         "# 案情事实（可提到的客观背景，不得超出）",
         *(case_lines or ["- （本局暂无公开案情）"]),
@@ -160,8 +165,10 @@ def narrate_phase(conn, session_id, phase, gm_agent, round_no=0, seat_names=None
         report = gm_narrator.parse_narration(
             gm_agent.generate(prompt), prompt,
             gm_narrator.allowed_quotes(conn, session_id, max(0, int(round_no))),
-            lib.get("max_chars"),
+            (lib.get("opening_max_chars") if phase == "intro" else lib.get("max_chars")),
             forbidden_terms=gm_narrator.hidden_truth_terms(conn, session_id),
+            min_chars=(lib.get("opening_min_chars") if phase == "intro"
+                       else lib.get("min_chars", 0)),
             required_anchors=gm_narrator.case_anchors(conn, session_id),
         )
     except Exception as exc:

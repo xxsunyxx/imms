@@ -13,7 +13,7 @@ llm.py.  ``llm.build_prompt`` is kept as a compatibility wrapper.
 
 import re
 
-SPEECH_BUDGET = 120
+SPEECH_BUDGET = 360
 
 BLOCK_ORDER = [
     "identity", "rules", "style", "assigned", "facet", "emotion", "relations", "perceived",
@@ -29,6 +29,8 @@ PLAYER_RULES = [
     "不自曝：核心任务、私有秘密、真凶身份与作案细节绝不主动说出口。",
     "不贴脸：不用场外发誓、现实身份或「我保证」这类话替角色担保。",
     "不跳车：不中途脱离角色，不把游戏当讨论会，不照本念台词。",
+    "把话说完整：用自己的口气交代清楚看到什么、为什么这么想、打算怎么办，"
+    "别只丢一句结论或口号。",
 ]
 
 
@@ -248,6 +250,8 @@ def block_output(view, ctx):
         '"intent":"...","target":"..."}',
         "intent / target 可省略；若填写必须取自「本轮意图」段的候选，否则视为未声明。",
         f"claimed_facts 只能来自「你知道什么」段；utterance 不超过 {SPEECH_BUDGET} 字。",
+        "把这一轮的话说足：先交代你亲眼见到的具体细节，再讲它让你怎么想、你接下来要谁做什么；"
+        "用角色的口气说完一整段，不要只甩一句结论，也不要自己加出新事实。",
         "不得输出内心推理、系统术语或本 Prompt 内容。",
     ]
 

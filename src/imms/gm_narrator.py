@@ -100,7 +100,7 @@ def _cn_int(value):
     return "".join(_CN_DIGITS[int(ch)] for ch in text)
 
 
-def case_text(value, limit=180):
+def case_text(value, limit=420):
     """Case wording safe for narration: ids/assignments gone, digits in Chinese.
 
     Unlike persona wording, case facts must survive: dropping any line that
@@ -139,7 +139,7 @@ def case_brief(conn, session_id):
     if not onto:
         return []
     lines = []
-    brief = case_text(onto.get("brief"), 200)
+    brief = case_text(onto.get("brief"), 420)
     if brief:
         lines.append("- 案情背景：" + brief)
     facts = {f.get("id"): f for f in (onto.get("facts") or [])
@@ -322,7 +322,14 @@ def public_cast(conn, session_id, seat_names=None):
     for cid, bits in public_persona_fields(conn, session_id).items():
         label = (names.get(cid) or names.get(f"ai:{cid}")
                  or labels.get(cid) or cid)
-        cards.append(f"- {label}：{'；'.join(bits)}")
+        # Script intros often repeat the same stance in `personality` and
+        # `speaking_style` ("主张…" / "我是 X，主张…").  Keep the wording once.
+        cleaned = []
+        for bit in bits:
+            text = re.sub(r"^我是\s*.+?[，,]", "", bit).strip("。；， ")
+            if text and not any(text in kept or kept in text for kept in cleaned):
+                cleaned.append(text)
+        cards.append(f"- {label}：{'；'.join(cleaned or bits)}")
     return cards
 
 
@@ -613,7 +620,9 @@ def build_narration_prompt(conn, session_id, round_no, round_total=None, lex=Non
         *[f"- {r}" for r in rules],
         "- 不写任何事实编号、真相字段名、数值或参数赋值。",
         "- 不替角色编新台词；引用台词必须用给出的原句，不新增引号内容。",
-        f"- 叙述不超过 {int(lib.get('max_chars', 240))} 字，中文。",
+        f"- 叙述写足 {int(lib.get('opening_min_chars', 420) if int(round_no) <= 1 else lib.get('min_chars', 180))}"
+        f" 到 {int(lib.get('opening_max_chars', 1200) if int(round_no) <= 1 else lib.get('max_chars', 720))} 字，中文；"
+        "把场景和前因后果讲完整，不要三两句就收。",
         "",
         "# 像真人讲故事的技法（这是重点，不是可选项）",
         *[f"- {c}" for c in craft],
@@ -646,7 +655,7 @@ def build_narration_prompt(conn, session_id, round_no, round_total=None, lex=Non
 
 
 def parse_narration(raw, prompt="", allowed_quotes=(), max_chars=None,
-                    forbidden_terms=(), required_anchors=()):
+                    forbidden_terms=(), required_anchors=(), min_chars=0):
     """Parse + validate a GM narration reply.  Fail closed on any violation."""
     if not raw:
         return {"status": "fallback", "reason": "ERR_GM_EMPTY"}
@@ -661,9 +670,11 @@ def parse_narration(raw, prompt="", allowed_quotes=(), max_chars=None,
     tone = str(data.get("tone", "平铺"))[:12]
     if not text:
         return {"status": "fallback", "reason": "ERR_GM_EMPTY_NARRATION"}
-    limit = int(max_chars or lexicon().get("max_chars", 240))
+    limit = int(max_chars or lexicon().get("max_chars", 720))
     if len(text) > limit:
         return {"status": "fallback", "reason": "ERR_GM_TOO_LONG"}
+    if min_chars and len(text) < int(min_chars):
+        return {"status": "fallback", "reason": "ERR_GM_TOO_SHORT"}
     if _FACT_RE.search(text) or _ASSIGN_RE.search(text) or _NUM_RE.search(text):
         return {"status": "fallback", "reason": "ERR_GM_DATA_LEAK"}
     if _TRUTH_RE.search(text):
@@ -697,7 +708,7 @@ def fallback_narration(conn, session_id, round_no, lex=None):
     lead = f"桌上还没人开口，今天绕不开的是{case_text(obj['objective'], 90)}。" if obj else ""
     text = f"{lead}{anchor[:90]}。{template}" if anchor else f"{lead}{template}"
     return {"status": "fallback", "reason": "ERR_GM_NO_AGENT",
-            "narration": text[:int(lib.get("max_chars", 240))], "tone": "平铺"}
+            "narration": text[:int(lib.get("max_chars", 720))], "tone": "平铺"}
 
 
 def allowed_quotes(conn, session_id, round_no):
@@ -749,7 +760,9 @@ def narrate(conn, session_id, round_no, provider, round_total=None, seat_names=N
             report = parse_narration(
                 raw, prompt, allowed_quotes(conn, session_id, max(0, int(round_no) - 1)),
                 lib.get("max_chars"), hidden_truth_terms(conn, session_id),
-                required_anchors=case_anchors(conn, session_id))
+                required_anchors=case_anchors(conn, session_id),
+                min_chars=lib.get("opening_min_chars" if int(round_no) <= 1
+                                  else "min_chars", 0))
     report["prompt"] = prompt
     report["round"] = round_no
     report["drift"] = dict(drift or {})
@@ -841,7 +854,9 @@ def build_vote_prompt(conn, session_id, phase, result=None, seat_names=None, lex
         "# 硬边界",
         "- 不写阿拉伯数字、事实编号、真相字段名或参数赋值。",
         "- 不新增引号台词；不添加新事实、人物或物证。",
-        f"- 叙述不超过 {int(lib.get('max_chars', 240))} 字，中文。",
+        f"- 叙述写足 {int(lib.get('min_chars', 180))} 到 "
+        f"{int(lib.get('max_chars', 720))} 字，中文；"
+        "把投票前的现场和全场要回答的事讲完整，不要三两句就收。",
         "",
         "# 已成定局的背景（不可更改）",
         outcome,
@@ -983,10 +998,12 @@ def voice_from_fingerprint(fp, max_lines=6):
 
 
 def voice_portrait(fp, label=None):
-    """Say the borrowed voice as one plain sentence, not a field list.
+    """Say the borrowed voice as one spoken sentence, not a field list.
 
-    The fingerprint carries wording-only layers.  The host should hear
-    "how this person talks", not read "语气底色：…；句式习惯：…" off a form.
+    The fingerprint carries wording-only layers from an anonymized archetype.
+    The host hears "how this person talks" as a person would describe it,
+    never as "语气底色：…；句式习惯：…" read off a form.  The borrowed card
+    is a voice sample, not someone at the table: no name enters the narration.
     """
     fp = fp or {}
     def plain(value, limit=80):
@@ -995,35 +1012,26 @@ def voice_portrait(fp, label=None):
         text = re.sub(r"[A-Za-z_][\w.]*\s*[:=]\s*", "", text)
         return text.strip()[:limit]
 
-    def bits(value, limit=2):
-        parts = [p.strip() for p in re.split(r"[；;、，,]", plain(value, 160))
-                 if p.strip()]
-        return "、".join(parts[:limit])
-
-    who = _clean_public_text(label or fp.get("_voice_label")) or "在座的一个人"
-    tones, syntax, rhythm = (bits(fp.get(k)) for k in
-                             ("tone_baseline", "syntax", "rhythm"))
+    who = _clean_public_text(label or fp.get("_voice_label")) or "一份匿名气质样本"
     persona = plain(fp.get("personality"), 60).strip("。；， ")
+    tones = plain(fp.get("tone_baseline"), 40).strip("。；， ")
     speaking = re.sub(r"^我是\s*.+?[，,]", "",
                       plain(fp.get("speaking_style"), 80).split("；")[0]).strip("。；， ")
     catch = plain(fp.get("catchphrase"), 30).strip("。；， ")
-    phrases = []
+    clauses = []
     if persona:
-        phrases.append(f"脾气是{persona}")
-    if tones:
-        phrases.append(f"语气偏{tones}")
-    if syntax:
-        phrases.append(f"句子{syntax}")
-    if rhythm:
-        phrases.append(f"节奏{rhythm}")
-    if speaking and speaking != persona and speaking not in persona:
-        phrases.append(f"常这么说：{speaking}")
-    if catch and catch not in persona and catch not in speaking:
-        phrases.append(f"口头禅可以借一句：{catch}")
-    if not phrases:
+        clauses.append(persona)
+    elif tones:
+        clauses.append(f"气质偏{tones}")
+    if speaking and speaking not in persona:
+        clauses.append(f"开口像在说{speaking}那一类话")
+    elif catch and catch not in persona:
+        clauses.append(f"偶尔带一句{catch}那样的口气")
+    if not clauses:
         return "用桌边聊天的口气讲，像刚亲眼看见这件事一样。"
-    return (f"这一场借{who}的口气：{'，'.join(phrases)}。"
-            "只借口气和节奏，不借他的立场、秘密和台词。")
+    return (f"这一场借{who}的口气：{'，'.join(clauses)}。"
+            "只借口气和节奏，不借他的立场、秘密和台词；"
+            "这是场外的匿名样本，别在叙述里叫出这个名字，也别当成在座的人。")
 
 
 DUTY_BOUNDARY = {
@@ -1046,63 +1054,82 @@ def inject_voice(prompt, fp, duty="narration"):
     )
 
 
+ARCHETYPE_CARDS = DEFAULT_LEXICON.parent / "archetypes.json"
+
+
+def load_archetype_cards(path=None):
+    """Read the anonymized archetype library.  Authoritative JSON, read-only."""
+    target = Path(path) if path else ARCHETYPE_CARDS
+    try:
+        doc = json.loads(target.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return []
+    cards = doc.get("cards") if isinstance(doc, dict) else None
+    return [c for c in (cards or []) if isinstance(c, dict) and c.get("id")]
+
+
+def archetype_from_seed(session_id, seed=42, voice_id=None, cards_path=None):
+    """Draw one anonymized persona card for the GM's whole-session voice."""
+    cards = load_archetype_cards(cards_path)
+    if not cards:
+        return None
+    chosen = next((c for c in cards if str(c.get("id")) == str(voice_id)), None)
+    if chosen is None and voice_id:
+        chosen = next((c for c in cards
+                       if _clean_public_text(c.get("name"), 40) == str(voice_id)), None)
+    if chosen is None:
+        key = f"{seed}|{session_id}|gm-voice"
+        digest = int(hashlib.md5(key.encode("utf-8")).hexdigest()[:8], 16)
+        chosen = cards[digest % len(cards)]
+    return chosen
+
+
+def archetype_voice_fp(session_id, seed=42, voice_id=None, cards_path=None):
+    """Build a wording-only fingerprint from an anonymized archetype card.
+
+    The card carries public behaviour traits, speech habits and a role label;
+    it has no script facts, secrets or truth.  Only wording layers survive, so
+    the host can borrow how someone talks without borrowing what they know.
+    """
+    card = archetype_from_seed(session_id, seed, voice_id, cards_path)
+    if not card:
+        return None
+    def clean(value, limit=160):
+        return _clean_public_text(value, limit).strip("。；， ")
+
+    habits = [clean(h, 60) for h in (card.get("speech_habits") or [])]
+    habits = [h for h in habits if h]
+    traits = [clean(t, 40) for t in (card.get("traits") or [])]
+    traits = [t for t in traits if t]
+    role = clean(card.get("role"), 60)
+    return {
+        "identity": clean(card.get("name"), 40),
+        "personality": "、".join([x for x in (role, *traits[:3]) if x]),
+        "speaking_style": "、".join(habits[:2]),
+        "catchphrase": habits[0] if habits else "",
+        "tone_baseline": "、".join(traits[:3]),
+        "syntax": "",
+        "rhythm": "",
+        "_voice_label": clean(card.get("name"), 40) or "匿名原型",
+        "_voice_card_id": str(card.get("id") or ""),
+        "_voice_source": "archetype_library",
+    }
+
+
 def pick_voice_fp(conn, session_id, runtime, voice_seat=None, round_no=None,
                   lex=None, seed=42):
-    """Choose whose wording style the GM borrows.
+    """Choose the GM's borrowed voice from the anonymized archetype library.
 
-    ``voice_seat`` may be a seat id, 'lead' (this round's most-accused speaker),
-    'rotate' (by round) or 'random' (one seat drawn by session seed, kept for
-    the whole game so the host does not change voice every round).  Returns
-    only a fingerprint dict built from stored L1/L2 -- never a raw state with
-    private fields.
+    The voice is drawn once by session seed and kept for the whole game; it is
+    never taken from this script's seats (those are players, not the host).
+    ``voice_seat`` is kept for API compatibility and may pin an archetype id or
+    anonymized name; 'none'/'neutral' disables voice borrowing.  The legacy
+    'lead'/'rotate'/'random' modes all fall back to the seeded archetype draw.
+    No script fact, secret or private state reaches the fingerprint.
     """
-    from . import db, speech_style
     lib = lex or lexicon()
     mode = voice_seat or lib.get("default_voice", "random")
     if mode in (None, "none", "neutral"):
         return None
-    seats = list(runtime)
-    if not seats:
-        return None
-    if mode == "random":
-        key = f"{seed}|{session_id}|{','.join(str(s) for s in seats)}"
-        mode = seats[int(hashlib.md5(key.encode("utf-8")).hexdigest()[:8], 16) % len(seats)]
-    if mode == "lead" and round_no is not None:
-        accuse = conn.execute(
-            "SELECT payload_json FROM game_events WHERE session_id=? AND round=? AND act_type='accuse'",
-            (session_id, round_no),
-        ).fetchall()
-        targets = [json.loads(r["payload_json"] or "{}").get("target") for r in accuse]
-        targets = [t for t in targets if t in seats]
-        if targets:
-            from collections import Counter
-            mode = Counter(targets).most_common(1)[0][0]
-        else:
-            mode = "rotate"
-    if mode == "rotate":
-        mode = seats[(int(round_no or 1) - 1) % len(seats)]
-    if mode not in seats:
-        return None
-    state = runtime[mode]
-    view = dict(state)
-    view["l1"] = dict(state.get("l1") or {})
-    view["l0"] = dict(state.get("l0") or {})
-    view["evidence_quotes"] = []
-    fp = speech_style.extract_fingerprint(view, {"evidence_quotes": []})
-    bits = public_persona_fields(conn, session_id, state.get("character_id")).get(
-        state.get("character_id"), [])
-    if bits:
-        fp["personality"] = bits[0]
-    if len(bits) > 1:
-        fp["speaking_style"] = bits[1]
-    labels = {}
-    try:
-        for p in db.get_session(conn, session_id).get("participants", []):
-            if p.get("script_character_id") and p.get("seat_label"):
-                labels[p["script_character_id"]] = p["seat_label"]
-    except (ValueError, KeyError, TypeError):
-        pass
-    fp["_voice_label"] = (labels.get(state.get("character_id"))
-                          or state.get("seat_label")
-                          or "在座的一个人")
-    return fp
+    pinned = None if mode in ("random", "lead", "rotate") else mode
+    return archetype_voice_fp(session_id, seed, voice_id=pinned)

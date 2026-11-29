@@ -13,6 +13,7 @@ The module is deterministic and never invents facts:
 * resource spends are written as GM-only events and state audits.
 """
 
+import hashlib
 import re
 
 from . import db, gm_direction, solver
@@ -177,7 +178,7 @@ def guard_output(conn, session_id, onto, act, round_no, public_facts=None):
                 })
     if not hits:
         return None
-    act["utterance"] = "这件事现在还不能说。"
+    act["utterance"] = deflect_line("stage", round_no)
     act["act_type"] = "deflect"
     act["claimed_facts"] = []
     # A stage block is a hard leak gate, so clear any derived lie that may
@@ -211,6 +212,22 @@ def init_resources(conn, session_id, seats, points=None):
 
 CHALLENGE_ACTS = {"accuse", "contradiction"}
 
+# A spent challenge token must deflect without inventing facts.  Give the
+# refusal a spoken shape instead of a single clipped sentence; the choice is
+# deterministic by seat/round so a replay resolves the same wording.
+DEFLECT_LINES = (
+    "这话我先按下不表，等桌上的东西摆齐了再说。",
+    "这句我现在不接，等该讲的时候自然会说清楚。",
+    "别急着逼我表态，我还有几处没理顺，理顺了自然会讲。",
+    "我先不往这个方向说，谁真有依据，摆出来给大家看。",
+)
+
+
+def deflect_line(seat_id, round_no):
+    """Pick a wording-only refusal by seat and round (no facts, no numbers)."""
+    digest = hashlib.md5(f"{seat_id}|{round_no}|challenge".encode("utf-8")).hexdigest()
+    return DEFLECT_LINES[int(digest[:8], 16) % len(DEFLECT_LINES)]
+
 
 def consume_challenge(conn, session_id, round_no, seat_id, act):
     """Spend one challenge token; deny and deflect when the budget is empty."""
@@ -227,7 +244,7 @@ def consume_challenge(conn, session_id, round_no, seat_id, act):
             reason="g06:challenge_token", actor=seat_id,
         )
     else:
-        act["utterance"] = "我先按下不表。"
+        act["utterance"] = deflect_line(seat_id, round_no)
         act["act_type"] = "deflect"
         act["claimed_facts"] = []
         act["lie_id"] = None

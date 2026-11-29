@@ -652,3 +652,12 @@
 - 换本实测：`C:/temp/imms_o01_probe/`（O01 职场互投，4 AI 六轮）。8 条 GM 事件全部 `narrated`；开场 seq=2 < 首轮设场 seq=3 < 首位发言 seq=6；投票 3:1、winner=HRBP·李姐，报告全篇无「指控」。产物 `05_dialogue_GM_vote_FULL.md` / `06_PROBLEMS_FOUND.md`。
 - 仍记录未修：stage_gate rewrite 文案单一（本次 3 条被改成「这件事现在还不能说。」）、`result` 的 culprit/solved 与互投本公开目标不同语域、GM 锚点逐字匹配过严、发言语言一致性无校验、前情摘要疑似重复。
 - 测试：全量 **444 unittest 通过**（G38 为 439）。
+
+## 2026-11-29（G40：GM 口吻回到匿名原型卡 + 故事/发言篇幅放开）
+- 用户纠正：GM 的说话风格应从最初给的九张匿名人格原型卡里抽，而不是从本场剧本角色里抽；并指出故事梗概与人员说话都太短，不足以有血有肉地表达完整剧情。
+- `gm_narrator`：新增 `load_archetype_cards`/`archetype_from_seed`/`archetype_voice_fp`，`pick_voice_fp` 改为从 `config/archetypes.json` 按 session seed 抽一张卡、整场沿用；`voice_seat` 只保留 API 兼容（legacy random/lead/rotate 一律走原型卡）。口吻块明确"只借口气节奏、别在叙述里叫出这个名字、别当成在座的人"。`voice_portrait` 去掉"脾气是/语气偏"等字段腔。
+- 篇幅：`gm_narration_lexicon.json` 的 `max_chars` 240→720、新增 `opening_max_chars=1200`/`min_chars=180`/`opening_min_chars=420`；`parse_narration` 加最小字数校验（回退 `ERR_GM_TOO_SHORT`）；`case_text` 默认 180→420，公开事实不再被削掉后半句；`phases` 开场 cue 要求把现场、人物关系、要盘的事、六轮与投票意义讲完整。
+- `llm.py` / `prompt_engine.py`：`SPEECH_BUDGET` 120→360；玩家规则与输出格式都要求"把话说完整"（所见细节→判断→要谁做什么），不再只甩一句结论。
+- `stage_gate`：deflect 从单一短句改为四条按 seat/round 确定性挑选的自然拒答；`public_cast` 去掉"我是 X，"造成的公开人设重复前缀。
+- 换本实测：`C:/temp/imms_c18_probe/`（C18《重名登记处》，4 AI 六轮）。GM 借陆衔舟（arch_02）口吻；8 条 GM 全 `narrated`；开场 seq=2 < 首轮设场 seq=3 < 首位发言 seq=6；叙述平均 329 字、发言平均 54 字；投票 3:1 solved=True，报告无"指控"。仍存问题见该目录 `06_PROBLEMS_FOUND.md`。
+- 测试：新增原型卡口吻、篇幅下限、长发言不截断等测试；全量 **453 unittest 通过**。

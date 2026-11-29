@@ -4,6 +4,7 @@ Contract under test: the GM borrows character *wording* only, and never
 produces facts, numbers, truth fields, invented quotes or vote outcomes.
 """
 
+import json
 import tempfile
 import unittest
 from pathlib import Path
@@ -79,6 +80,61 @@ class TestVoice(unittest.TestCase):
         self.assertNotIn("语气底色：", text)
         self.assertNotIn("句式习惯：", text)
         self.assertIn("只借口气和节奏", text)
+
+
+class TestArchetypeVoice(unittest.TestCase):
+    def test_voice_draws_from_archetype_library_not_script_seats(self):
+        fp = gn.archetype_voice_fp("O01-s001", seed=42)
+        self.assertIsNotNone(fp)
+        self.assertEqual(fp["_voice_source"], "archetype_library")
+        self.assertIn(fp["_voice_card_id"],
+                      {c["id"] for c in gn.load_archetype_cards()})
+        names = {c["name"] for c in gn.load_archetype_cards()}
+        self.assertIn(fp["_voice_label"], names)
+        self.assertNotIn("HRBP", str(fp))
+
+    def test_voice_is_stable_per_session_and_pinned_by_id(self):
+        first = gn.archetype_voice_fp("O01-s001", seed=42)
+        again = gn.archetype_voice_fp("O01-s001", seed=42)
+        self.assertEqual(first["_voice_card_id"], again["_voice_card_id"])
+        pinned = gn.archetype_voice_fp("O01-s001", seed=42, voice_id="arch_03")
+        self.assertEqual(pinned["_voice_card_id"], "arch_03")
+        self.assertIn("苏疏影", pinned["_voice_label"])
+
+    def test_pick_voice_ignores_runtime_and_legacy_modes(self):
+        seats = {"ai:a": {"seat_label": "卷王·赵 P7", "character_id": "o01_r01"}}
+        fp = gn.pick_voice_fp(None, "O01-s001", seats, voice_seat="random", seed=42)
+        self.assertEqual(fp["_voice_source"], "archetype_library")
+        self.assertNotIn("卷王", str(fp))
+        self.assertIsNone(gn.pick_voice_fp(None, "s", seats, voice_seat="none"))
+
+    def test_voice_portrait_stays_spoken_and_names_no_archetype_in_narration(self):
+        fp = gn.archetype_voice_fp("O01-s001", seed=42, voice_id="arch_03")
+        text = gn.voice_portrait(fp)
+        self.assertIn("苏疏影", text)
+        self.assertNotIn("语气底色：", text)
+        self.assertNotIn("脾气是", text)
+        self.assertIn("别在叙述里叫出这个名字", text)
+
+
+class TestNarrationLength(unittest.TestCase):
+    def test_lexicon_allows_full_story_and_seeds_minimum(self):
+        lib = gn.lexicon()
+        self.assertGreaterEqual(int(lib["max_chars"]), 600)
+        self.assertGreaterEqual(int(lib["opening_max_chars"]), 1000)
+        self.assertGreaterEqual(int(lib["min_chars"]), 150)
+
+    def test_short_narration_is_rejected_when_minimum_set(self):
+        out = gn.parse_narration(
+            '{"narration":"桌上安静了一瞬，谁都没先开口。","tone":"克制"}',
+            min_chars=180)
+        self.assertEqual(out["reason"], "ERR_GM_TOO_SHORT")
+
+    def test_case_brief_keeps_full_public_fact(self):
+        raw = yaml.safe_load((Path(__file__).resolve().parents[1] / "scripts" / "O01.yaml")
+                             .read_text(encoding="utf-8"))["ontology"]
+        long_fact = next(f["content"] for f in raw["facts"] if f["id"] == "f_o01_pub")
+        self.assertEqual(len(gn.case_text(long_fact)), len(gn.case_text(long_fact, 2000)))
 
 
 class TestHostWording(unittest.TestCase):
@@ -180,7 +236,27 @@ class TestPrompts(unittest.TestCase):
         self.assertIn("prompt", out)
 
     def test_narrate_with_good_reply(self):
-        reply = '{"narration":"灯下众人沉默了片刻。","tone":"克制"}'
+        scene = (
+            "灯下众人沉默了片刻，桌上的杯子被谁轻轻推了一下，停在纸边。"
+            "有人翻着记录，纸角翘起来又被人按回去；有人盯着那扇门，像在等一个不会来的回答。"
+            "屋里安静得能听见风声，每个人都把没说出口的话压在舌头底下。"
+            "谁都不肯先开口，因为先开口的人就要先把自己摆到桌面上，"
+            "而这张桌上的每一句话，最后都要拿去和别人说过的对一遍。"
+            "灯把几个人的影子拉得很长，影子叠在桌布上，谁也看不清哪一道是谁的。"
+            "主持人没有催，只是把那叠纸往中间推了推，纸页在灯下响了一声，"
+            "所有人的目光都跟着落过去。有人终于吸了一口气，像是要亲手把这段沉默划开。"
+            "走廊里的脚步声在门口停住，屋里的人不约而同抬起头。"
+            "杯壁上的水汽慢慢滑下来，在桌布上留了一道浅痕。"
+            "这一刻谁都明白，接下来开口的每一句都会被记住，再被反复拿出来对，"
+            "沉默因此比任何一句话都重，压在每个人喉头，连呼吸都放轻了。"
+            "门口那道影子挪了一下，又停住，像有人在外面听了很久也没有决定要不要进来。"
+            "桌上那叠纸被翻到最下面一页，边角卷着，露出先前被人用指腹压过的一道印子。"
+            "有人终于把手从杯子上松开，指尖在桌沿上轻轻叩了两下，"
+            "这两声在静下来的屋里显得格外清楚，像给这段沉默划了个记号。"
+            "没有人抬头看他，可每个人都把那两声听进去了，"
+            "等到真要开口的时候，谁都知道自己说的是接在什么东西后面。"
+        )
+        reply = json.dumps({"narration": scene, "tone": "克制"}, ensure_ascii=False)
         out = gn.narrate(self.conn, "s", 1, FakeProvider([reply]))
         self.assertEqual(out["status"], "narrated")
         self.assertIn("像真人讲故事的技法", out["prompt"])
@@ -373,8 +449,30 @@ class TestDirectionAndNames(unittest.TestCase):
         prompt = gn.build_narration_prompt(self.conn, sid, 1, drift=drift)
         self.assertIn("# 本轮拉回指引（写进叙述里，不单独输出）", prompt)
         self.assertIn("拉回就写在本轮叙述里", prompt)
-        reply = ('{"narration":"会议室里高志远躺在沙发上，表格被人重新翻回桌面。",'
-                 '"tone":"转场"}')
+        scene = (
+            "会议室里高志远躺在沙发上，表格被人重新翻回桌面，纸边压着一道新折痕。"
+            "有人把杯子挪开，腾出一小块空处，好让那张表摊得更平；"
+            "另一个人站在门边，手还搭在把手上，却迟迟没有转身。"
+            "刚才那句话落下去以后，屋里的声音像被谁一把按住，只剩下纸页被风掀起又落回去的轻响。"
+            "桌上摊着的东西一件也没有少，可每个人看它们的眼神都变了："
+            "先前随手翻过的那一行，现在被人盯了很久；先前没人问的那一栏，"
+            "忽然成了谁都想先弄清楚的地方。主持人不急着往下走，只把那点空隙留在场上，"
+            "让刚才被带偏的话头自己凉一凉。有人低头去看自己的笔记，"
+            "有人把目光挪回沙发那边，像是在等一个能接下去的说法。"
+            "窗外的光斜着照进来，把桌上的字照得一半亮一半暗，"
+            "谁也没先把那句话再说一遍，可它已经落在每个人心里，"
+            "接下来的话都得绕过它，或者正面撞上它。"
+            "沙发上的人换了个姿势，衣服蹭过皮面发出很轻的一声，"
+            "靠垫被压出的那道褶皱还留在原处，像替谁记着刚才那一下停顿。"
+            "有人把笔帽扣回去，扣得很慢，扣好以后又拿起来，"
+            "仿佛还想在那张纸上补点什么，最后却只是把纸角抻平。"
+            "这间屋子里的每个人都清楚，桌上摊开的不止是几页纸，"
+            "还有他们彼此心照不宣、却谁都不肯先说破的那几件事。"
+            "主持人站在桌子的另一头，没有再追问，"
+            "只让安静继续待了一会儿，好让每个人自己想清楚，"
+            "下一句话是要绕着走，还是就这么直直地说出来。"
+        )
+        reply = json.dumps({"narration": scene, "tone": "转场"}, ensure_ascii=False)
         out = gn.narrate(self.conn, sid, 1, FakeProvider([reply]), drift=drift)
         self.assertEqual(out["status"], "narrated")
         self.assertEqual(out["drift"], drift)
