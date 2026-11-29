@@ -49,10 +49,28 @@ class TestStoryActs(unittest.TestCase):
         self.assertIn("盘明白", vote["question"])
         self.assertIn("已公开线索", vote["use"])
 
+    def test_vote_flow_answers_the_case_question_not_an_accusation(self):
+        onto = _c03()
+        flow = story_acts.opening(onto)["flow"]
+        self.assertEqual(story_acts.public_question(onto), "到底来了几位、谁才是真身")
+        self.assertIn("到底来了几位、谁才是真身", flow)
+        self.assertNotIn("指控", flow)
+        vote = story_acts.vote_goal(onto)
+        self.assertEqual(vote["focus"], "到底来了几位、谁才是真身")
+        self.assertNotIn("指控", vote["use"])
+
+    def test_other_script_uses_its_own_ballot_purpose(self):
+        onto = yaml.safe_load(
+            (ROOT / "scripts" / "O01.yaml").read_text(encoding="utf-8"))["ontology"]
+        flow = story_acts.opening(onto)["flow"]
+        self.assertIn("互投出一名 C 绩效", flow)
+        self.assertNotIn("指控", flow)
+
     def test_missing_acts_fail_closed(self):
         self.assertEqual(story_acts.acts({}), [])
         self.assertIsNone(story_acts.for_round({}, 1, 3))
         self.assertEqual(story_acts.global_goal({}), "")
+        self.assertEqual(story_acts.public_question({}), "")
 
 
 if __name__ == "__main__":

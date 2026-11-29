@@ -213,6 +213,20 @@ def hidden_truth_terms(onto, revealed_clue_ids=()):
     for clue in (onto or {}).get("clues", []):
         if isinstance(clue, dict) and clue.get("id") in revealed:
             public_words.update(re.findall(r"[\u4e00-\u9fff]{2,6}", str(clue.get("description") or "")))
+    # Character names and public identities are on every card: a private
+    # keyword that merely repeats one of them must not ban the host from
+    # naming somebody at the table (C03/O01 scripts do exactly that).
+    for char in (onto or {}).get("characters") or []:
+        if not isinstance(char, dict):
+            continue
+        for field in ("name", "public_identity", "role", "intro",
+                      "persona", "speaking_style"):
+            text = str(char.get(field) or "").strip()
+            if not text:
+                continue
+            public_words.add(text)
+            public_words.update(re.findall(
+                r"[A-Za-z0-9]+|[\u4e00-\u9fff]{2,8}", text))
     terms = []
     for fid, fact in facts.items():
         if fid in revealed_facts or fact.get("visibility") != "private":

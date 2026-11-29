@@ -136,6 +136,40 @@ def global_goal(script_doc):
     return ""
 
 
+def public_question(script_doc):
+    """The short public question the ballot answers, from public script text.
+
+    C03 asks whether one or four people really came and who is the true
+    visitor -- not "who is the culprit".  Strip the host's framing verb so the
+    GM gets the question itself, never a hard-coded verdict word.
+    """
+    trim = "，。、 　「」『』\"'"
+    goal = global_goal(script_doc)
+    if goal:
+        text = re.sub(r"^[^：:]{1,16}[：:]", "", goal).strip(trim)
+        match = re.search(r"不把(.{2,60}?)盘明白", text)
+        if match:
+            return match.group(1).strip(trim)
+        match = re.search(r"(?:查清|查明|搞清楚|盘明白|核验)(.{2,60})$", text)
+        if match:
+            return match.group(1).strip(trim)
+        if text:
+            return text.strip(trim)
+    # Some scripts state the ballot's purpose instead of a "盘明白" question
+    # (O01: 互投出一名 C 绩效).  Take that public sentence as the question.
+    onto = script_doc or {}
+    for fact in onto.get("facts") or []:
+        if not isinstance(fact, dict) or fact.get("visibility") != "public":
+            continue
+        for sentence in re.split(r"[。！？]", str(fact.get("content") or "")):
+            if not re.search(r"互投|投票|票最多|淘汰|核验|认领", sentence):
+                continue
+            tail = re.split(r"(?:宣布|要求)[：: ]?", sentence)[-1].strip(trim)
+            if tail:
+                return tail[:80].strip(trim)
+    return ""
+
+
 def for_round(script_doc, round_no, round_total=None):
     """Map one discussion round to the act the script says it belongs to."""
     acts_list = acts(script_doc)
@@ -156,14 +190,16 @@ def opening(script_doc):
     """Public background goal + first act objective + why the vote happens."""
     acts_list = acts(script_doc)
     first = safe_text(acts_list[0]["text"], hidden_terms(script_doc)) if acts_list else ""
+    question = public_question(script_doc) or "全场要盘明白的那件事"
     return {
         "goal": global_goal(script_doc),
+        "question": question,
         "first": first,
         "final": safe_text(acts_list[-1]["text"], hidden_terms(script_doc)) if acts_list else "",
         "flow": (
             "先读本与自我介绍，再搜证，然后按幕进行若干轮公聊，"
-            "最后用一次投票把公开线索与矛盾收束成指控；"
-            "每一轮发言都是为最终核验积累可核对的说法。"
+            f"最后大家用一次投票，把各自的说法收到同一件事上——{question}；"
+            "每一轮发言都是为最终核验积累可以核对的说法。"
         ),
     }
 
@@ -173,6 +209,7 @@ def vote_goal(script_doc):
     opening_doc = opening(script_doc)
     return {
         "question": opening_doc["goal"],
+        "focus": opening_doc["question"],
         "final": opening_doc["final"],
-        "use": "投票只能在已公开线索、已说出口的话和已摆上桌的矛盾之间做选择。",
+        "use": "投票只能依据已公开线索、已说出口的话和已摆上桌的矛盾，回答全场要盘明白的那个问题。",
     }

@@ -7,6 +7,7 @@
 - GM 每轮只输出一条场景叙述；拉回是叙述内部的自然转场，不是第二个 GM 事件或第二次 agent 调用。触发条件仍是人类玩家误导且至少两名席位跟随。
 - 场景叙述要有信息量：必须带进客观案情事实或已揭示线索的具体内容；只写灯光气氛的空叙述会被校验回退。未揭示真相只在 GM 导演段，线索公开后其证实的私有事实才可讲。
 - **开场与每轮目的（2026-11-29 用户明确纠正）**：开本必须先有一场自然语言背景介绍，说清故事、全场要盘的事、六轮公聊与最后投票的意义；每轮唯一的 GM 场景叙述在席位发言**之前**输出。幕目标只读抽取自 YAML `plot_locks` / `characters[*].acts`，按轮均匀映射；揭示性后半句（动机、早于认领等）进 prompt 前剔除。目标只是 GM 底稿，叙述必须场景化，`ERR_GM_META_STYLE` 拦「目标：/第几幕/公开信息」字段腔。直接 `run_session` 也会补开场，靠 `opening_narrated` 标记防重复。
+- **投票语义不得写死「指控」（2026-11-29 用户明确纠正）**：票要回答什么由剧本公开问题决定（`story_acts.public_question()`）——C03 是鉴别真身，O01 是谁进末位淘汰；写「收束成指控」「定罪」会被 `ERR_GM_META_STYLE` 拦。GM 讲述口吻按 session seed 抽一位角色人格整场沿用（`default_voice=random`），只借语气节奏；风格指纹以口语单句进 prompt，不写字段清单。公开角色名不得进 `hidden_truth_terms`（私有关键词重复角色名片段要白名单化）。实测换本优先用非 C03 的四人本（如 O01）。
 - `revealed_clues` 落库值是 `c_report 急救初步判断记录|logLR:x=1` 这类展示串，不是裸 id；任何比较都要先经 `gm_direction.revealed_ids()` 归一化，否则会误判「线索未公开」并错误屏蔽已揭示事实。
 - **人格两层模型（2026-11-29 用户明确纠正）**：原始数据＝从公开人物数字化来的匿名原型卡，写死在 `config/archetypes.json`（权威，不依赖任何 DB）、只读、占 70% 底座；赋予＝剧本角色自己的行为证据，占 30%。两层严格分离——**绝不把原型卡或"赋予"写进角色 `persona_l1`/YAML 信封**。复合只在开本（`init_runtime`）发生，结果只进本场运行时状态，轨迹存 GM 侧 `persona_blend_trace`，不进 prompt。`assemble` 用 session_id 作 seed 自动生成 cast 计划（`persona_cast` 字段）；`persona-cast --session --persist` 只用于覆盖。写 L1 的只有 `normalize` / `persona-evidence`（赋予层）与 `persona-restore`（修复用）。
 - 卡库分数是数字化写死结果（如 0.4＝两锚点平均），`base_only` 时不可二次吸附锚点；只有两侧都有值才做 70/30 加权后 snap。

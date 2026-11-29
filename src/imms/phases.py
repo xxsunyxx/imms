@@ -21,7 +21,7 @@ PHASE_LABELS = {
     "self_intro": "读本与自我介绍",
     "investigate": "搜证",
     "discuss": "公聊",
-    "vote": "投票指控",
+    "vote": "投票表决",
     "reveal": "复盘揭晓",
 }
 
@@ -44,7 +44,8 @@ PHASE_CUES = {
         "把话题交回桌上，让玩家自己比对时间线；不参与推理、不替角色下结论。",
     ],
     "vote": [
-        "提示该做选择了，说明平票按已知证据收束；不催票、不公布票型。",
+        "提示该做选择了，把这一票说成把桌上的说法收到全场要回答的问题上；不催票、不公布票型。",
+        "这一票不是定罪；按这个本子自己的说法讲它要收尾的事。",
     ],
     "reveal": [
         "给一个故事结束的信号，准备按投对/投错讲复盘；先不报结论。",
@@ -104,13 +105,16 @@ def build_phase_prompt(conn, session_id, phase, round_no=0, seat_names=None,
     if phase == "intro":
         opening_doc = gm_narrator.story_opening(conn, session_id)
         opening_lines = []
-        for key, label in (("goal", "全场要盘明白的事"), ("first", "第一幕要做的"),
-                           ("final", "最终核验的方向"), ("flow", "流程与投票的意义")):
+        for key, label in (("question", "全场要回答的问题"),
+                           ("goal", "故事里怎么说的"), ("first", "第一幕要做的"),
+                           ("final", "最终核验的方向"), ("flow", "大家怎么走到投票")):
             text = gm_narrator.case_text(opening_doc.get(key), 200)
             if text:
                 opening_lines.append(f"- {label}：{text}")
         if opening_lines:
-            opening_block = ["", "# 全场任务与流程（公开信息，开场必须交代）", *opening_lines]
+            opening_block = ["", "# 全场任务与流程（公开信息，开场必须交代）", *opening_lines,
+                             "- 这一票是把说法收到上面那个问题上，不是定罪；"
+                             "别写「指控」「收束成指控」这类套话。"]
     prompt = "\n".join([
         gm_narrator._NARRATION_MARK,
         "",

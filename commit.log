@@ -643,3 +643,12 @@
 - 用户要求 4 人本实测不要生造人类发言、4 席位全 AI 且其中一席标记人类。新增 `run_session(ai_human=True)` / `vote.run_vote(ai_human=True)` / CLI `play --ai-human`：人类标记席位的发言与投票走 AI 策略，但 seat id 与 `is_human` 标志不变，IPS/L4/guard 仍按玩家边界处理；默认 False 不影响真实玩家模式。
 - 4 人本 C03 六轮真实跑（agent 作 LLM provider，逐轮 shadow 收集 prompt → 生成响应 → 真实库重跑）：24 发言 + 6 段 GM 场景 + 投票揭晓，投票 3:1 solved=true；全量 426 unittest 通过。
 - **暴露问题（详见临时目录 06_PROBLEMS_FOUND.md，本次只记录未改）**：①GM 禁词表 `hidden_truth_terms` 把角色姓名误当真相禁词，导致点名叙述一律 `ERR_GM_TRUTH_LEAK` 回退（最该修）；②GM 叙述锚点要求逐字命中，语义等价也判 `ERR_GM_UNGROUNDED`；③stage_gate rewrite 文案单一；④parse_speech 无语言一致性校验（agent 手写响应混入英文被原样采纳）；⑤故事前情摘要疑似重复待查。
+
+## 2026-11-29（G39：投票口径按剧本抽取 + GM 口语风格 + 换本验证）
+- 用户指出开场里「几轮公聊之后…收束成一次指控」与相亲角本完全不符：这票是鉴别谁才是真身，不是指控；并要求 GM 用词人性化、按早先约定随机抽一个人格生成讲述风格。随后要求「下次测试换一个故事」。
+- `story_acts.public_question()` 从公开事实抽取投票要回答的问题（去掉「红娘摊主一拍桌：」等主持外壳与引号）：C03 → 「到底来了几位、谁才是真身」；O01 → 「当晚必须互投出一名 C 绩效，得票最多者进入末位淘汰、月底走人」。`opening()/vote_goal()`、`phases` 阶段标签与 cue、`gm_narrator` 开场/投票 prompt 全部改为这个问题，不再出现写死的「指控」。
+- `gm_narrator`：风格指纹改为口语单句（`voice_portrait`），不再把「语气底色：…；句式习惯：…」字段清单塞进 prompt；`default_voice=random`，按 session seed + 席位抽取一位角色人格，整场沿用（避免每轮换腔），只借语气节奏。lexicon 讲述技法加「像朋友在桌边讲」。
+- `gm_direction.hidden_truth_terms()` 把公开角色姓名/身份加入白名单：私有关键词里重复的「卷王/老黄牛/表哥/HRBP/李姐/P6/P7」不再让 GM 点名叙述回退；转账备注、归属确认函、团队事故等真私有短语仍拦。`ERR_GM_META_STYLE` 增拦「收束成…指控」「投票指控」「定罪」。
+- 换本实测：`C:/temp/imms_o01_probe/`（O01 职场互投，4 AI 六轮）。8 条 GM 事件全部 `narrated`；开场 seq=2 < 首轮设场 seq=3 < 首位发言 seq=6；投票 3:1、winner=HRBP·李姐，报告全篇无「指控」。产物 `05_dialogue_GM_vote_FULL.md` / `06_PROBLEMS_FOUND.md`。
+- 仍记录未修：stage_gate rewrite 文案单一（本次 3 条被改成「这件事现在还不能说。」）、`result` 的 culprit/solved 与互投本公开目标不同语域、GM 锚点逐字匹配过严、发言语言一致性无校验、前情摘要疑似重复。
+- 测试：全量 **444 unittest 通过**（G38 为 439）。

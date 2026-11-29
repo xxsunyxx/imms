@@ -18,6 +18,7 @@ Stage guides are deterministic lookups (zero LLM).  Narration is the only
 place a GM agent is actually asked to produce prose.
 """
 
+import hashlib
 import json
 import re
 from pathlib import Path
@@ -34,7 +35,8 @@ _QUOTE_RE = re.compile(r"[「『\"]([^」』\"]{1,120})[」』\"]")
 # The host speaks like a person at the table, never like a form being filled.
 _META_RE = re.compile(
     r"目标[:：]|本轮目标|公开目标|全场任务|流程与投票|公开信息|"
-    r"第[一二三四五六七八九十\d]+幕|叙述目的|设场说明"
+    r"第[一二三四五六七八九十\d]+幕|叙述目的|设场说明|"
+    r"收束成.{0,4}指控|投票指控|定罪|判罪"
 )
 _NARRATION_MARK = "你是 IMMS 的 GM 主持人"
 
@@ -249,17 +251,21 @@ def _opening_goal_block(conn, session_id):
     """Whole-case goal and the roadmap, from public script text only."""
     opening_doc = story_opening(conn, session_id)
     lines = []
+    if opening_doc.get("question"):
+        lines.append(f"- 全场要回答的问题：{case_text(opening_doc['question'], 180)}")
     if opening_doc.get("goal"):
-        lines.append(f"- 全场要盘明白的事：{case_text(opening_doc['goal'], 180)}")
+        lines.append(f"- 这个问题在原故事里怎么说的：{case_text(opening_doc['goal'], 180)}")
     if opening_doc.get("first"):
         lines.append(f"- 第一幕要做的：{case_text(opening_doc['first'], 180)}")
     if opening_doc.get("final"):
         lines.append(f"- 最终核验的方向：{case_text(opening_doc['final'], 180)}")
     if opening_doc.get("flow"):
-        lines.append(f"- 流程与投票的意义：{case_text(opening_doc['flow'], 200)}")
+        lines.append(f"- 大家怎么走到投票：{case_text(opening_doc['flow'], 200)}")
     if lines:
         lines.append("- 这些只是给你底稿；进场时要像主持人现场说话，用画面和悬念带出来，"
                      "不要念清单、不要用「目标」「任务」「流程」这类字段词。")
+        lines.append("- 这个本子的票是为了把说法收到上面那个问题上，不是定罪；"
+                     "别写「指控」「收束成指控」这类套话。")
     return (["", "# 开场底稿（只供理解，讲出来要像人话）", *lines] if lines else [])
 
 
@@ -798,13 +804,16 @@ def build_vote_prompt(conn, session_id, phase, result=None, seat_names=None, lex
                    *case_block] if case_block else [])
     vote_goal = story_acts.vote_goal(_script_for_session(conn, session_id))
     goal_lines = []
+    if vote_goal.get("focus"):
+        goal_lines.append(f"- 这一票要回答的问题：{case_text(vote_goal['focus'], 180)}")
     if vote_goal.get("question"):
-        goal_lines.append(f"- 全场一直在盘的事：{case_text(vote_goal['question'], 180)}")
+        goal_lines.append(f"- 这个问题在故事里怎么说：{case_text(vote_goal['question'], 180)}")
     if vote_goal.get("final"):
-        goal_lines.append(f"- 最终核验要收束到：{case_text(vote_goal['final'], 180)}")
-    goal_lines.append(f"- 这一票的意义：{case_text(vote_goal['use'], 120)}")
-    goal_lines.append("- 讲的时候把这些化进现场气氛，不要念「目的」「目标」「第几幕」这类字段词。")
-    goal_block = ["", "# 投票要收束的事（只供理解，讲出来要像人话）", *goal_lines]
+        goal_lines.append(f"- 最终核验的方向：{case_text(vote_goal['final'], 180)}")
+    goal_lines.append(f"- 这一票怎么用：{case_text(vote_goal['use'], 120)}")
+    goal_lines.append("- 讲的时候把这些化进现场气氛，不要念「目的」「目标」「第几幕」这类字段词；")
+    goal_lines.append("- 这一票是把说法收到那个问题上，不是定罪，也不叫指控。")
+    goal_block = ["", "# 投票要回答的事（只供理解，讲出来要像人话）", *goal_lines]
     focus = round_focus(conn, session_id, last_round, names)
     cast = public_cast(conn, session_id, names)
     cast_block = (["", "# 场上人物（公开人设，仅供你把握说话与节奏）", *cast]
@@ -813,9 +822,10 @@ def build_vote_prompt(conn, session_id, phase, result=None, seat_names=None, lex
                     *[f"- {c}" for c in story_lines(lib, ("persona",))]]
                    if focus else [])
     if phase == "reveal":
-        outcome = "真相已经落定。" if result.get("solved") else "这一票，指向了错误的人。"
+        outcome = ("桌上要回答的事已经有了结果。" if result.get("solved")
+                   else "这一票，没能把桌上的疑问说明白。")
     elif phase == "tie":
-        outcome = "票型出现了平局，需要按已知证据收束。"
+        outcome = "票一样重，可已经说出口的话不一样重。"
     else:
         outcome = "投票在即，场上还有话没说完。"
     prompt = "\n".join([
@@ -972,24 +982,66 @@ def voice_from_fingerprint(fp, max_lines=6):
     return cleaned[:max_lines]
 
 
+def voice_portrait(fp, label=None):
+    """Say the borrowed voice as one plain sentence, not a field list.
+
+    The fingerprint carries wording-only layers.  The host should hear
+    "how this person talks", not read "语气底色：…；句式习惯：…" off a form.
+    """
+    fp = fp or {}
+    def plain(value, limit=80):
+        text = _clean_public_text(value, 160)
+        text = re.sub(r"[A-Za-z_][\w.]*\([+-]?[\d.]+\)\s*→", "", text)
+        text = re.sub(r"[A-Za-z_][\w.]*\s*[:=]\s*", "", text)
+        return text.strip()[:limit]
+
+    def bits(value, limit=2):
+        parts = [p.strip() for p in re.split(r"[；;、，,]", plain(value, 160))
+                 if p.strip()]
+        return "、".join(parts[:limit])
+
+    who = _clean_public_text(label or fp.get("_voice_label")) or "在座的一个人"
+    tones, syntax, rhythm = (bits(fp.get(k)) for k in
+                             ("tone_baseline", "syntax", "rhythm"))
+    persona = plain(fp.get("personality"), 60).strip("。；， ")
+    speaking = re.sub(r"^我是\s*.+?[，,]", "",
+                      plain(fp.get("speaking_style"), 80).split("；")[0]).strip("。；， ")
+    catch = plain(fp.get("catchphrase"), 30).strip("。；， ")
+    phrases = []
+    if persona:
+        phrases.append(f"脾气是{persona}")
+    if tones:
+        phrases.append(f"语气偏{tones}")
+    if syntax:
+        phrases.append(f"句子{syntax}")
+    if rhythm:
+        phrases.append(f"节奏{rhythm}")
+    if speaking and speaking != persona and speaking not in persona:
+        phrases.append(f"常这么说：{speaking}")
+    if catch and catch not in persona and catch not in speaking:
+        phrases.append(f"口头禅可以借一句：{catch}")
+    if not phrases:
+        return "用桌边聊天的口气讲，像刚亲眼看见这件事一样。"
+    return (f"这一场借{who}的口气：{'，'.join(phrases)}。"
+            "只借口气和节奏，不借他的立场、秘密和台词。")
+
+
 DUTY_BOUNDARY = {
     "narration": "你的责任是把本轮讲成含案情事实的场景；若需拉回，就在叙述里自然转场，不给结论、不另起主持词。",
-    "vote": "你的责任是主持投票气氛，绝不宣布票数、赢家或真凶。",
+    "vote": "你的责任是主持投票气氛，把票说成回答全场那个问题；绝不宣布票数、赢家或场上要找的人。",
     "redirect": "你的责任是把跑偏的话题自然拉回，绝不点名施压或替角色发言。",
 }
 
 
 def inject_voice(prompt, fp, duty="narration"):
     """Append wording-only voice guidance to a duty prompt, with a boundary."""
-    lines = voice_from_fingerprint(fp)
-    if not lines:
-        return prompt
+    portrait = voice_portrait(fp, (fp or {}).get("_voice_label"))
     boundary = DUTY_BOUNDARY.get(duty, DUTY_BOUNDARY["narration"])
     # Same tail-injection primitive as the GM/seat private sections; the only
     # difference is this block's own header and boundary line.
     return gm_direction.inject(
         prompt,
-        [f"- {line}" for line in lines] + [f"- 责任边界：{boundary}"],
+        [f"- {portrait}", f"- 责任边界：{boundary}"],
         "# 借用的讲述气质（只学怎么说，不学他知道什么）",
     )
 
@@ -998,18 +1050,23 @@ def pick_voice_fp(conn, session_id, runtime, voice_seat=None, round_no=None,
                   lex=None, seed=42):
     """Choose whose wording style the GM borrows.
 
-    ``voice_seat`` may be a seat id, 'lead' (this round's most-accused speaker)
-    or 'rotate' (deterministic rotation by round).  Returns only a fingerprint
-    dict built from stored L1/L2 -- never a raw state with private fields.
+    ``voice_seat`` may be a seat id, 'lead' (this round's most-accused speaker),
+    'rotate' (by round) or 'random' (one seat drawn by session seed, kept for
+    the whole game so the host does not change voice every round).  Returns
+    only a fingerprint dict built from stored L1/L2 -- never a raw state with
+    private fields.
     """
-    from . import speech_style
+    from . import db, speech_style
     lib = lex or lexicon()
-    mode = voice_seat or lib.get("default_voice", "lead")
+    mode = voice_seat or lib.get("default_voice", "random")
     if mode in (None, "none", "neutral"):
         return None
     seats = list(runtime)
     if not seats:
         return None
+    if mode == "random":
+        key = f"{seed}|{session_id}|{','.join(str(s) for s in seats)}"
+        mode = seats[int(hashlib.md5(key.encode("utf-8")).hexdigest()[:8], 16) % len(seats)]
     if mode == "lead" and round_no is not None:
         accuse = conn.execute(
             "SELECT payload_json FROM game_events WHERE session_id=? AND round=? AND act_type='accuse'",
@@ -1038,4 +1095,14 @@ def pick_voice_fp(conn, session_id, runtime, voice_seat=None, round_no=None,
         fp["personality"] = bits[0]
     if len(bits) > 1:
         fp["speaking_style"] = bits[1]
+    labels = {}
+    try:
+        for p in db.get_session(conn, session_id).get("participants", []):
+            if p.get("script_character_id") and p.get("seat_label"):
+                labels[p["script_character_id"]] = p["seat_label"]
+    except (ValueError, KeyError, TypeError):
+        pass
+    fp["_voice_label"] = (labels.get(state.get("character_id"))
+                          or state.get("seat_label")
+                          or "在座的一个人")
     return fp

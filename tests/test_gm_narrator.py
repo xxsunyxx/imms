@@ -8,6 +8,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
+import yaml
+
 from imms import db, gm_narrator as gn
 
 
@@ -68,6 +70,22 @@ class TestVoice(unittest.TestCase):
         self.assertIn("借用的讲述气质", prompt)
         self.assertIn("绝不宣布票数", prompt)
         self.assertIn("只学怎么说", prompt)
+
+    def test_voice_portrait_sounds_like_speech_not_a_form(self):
+        fp = dict(_view())
+        fp["_voice_label"] = "群主·孟美琪"
+        text = gn.voice_portrait(fp)
+        self.assertIn("群主·孟美琪", text)
+        self.assertNotIn("语气底色：", text)
+        self.assertNotIn("句式习惯：", text)
+        self.assertIn("只借口气和节奏", text)
+
+
+class TestHostWording(unittest.TestCase):
+    def test_accusation_meta_style_is_rejected(self):
+        out = gn.parse_narration(
+            '{"narration":"几轮公聊之后，收束成一次指控。","tone":"克制"}')
+        self.assertEqual(out["reason"], "ERR_GM_META_STYLE")
 
 
 class TestParsing(unittest.TestCase):
@@ -257,6 +275,15 @@ class TestDirectionAndNames(unittest.TestCase):
         revealed = gm_direction.hidden_truth_terms(onto, ["c_report"])
         self.assertNotIn("过敏", revealed)  # t_method revealed by c_report
 
+    def test_public_character_names_are_not_forbidden_terms(self):
+        from imms import gm_direction
+        path = Path(__file__).resolve().parents[1] / "scripts" / "O01.yaml"
+        onto = yaml.safe_load(path.read_text(encoding="utf-8"))["ontology"]
+        terms = gm_direction.hidden_truth_terms(onto, [])
+        for name in ("卷王", "老黄牛", "表哥", "HRBP", "李姐", "P7", "P6"):
+            self.assertNotIn(name, terms)
+        self.assertTrue(any("转账的备注" in t for t in terms))
+
     def test_stored_revealed_string_normalises_to_clue_id(self):
         from imms import gm_direction
         onto, _ = self._midnight()
@@ -428,8 +455,8 @@ class TestRoundObjectives(unittest.TestCase):
 
     def test_vote_prompt_explains_what_the_ballot_is_for(self):
         prompt = gn.build_vote_prompt(self.conn, self.sid, "before")
-        self.assertIn("# 投票要收束的事", prompt)
-        self.assertIn("盘明白", prompt)
+        self.assertIn("# 投票要回答的事", prompt)
+        self.assertIn("到底来了几位、谁才是真身", prompt)
         self.assertIn("已公开线索", prompt)
 
 
