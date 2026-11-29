@@ -10,7 +10,7 @@ sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "tests"))
 
 from _fixture import make_session_db  # noqa: E402
-from imms import db, persona_blend, persona_cast, scriptrepo  # noqa: E402
+from imms import assemble, db, persona_blend, persona_cast, scriptrepo  # noqa: E402
 
 CONFIG = ROOT / "config"
 
@@ -85,8 +85,28 @@ class TestPersonaBlend(unittest.TestCase):
         doc = __import__("json").loads((CONFIG / "archetypes.json").read_text(encoding="utf-8"))
         archetypes.import_cards(self.conn, doc)
 
-    def test_no_plan_keeps_original_l1(self):
+    def test_assemble_injects_a_deterministic_cast_plan(self):
+        # The fixture assembles through the real path, so a session now
+        # arrives with a base cast already attached.
+        plan = self.session.get("persona_cast") or {}
+        self.assertTrue(plan)
+        self.assertEqual(set(plan), set(persona_cast._seat_ids(
+            scriptrepo.get(self.conn, self.sid))))
+        again = assemble.assemble(self.conn, self.sid, self.session["human_character_id"])
+        self.assertEqual(again["persona_cast"], plan)
+
+    def test_default_open_composes_without_writing_l1(self):
+        before = db.latest_version(self.conn, self.sid)
         views, trace = persona_blend.compose(self.conn, self.session)
+        self.assertTrue(trace["enabled"])
+        self.assertEqual(trace["gaps"], [])
+        self.assertTrue(views)
+        self.assertEqual(db.latest_version(self.conn, self.sid), before)
+
+    def test_no_plan_keeps_original_l1(self):
+        session = dict(self.session)
+        session.pop("persona_cast", None)
+        views, trace = persona_blend.compose(self.conn, session)
         self.assertEqual(views, {})
         self.assertFalse(trace["enabled"])
 

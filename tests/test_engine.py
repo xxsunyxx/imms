@@ -35,6 +35,25 @@ class TestEngineFacade(unittest.TestCase):
         self.assertNotIn("situation", seat)
         self.assertNotIn("frame", qc)
 
+    def test_persona_view_is_gm_only(self):
+        from imms import runtime
+        runtime.init_runtime(self.conn, self.session)
+        gm = engine.query(self.conn, "gm", ["persona"], session_id=self.sid)
+        self.assertEqual(gm["rejected"], {})
+        data = gm["views"]["persona"]["data"]
+        self.assertTrue(data["enabled"])
+        self.assertEqual(data["base_weight"], 0.7)
+        self.assertTrue(data["cast"])
+        self.assertTrue(data["seats"])
+        seat_name = "seat:" + self.other
+        denied = engine.query(self.conn, seat_name, ["persona"], session_id=self.sid)
+        self.assertEqual(denied["rejected"], {"persona": "role_not_allowed"})
+        self.assertEqual(denied["views"], {})
+        seat_manifest = {
+            v["name"] for v in engine.manifest(seat_name)["views"]
+        }
+        self.assertNotIn("persona", seat_manifest)
+
     def test_role_parsing(self):
         self.assertEqual(engine.parse_role("gm"), ("gm", ""))
         self.assertEqual(engine.parse_role("seat:ai:x"), ("seat", "ai:x"))

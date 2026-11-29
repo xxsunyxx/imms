@@ -17,8 +17,12 @@ This keeps the two layers strictly separate: the base is the stable substrate,
 the assignment is the per-open variation, and the composite is ephemeral.
 """
 
-from . import db, normalize, random_source, scriptrepo, scriptstore
+from pathlib import Path
 
+from . import archetypes, db, normalize, scriptrepo, scriptstore
+from .util import read_json
+
+CONFIG_DIR = Path(__file__).resolve().parents[2] / "config"
 BASE_SCRIPT_ID = "trait-archetypes-001"
 BASE_WEIGHT = 0.70
 ASSIGNED_WEIGHT = 0.30
@@ -51,15 +55,37 @@ def _values(conn, script_id, character_id):
     return {}
 
 
-def base_library(conn):
-    """{archetype_id: {key: value}} from the read-only card library.
+def base_library(conn, config_dir=None):
+    """{archetype_id: {key: value}} from the installation's digitised cards.
 
-    Reads the latest version only.  The caller must not write the result back
-    to this script -- the base is fixed for the whole installation.
+    The authoritative base is ``config/archetypes.json`` -- the same fixed
+    source for every database, so ``imms.db`` and ``corpus.db`` behave alike.
+    Only when that file is absent do we fall back to the legacy DB mirror.
+
+    Values come from the same F29 normalisation used to import the cards;
+    ``identity.*`` attributes are deliberately not part of a persona view,
+    so a card's name can never reach an agent prompt.
     """
+    path = (config_dir or CONFIG_DIR) / "archetypes.json"
+    if path.exists():
+        cards_doc = read_json(path)
+        _, persona_doc = archetypes.build_persona_doc({
+            "script_id": BASE_SCRIPT_ID,
+            "cards": cards_doc.get("cards", []),
+        })
+        return {
+            p["character_id"]: {
+                a["key"]: a.get("value")
+                for a in p.get("attributes", [])
+                if a.get("key") and a.get("value") is not None
+            }
+            for p in persona_doc.get("personas", [])
+            if p.get("character_id")
+        }
+    # Legacy fallback: an installation that only has the imported DB script.
     try:
         doc = db.get_persona_l1(conn, BASE_SCRIPT_ID)
-    except ValueError:
+    except (ValueError, NameError):
         return {}
     out = {}
     for persona in doc.get("personas", []):
@@ -72,43 +98,6 @@ def base_library(conn):
             if attr.get("key") and attr.get("value") is not None
         }
     return out
-
-
-def plan_cast(conn, session_doc, seed=None, mapping=None, include_victim=False):
-    """Deterministically pair each seat with an archetype card.
-
-    The plan is stored on the session document (``persona_cast``); no persona
-    row is written.  Explicit ``mapping`` wins over the seeded draw, so an
-    operator can pin a card for a particular character.
-    """
-    library = base_library(conn)
-    cards = sorted(library)
-    if not cards:
-        return {}
-    onto = db.get_script(conn, session_doc["script_id"]) or {}
-    chars = onto.get("characters", [])
-    if not include_victim:
-        playable = [ch for ch in chars if not ch.get("is_victim")]
-        if playable:
-            chars = playable
-    seats = [ch["id"] for ch in chars if ch.get("id")]
-    if mapping:
-        unknown = set(mapping) - set(seats)
-        if unknown:
-            raise ValueError("ERR_CAST_UNKNOWN_SEAT")
-        missing = set(mapping.values()) - set(cards)
-        if missing:
-            raise ValueError("ERR_CAST_UNKNOWN_CARD")
-
-    rng = random_source.rng_for(
-        session_doc["session_id"], purpose="persona_cast", base_seed=seed,
-    )
-    pool = list(cards)
-    rng.shuffle(pool)
-    plan = {}
-    for index, seat in enumerate(seats):
-        plan[seat] = (mapping or {}).get(seat) or pool[index % len(pool)]
-    return plan
 
 
 def _snap(value):
@@ -141,8 +130,13 @@ def compose(conn, session_doc):
 
     script_id = session_doc["script_id"]
     views, trace = {}, {"enabled": True, "base_weight": BASE_WEIGHT,
-                        "assigned_weight": ASSIGNED_WEIGHT, "seats": {}}
+                        "assigned_weight": ASSIGNED_WEIGHT, "seats": {},
+                        "gaps": []}
     for cid, card_id in plan.items():
+        if card_id not in library:
+            trace["gaps"].append({
+                "seat": cid, "archetype": card_id, "reason": "unknown_archetype",
+            })
         base = library.get(card_id) or {}
         assigned = _values(conn, script_id, cid)
         merged, detail = {}, {}

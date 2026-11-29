@@ -597,3 +597,13 @@
 - 修复 C01 污染：v2 的 6 个文本槽是旧 cast 写入的原型卡值（数值槽沿用 `pipeline:v1` 标注但整层都是 cast 产物）。`persona-restore` 重建出 v4 纯证据层（OCEAN 回 null、personality 回剧本原文），YAML 信封同步；旧版本留作审计。
 - C01 端到端验证：两席位借到不同卡后 OCEAN.N 出现 0.9 / 0.5 的真实差异；开本前后 L1 版本不变，证明合成不写库。
 - 测试：`test_persona_cast.py` 重写为 11 项（计划只读、70/30 吸附、base_only 不再取整、卡名不进角色卡、restore、兼容无计划场次）。全量 401 unittest 通过。
+
+## 2026-11-29（实现核对：闭合人格分层的默认路径缺口）
+- 用户要求核对实现与缺口。发现两个 P0：`assemble` 不注入 cast，默认场次 `no_cast_plan`，底座 70% 实际从不生效；底座只从 `trait-archetypes-001` 读，`corpus.db` 无该表时分层整体关闭。另有 `plan_cast` 死代码与文档命令顺序颠倒（先 cast 后 assemble 会报 `ERR_SESSION_NOT_FOUND`）。
+- `assemble` 现在以 session_id 为确定性 seed 自动生成 `persona_cast` 映射（传 ontology 避免再读 YAML），不写 L1；`persona-cast --session --persist` 降级为显式覆盖，配置缺失时记 `persona_cast_status=unavailable`。
+- `persona_blend.base_library` 权威源改为 `config/archetypes.json`，经 `archetypes.build_persona_doc` 的同一套 F29 归一化取值；两个数据库都返回 9 张卡，DB 镜像只在配置缺失时兜底。cast 与 compose 同源；未知卡进 `trace.gaps`，不静默降级。
+- 删除 `persona_blend.plan_cast`（与 `persona_cast.cast` 双实现、seed purpose 不同、席位/卡来源不同）。
+- engine 新增 GM-only `persona` 视图：查权重、cast 计划与每键 base/assigned/result；席位返回 `role_not_allowed`，不进任何 prompt。
+- 文档修正：README / NORMALIZATION 改为先 `assemble` 再可选 cast 覆盖；明确文本槽是 assigned 优先的二选一（不加权）；ENGINE_CLI 补 persona 视图。
+- 端到端：C01 自动 cast arch_01/arch_04，两席位 OCEAN 有真实差异，开本前后 L1 版本 5→5 不变；`imms.db` 与 `corpus.db` 均从配置读到 9 张卡。
+- 测试：persona 13 项、engine 18 项；全量 405 unittest 通过。

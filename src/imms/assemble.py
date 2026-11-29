@@ -1,5 +1,6 @@
 """Assemble GM + N-1 AI character agents + one human seat from parsed script and L1 cards."""
 
+from . import persona_cast
 from .db import get_persona_l1, get_script, save_session, set_attribute
 
 
@@ -59,6 +60,21 @@ def assemble(conn, script_id, human_character_id, difficulty=3):
             **{p["id"]: ["self", "public", "faction"] for p in participants if p["kind"] != "gm"},
         },
     }
+    # Open-time persona base: pair each seat with a fixed archetype card using
+    # a deterministic seed derived from the session.  The plan is stored on the
+    # session; persona_blend.compose() mixes it with the script's own evidence
+    # when init_runtime opens the game.  No persona_l1 row is written here.
+    # An installation without the archetype library stays backward compatible.
+    try:
+        cast_plan = persona_cast.cast(
+            conn, script_id, seed=session_id, ontology=onto,
+        )["cast"]
+        session_doc["persona_cast"] = {
+            seat: info["archetype"] for seat, info in cast_plan.items()
+        }
+    except (FileNotFoundError, ValueError):
+        session_doc["persona_cast"] = {}
+        session_doc["persona_cast_status"] = "unavailable"
     save_session(conn, session_doc)
     # Bridge: the script's own public_identity is an assigned (L2) value, not
     # canon. Persist it so the prompt's identity block stops rendering

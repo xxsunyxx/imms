@@ -152,19 +152,21 @@ uv run imms --db imms.db compare --script-id snow-night-villa --a lin_wanqiu --b
 
 | 层 | 数据 | 位置 | 可变性 | 权重 |
 |---|---|---|---|---|
-| 原始数据（底座） | 从公开人物数字化来的 9 张匿名原型卡 | `config/archetypes.json` → `trait-archetypes-001` 的 `persona_l1` | **写死在库**，只读，全安装共享 | 70% |
+| 原始数据（底座） | 从公开人物数字化来的 9 张匿名原型卡 | `config/archetypes.json`（权威；`trait-archetypes-001` 只是旧版 DB 镜像） | **写死在配置**，只读，全安装共享、与数据库无关 | 70% |
 | 赋予（本子性格） | 剧本角色自己的行为证据 | 各剧本 `persona_l1`，由 `normalize` / `persona-evidence` 从原文生成 | 逐本不同；缺证据就是 `null`，不编造 | 30% |
 
-**复合只发生在开本**。`assemble` 时 `persona-cast` 只产出「哪个席位借哪张卡」的映射，存到 session 的 `persona_cast` 字段；`init_runtime` 里 `persona_blend.compose` 读两层，按 70/30 加权并把结果吸附到五档锚点，产出该场的合成人格。**合成结果只写进本场运行时状态，不回写 `persona_l1`，也不改 YAML 信封**——两层源库始终干净。合成轨迹（每键 base/assigned/result）存 GM 侧 `persona_blend_trace`，不进任何 prompt。
+**复合只发生在开本**。`assemble` 以 session_id 为确定性 seed 自动生成「哪个席位借哪张卡」的映射，存到 session 的 `persona_cast` 字段（不写 L1）；需要换卡时再用 `persona-cast --session … --persist` 覆盖该计划。`init_runtime` 里 `persona_blend.compose` 读两层，按 70/30 加权并把结果吸附到五档锚点，产出该场的合成人格。**合成结果只写进本场运行时状态，不回写 `persona_l1`，也不改 YAML 信封**——两层源库始终干净。合成轨迹（每键 base/assigned/result）存 GM 侧 `persona_blend_trace`，不进任何 prompt；引用了配置中不存在的卡会记进 `trace.gaps`，不静默降级。
 
 ```bash
-imms persona-cast --script-id C01 --seed s --session C01-s001 --persist  # 存计划，不写 L1
-imms assemble --script-id C01 --human c01_r01                            # 开本时自动合成
+imms assemble --script-id C01 --human c01_r01                            # 开本：自动生成 cast 计划
+imms persona-cast --script-id C01 --session C01-s001 --persist           # 可选：换卡 / 显式映射覆盖
 imms core state --session C01-s001 --key persona_blend_trace --as gm:host
 ```
 
-- 若某键的 assigned 缺证据，`compose` 用底座值（`base_only`）；底座也没有就跳过，走运行时中性默认。文本槽（personality / speaking_style / lexicon）优先用剧本自己的 verbatim，其次用卡的习惯用语——都是已存文本，不生成新形容词。
-- 没有 cast 计划或没有原型卡库的场次保持原 L1 不变，旧会话与无底座剧本行为零变化。
+注意顺序：`persona-cast --persist` 需要一个已存在的 session，必须先 `assemble` 再覆盖，反过来会报 `ERR_SESSION_NOT_FOUND`。
+
+- 若某键的 assigned 缺证据，`compose` 用底座值（`base_only`）；底座也没有就跳过，走运行时中性默认。文本槽（personality / speaking_style / lexicon）优先用剧本自己的 verbatim，其次用卡的习惯用语——都是已存文本，不生成新形容词（文本槽是二选一，不做加权）。
+- 老会话没有 cast 计划时保持原 L1 不变；配置里没有原型卡时 `assemble` 记 `persona_cast_status=unavailable` 并跳过注入，行为零变化。
 - 席位姓名始终是剧本角色名；卡只借行为锚点和 verbatim 用语，卡的来源身份不进角色卡。
 
 **不要用 `persona-cast` 写 L1**。早期版本曾把原型卡值以新版本写入角色 `persona_l1`（C01 v2 的 6 个文本槽），已用 `imms persona-restore --script-id C01` 重建为纯证据层（v4）；旧版本留作审计，最新层已无原型卡值。

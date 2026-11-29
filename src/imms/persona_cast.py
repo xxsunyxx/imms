@@ -11,8 +11,12 @@ No new persona values are invented here, and the card's name never enters a
 character card: the seat keeps the script character's identity.
 """
 
+from pathlib import Path
+
 from . import archetypes, db, random_source, scriptrepo
 from .util import read_json
+
+CONFIG_DIR = Path(__file__).resolve().parents[2] / "config"
 
 
 def _seat_ids(onto, include_victim=False):
@@ -44,9 +48,9 @@ def _draw(card_ids, seats, seed, mapping=None, session_id=None):
     return result
 
 
-def cast(conn, script_id, config_dir, seed=None, mapping=None,
+def cast(conn, script_id, config_dir=None, seed=None, mapping=None,
          include_victim=False, dry_run=False, session_id=None, persist=False,
-         cards_doc=None):
+         cards_doc=None, ontology=None):
     """Plan a cast.  Never writes persona_l1 or the YAML envelope.
 
     With ``persist=True`` the plan is attached to the session document under
@@ -54,13 +58,13 @@ def cast(conn, script_id, config_dir, seed=None, mapping=None,
     without a session is a pure preview.
     """
     if cards_doc is None:
-        cards_doc = read_json(config_dir / "archetypes.json")
+        cards_doc = read_json((config_dir or CONFIG_DIR) / "archetypes.json")
     archetypes.validate_cards(cards_doc)
     cards = {card["id"]: card for card in cards_doc.get("cards", [])}
     if not cards:
         raise ValueError("ERR_CAST_NO_CARDS")
 
-    env = scriptrepo.envelope(conn, script_id)
+    env = scriptrepo.envelope(conn, script_id) if ontology is None else {"ontology": ontology}
     onto = env.get("ontology") or {}
     seats = _seat_ids(onto, include_victim=include_victim)
     if not seats:

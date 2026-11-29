@@ -82,6 +82,10 @@ VIEWS = {
         "roles": ROLES, "session": False,
         "summary": "数据缺口总览：剧本证据缺口 + 运行时缺失 state key；缺什么标什么。",
     },
+    "persona": {
+        "roles": ("gm",), "session": True,
+        "summary": "开本人格合成审计：底座/赋予权重与每键 base/assigned/result；GM-only，不进席位 prompt。",
+    },
 }
 
 
@@ -357,6 +361,30 @@ INCREMENTAL_VIEWS = {
     "situation", "timeline", "scoring", "script_locks", "degradation",
 }
 
+def _view_persona(conn, ctx, **_):
+    """GM audit of the open-time persona blend; never exposed to seats."""
+    trace = db_mod.get_game_state(
+        conn, ctx["session_id"], "persona_blend_trace", {},
+    ) or {}
+    gaps = []
+    for item in trace.get("gaps") or []:
+        if isinstance(item, dict):
+            gaps.append("unknown_archetype:{0}:{1}".format(
+                item.get("seat"), item.get("archetype")))
+        else:
+            gaps.append(str(item))
+    if not trace.get("enabled"):
+        gaps.append("persona_blend_" + str(trace.get("reason") or "inactive"))
+    data = {
+        "enabled": bool(trace.get("enabled")),
+        "base_weight": trace.get("base_weight"),
+        "assigned_weight": trace.get("assigned_weight"),
+        "cast": ctx["session_doc"].get("persona_cast") or {},
+        "seats": trace.get("seats") or {},
+    }
+    return _wrap(ctx["round"], data, gaps)
+
+
 _DISPATCH = {
     "situation": _view_situation,
     "timeline": _view_timeline,
@@ -370,6 +398,7 @@ _DISPATCH = {
     "script": _view_script,
     "guides": _view_guides,
     "gaps": _view_gaps,
+    "persona": _view_persona,
 }
 
 

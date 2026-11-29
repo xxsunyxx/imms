@@ -30,6 +30,7 @@ Agent 发现命令靠 `engine manifest --as <role>`：这份清单按角色过�
 | `script` | ✅ | ❌ | ✅ | ❌ | solver / oracle / quality 三合一，含剧透 |
 | `guides` | ✅ | ✅ | ✅ | ✅ | 措辞指引库；只改怎么说，全角色可读 |
 | `gaps` | ✅ | ✅ | ✅ | ✅ | 数据缺口总览；席位只拿计数不拿 fact id |
+| `persona` | ✅ | ❌ | ❌ | ❌ | 开本人格合成审计：权重、每键 base/assigned/result 与缺卡缺口；GM-only |
 
 无权限视图不会静默消失：返回 `rejected[name] = "role_not_allowed"`，让 agent 明确知道自己没拿到，而不是误判为「没有数据」。
 
