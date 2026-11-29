@@ -10,6 +10,7 @@ from . import boxed as boxed_mod
 from . import branch as branch_mod
 from . import corpus as corpus_mod
 from . import persona_cast as persona_cast_mod
+from . import persona_blend as persona_blend_mod
 from . import profile as profile_mod
 from . import prompt_engine as prompt_mod
 from . import random_source as random_mod
@@ -106,13 +107,22 @@ def build_parser():
 
     cast_p = sub.add_parser(
         "persona-cast",
-        help="Assign anonymized archetype personas to a script's seats",
+        help="Plan an archetype cast (base layer only; no persona_l1 writes)",
     )
     cast_p.add_argument("--script-id", required=True)
     cast_p.add_argument("--seed", help="Base seed for the deterministic card draw")
     cast_p.add_argument("--mapping", help="JSON {character_id: archetype_id} override")
     cast_p.add_argument("--include-victim", action="store_true")
     cast_p.add_argument("--dry-run", action="store_true")
+    cast_p.add_argument("--session", help="Session to attach the plan to")
+    cast_p.add_argument("--persist", action="store_true",
+                        help="Store the plan on the session for open-time blending")
+
+    restore_p = sub.add_parser(
+        "persona-restore",
+        help="Rebuild a script's assignment L1 from its own canon evidence",
+    )
+    restore_p.add_argument("--script-id", required=True)
 
     der_p = sub.add_parser("derive", help="Compute a derived ability without persisting it")
     der_p.add_argument("--script-id", required=True)
@@ -596,9 +606,16 @@ def main(argv=None):
 
         elif args.cmd == "persona-cast":
             mapping = json.loads(args.mapping) if args.mapping else None
+            seed = args.seed or (args.session or args.script_id)
             print_json(persona_cast_mod.cast(
-                conn, args.script_id, CONFIG, seed=args.seed, mapping=mapping,
+                conn, args.script_id, CONFIG, seed=seed, mapping=mapping,
                 include_victim=args.include_victim, dry_run=args.dry_run,
+                session_id=args.session, persist=args.persist,
+            ))
+
+        elif args.cmd == "persona-restore":
+            print_json(persona_blend_mod.restore_assigned(
+                conn, args.script_id, CONFIG,
             ))
 
         elif args.cmd == "derive":

@@ -586,3 +586,14 @@
 - 备用路径 `l1_extract.apply()` + CLI `persona-evidence`：agent 从剧本原文提出 `character_id/key/raw_e/quote/locator`，引擎强制引文逐字命中该角色字段（只忽略 markdown 装饰与空白）、键与五档锚点白名单、拒绝内部 id / `logLR` / 诊断标签；被拒条目进报告不静默丢弃。只有被接受的证据才进 normalize 生成新版本。
 - C01 实跑：dry-run 给出 `c01_r01→arch_03`、`c01_r02→arch_08`（确定性 seed），正式写入 extraction_version=2，两人 OCEAN.C=0.8/0.9、honesty=0.5/0.4，personality 槽为卡原文且 `source=archetype_card`，无原型卡姓名进角色卡。
 - 新增 11 项测试（persona_cast 6、l1_extract 5）；全量 397 unittest 通过。文档 README / NORMALIZATION 记录两条路径与命令。
+
+## 2026-11-29 人格两层模型重构：底座写死（70%）+ 开本赋予（30%）
+
+- 用户指出上一版 `persona-cast` 的方向错了：把原型卡（原始数据）当成"赋予"写进了角色 L1。正确模型是两层严格分离——原型卡是写死在库里的底座（70%），剧本角色自己的行为证据是赋予（30%），两者只在**开本时**复合成变化多端的角色，合成结果只进本场运行时状态，两边源库都不写。
+- 新增 `src/imms/persona_blend.py`：`base_library()` 只读 `trait-archetypes-001`；`plan_cast()` 确定性配对（session_id + seed）；`compose()` 开本合成——数值键 70/30 加权后吸附五档锚点，文本键 assigned 优先、卡用语兜底，轨迹逐键记录 base/assigned/result/mode；`restore_assigned()` 只用剧本自身 canon_evidence 重建 L1 并同步 YAML。
+- 改造 `persona_cast.cast()`：不再写 `persona_l1` / YAML，只产出映射；`--session X --persist` 把计划存到 session 的 `persona_cast` 字段。CLI 新增 `persona-restore`。
+- `runtime.init_runtime` 接线：开本时 `persona_blend.compose()` 的合成值覆盖进 runtime `l1`；轨迹存 GM 侧 `persona_blend_trace`，不进 prompt。无计划或无卡库的场次保持原 L1 不变（向后兼容）。
+- 坑：`base_only` 模式最初对卡库值 0.4 又做了一次锚点吸附，浮点边界把它变成 0.5；卡库的分数本身已是数字化写死结果，改为只在两侧都有值时才吸附。
+- 修复 C01 污染：v2 的 6 个文本槽是旧 cast 写入的原型卡值（数值槽沿用 `pipeline:v1` 标注但整层都是 cast 产物）。`persona-restore` 重建出 v4 纯证据层（OCEAN 回 null、personality 回剧本原文），YAML 信封同步；旧版本留作审计。
+- C01 端到端验证：两席位借到不同卡后 OCEAN.N 出现 0.9 / 0.5 的真实差异；开本前后 L1 版本不变，证明合成不写库。
+- 测试：`test_persona_cast.py` 重写为 11 项（计划只读、70/30 吸附、base_only 不再取整、卡名不进角色卡、restore、兼容无计划场次）。全量 401 unittest 通过。

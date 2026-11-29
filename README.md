@@ -218,15 +218,16 @@ uv run python -m unittest discover -s tests
 
 真实剧本通常不含行为证据句。归一化对无 `canon_evidence` 的角色产出 `value=null` 并在报告的 `missing_evidence` 中列名，不编造分值；对局用中性默认值，属性补齐后重跑 `normalize` 生成新版本。
 
-盒装本这类全 null 的剧本有两条补人格路径，都以更高 `extraction_version` 追加、不改原文、不复用原型卡姓名：
+角色性格由**两层严格分离**的数据在开本时合成：写死在库里的匿名原型卡是**底座（70%）**，剧本角色自己的行为证据是**赋予（30%）**。合成结果只进本场运行时状态，不回写 L1 或 YAML，两层源库始终干净。
 
 ```bash
-uv run imms --db imms.db persona-cast --script-id C01 --seed c01-v1 --dry-run
-uv run imms --db imms.db persona-cast --script-id C01 --seed c01-v1
-uv run imms --db imms.db persona-cast --script-id C01 --mapping '{"c01_r01":"arch_03"}'
+uv run imms --db imms.db persona-cast --script-id C01 --seed c01-v1 --dry-run       # 预览映射
+uv run imms --db imms.db persona-cast --script-id C01 --seed c01-v1 --session C01-s001 --persist  # 存计划，不写 L1
+uv run imms --db imms.db persona-evidence --script-id C01 --file evidence.json        # 给赋予层补证据（写新 L1 版本）
+uv run imms --db imms.db persona-restore --script-id C01                              # 重建纯证据赋予层（修复旧 cast 污染）
 ```
 
-`persona-cast` 把 `config/archetypes.json` 的匿名人格卡（本身带公开行为摘要证据与 F29 锚点）按确定性 seed 或显式映射赋给剧本席位；席位姓名仍是剧本角色，借来的只是行为锚点与verbatim 习惯用语（`source=archetype_card`）。可选备用路径 `persona-evidence --script-id C01 --file evidence.json` 让 agent 从剧本原文提出带引文的锚点证据，引擎校验引文必须逐字命中该角色字段后才生成 L1；引文对不上、键或锚点越界一律拒绝，不生成分值。详见 `docs/NORMALIZATION.md`。
+`persona-cast` 只产出「哪个席位借哪张卡」的映射并存到 session；`persona_blend.compose` 在开本时按 70/30 加权（吸附五档锚点）合成，轨迹存 GM 侧审计字段，不进 prompt。席位姓名始终是剧本角色名，卡的来源身份不进角色卡。`persona-evidence` 让 agent 从剧本原文提出带引文的锚点证据，引擎校验引文必须逐字命中该角色字段后才写 L1；引文对不上、键或锚点越界一律拒绝。详见 `docs/NORMALIZATION.md`。
 
 ## 文档
 

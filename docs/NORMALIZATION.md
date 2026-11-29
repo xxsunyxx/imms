@@ -146,15 +146,29 @@ uv run imms --db imms.db compare --script-id snow-night-villa --a lin_wanqiu --b
 
 该剧本不含行为证据句，归一化报告列出 `missing_evidence`，标准键产出 `value=null`，派生值走中性默认。**没有证据就不给分**——跨来源等效的前提是差异来自可比数值，而不是题材标签或臆测。补入 `canon_evidence` 后重跑 `normalize` 生成新 `extraction_version`，再比较才会出现角色差异。
 
-## 6. 全 null 剧本的两条补人格路径
+## 6. 人格两层模型：写死的底座 + 开本注入的赋予
 
-盒装本导入时 `canon_evidence` 为空，L1 全 null。两条路径都只追加新版本，不改 YAML 本体、不覆盖旧版本（L1 表有禁 UPDATE/DELETE 触发器）：
+角色性格由**两层严格分离**的数据构成，在**开本时**复合成一个变化多端的角色：
 
-| 路径 | 命令 | 人格来源 | 适用 |
-|---|---|---|---|
-| 原型卡赋予（主推） | `imms persona-cast --script-id C01 --seed <s>` | `config/archetypes.json` 的 9 张匿名卡，本身带公开行为摘要与五档锚点 | 需要快速给每个席位一个稳定、可区分的人格锚点，不要求人格来自角色原文 |
-| 剧本证据提取（备用） | `imms persona-evidence --script-id C01 --file ev.json` | agent 读剧本提出的 `key/raw_e/quote/locator`，引擎逐条校验 | 角色原文确有行为句，希望人格忠于角色设定 |
+| 层 | 数据 | 位置 | 可变性 | 权重 |
+|---|---|---|---|---|
+| 原始数据（底座） | 从公开人物数字化来的 9 张匿名原型卡 | `config/archetypes.json` → `trait-archetypes-001` 的 `persona_l1` | **写死在库**，只读，全安装共享 | 70% |
+| 赋予（本子性格） | 剧本角色自己的行为证据 | 各剧本 `persona_l1`，由 `normalize` / `persona-evidence` 从原文生成 | 逐本不同；缺证据就是 `null`，不编造 | 30% |
 
-`persona-cast` 的 seed 走 `random_source.derive_seed`，同 seed 同映射，可复现；`--mapping '{"c01_r01":"arch_03"}'` 可显式指定；`--dry-run` 只看分配不写库。名字、剧情事实和来源身份不随卡进入角色卡——席位姓名始终是剧本角色名，借来的只有行为锚点（`source=canon_extract`，locator 标 `archetype:<id>`）与 verbatim 习惯用语（`source=archetype_card`）。
+**复合只发生在开本**。`assemble` 时 `persona-cast` 只产出「哪个席位借哪张卡」的映射，存到 session 的 `persona_cast` 字段；`init_runtime` 里 `persona_blend.compose` 读两层，按 70/30 加权并把结果吸附到五档锚点，产出该场的合成人格。**合成结果只写进本场运行时状态，不回写 `persona_l1`，也不改 YAML 信封**——两层源库始终干净。合成轨迹（每键 base/assigned/result）存 GM 侧 `persona_blend_trace`，不进任何 prompt。
 
-`persona-evidence` 的 JSON 形如 `{"evidence": [{"character_id":"c01_r01","key":"OCEAN.C","raw_e":0.7,"quote":"誓死维护年会流程公正","locator":"stance"}]}`。`locator` 必须是角色文本字段；`quote` 必须逐字命中该字段（只忽略 markdown 装饰和空白）；`key` 必须在标准 L1 键内，`raw_e` 必须是 `anchors.json` 五档之一；内部事实 id、`logLR`、诊断标签一律拒绝。被拒条目进 `rejected` 报告，不静默丢弃。两条路径都把新版本同步回 YAML 信封，保持文件与 DB 一致。
+```bash
+imms persona-cast --script-id C01 --seed s --session C01-s001 --persist  # 存计划，不写 L1
+imms assemble --script-id C01 --human c01_r01                            # 开本时自动合成
+imms core state --session C01-s001 --key persona_blend_trace --as gm:host
+```
+
+- 若某键的 assigned 缺证据，`compose` 用底座值（`base_only`）；底座也没有就跳过，走运行时中性默认。文本槽（personality / speaking_style / lexicon）优先用剧本自己的 verbatim，其次用卡的习惯用语——都是已存文本，不生成新形容词。
+- 没有 cast 计划或没有原型卡库的场次保持原 L1 不变，旧会话与无底座剧本行为零变化。
+- 席位姓名始终是剧本角色名；卡只借行为锚点和 verbatim 用语，卡的来源身份不进角色卡。
+
+**不要用 `persona-cast` 写 L1**。早期版本曾把原型卡值以新版本写入角色 `persona_l1`（C01 v2 的 6 个文本槽），已用 `imms persona-restore --script-id C01` 重建为纯证据层（v4）；旧版本留作审计，最新层已无原型卡值。
+
+## 7. 剧本证据提取（赋予层的写入路径）
+
+`imms persona-evidence --script-id C01 --file ev.json`：agent 读剧本提出 `key/raw_e/quote/locator`，引擎逐条校验后追加新 L1 版本并同步 YAML 信封。JSON 形如 `{"evidence": [{"character_id":"c01_r01","key":"OCEAN.C","raw_e":0.7,"quote":"誓死维护年会流程公正","locator":"stance"}]}`。`locator` 必须是角色文本字段；`quote` 必须逐字命中该字段（只忽略 markdown 装饰和空白）；`key` 必须在标准 L1 键内，`raw_e` 必须是 `anchors.json` 五档之一；内部事实 id、`logLR`、诊断标签一律拒绝。被拒条目进 `rejected` 报告，不静默丢弃。

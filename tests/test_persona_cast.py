@@ -1,4 +1,4 @@
-"""Archetype persona casting: deterministic, versioned, script-role preserving."""
+"""Archetype cast is a plan only; base/assignment blending happens at open."""
 
 import sys
 import tempfile
@@ -10,7 +10,7 @@ sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "tests"))
 
 from _fixture import make_session_db  # noqa: E402
-from imms import db, persona_cast, scriptrepo, scriptstore  # noqa: E402
+from imms import db, persona_blend, persona_cast, scriptrepo  # noqa: E402
 
 CONFIG = ROOT / "config"
 
@@ -38,52 +38,114 @@ class TestPersonaCast(unittest.TestCase):
         )
         self.assertEqual(result["cast"][seat]["archetype"], "arch_09")
 
-    def test_dry_run_does_not_write(self):
+    def test_cast_never_writes_persona_l1(self):
         before = db.latest_version(self.conn, self.sid)
-        result = persona_cast.cast(self.conn, self.sid, CONFIG, seed="s", dry_run=True)
+        result = persona_cast.cast(self.conn, self.sid, CONFIG, seed="s")
         self.assertFalse(result["written"])
-        self.assertEqual(result["extraction_version"], None)
+        self.assertEqual(db.latest_version(self.conn, self.sid), before)
+        doc = db.get_persona_l1(self.conn, self.sid)
+        for persona in doc["personas"]:
+            for attr in persona["attributes"]:
+                self.assertNotEqual(attr.get("source"), "archetype_card")
+                self.assertNotIn("persona_cast", str(attr.get("updated_by") or ""))
+
+    def test_persist_attaches_plan_to_session(self):
+        before = db.latest_version(self.conn, self.sid)
+        session_id = self.session["session_id"]
+        result = persona_cast.cast(
+            self.conn, self.sid, CONFIG, seed="s",
+            session_id=session_id, persist=True,
+        )
+        self.assertTrue(result["written"])
+        session = db.get_session(self.conn, session_id)
+        self.assertEqual(set(session["persona_cast"]), set(result["cast"]))
+        # Still no persona_l1 write.
         self.assertEqual(db.latest_version(self.conn, self.sid), before)
 
-    def test_cast_writes_new_version_with_script_character_ids(self):
-        onto = scriptrepo.get(self.conn, self.sid)
-        seats = persona_cast._seat_ids(onto)
-        result = persona_cast.cast(self.conn, self.sid, CONFIG, seed="s")
-        self.assertTrue(result["written"])
-        self.assertGreater(result["extraction_version"], 1)
-        self.assertEqual(set(result["cast"]), set(seats))
+    def test_cast_does_not_touch_yaml_envelope(self):
+        import yaml
+        path = Path("scripts") / f"{self.sid}.yaml"
+        if not path.exists():
+            self.skipTest("no external envelope for fixture script")
+        before = path.read_bytes()
+        persona_cast.cast(self.conn, self.sid, CONFIG, seed="s")
+        self.assertEqual(path.read_bytes(), before)
 
-        doc = db.get_persona_l1(self.conn, self.sid)
-        personas = {p["character_id"]: p for p in doc["personas"]}
-        for seat in seats:
-            self.assertIn(seat, personas)
-            attrs = {a["key"]: a for a in personas[seat]["attributes"]}
-            self.assertIsNotNone(attrs["OCEAN.C"]["value"])
-            self.assertEqual(attrs["OCEAN.C"]["source"], "canon_extract")
-            self.assertEqual(attrs["personality"]["source"], "archetype_card")
-            self.assertTrue(attrs["speaking_style"]["value"])
-        # The borrowed card's name must never replace the script character.
+
+class TestPersonaBlend(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.conn, self.session = make_session_db(Path(self.tmp.name) / "b.db")
+        self.addCleanup(self.conn.close)
+        self.sid = self.session["script_id"]
+
+    def _import_base(self):
+        from imms import archetypes
+        doc = __import__("json").loads((CONFIG / "archetypes.json").read_text(encoding="utf-8"))
+        archetypes.import_cards(self.conn, doc)
+
+    def test_no_plan_keeps_original_l1(self):
+        views, trace = persona_blend.compose(self.conn, self.session)
+        self.assertEqual(views, {})
+        self.assertFalse(trace["enabled"])
+
+    def test_blend_is_70_30_and_snaps_to_anchor(self):
+        self._import_base()
+        seats = list(persona_cast._seat_ids(scriptrepo.get(self.conn, self.sid)))
+        # Give the assignment layer an explicit OCEAN.C evidence value.
+        doc = {"personas": [{"character_id": seats[0], "attributes": [
+            {"key": "OCEAN.C", "value": 0.1, "source": "canon_extract",
+             "evidence": [{"source_id": "t", "quote": "q", "locator": "stance"}],
+             "extraction_version": 1},
+        ]}]}
+        db.save_persona_l1(self.conn, self.sid, doc)
+        self.session["persona_cast"] = {seats[0]: "arch_03"}
+        views, trace = persona_blend.compose(self.conn, self.session)
+        detail = trace["seats"][seats[0]]["keys"]["OCEAN.C"]
+        b, a, result = detail["base"], detail["assigned"], detail["result"]
+        self.assertEqual(detail["mode"], "blended")
+        self.assertIn(result, persona_blend.ANCHORS)
+        self.assertAlmostEqual(result, min(
+            persona_blend.ANCHORS,
+            key=lambda x: abs(x - (0.7 * b + 0.3 * a)),
+        ))
+        self.assertEqual(views[seats[0]]["OCEAN.C"], result)
+
+    def test_base_only_keeps_digitised_score_unchanged(self):
+        self._import_base()
+        seats = list(persona_cast._seat_ids(scriptrepo.get(self.conn, self.sid)))
+        self.session["persona_cast"] = {seats[0]: "arch_02"}
+        views, trace = persona_blend.compose(self.conn, self.session)
+        detail = trace["seats"][seats[0]]["keys"]["OCEAN.O"]
+        self.assertEqual(detail["mode"], "base_only")
+        self.assertEqual(detail["result"], detail["base"])  # 0.4 stays 0.4, not re-rounded to 0.5
+
+    def test_blend_does_not_write_l1(self):
+        self._import_base()
+        before = db.latest_version(self.conn, self.sid)
+        seats = list(persona_cast._seat_ids(scriptrepo.get(self.conn, self.sid)))
+        self.session["persona_cast"] = {seats[0]: "arch_03"}
+        persona_blend.compose(self.conn, self.session)
+        self.assertEqual(db.latest_version(self.conn, self.sid), before)
+
+    def test_card_name_never_enters_view(self):
+        self._import_base()
+        seats = list(persona_cast._seat_ids(scriptrepo.get(self.conn, self.sid)))
+        self.session["persona_cast"] = {seats[0]: "arch_03"}
+        views, _ = persona_blend.compose(self.conn, self.session)
+        serialized = str(views)
         for name in ("江朝雨", "陆衔舟", "苏疏影", "宋以宁"):
-            self.assertNotIn(name, [p.get("name") for p in doc["personas"]])
+            self.assertNotIn(name, serialized)
 
-    def test_envelope_stays_consistent_with_db(self):
-        result = persona_cast.cast(self.conn, self.sid, CONFIG, seed="s")
-        env = scriptrepo.envelope(self.conn, self.sid)
-        path = scriptstore.script_path(scriptrepo.root(self.conn), self.sid)
-        self.assertEqual(scriptstore.read_script(path), env)
-        versions = {row["extraction_version"] for row in env["persona_l1"]}
-        self.assertIn(result["extraction_version"], versions)
-
-    def test_repeated_cast_is_append_only(self):
-        first = persona_cast.cast(self.conn, self.sid, CONFIG, seed="s")
-        second = persona_cast.cast(self.conn, self.sid, CONFIG, seed="t")
-        self.assertGreater(second["extraction_version"], first["extraction_version"])
-        rows = self.conn.execute(
-            "SELECT DISTINCT extraction_version FROM persona_l1 WHERE script_id=? ORDER BY 1",
-            (self.sid,),
-        ).fetchall()
-        self.assertIn(first["extraction_version"], [r[0] for r in rows])
-        self.assertIn(second["extraction_version"], [r[0] for r in rows])
+    def test_restore_rebuilds_assignment_from_canon_evidence(self):
+        from imms import normalize
+        onto = scriptrepo.get(self.conn, self.sid)
+        doc, _ = normalize.normalize_persona(onto, CONFIG)
+        db.save_persona_l1(self.conn, self.sid, doc)
+        res = persona_blend.restore_assigned(self.conn, self.sid, CONFIG)
+        self.assertGreater(res["extraction_version"], 1)
+        self.assertTrue(res["envelope_synced"])
 
 
 if __name__ == "__main__":

@@ -4,7 +4,7 @@ import json
 import random
 import re
 
-from . import aftermath, breakout, contradiction, db, director, emotion, events, faction, facets, formulas, frame, gm_direction, gm_narrator, infoguard, investigation, ips, journal, l4, lie, llm, longterm, memory, performance_guide, phases, scoring, script_locks, speech_style, stage_gate, style_compiler, timeline, variables, vote
+from . import aftermath, breakout, contradiction, db, director, emotion, events, faction, facets, formulas, frame, gm_direction, gm_narrator, infoguard, investigation, ips, journal, l4, lie, llm, longterm, memory, performance_guide, phases, persona_blend, scoring, script_locks, speech_style, stage_gate, style_compiler, timeline, variables, vote
 
 # F06: trust is asymmetric -- bad news lands harder and recovery is slower.
 # lambda multiplies (before - baseline), so a larger lambda amplifies the
@@ -60,6 +60,12 @@ def init_runtime(conn, session_doc):
     script_locks.ensure_session(conn, session_id, onto, session_doc)
     persona = db.get_persona_l1(conn, script_id)
     l1map = {p["character_id"]: {a["key"]: a["value"] for a in p["attributes"] if a["value"] is not None} for p in persona["personas"]}
+    # Open-time composition: fixed archetype base (70%) + script assignment
+    # (30%) -> a session-only view.  Neither persona_l1 nor the YAML envelope
+    # is written; the composite lives only in this session's runtime state.
+    blended, blend_trace = persona_blend.compose(conn, session_doc)
+    for cid, merged in blended.items():
+        l1map.setdefault(cid, {}).update(merged)
     # L2 assigned values are session-scoped; reload them into the seat view so
     # prompt blocks (public_identity/mask) read assigned data, not canon. Only
     # keys absent from L1 are bridged -- L1 canon stays authoritative.
@@ -156,6 +162,12 @@ def init_runtime(conn, session_doc):
     for p in seats:
         memory.seed_semantic(runtime[p["id"]], onto, char_by_id.get(p["script_character_id"]) or {})
     db.set_game_state(conn, session_id, "runtime", runtime)
+    # Blend trace is GM-side audit data: it records base/assigned/result per
+    # key, never exposed to seats or rendered into any prompt.
+    db.set_game_state(
+        conn, session_id, "persona_blend_trace", blend_trace,
+        reason="open:persona_blend", actor="pipeline:persona_blend",
+    )
     db.set_game_state(conn, session_id, "round", 0)
     db.set_game_state(conn, session_id, "revealed_clues", [])
     db.set_game_state(conn, session_id, "user_input_index", 0)
