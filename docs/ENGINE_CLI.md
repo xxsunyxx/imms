@@ -48,6 +48,7 @@ uv run imms engine query --as gm \
 uv run imms engine query --as qc --all --script <script_id>
 
 # 增量：跳过 round 早于 N 的视图（data=null, gaps=[unchanged_since]）
+# 只对 situation/timeline/scoring/script_locks/degradation 生效；静态视图始终返回
 uv run imms engine query --as gm --views timeline,degradation \
   --session <sid> --since-round 3
 

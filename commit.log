@@ -539,3 +539,9 @@
 - `engine.py` 新增 `guides` 只读视图（全角色可读，不需 session），按 purpose/tag 过滤；只回 `id/purpose/text/weight/tags`，不回 `source/version/tags_json`；空库明确标 `no_guides_imported`。
 - CLI `engine query` 增加 `--purpose` / `--tag` 透传；docs/ENGINE_CLI.md 与 README 同步可见性矩阵和示例。
 - 新增 2 项测试（全角色可读+过滤+字段白名单、空库缺口）；全量 360 unittest 通过。
+
+## 2026-11-29 · #145 增量游标边界修正
+
+- `--since-round` 此前会误伤无轮次概念的静态视图（guides/script/gaps），把它们判成 `unchanged_since` 而返回空数据。
+- 现在只对按轮演进的 situation/timeline/scoring/script_locks/degradation 生效；静态视图始终返回。
+- 新增 1 项回归测试；全量 361 unittest 通过。

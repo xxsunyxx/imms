@@ -351,6 +351,12 @@ def _view_gaps(conn, ctx, role="gm", script=None, **_):
     return _wrap(ctx["round"], data)
 
 
+# Only round-evolving views support the incremental cursor.  Static catalogues
+# (guides, script) and the gap summary have no meaningful "round" to compare.
+INCREMENTAL_VIEWS = {
+    "situation", "timeline", "scoring", "script_locks", "degradation",
+}
+
 _DISPATCH = {
     "situation": _view_situation,
     "timeline": _view_timeline,
@@ -415,7 +421,7 @@ def query(conn, role, views, session_id=None, seat=None, script=None,
             conn, ctx, role=role, role_seat=role_seat,
             seat=seat, script=script, purpose=purpose, tag=tag,
         )
-        if since_round is not None:
+        if since_round is not None and name in INCREMENTAL_VIEWS:
             seen = result.get("round")
             if seen is not None and int(seen) < int(since_round):
                 result = _wrap(seen, None, ["unchanged_since"])

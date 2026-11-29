@@ -139,6 +139,21 @@ class TestEngineFacade(unittest.TestCase):
         self.assertEqual(stale["gaps"], ["unchanged_since"])
         self.assertEqual(fresh["data"]["matches"], {})
 
+    def test_since_round_does_not_hide_static_views(self):
+        guides.import_guides(self.conn)
+        report = engine.query(
+            self.conn, "gm", ["guides", "gaps", "script"],
+            session_id=self.sid, script=self.session["script_id"],
+            since_round=999,
+        )
+        for name in ("guides", "gaps", "script"):
+            self.assertIsNotNone(report["views"][name]["data"], name)
+            self.assertNotIn("unchanged_since", report["views"][name]["gaps"])
+        stale = engine.query(
+            self.conn, "gm", ["timeline"], session_id=self.sid, since_round=999,
+        )
+        self.assertEqual(stale["views"]["timeline"]["gaps"], ["unchanged_since"])
+
     def test_every_query_writes_one_gm_only_audit_event(self):
         engine.query(
             self.conn, "gm", ["situation", "timeline"], session_id=self.sid,
