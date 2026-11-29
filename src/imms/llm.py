@@ -1,9 +1,11 @@
 """Pluggable LLM speech layer.
 
-The LLM writes ONLY the utterance and the shown emotion. Intent, target, claimed
-facts and every numeric value stay with the deterministic engine (see formulas.py).
-A failed/unavailable provider falls back to the built-in template, so a session
-never depends on network availability.
+The LLM writes the utterance, shown emotion, and may *propose* an intent and a
+target.  Both proposals are validated against engine-owned whitelists and fall
+back to the engine value when missing or invalid.  Claimed facts and every
+numeric value stay with the deterministic engine (see formulas.py).  A failed or
+unavailable provider falls back to the built-in template, so a session never
+depends on network availability.
 """
 
 import json
@@ -25,7 +27,7 @@ def _env(name, default=None):
 
 def build_prompt(state, intent, target_name, clue, round_no, allowed_facts, seat_names=None,
                  known_fact_lines=None, recalled_lines=None, guides=None, perceived=None,
-                 style_parts=None):
+                 style_parts=None, intent_options=None, target_options=None):
     """Build a drift-resistant, block-structured persona prompt.
 
     Compatibility wrapper: rendering now lives in prompt_engine (data blocks
@@ -38,12 +40,22 @@ def build_prompt(state, intent, target_name, clue, round_no, allowed_facts, seat
         state, intent, target_name, clue, round_no, allowed_facts,
         seat_names=seat_names, known_fact_lines=known_fact_lines,
         recalled_lines=recalled_lines, guides=guides, perceived=perceived,
-        style_parts=style_parts,
+        style_parts=style_parts, intent_options=intent_options,
+        target_options=target_options,
     )
 
 
-def parse_speech(text, allowed_facts, intent):
-    """Parse and contain the model output. Never trust it for numbers or facts."""
+def parse_speech(text, allowed_facts, intent, allowed_intents=None,
+                 target_names=None, engine_target=None, allow_override=True):
+    """Parse and contain the model output. Never trust it for numbers or facts.
+
+    ``intent`` and ``engine_target`` are the engine's decisions.  The model may
+    propose alternatives; a proposal is accepted only when it is exactly a
+    member of ``allowed_intents`` or resolvable through ``target_names``
+    (seat-id -> display-name).  Anything else falls back silently.  With no
+    whitelists supplied, behaviour is the legacy one: intent is fixed and no
+    target is returned.
+    """
     if not isinstance(text, str) or not text.strip():
         raise LLMError("ERR_LLM_EMPTY")
     body = text.strip()
@@ -64,8 +76,29 @@ def parse_speech(text, allowed_facts, intent):
         raise LLMError("ERR_LLM_NO_UTTERANCE")
     allowed = set(allowed_facts)
     claims = [f for f in data.get("claimed_facts", []) if f in allowed]
+
+    chosen_intent = intent
+    if allow_override and allowed_intents:
+        proposed = data.get("intent")
+        if isinstance(proposed, str) and proposed in set(allowed_intents):
+            chosen_intent = proposed
+
+    target = engine_target
+    if allow_override and target_names:
+        proposed_target = data.get("target")
+        if isinstance(proposed_target, str) and proposed_target:
+            reverse = {name: seat for seat, name in target_names.items() if name}
+            resolved = (
+                proposed_target if proposed_target in target_names
+                else reverse.get(proposed_target)
+            )
+            if resolved:
+                target = resolved
+
     return {
-        "act_type": intent,  # intent belongs to the utility function, not the LLM
+        "act_type": chosen_intent,
+        "intent": chosen_intent,
+        "target": target,
         "utterance": utterance[:SPEECH_BUDGET],
         "emotion_shown": str(data.get("emotion_shown", "平静"))[:16],
         "claimed_facts": claims,

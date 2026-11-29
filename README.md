@@ -76,7 +76,7 @@ uv run imms --db imms.db audit-all --by-tier
 uv run imms --db imms.db quality build --out corpus/quality_manifest.json
 ```
 
-LLM 台词（可选）：设 `IMMS_LLM_URL` / `IMMS_LLM_MODEL` 后 `play --llm auto`；未配置时用离线模板。LLM 只写台词，不碰数值与事实。
+LLM 台词（可选）：设 `IMMS_LLM_URL` / `IMMS_LLM_MODEL` 后 `play --llm auto`；未配置时用离线模板。LLM 写台词并可提案意图/对象（白名单校验后生效），不碰数值、事实声明与谎言账本。
 
 ## 记忆与承诺
 
@@ -229,65 +229,36 @@ uv run python -m unittest discover -s tests
 
 ## 已踩过的坑
 
-- L1 只读不能只靠 CLI 判断；用 SQLite 触发器硬拦 UPDATE/DELETE。
-- 归一化得分只能取五档锚点值；自由小数会让审计失去意义。
-- 派生值读取时算，不落库；否则同一事实存两份，改基础值不会同步。
-- 用户席位不由 LLM 代打；AI 角色与用户席位必须区分 `kind`。
-- LLM 输出必须裁剪 `claimed_facts` 并强制 `act_type`；让模型决定"说什么"可以，决定"知道什么"不行。
-- 私聊与圆桌必须共用一个自增 `seq`；分表计数会在并发时错序。
-- 被线索指向的角色应更新 `exposure_risk` 而非对自身的 `suspicion`；否则复盘会出现"自己怀疑自己"。
-- 分叉必须落在轮末快照边界（第 k 轮开分叉 = 恢复第 k−1 轮末），不能从事件日志现推状态；重复施加评价会双重更新关系。
-- GM 的核心能力是分叉回归，不是叙事润色：每次分叉都要校验数值域、信息隔离、事实已知与可解性。
-- InfoGuard 只管 AI 生成的台词；人类玩家说什么都合法，只在别人感知时把超知内容包成传闻。
-- 关键词命中默认只标记不改写；judge 解析失败必须按 `confirmed` 处理，不能"失败即放行"。
-- 线索释放后必须在 detector 与 context guard 两侧同步 `exempt_fact`，否则已公开线索会被误判为剧透。
-- 线索指向与投票目标都必须经席位表解析角色 id；硬编码 `ai:` 前缀会在人类角色被指向时产生幽灵席位。
-- 分叉回归的 `solvable` 只能校验投票机制合法，不能拿「玩家是否破案」当完整性指标。
-- 外部参考目录会被删除：可用剧本必须在 `refer/` 还在时转成项目自持的 `corpus/`，运行链路不得引用 `refer/` 路径。
-- 需要鼠标地图、实景搜查或靠图片认物的本子不是纯文本剧本杀，直接 SKIP；不要为了“装进去”而改写玩法。
-- 剧情逻辑缺口只能从来源已有证据补全（死者标注、线索回指、问询提示）；补不出来的就放弃，绝不编造时间与事实。
-- `"|".join(单个字符串)` 会把字符串逐字符拆开：corpus 的线索权重曾变成 `|l|o|g|L|R|`，运行时正则解析不到，GM 放线索后怀疑度不更新。权重必须直接 f-string 拼接；求解器的 `clue_weights_parseable` 会抓这种退化。
-- 完整真相是证据链合成的结果，不该要求单条线索逐字揭示；但"只回指完整真相"的 R3/R5 补全是提示而不是证据链接，必须单独标记。
-- 时间线没有时间戳只是 warning，不是矛盾；只有真实的时间倒挂才阻断可解性判定。
-- 复盘评分里的动机指认必须显式提供（`scripted.motive_fact_id`）；不能替玩家把"投中凶手"自动算成"动机也正确"。
-- 骨架必须先于归一化：LLM 只做槽内摘要，任何未在原文逐字出现的句子都丢弃；否则"补全"会变成编剧情。
-- 结构化本子在 `admit` 之后才调用下游 parser；否则 `no_case` 这类叙事片段会用解析异常盖掉真正的门禁原因。
-- manifest 汇总必须在每次 upsert 后重算；两个不同 SKIP 文件可能哈希相同，不能只按哈希去重。
-- 平票不能用 `max(tally, key=tally.get)`：它依赖字典插入顺序；投票平局必须由证据分数或显式规则裁决。
-- 多轮投票的 `majority_stop=false` 表示继续投满指定轮次，不能写成 `if not majority_stop: break`，否则第二轮永远不会发生。
-- 运行时每轮都会重读此前事件，记忆账本必须按事件 `seq` 去重，否则同一句话会被反复评价与召回。
-- 记忆检索是 F26（`formulas.memory_score`），F30 是派生能力；任务编号与公式编号不要混用。
+按主题归并，只留仍在生效的硬约束；一次性 bug 的完整经过见 `commit.log`。
 
-L4 表演层已落 G05：`l4.py` 把他人的 L1 真值 + L2 面具 + L3 状态投影成每席位专属的可见表现，泄露噪声按派生种子抽取；R2 以 OCEAN/values 中立基线的余弦代理做护栏，越阈重生成或回收并写 `l4_guard` 审计事件。其他角色 Prompt 只读该 L4 投影，读不到他人 L1/L3 真值。可用 `imms core prompt --session S --seat X --perceived` 检查。
+**信息边界**
+- L1 只读用 SQLite 触发器硬拦，不能只靠 CLI 判断。
+- `claimed_facts` 白名单过滤、`act_type` 由引擎裁决；LLM 可提案 intent / target，但必须经白名单校验，且在护栏之前生效，护栏仍可把它改回 `deflect`。
+- 展示文本统一过 `infoguard.display_text()`（id 前缀与 `|logLR:` 权重），白名单仍用原始键；线索公开要在 detector 与 context guard 两侧同步 `exempt_fact`。
+- AI 台词由 InfoGuard 裁剪，人类玩家说什么都合法，超知内容只在别人感知时包成传闻。席位、GM 与报告一律用剧本角色姓名；选角只给公开人设，内部 id 不进 prompt。
 
-方向引擎已落 G19：`direction.py` 从 L2 面具生成 canon→mask 梯度，ζ_f 只在数据存在时启用阴影反转；三候选经 s∈[1.2,3.2]、F≥0.72、方向对齐带通筛选，被拒原因随 `improv_burst.direction` 落库。保真用 centered OCEAN 规则代理而非向量库，L1 全程只读。
+**确定性与数值**
+- 派生值读取时算不落库；归一化只取五档锚点；F26 是记忆检索，F30 是派生能力，编号不混用。
+- 平票不能用 `max()`（依赖字典插入顺序），要由证据分数或显式规则裁决；`majority_stop=false` 是投满轮次，不是提前 break。
+- 动机指认必须显式提供，不能把「投中凶手」自动算成「动机正确」；分叉 `solvable` 只校验投票机制，不拿玩家是否破案当指标。
+- 线索权重直接 f-string 拼接，不能用 `"|".join(单字符串)`；求解器的 `clue_weights_parseable` 会抓这种退化。
 
-急性越界态已落 G22：`breakout.py` 用 `normal/charged/frenzy` 三态机管理 1–2 轮疯批窗口，入界消耗全局 token（默认每局 1 次）且必须已有 `suppressed_burst`；带通上界按态放宽到 3.6/4.6，但 IR1/IR2/R4/R5 与真相图不变，记忆始终连续。退出一次性结算 exposure_risk +0.3、morale −0.2 与不可回收的关系损失，并在 replay 第 6 节单列「越界时刻」。
+**时序与状态**
+- 私聊与圆桌共用全局自增 `seq`；记忆账本按 `seq` 去重，否则每轮重读事件会重复评价与召回。
+- 分叉落在轮末快照边界（第 k 轮 = 恢复第 k−1 轮末），不能从事件日志现推状态；分叉后校验数值域、信息隔离与可解性。
+- 时间线无时间戳只是 warning，只有真实倒挂才阻断可解性；judge 解析失败按 `confirmed` 处理，不能失败即放行。
 
-匿名行为原型库：`config/archetypes.json` 收录九张只含特质与习惯用语的人物卡，已用 `imms import-archetypes` 注入 `imms.db`（`trait-archetypes-001`）。来源角色名与作品名不入库，姓名由固定种子随机生成；`archetypes.validate_cards()` 用摘要黑名单拦截原名回潮。可用 `imms persona --script-id trait-archetypes-001 --char arch_01 show` 查看特质、证据与习惯用语。见 `docs/MEMORY.md`。
+**摄入与剧本**
+- 骨架先于归一化，LLM 只做槽内摘要；原文没有的句子一律丢弃，补不出的逻辑缺口标缺口，不编造时间与事实。
+- 依赖 `refer/` 的来源必须在目录消失前转成自持 `corpus/`；需要鼠标、实景或图片认物的本子直接 SKIP。
+- manifest 每次 upsert 后重算（不同 SKIP 文件可能哈希相同）；结构化本子 `admit` 之后才调下游 parser，否则门禁原因会被解析异常盖掉。
 
-余波闭环已落 G20：`aftermath.py` 把后悔/圆场/加码三种策略落到既有的关系、情绪、谎言与记忆账本（不新建第二套）。即兴记忆按 `0.6+0.4I` 烙印、τ×3 并带情绪一致标签；自我概念漂移只审计、L1 范数保险丝 0.08；级联传染限 2 跳、逐跳降档并受全局令牌配额约束。
+## 实现落点速览
 
-导演拨盘已落 G21：`imms director --session S --preset shakaiha [--set improv_gain=1.5]` 把 5 个旋钮（戏浓度/混乱度/阴影敏感/泄露率/爆点配额）写入 `session.l0`，运行时按派生值改 θ、策略温度、级联概率、ε 与阴影系数；无拨盘的旧会话保持中性。`retro` 现在输出 10 项 IPS 指标看板（有效即兴率、密度、意外度/保真度均值、OOC 拒绝率、兜底占比、级联深度分布、余波覆盖、人格漂移、可解性保持）。见 `docs/IPS_FUSION.md`。
-
-跨局长期记忆已落 G23：`long_term_memory` 表记录角色对稳定 `player_id` / NPC 的好恶与输赢，`longterm.py` 按 3 天半衰期衰减，低于 0.15 标 `faded`（不删除），再交互会重置时钟并增量强化；局末自动结算，开局把未衰退的好恶注入 L3 关系先验（带证据溯源），L1 不变。可用 `imms memory longterm [--owner X] [--as-of ISO]`、`--settle --session S`、`--forget` 管理。见 `docs/IPS_FUSION.md`。
-
-长期人格面已落 G25：`facets.py` 把「面」作为 L2 派生档案（不回写 L1）。连续面记忆共享、只重排行为权重；分离面切换时真正交换 `beliefs/memory/lie_ledger` 桶并写 `facet_switch` + `memory_gap`，InfoGuard 作用域按面过滤。只存 12 个行为维度，不存临床/流行标签。用 `imms facets register --session S --seat X --facet F --kind continuous|dissociative --dim KEY=VALUE --derived NOTE` 注册，`imms facets switch --facet F`（省略则回基面）切换。至此 IPS 融合链 G17–G25 全部完成。
-
-GM 叙事/导演层：`gm_narrator` 按轮把已公开前情与本轮事件讲成连续场景，并按焦点角色个性调视角；`gm_direction` 让 GM 读到全本真相，在 GM prompt 的「导演视角」段掌握真凶、手法与私怨，同时给各席位注入自己的私人目标、暗线与真凶的隐藏/搅浑水/栽赃策略。导演信息只进各自私有 prompt，公开叙述由 `parse_narration` 拦截事实编号、数值、未公开线索关键词与自造台词；席位 `claimed_facts` 仍由 InfoGuard 裁剪。
-
-每轮 GM 只输出一次场景叙述；「跑偏拉回」是干预而非常规输出，仅在人类玩家把话题带离公开记录且至少两名 AI 席位跟随时触发。选角只展示公开人设与角色姓名，绝不标注真凶；席位 agent 与 GM agent 在协议和报告里一律用剧本里的角色姓名（如「郑可欣」「主持人」），不使用 `ai:<id>`、`actor-xxx` 等内部标识。
-
-复盘首先输出「对局实录（按轮）」：每轮按 GM 叙述 / 跑偏拉回、公开线索、各席位发言（含意图与对象）的顺序展开，随后单列投票段（谁投谁、票数、裁定、GM 揭晓）。原先按角色分组的「内心独白」等内容保留为后续审计与指标明细，不再充当主线叙事。
-
-GM 场景叙述必须带信息：prompt 的「案情事实」段由剧本 brief、public facts、已公开线索及这些线索证实的私有事实组成（数字转成中文措辞），叙述校验会拒绝不含任何案情锚点的空泛文字；回退叙述也至少带一条客观事实。未揭示的真相仍只留在 GM 独知的导演段，线索一旦公开，其证实的事实才进入可讲述范围。
-
-跑偏拉回不再单独生成：每轮只有一次 GM 叙述。检测到「人类把话题带离公开记录且至少两名席位跟随」时，拉回作为「本轮拉回指引」写进同一份叙述 prompt，靠叙事中的具体转场完成，不另起主持词。历史库里的独立 `gm_redirect` 事件在复盘中会折叠回该轮 GM 叙述行。
-
-第一轮剧本杀骨架已落地（P0–P3）：`phases.py` 定义 `intro → self_intro → investigate → discuss → vote → reveal` 六阶段状态机，`runtime.run_phased_session` 编排全程，旧 `run_session` 保持原行为；CLI 用 `imms play --session S --rounds 3 --phased` 跑完整流程。`investigation.py` 提供行动点、线索卡持有与公开/隐藏决定：公开线索进 `revealed_clues` 并由 InfoGuard 解锁事实，隐藏线索只对发现者可见；私聊复用房间机制（`room:<id>` 可见性），GM 不决定线索内容。席位 prompt 新增玩家规则块（第一人称、角色姓名互称、不自曝、不贴脸、不跳车），GM prompt 新增 DM 职责与禁忌。
-
-`replay` 现在是「对局实录（含开场/读本/搜证）→ 主持复盘 → 审计明细」三段式。`gm_debrief.py` 确定性生成 DM 讲述式复盘（铺垫 → 手法/时间线 → 动机/关系 → 互动提问 → 结束语），投对先讲人物关系与动机、投错先讲手法与时间线；真相只在复盘段公开，不调用 LLM。端到端自检 `output/phase_e2e_check.py` 产出 `phase_e2e.json` 与两种分支复盘样本（仅验接线，不论文风）。
-
-P5 真 agent 验收（4 个独立 agent 读 prompt 写回复，无桩）：原生 4 人本 midnight-meeting，人类坐沈巍，5 轮完整阶段流程。结果：六阶段齐备、15 次席位生成 0 回退、GM 9 次调用（3 阶段串场 + 5 场景叙述 + 1 投票揭晓）全部合规、投票 3:1 命中真凶、破解成功。真 GM 叙述按轮累积案情（反锁/无搏斗 → 发绀对心衰 → 奶泡剂 → 抽屉文件 → 平票收束），按角色个性调视角，无数值/真相/票数泄露。产物在 `output/phased_replay.md`、`phased_summary.json`、`phased_protocol/prompts|replies/`。
-
-真跑暴露并修复一个信息边界 bug：席位 prompt 把线索展示串里的 `|logLR:han_ziang=1.5` 直接送给 agent，导致台词念出「一点五」。新增 `infoguard.display_text()` 统一清洗 prompt 展示文本（id 前缀 + logLR 权重），不改变 `claimed_facts` 白名单与数值计算；修复后端到端自检席位 prompt 中 logLR 出现次数为 0。`phased_replay.md` 是修复前真跑的原始记录（`seat_hygiene_driver.py` 可用于复验修复后的席位台词）。
+- **表演与 IPS**：`l4.py`（L4 投影 + OCEAN 中立基线余弦护栏）、`direction.py`（canon→mask 带通筛选）、`breakout.py`（normal/charged/frenzy 令牌窗口）、`aftermath.py`（后悔/圆场/加码，复用既有账本）。见 `docs/IPS_FUSION.md`。
+- **长期记忆与人格面**：`longterm.py`（3 天半衰期，低于 0.15 标 `faded`）、`facets.py`（12 行为维度，分离面切换桶）。命令 `imms memory longterm`、`imms facets register|switch`。见 `docs/MEMORY.md`。
+- **导演拨盘**：`imms director --session S --preset shakaiha [--set improv_gain=1.5]`，5 个旋钮写 `session.l0`；`retro` 输出 10 项 IPS 指标。
+- **GM 叙事与导演视角**：`gm_narrator` 按轮连续叙述且必带案情锚点；`gm_direction` 给 GM 真相简报、给席位私有目标。拉回只在「人类误导且至少两名席位跟随」时并入同一轮叙述，不另起主持词。
+- **阶段化流程**：`phases.py` 六状态机，`imms play --phased`；搜证与私聊进第一轮，`replay` 三段式（实录 → 主持复盘 → 审计明细）。见 `docs/RUNTIME.md`、`docs/JUBENSHA_RULES_AND_GM_PLAN.md`。
+- **Agent 可调用引擎**：`imms engine manifest / query`，四档角色、批量与增量查询、缺口标记、GM-only 审计。见 `docs/ENGINE_CLI.md`。
+- **验收记录**：P5 原生 4 agent 五轮阶段局（3:1 命中真凶、0 回退）产物在 `output/phased_replay.md`、`phased_summary.json`；`phase_e2e_check.py` 是接线自检。该 replay 是修复前的原始记录，复验修复后台词用 `seat_hygiene_driver.py`。

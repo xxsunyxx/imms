@@ -545,3 +545,11 @@
 - `--since-round` 此前会误伤无轮次概念的静态视图（guides/script/gaps），把它们判成 `unchanged_since` 而返回空数据。
 - 现在只对按轮演进的 situation/timeline/scoring/script_locks/degradation 生效；静态视图始终返回。
 - 新增 1 项回归测试；全量 361 unittest 通过。
+
+## 2026-11-29 · #146–#147 LLM 提案式意图/对象 + 文档收束
+
+- `llm.parse_speech` 新增可选白名单参数：LLM 可提案 `intent` / `target`，合法才覆盖引擎建议，缺失或非法静默回退；原有三参调用行为不变。claimed_facts 白名单、120 字截断、emotion 截断全部保留。
+- `prompt_engine` 的意图块改为「引擎建议，可声明调整」并列出可选值；输出格式增加可选 `intent` / `target` 字段。
+- runtime 在 `_guard` 之前采纳提案（矛盾优先路径锁定引擎值），InfoGuard / 阶段门禁 / 剧本锁仍可强制 `deflect`；落库 target 一律是内部 seat id，显示名经反查解析。
+- 新增 4 项解析层测试 + 3 项端到端测试；全量 368 unittest 通过。
+- 文档收束：README「已踩过的坑」按信息边界/确定性/时序/摄入四类归并，一次性 bug 指向 commit.log；混入坑章节的功能说明合并为「实现落点速览」。同步 `docs/RUNTIME.md` 与 README 的 LLM 契约描述。commit.log 与 workspace memory 保持 append-only，不删历史。

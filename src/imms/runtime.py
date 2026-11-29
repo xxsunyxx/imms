@@ -913,8 +913,10 @@ def run_session(conn, session_id, rounds=3, scripted=None, seed=42, llm_name=Non
                 target_id = max(state["suspicion"], key=state["suspicion"].get) if state["suspicion"] else None
                 # G10: an unresolved contradiction from an earlier round is
                 # raised first.  It only changes which already-known conflict
-                # is voiced; it never adds a fact or invents a quote.
-                if pending and pending.get("subject") in state["suspicion"]:
+                # is voiced; it never adds a fact or invents a quote.  This
+                # path is engine-owned: the LLM may not override intent/target.
+                pending_forced = bool(pending and pending.get("subject") in state["suspicion"])
+                if pending_forced:
                     intent = "accuse"
                     target_id = pending["subject"]
                 target_name = seat_names.get(target_id, target_id) or "在座各位"
@@ -933,7 +935,7 @@ def run_session(conn, session_id, rounds=3, scripted=None, seed=42, llm_name=Non
                     "emotion_shown": "平静",
                     "lie_id": None,
                 }
-                if pending and pending.get("subject") in state["suspicion"]:
+                if pending_forced:
                     raised_conflict = pending
                     act["utterance"] = f"{target_name}，你前后的说法有矛盾。"
                     act["claimed_facts"] = []
@@ -1038,6 +1040,11 @@ def run_session(conn, session_id, rounds=3, scripted=None, seed=42, llm_name=Non
                         perceived=perceived.get(seat_id, {}),
                         style_parts=style_parts,
                         guides=guides,
+                        intent_options=INTENTS if not pending_forced else None,
+                        target_options=(
+                            [seat_names[s] for s in all_seats if seat_names.get(s)]
+                            if not pending_forced else None
+                        ),
                     )
                     dir_lines = directions.get(state["character_id"]) or []
                     prompt = gm_direction.inject_seat(prompt, dir_lines)
@@ -1052,7 +1059,12 @@ def run_session(conn, session_id, rounds=3, scripted=None, seed=42, llm_name=Non
                         # speech prompt belongs to (harmless no-op otherwise).
                         if hasattr(speaker, "bind"):
                             speaker.bind(round_no, seat_id, intent)
-                        generated = llm.parse_speech(speaker.generate(prompt), allowed, intent)
+                        generated = llm.parse_speech(
+                            speaker.generate(prompt), allowed, intent,
+                            allowed_intents=INTENTS if not pending_forced else None,
+                            target_names=seat_names, engine_target=target_id,
+                            allow_override=not pending_forced,
+                        )
                         # Mid gate: post-generation cosine proxy audit.
                         audit = speech_style.audit(generated["utterance"],
                                                    speech_style.extract_fingerprint(
@@ -1068,6 +1080,21 @@ def run_session(conn, session_id, rounds=3, scripted=None, seed=42, llm_name=Non
                         act["utterance"] = generated["utterance"]
                         act["emotion_shown"] = generated["emotion_shown"]
                         act["claimed_facts"] = generated["claimed_facts"]
+                        # The model's intent/target are proposals validated by
+                        # parse_speech.  Adopt them before every output guard so
+                        # InfoGuard / stage gates / script locks still get the
+                        # final say (they may force act_type back to deflect).
+                        chosen_intent = generated.get("act_type")
+                        if chosen_intent and chosen_intent != act["act_type"]:
+                            act["act_type"] = chosen_intent
+                            act["intent"] = chosen_intent
+                            if not raised_conflict:
+                                act["inner_intent"] = (
+                                    f"意图={chosen_intent}；怀疑最高={target_name}"
+                                )
+                        chosen_target = generated.get("target")
+                        if chosen_target is not None and not raised_conflict:
+                            act["target"] = chosen_target
                         llm_stats["generated"] += 1
                     except llm.LLMError as exc:
                         llm_stats["fallback"] += 1
