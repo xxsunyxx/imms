@@ -11,6 +11,7 @@ from . import branch as branch_mod
 from . import corpus as corpus_mod
 from . import persona_cast as persona_cast_mod
 from . import persona_blend as persona_blend_mod
+from . import evidence_seed as evidence_seed_mod
 from . import profile as profile_mod
 from . import prompt_engine as prompt_mod
 from . import random_source as random_mod
@@ -124,6 +125,16 @@ def build_parser():
     )
     restore_p.add_argument("--script-id", required=True)
 
+    seed_p = sub.add_parser(
+        "persona-seed",
+        help="Generate assignment evidence from a script's own verbatim text",
+    )
+    seed_p.add_argument("--script-id")
+    seed_p.add_argument("--all", action="store_true", help="Seed every script with L1 rows")
+    seed_p.add_argument("--force", action="store_true",
+                        help="Also seed scripts that already carry canon_evidence")
+    seed_p.add_argument("--dry-run", action="store_true")
+
     der_p = sub.add_parser("derive", help="Compute a derived ability without persisting it")
     der_p.add_argument("--script-id", required=True)
     der_p.add_argument("--char", required=True)
@@ -230,6 +241,8 @@ def build_parser():
     r_export = repo_sp.add_parser("export", help="Write one script envelope to YAML")
     r_export.add_argument("--script-id", required=True)
     r_export.add_argument("--out")
+    r_export.add_argument("--latest-only", action="store_true",
+                          help="Drop superseded persona_l1 versions (no corrected values leak)")
     r_import = repo_sp.add_parser("import", help="Rehydrate a YAML envelope into this DB")
     r_import.add_argument("--file", required=True)
     r_validate = repo_sp.add_parser("validate", help="Validate envelopes without mutation")
@@ -618,6 +631,20 @@ def main(argv=None):
                 conn, args.script_id, CONFIG,
             ))
 
+        elif args.cmd == "persona-seed":
+            if bool(args.all) == bool(args.script_id):
+                raise ValueError("ERR_SEED_NEED_SCRIPT_OR_ALL")
+            if args.all:
+                ids = [r["script_id"] for r in db_mod.list_scripts(conn)]
+                print_json([evidence_seed_mod.apply(
+                    conn, sid, CONFIG, dry_run=args.dry_run, force=args.force,
+                ) for sid in ids])
+            else:
+                print_json(evidence_seed_mod.apply(
+                    conn, args.script_id, CONFIG,
+                    dry_run=args.dry_run, force=args.force,
+                ))
+
         elif args.cmd == "derive":
             value = derive_mod.derive_from_db(conn, args.script_id, args.char, args.key)
             print_json({"key": args.key, "value": round(value, 4)})
@@ -748,7 +775,9 @@ def main(argv=None):
                 print_json(result)
             elif action == "export":
                 print_json({"yaml_path": scriptrepo_mod.export_to(
-                    conn, args.script_id, args.out)})
+                    conn, args.script_id, args.out,
+                    latest_only=args.latest_only,
+                )})
             elif action == "import":
                 print_json(scriptrepo_mod.import_from(conn, args.file))
             elif action == "validate":

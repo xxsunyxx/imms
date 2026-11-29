@@ -165,7 +165,7 @@ imms core state --session C01-s001 --key persona_blend_trace --as gm:host
 
 注意顺序：`persona-cast --persist` 需要一个已存在的 session，必须先 `assemble` 再覆盖，反过来会报 `ERR_SESSION_NOT_FOUND`。
 
-- 若某键的 assigned 缺证据，`compose` 用底座值（`base_only`）；底座也没有就跳过，走运行时中性默认。文本槽（personality / speaking_style / lexicon）优先用剧本自己的 verbatim，其次用卡的习惯用语——都是已存文本，不生成新形容词（文本槽是二选一，不做加权）。
+- 若某键的 assigned 缺证据，`compose` 用底座值（`base_only`）；底座也没有就跳过，走运行时中性默认。文本槽（personality / speaking_style / lexicon / trait.tags / speech.habit_phrases）做**受控复合**：剧本自己的 verbatim 在前、卡的习惯用语在后，相同片段只留一次；数值键才做 70/30 加权，文本不加权、不生成新形容词。
 - 老会话没有 cast 计划时保持原 L1 不变；配置里没有原型卡时 `assemble` 记 `persona_cast_status=unavailable` 并跳过注入，行为零变化。
 - 席位姓名始终是剧本角色名；卡只借行为锚点和 verbatim 用语，卡的来源身份不进角色卡。
 
@@ -174,3 +174,7 @@ imms core state --session C01-s001 --key persona_blend_trace --as gm:host
 ## 7. 剧本证据提取（赋予层的写入路径）
 
 `imms persona-evidence --script-id C01 --file ev.json`：agent 读剧本提出 `key/raw_e/quote/locator`，引擎逐条校验后追加新 L1 版本并同步 YAML 信封。JSON 形如 `{"evidence": [{"character_id":"c01_r01","key":"OCEAN.C","raw_e":0.7,"quote":"誓死维护年会流程公正","locator":"stance"}]}`。`locator` 必须是角色文本字段；`quote` 必须逐字命中该字段（只忽略 markdown 装饰和空白）；`key` 必须在标准 L1 键内，`raw_e` 必须是 `anchors.json` 五档之一；内部事实 id、`logLR`、诊断标签一律拒绝。被拒条目进 `rejected` 报告，不静默丢弃。
+
+批量确定性路径 `imms persona-seed --script-id C01 [--dry-run]`（或 `--all`）用 `config/evidence_rules.json` 的显式词典从角色原文抽行为片段，逐字引文经同一套 `l1_extract` 校验后才写新版本。每条规则引用 `anchors.json` 的一个档位描述；一句可拆成多个不同片段（与 O09 人工证据同构），但同一片段只计一次，且一个键至少两条独立引文才产出数值。已有 `canon_evidence` 的剧本默认跳过（`--force` 覆盖）。**覆盖率刻意保守**：盒装本大多只有模板化的短 stance，`hide_hunt` 全是同一句套话（用了就等于给所有角色编造相同证据），因此只有原文确有独立行为句的角色会被赋值，其余在 `gaps` 里标 `insufficient_verbatim_quotes` 并保持 null。这是「缺证据不编造」的直接结果，不是待修复的覆盖率 bug。
+
+`imms repo export --script-id C01 --latest-only` 只导出每个 `(character_id, key)` 的最高版本，避免把已修正的旧值（如 C01 v2 的原型卡文本槽）带进分发包；正式仓库默认全版本导出以保留审计轨迹。

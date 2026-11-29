@@ -607,3 +607,11 @@
 - 文档修正：README / NORMALIZATION 改为先 `assemble` 再可选 cast 覆盖；明确文本槽是 assigned 优先的二选一（不加权）；ENGINE_CLI 补 persona 视图。
 - 端到端：C01 自动 cast arch_01/arch_04，两席位 OCEAN 有真实差异，开本前后 L1 版本 5→5 不变；`imms.db` 与 `corpus.db` 均从配置读到 9 张卡。
 - 测试：persona 13 项、engine 18 项；全量 405 unittest 通过。
+
+## 2026-11-29（剩余缺口收尾）
+- `repo export --latest-only`：只导出每个 (character_id, key) 最高版本的 persona_l1，防止已修正的旧值（C01 v2 原型卡文本槽）被导入复活；正式仓库默认仍全版本导出保留审计。新增 2 项回归。
+- 文本槽由「二选一」改为受控复合：剧本 verbatim 在前、卡的习惯用语在后，相同片段去重；不生成新形容词、不加权。数值键仍 70/30。新增 1 项回归。
+- 新增 `config/evidence_rules.json` + `src/imms/evidence_seed.py` + `persona-seed` 命令：从角色原文按显式词典抽行为片段，逐字引文经 `l1_extract` 校验后写新 L1 版本。一句可拆多个独立片段（同 O09 人工证据结构），每键至少两条引文才出值；已有 canon_evidence 默认跳过。
+- 关键取舍：`hide_hunt` 全库都是同一句模板套话，用它等于给所有角色编造相同证据，明确排除。规则覆盖率刻意保守——全库只有 8 本（C01/C02/C03/C04/C08/O01/O10/O19）确有独立行为句可提取，已写入新版本并同步 YAML；其余在 `gaps` 标 `insufficient_verbatim_quotes` 保持 null，不为了覆盖率编造。
+- 实测：8 本最新层均有非 null 的 canon_extract 值（如 C02 OCEAN.A=0.3、O19 OCEAN.C=0.9），YAML 信封与 DB 版本一致。新增 3 项回归。
+- 全量 411 unittest 通过。

@@ -118,7 +118,23 @@ ontology:
     personality: 誓死维护年会流程公正、要把怪券查个水落石出
     speaking_style: 「我是 摸鱼·甄划水，誓死维护年会流程公正、要把怪券查个水落石出。」
     lexicon: ''
-    canon_evidence: []
+    canon_evidence:
+    - key: OCEAN.C
+      raw_e: 0.1
+      quote: 摸鱼界劳
+      locator: role
+    - key: OCEAN.C
+      raw_e: 0.9
+      quote: 誓死维护
+      locator: stance
+    - key: OCEAN.C
+      raw_e: 0.9
+      quote: 查个水落石出
+      locator: stance
+    - key: OCEAN.C
+      raw_e: 0.1
+      quote: 摸鱼·甄
+      locator: intro
     known_fact_ids:
     - f_c01_s01
     is_victim: false
@@ -298,6 +314,12 @@ persona_l1:
   created_at: '2026-11-29T04:15:19+00:00'
 - script_id: C01
   character_id: c01_r01
+  key: OCEAN.C
+  extraction_version: 5
+  data_json: '{"key": "OCEAN.C", "value": 0.5, "layer": "L1", "scope": "self", "domain": [0, 1], "visibility": "self", "confidence": 0.0, "source": "canon_extract", "evidence": [{"source_id": "ev_c01_r01_001", "quote": "摸鱼界劳", "locator": "role", "weight": 1.0, "anchor_bin": 0.1}, {"source_id": "ev_c01_r01_002", "quote": "誓死维护", "locator": "stance", "weight": 1.0, "anchor_bin": 0.9}, {"source_id": "ev_c01_r01_003", "quote": "查个水落石出", "locator": "stance", "weight": 1.0, "anchor_bin": 0.9}, {"source_id": "ev_c01_r01_004", "quote": "摸鱼·甄", "locator": "intro", "weight": 1.0, "anchor_bin": 0.1}], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": null}'
+  created_at: '2026-11-29T06:27:57+00:00'
+- script_id: C01
+  character_id: c01_r01
   key: OCEAN.E
   extraction_version: 1
   data_json: '{"key": "OCEAN.E", "value": null, "layer": "L1", "scope": "self", "domain": [0, 1], "visibility": "self", "confidence": 0.0, "source": "canon_extract", "evidence": [], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": "missing_evidence"}'
@@ -424,6 +446,12 @@ persona_l1:
   created_at: '2026-11-29T04:15:19+00:00'
 - script_id: C01
   character_id: c01_r01
+  key: lexicon
+  extraction_version: 5
+  data_json: '{"key": "lexicon", "value": null, "layer": "L1", "scope": "self", "domain": null, "visibility": "self", "confidence": 0.0, "source": "script_text", "evidence": [], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": "missing_evidence"}'
+  created_at: '2026-11-29T06:27:57+00:00'
+- script_id: C01
+  character_id: c01_r01
   key: personality
   extraction_version: 2
   data_json: '{"key": "personality", "value": "雄辩，冷静观察，孤独疏离，理念实验，阅读成癖，厌恶重复劳动", "layer": "L1", "scope": "self", "domain": null, "visibility": "self", "confidence": 1.0, "source": "archetype_card", "evidence": [{"source_id": "arc_arch_03_personality", "quote": "雄辩，冷静观察，孤独疏离，理念实验，阅读成癖，厌恶重复劳动", "locator": "archetype:arch_03.traits", "weight": 1.0}], "updated_at_round": 0, "updated_by": "pipeline:persona_cast", "locked": true, "extraction_version": 1, "reason": null}'
@@ -440,6 +468,12 @@ persona_l1:
   extraction_version: 4
   data_json: '{"key": "personality", "value": "誓死维护年会流程公正、要把怪券查个水落石出", "layer": "L1", "scope": "self", "domain": null, "visibility": "self", "confidence": 1.0, "source": "script_text", "evidence": [{"source_id": "txt_characters[c01_r01].personality", "quote": "誓死维护年会流程公正、要把怪券查个水落石出", "locator": "characters[c01_r01].personality", "weight": 1.0}], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": null}'
   created_at: '2026-11-29T04:15:19+00:00'
+- script_id: C01
+  character_id: c01_r01
+  key: personality
+  extraction_version: 5
+  data_json: '{"key": "personality", "value": "誓死维护年会流程公正、要把怪券查个水落石出", "layer": "L1", "scope": "self", "domain": null, "visibility": "self", "confidence": 1.0, "source": "script_text", "evidence": [{"source_id": "txt_characters[c01_r01].personality", "quote": "誓死维护年会流程公正、要把怪券查个水落石出", "locator": "characters[c01_r01].personality", "weight": 1.0}], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": null}'
+  created_at: '2026-11-29T06:27:57+00:00'
 - script_id: C01
   character_id: c01_r01
   key: physique
@@ -532,6 +566,12 @@ persona_l1:
   created_at: '2026-11-29T04:15:19+00:00'
 - script_id: C01
   character_id: c01_r01
+  key: speaking_style
+  extraction_version: 5
+  data_json: '{"key": "speaking_style", "value": "「我是 摸鱼·甄划水，誓死维护年会流程公正、要把怪券查个水落石出。」", "layer": "L1", "scope": "self", "domain": null, "visibility": "self", "confidence": 1.0, "source": "script_text", "evidence": [{"source_id": "txt_characters[c01_r01].speaking_style", "quote": "「我是 摸鱼·甄划水，誓死维护年会流程公正、要把怪券查个水落石出。」", "locator": "characters[c01_r01].speaking_style", "weight": 1.0}], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": null}'
+  created_at: '2026-11-29T06:27:57+00:00'
+- script_id: C01
+  character_id: c01_r01
   key: speech.habit_phrases
   extraction_version: 2
   data_json: '{"key": "speech.habit_phrases", "value": ["爱的反面不是恨，是冷漠。", "我喜欢看人如何做选择。", "审判不是我的爱好。", "让我们把话说清楚。"], "layer": "L1", "scope": "self", "domain": "list", "visibility": "self", "confidence": 0.7, "source": "canon_extract", "evidence": [{"source_id": "ev_arch_03_speech.habit_phrases_01", "quote": "爱的反面不是恨，是冷漠。", "locator": "web_public_profile:arch_03:habits", "weight": 1.0}, {"source_id": "ev_arch_03_speech.habit_phrases_02", "quote": "我喜欢看人如何做选择。", "locator": "web_public_profile:arch_03:habits", "weight": 1.0}, {"source_id": "ev_arch_03_speech.habit_phrases_03", "quote": "审判不是我的爱好。", "locator": "web_public_profile:arch_03:habits", "weight": 1.0}, {"source_id": "ev_arch_03_speech.habit_phrases_04", "quote": "让我们把话说清楚。", "locator": "web_public_profile:arch_03:habits", "weight": 1.0}], "updated_at_round": 0, "updated_by": "pipeline:archetypes", "locked": true, "extraction_version": 1}'
@@ -610,6 +650,12 @@ persona_l1:
   created_at: '2026-11-29T04:15:19+00:00'
 - script_id: C01
   character_id: c01_r02
+  key: OCEAN.A
+  extraction_version: 5
+  data_json: '{"key": "OCEAN.A", "value": null, "layer": "L1", "scope": "self", "domain": [0, 1], "visibility": "self", "confidence": 0.0, "source": "canon_extract", "evidence": [], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": "missing_evidence"}'
+  created_at: '2026-11-29T06:27:57+00:00'
+- script_id: C01
+  character_id: c01_r02
   key: OCEAN.C
   extraction_version: 1
   data_json: '{"key": "OCEAN.C", "value": null, "layer": "L1", "scope": "self", "domain": [0, 1], "visibility": "self", "confidence": 0.0, "source": "canon_extract", "evidence": [], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": "missing_evidence"}'
@@ -632,6 +678,12 @@ persona_l1:
   extraction_version: 4
   data_json: '{"key": "OCEAN.C", "value": null, "layer": "L1", "scope": "self", "domain": [0, 1], "visibility": "self", "confidence": 0.0, "source": "canon_extract", "evidence": [], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": "missing_evidence"}'
   created_at: '2026-11-29T04:15:19+00:00'
+- script_id: C01
+  character_id: c01_r02
+  key: OCEAN.C
+  extraction_version: 5
+  data_json: '{"key": "OCEAN.C", "value": null, "layer": "L1", "scope": "self", "domain": [0, 1], "visibility": "self", "confidence": 0.0, "source": "canon_extract", "evidence": [], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": "missing_evidence"}'
+  created_at: '2026-11-29T06:27:57+00:00'
 - script_id: C01
   character_id: c01_r02
   key: OCEAN.E
@@ -658,6 +710,12 @@ persona_l1:
   created_at: '2026-11-29T04:15:19+00:00'
 - script_id: C01
   character_id: c01_r02
+  key: OCEAN.E
+  extraction_version: 5
+  data_json: '{"key": "OCEAN.E", "value": null, "layer": "L1", "scope": "self", "domain": [0, 1], "visibility": "self", "confidence": 0.0, "source": "canon_extract", "evidence": [], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": "missing_evidence"}'
+  created_at: '2026-11-29T06:27:57+00:00'
+- script_id: C01
+  character_id: c01_r02
   key: OCEAN.N
   extraction_version: 1
   data_json: '{"key": "OCEAN.N", "value": null, "layer": "L1", "scope": "self", "domain": [0, 1], "visibility": "self", "confidence": 0.0, "source": "canon_extract", "evidence": [], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": "missing_evidence"}'
@@ -680,6 +738,12 @@ persona_l1:
   extraction_version: 4
   data_json: '{"key": "OCEAN.N", "value": null, "layer": "L1", "scope": "self", "domain": [0, 1], "visibility": "self", "confidence": 0.0, "source": "canon_extract", "evidence": [], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": "missing_evidence"}'
   created_at: '2026-11-29T04:15:19+00:00'
+- script_id: C01
+  character_id: c01_r02
+  key: OCEAN.N
+  extraction_version: 5
+  data_json: '{"key": "OCEAN.N", "value": null, "layer": "L1", "scope": "self", "domain": [0, 1], "visibility": "self", "confidence": 0.0, "source": "canon_extract", "evidence": [], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": "missing_evidence"}'
+  created_at: '2026-11-29T06:27:57+00:00'
 - script_id: C01
   character_id: c01_r02
   key: OCEAN.O
@@ -706,6 +770,12 @@ persona_l1:
   created_at: '2026-11-29T04:15:19+00:00'
 - script_id: C01
   character_id: c01_r02
+  key: OCEAN.O
+  extraction_version: 5
+  data_json: '{"key": "OCEAN.O", "value": null, "layer": "L1", "scope": "self", "domain": [0, 1], "visibility": "self", "confidence": 0.0, "source": "canon_extract", "evidence": [], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": "missing_evidence"}'
+  created_at: '2026-11-29T06:27:57+00:00'
+- script_id: C01
+  character_id: c01_r02
   key: health
   extraction_version: 1
   data_json: '{"key": "health", "value": null, "layer": "L1", "scope": "self", "domain": [0, 1], "visibility": "self", "confidence": 0.0, "source": "canon_extract", "evidence": [], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": "missing_evidence"}'
@@ -728,6 +798,12 @@ persona_l1:
   extraction_version: 4
   data_json: '{"key": "health", "value": null, "layer": "L1", "scope": "self", "domain": [0, 1], "visibility": "self", "confidence": 0.0, "source": "canon_extract", "evidence": [], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": "missing_evidence"}'
   created_at: '2026-11-29T04:15:19+00:00'
+- script_id: C01
+  character_id: c01_r02
+  key: health
+  extraction_version: 5
+  data_json: '{"key": "health", "value": null, "layer": "L1", "scope": "self", "domain": [0, 1], "visibility": "self", "confidence": 0.0, "source": "canon_extract", "evidence": [], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": "missing_evidence"}'
+  created_at: '2026-11-29T06:27:57+00:00'
 - script_id: C01
   character_id: c01_r02
   key: identity.name
@@ -760,6 +836,12 @@ persona_l1:
   created_at: '2026-11-29T04:15:19+00:00'
 - script_id: C01
   character_id: c01_r02
+  key: lexicon
+  extraction_version: 5
+  data_json: '{"key": "lexicon", "value": null, "layer": "L1", "scope": "self", "domain": null, "visibility": "self", "confidence": 0.0, "source": "script_text", "evidence": [], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": "missing_evidence"}'
+  created_at: '2026-11-29T06:27:57+00:00'
+- script_id: C01
+  character_id: c01_r02
   key: personality
   extraction_version: 2
   data_json: '{"key": "personality", "value": "彬彬有礼，极端残酷，绝对忠诚，过度解读，谋略家，对内温柔", "layer": "L1", "scope": "self", "domain": null, "visibility": "self", "confidence": 1.0, "source": "archetype_card", "evidence": [{"source_id": "arc_arch_08_personality", "quote": "彬彬有礼，极端残酷，绝对忠诚，过度解读，谋略家，对内温柔", "locator": "archetype:arch_08.traits", "weight": 1.0}], "updated_at_round": 0, "updated_by": "pipeline:persona_cast", "locked": true, "extraction_version": 1, "reason": null}'
@@ -776,6 +858,12 @@ persona_l1:
   extraction_version: 4
   data_json: '{"key": "personality", "value": "只想中奖、领奖、准点下班，谁拦他谁就是耽误他追剧", "layer": "L1", "scope": "self", "domain": null, "visibility": "self", "confidence": 1.0, "source": "script_text", "evidence": [{"source_id": "txt_characters[c01_r02].personality", "quote": "只想中奖、领奖、准点下班，谁拦他谁就是耽误他追剧", "locator": "characters[c01_r02].personality", "weight": 1.0}], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": null}'
   created_at: '2026-11-29T04:15:19+00:00'
+- script_id: C01
+  character_id: c01_r02
+  key: personality
+  extraction_version: 5
+  data_json: '{"key": "personality", "value": "只想中奖、领奖、准点下班，谁拦他谁就是耽误他追剧", "layer": "L1", "scope": "self", "domain": null, "visibility": "self", "confidence": 1.0, "source": "script_text", "evidence": [{"source_id": "txt_characters[c01_r02].personality", "quote": "只想中奖、领奖、准点下班，谁拦他谁就是耽误他追剧", "locator": "characters[c01_r02].personality", "weight": 1.0}], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": null}'
+  created_at: '2026-11-29T06:27:57+00:00'
 - script_id: C01
   character_id: c01_r02
   key: physique
@@ -800,6 +888,12 @@ persona_l1:
   extraction_version: 4
   data_json: '{"key": "physique", "value": null, "layer": "L1", "scope": "self", "domain": [0, 1], "visibility": "self", "confidence": 0.0, "source": "canon_extract", "evidence": [], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": "missing_evidence"}'
   created_at: '2026-11-29T04:15:19+00:00'
+- script_id: C01
+  character_id: c01_r02
+  key: physique
+  extraction_version: 5
+  data_json: '{"key": "physique", "value": null, "layer": "L1", "scope": "self", "domain": [0, 1], "visibility": "self", "confidence": 0.0, "source": "canon_extract", "evidence": [], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": "missing_evidence"}'
+  created_at: '2026-11-29T06:27:57+00:00'
 - script_id: C01
   character_id: c01_r02
   key: skill_set.observation
@@ -826,6 +920,12 @@ persona_l1:
   created_at: '2026-11-29T04:15:19+00:00'
 - script_id: C01
   character_id: c01_r02
+  key: skill_set.observation
+  extraction_version: 5
+  data_json: '{"key": "skill_set.observation", "value": null, "layer": "L1", "scope": "self", "domain": [0, 10], "visibility": "self", "confidence": 0.0, "source": "canon_extract", "evidence": [], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": "missing_evidence"}'
+  created_at: '2026-11-29T06:27:57+00:00'
+- script_id: C01
+  character_id: c01_r02
   key: skill_set.reasoning
   extraction_version: 1
   data_json: '{"key": "skill_set.reasoning", "value": null, "layer": "L1", "scope": "self", "domain": [0, 10], "visibility": "self", "confidence": 0.0, "source": "canon_extract", "evidence": [], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": "missing_evidence"}'
@@ -850,6 +950,12 @@ persona_l1:
   created_at: '2026-11-29T04:15:19+00:00'
 - script_id: C01
   character_id: c01_r02
+  key: skill_set.reasoning
+  extraction_version: 5
+  data_json: '{"key": "skill_set.reasoning", "value": null, "layer": "L1", "scope": "self", "domain": [0, 10], "visibility": "self", "confidence": 0.0, "source": "canon_extract", "evidence": [], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": "missing_evidence"}'
+  created_at: '2026-11-29T06:27:57+00:00'
+- script_id: C01
+  character_id: c01_r02
   key: speaking_style
   extraction_version: 2
   data_json: '{"key": "speaking_style", "value": "请允许我为您补全推演。；一切都在您的布局之中。；这是我的一点拙见。；对客人要以礼相待。", "layer": "L1", "scope": "self", "domain": null, "visibility": "self", "confidence": 1.0, "source": "archetype_card", "evidence": [{"source_id": "arc_arch_08_speaking_style", "quote": "请允许我为您补全推演。；一切都在您的布局之中。；这是我的一点拙见。；对客人要以礼相待。", "locator": "archetype:arch_08.speech_habits", "weight": 1.0}], "updated_at_round": 0, "updated_by": "pipeline:persona_cast", "locked": true, "extraction_version": 1, "reason": null}'
@@ -866,6 +972,12 @@ persona_l1:
   extraction_version: 4
   data_json: '{"key": "speaking_style", "value": "「我是 锦鲤·郝运来，只想中奖、领奖、准点下班，谁拦他谁就是耽误他追剧。」", "layer": "L1", "scope": "self", "domain": null, "visibility": "self", "confidence": 1.0, "source": "script_text", "evidence": [{"source_id": "txt_characters[c01_r02].speaking_style", "quote": "「我是 锦鲤·郝运来，只想中奖、领奖、准点下班，谁拦他谁就是耽误他追剧。」", "locator": "characters[c01_r02].speaking_style", "weight": 1.0}], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": null}'
   created_at: '2026-11-29T04:15:19+00:00'
+- script_id: C01
+  character_id: c01_r02
+  key: speaking_style
+  extraction_version: 5
+  data_json: '{"key": "speaking_style", "value": "「我是 锦鲤·郝运来，只想中奖、领奖、准点下班，谁拦他谁就是耽误他追剧。」", "layer": "L1", "scope": "self", "domain": null, "visibility": "self", "confidence": 1.0, "source": "script_text", "evidence": [{"source_id": "txt_characters[c01_r02].speaking_style", "quote": "「我是 锦鲤·郝运来，只想中奖、领奖、准点下班，谁拦他谁就是耽误他追剧。」", "locator": "characters[c01_r02].speaking_style", "weight": 1.0}], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": null}'
+  created_at: '2026-11-29T06:27:57+00:00'
 - script_id: C01
   character_id: c01_r02
   key: speech.habit_phrases
@@ -908,6 +1020,12 @@ persona_l1:
   extraction_version: 4
   data_json: '{"key": "values.honesty", "value": null, "layer": "L1", "scope": "self", "domain": [0, 1], "visibility": "self", "confidence": 0.0, "source": "canon_extract", "evidence": [], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": "missing_evidence"}'
   created_at: '2026-11-29T04:15:19+00:00'
+- script_id: C01
+  character_id: c01_r02
+  key: values.honesty
+  extraction_version: 5
+  data_json: '{"key": "values.honesty", "value": null, "layer": "L1", "scope": "self", "domain": [0, 1], "visibility": "self", "confidence": 0.0, "source": "canon_extract", "evidence": [], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": "missing_evidence"}'
+  created_at: '2026-11-29T06:27:57+00:00'
 - script_id: C01
   character_id: c01_r02
   key: values.justice

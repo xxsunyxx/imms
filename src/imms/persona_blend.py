@@ -105,12 +105,16 @@ def _snap(value):
     return min(ANCHORS, key=lambda anchor: abs(anchor - float(value)))
 
 
-def _text(value):
+def _parts(value):
+    """Split a stored text slot into verbatim segments (no rewriting)."""
     if value is None:
-        return ""
-    if isinstance(value, (list, tuple)):
-        return "；".join(str(v) for v in value if v)
-    return str(value).strip()
+        return []
+    items = value if isinstance(value, (list, tuple)) else [value]
+    return [str(v).strip() for v in items if str(v).strip()]
+
+
+def _join(value):
+    return "；".join(_parts(value))
 
 
 def compose(conn, session_doc):
@@ -157,16 +161,23 @@ def compose(conn, session_doc):
             merged[key] = value
             detail[key] = {"base": b, "assigned": a, "result": value, "mode": mode}
         for key in TEXT_KEYS:
-            b, a = _text(base.get(key)), _text(assigned.get(key))
-            # The card supplies the speech habits; the script's own persona
-            # text (when present) leads the character description.  Both are
-            # verbatim stored text -- no generated adjectives.
-            value = a or b
-            if not value:
+            # Composition, not selection: the script's own verbatim comes
+            # first, the card's stored habits are appended, duplicates drop.
+            # Nothing is generated or paraphrased here.
+            seen = []
+            for part in _parts(assigned.get(key)) + _parts(base.get(key)):
+                if part not in seen:
+                    seen.append(part)
+            if not seen:
                 continue
+            value = "；".join(seen)
             merged[key] = value
-            detail[key] = {"base": b, "assigned": a, "result": value,
-                           "mode": "assigned" if a else "base"}
+            mode = ("composed" if _parts(assigned.get(key)) and _parts(base.get(key))
+                    else "assigned" if _parts(assigned.get(key)) else "base")
+            detail[key] = {
+                "base": _join(base.get(key)), "assigned": _join(assigned.get(key)),
+                "result": value, "mode": mode,
+            }
         views[cid] = merged
         trace["seats"][cid] = {"archetype": card_id, "keys": detail}
     return views, trace

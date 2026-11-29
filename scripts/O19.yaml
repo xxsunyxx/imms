@@ -1,8 +1,8 @@
 envelope_version: '1.0'
 script_id: O19
 title: 打卡代刷：同秒双刷
-created_at: ''
-source_files: &id001
+created_at: '2026-11-29T06:28:05+00:00'
+source_files:
 - refer\mystery-scripts-100\盒装本\O19_打卡代刷：同秒双刷\本盒完整内容.md
 - refer\mystery-scripts-100\盒装本\O19_打卡代刷：同秒双刷\封面.png
 - refer\mystery-scripts-100\盒装本\O19_打卡代刷：同秒双刷\线索卡.png
@@ -126,7 +126,15 @@ ontology:
     personality: 摊手「就帮刷了一次，至于嘛」
     speaking_style: 「我是 双刷·方 P5，摊手「就帮刷了一次，至于嘛」。」
     lexicon: ''
-    canon_evidence: []
+    canon_evidence:
+    - key: OCEAN.C
+      raw_e: 0.9
+      quote: 绝不交出
+      locator: goals
+    - key: OCEAN.C
+      raw_e: 0.9
+      quote: 绝不让全
+      locator: goals
     known_fact_ids:
     - f_o19_s01
     is_victim: false
@@ -243,7 +251,12 @@ ontology:
     culprit_basis: truth_text_name_frequency
     role_kind: core_truth_bearer
     has_murder: false
-  source_files: *id001
+  source_files:
+  - refer\mystery-scripts-100\盒装本\O19_打卡代刷：同秒双刷\本盒完整内容.md
+  - refer\mystery-scripts-100\盒装本\O19_打卡代刷：同秒双刷\封面.png
+  - refer\mystery-scripts-100\盒装本\O19_打卡代刷：同秒双刷\线索卡.png
+  - refer\mystery-scripts-100\盒装本\O19_打卡代刷：同秒双刷\角色卡\双刷·方 P5.png
+  - refer\mystery-scripts-100\盒装本\O19_打卡代刷：同秒双刷\角色卡\外勤·俞 P5.png
   timeline_provenance:
   - line: 考勤系统跳出一条异常：某天 08:59:57，两张工牌在同一台闸机同秒刷过。
     source_field: truth_graph
@@ -266,6 +279,12 @@ persona_l1:
   created_at: '2026-11-25T04:03:47+00:00'
 - script_id: O19
   character_id: o19_r01
+  key: OCEAN.C
+  extraction_version: 2
+  data_json: '{"key": "OCEAN.C", "value": 0.9, "layer": "L1", "scope": "self", "domain": [0, 1], "visibility": "self", "confidence": 0.5, "source": "canon_extract", "evidence": [{"source_id": "ev_o19_r01_001", "quote": "绝不交出", "locator": "goals", "weight": 1.0, "anchor_bin": 0.9}, {"source_id": "ev_o19_r01_002", "quote": "绝不让全", "locator": "goals", "weight": 1.0, "anchor_bin": 0.9}], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": null}'
+  created_at: '2026-11-29T06:28:05+00:00'
+- script_id: O19
+  character_id: o19_r01
   key: OCEAN.E
   extraction_version: 1
   data_json: '{"key": "OCEAN.E", "value": null, "layer": "L1", "scope": "self", "domain": [0, 1], "visibility": "self", "confidence": 0.0, "source": "canon_extract", "evidence": [], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": "missing_evidence"}'
@@ -290,6 +309,18 @@ persona_l1:
   created_at: '2026-11-25T04:03:47+00:00'
 - script_id: O19
   character_id: o19_r01
+  key: lexicon
+  extraction_version: 2
+  data_json: '{"key": "lexicon", "value": null, "layer": "L1", "scope": "self", "domain": null, "visibility": "self", "confidence": 0.0, "source": "script_text", "evidence": [], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": "missing_evidence"}'
+  created_at: '2026-11-29T06:28:05+00:00'
+- script_id: O19
+  character_id: o19_r01
+  key: personality
+  extraction_version: 2
+  data_json: '{"key": "personality", "value": "摊手「就帮刷了一次，至于嘛」", "layer": "L1", "scope": "self", "domain": null, "visibility": "self", "confidence": 1.0, "source": "script_text", "evidence": [{"source_id": "txt_characters[o19_r01].personality", "quote": "摊手「就帮刷了一次，至于嘛」", "locator": "characters[o19_r01].personality", "weight": 1.0}], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": null}'
+  created_at: '2026-11-29T06:28:05+00:00'
+- script_id: O19
+  character_id: o19_r01
   key: physique
   extraction_version: 1
   data_json: '{"key": "physique", "value": null, "layer": "L1", "scope": "self", "domain": [0, 1], "visibility": "self", "confidence": 0.0, "source": "canon_extract", "evidence": [], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": "missing_evidence"}'
@@ -306,6 +337,12 @@ persona_l1:
   extraction_version: 1
   data_json: '{"key": "skill_set.reasoning", "value": null, "layer": "L1", "scope": "self", "domain": [0, 10], "visibility": "self", "confidence": 0.0, "source": "canon_extract", "evidence": [], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": "missing_evidence"}'
   created_at: '2026-11-25T04:03:47+00:00'
+- script_id: O19
+  character_id: o19_r01
+  key: speaking_style
+  extraction_version: 2
+  data_json: '{"key": "speaking_style", "value": "「我是 双刷·方 P5，摊手「就帮刷了一次，至于嘛」。」", "layer": "L1", "scope": "self", "domain": null, "visibility": "self", "confidence": 1.0, "source": "script_text", "evidence": [{"source_id": "txt_characters[o19_r01].speaking_style", "quote": "「我是 双刷·方 P5，摊手「就帮刷了一次，至于嘛」。」", "locator": "characters[o19_r01].speaking_style", "weight": 1.0}], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": null}'
+  created_at: '2026-11-29T06:28:05+00:00'
 - script_id: O19
   character_id: o19_r01
   key: values.honesty
@@ -320,10 +357,22 @@ persona_l1:
   created_at: '2026-11-25T04:03:47+00:00'
 - script_id: O19
   character_id: o19_r02
+  key: OCEAN.A
+  extraction_version: 2
+  data_json: '{"key": "OCEAN.A", "value": null, "layer": "L1", "scope": "self", "domain": [0, 1], "visibility": "self", "confidence": 0.0, "source": "canon_extract", "evidence": [], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": "missing_evidence"}'
+  created_at: '2026-11-29T06:28:05+00:00'
+- script_id: O19
+  character_id: o19_r02
   key: OCEAN.C
   extraction_version: 1
   data_json: '{"key": "OCEAN.C", "value": null, "layer": "L1", "scope": "self", "domain": [0, 1], "visibility": "self", "confidence": 0.0, "source": "canon_extract", "evidence": [], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": "missing_evidence"}'
   created_at: '2026-11-25T04:03:47+00:00'
+- script_id: O19
+  character_id: o19_r02
+  key: OCEAN.C
+  extraction_version: 2
+  data_json: '{"key": "OCEAN.C", "value": null, "layer": "L1", "scope": "self", "domain": [0, 1], "visibility": "self", "confidence": 0.0, "source": "canon_extract", "evidence": [], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": "missing_evidence"}'
+  created_at: '2026-11-29T06:28:05+00:00'
 - script_id: O19
   character_id: o19_r02
   key: OCEAN.E
@@ -332,10 +381,22 @@ persona_l1:
   created_at: '2026-11-25T04:03:47+00:00'
 - script_id: O19
   character_id: o19_r02
+  key: OCEAN.E
+  extraction_version: 2
+  data_json: '{"key": "OCEAN.E", "value": null, "layer": "L1", "scope": "self", "domain": [0, 1], "visibility": "self", "confidence": 0.0, "source": "canon_extract", "evidence": [], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": "missing_evidence"}'
+  created_at: '2026-11-29T06:28:05+00:00'
+- script_id: O19
+  character_id: o19_r02
   key: OCEAN.N
   extraction_version: 1
   data_json: '{"key": "OCEAN.N", "value": null, "layer": "L1", "scope": "self", "domain": [0, 1], "visibility": "self", "confidence": 0.0, "source": "canon_extract", "evidence": [], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": "missing_evidence"}'
   created_at: '2026-11-25T04:03:47+00:00'
+- script_id: O19
+  character_id: o19_r02
+  key: OCEAN.N
+  extraction_version: 2
+  data_json: '{"key": "OCEAN.N", "value": null, "layer": "L1", "scope": "self", "domain": [0, 1], "visibility": "self", "confidence": 0.0, "source": "canon_extract", "evidence": [], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": "missing_evidence"}'
+  created_at: '2026-11-29T06:28:05+00:00'
 - script_id: O19
   character_id: o19_r02
   key: OCEAN.O
@@ -344,10 +405,34 @@ persona_l1:
   created_at: '2026-11-25T04:03:47+00:00'
 - script_id: O19
   character_id: o19_r02
+  key: OCEAN.O
+  extraction_version: 2
+  data_json: '{"key": "OCEAN.O", "value": null, "layer": "L1", "scope": "self", "domain": [0, 1], "visibility": "self", "confidence": 0.0, "source": "canon_extract", "evidence": [], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": "missing_evidence"}'
+  created_at: '2026-11-29T06:28:05+00:00'
+- script_id: O19
+  character_id: o19_r02
   key: health
   extraction_version: 1
   data_json: '{"key": "health", "value": null, "layer": "L1", "scope": "self", "domain": [0, 1], "visibility": "self", "confidence": 0.0, "source": "canon_extract", "evidence": [], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": "missing_evidence"}'
   created_at: '2026-11-25T04:03:47+00:00'
+- script_id: O19
+  character_id: o19_r02
+  key: health
+  extraction_version: 2
+  data_json: '{"key": "health", "value": null, "layer": "L1", "scope": "self", "domain": [0, 1], "visibility": "self", "confidence": 0.0, "source": "canon_extract", "evidence": [], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": "missing_evidence"}'
+  created_at: '2026-11-29T06:28:05+00:00'
+- script_id: O19
+  character_id: o19_r02
+  key: lexicon
+  extraction_version: 2
+  data_json: '{"key": "lexicon", "value": null, "layer": "L1", "scope": "self", "domain": null, "visibility": "self", "confidence": 0.0, "source": "script_text", "evidence": [], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": "missing_evidence"}'
+  created_at: '2026-11-29T06:28:05+00:00'
+- script_id: O19
+  character_id: o19_r02
+  key: personality
+  extraction_version: 2
+  data_json: '{"key": "personality", "value": "理直气壮「我那天跑客户了，补张签到就行」", "layer": "L1", "scope": "self", "domain": null, "visibility": "self", "confidence": 1.0, "source": "script_text", "evidence": [{"source_id": "txt_characters[o19_r02].personality", "quote": "理直气壮「我那天跑客户了，补张签到就行」", "locator": "characters[o19_r02].personality", "weight": 1.0}], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": null}'
+  created_at: '2026-11-29T06:28:05+00:00'
 - script_id: O19
   character_id: o19_r02
   key: physique
@@ -356,10 +441,22 @@ persona_l1:
   created_at: '2026-11-25T04:03:47+00:00'
 - script_id: O19
   character_id: o19_r02
+  key: physique
+  extraction_version: 2
+  data_json: '{"key": "physique", "value": null, "layer": "L1", "scope": "self", "domain": [0, 1], "visibility": "self", "confidence": 0.0, "source": "canon_extract", "evidence": [], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": "missing_evidence"}'
+  created_at: '2026-11-29T06:28:05+00:00'
+- script_id: O19
+  character_id: o19_r02
   key: skill_set.observation
   extraction_version: 1
   data_json: '{"key": "skill_set.observation", "value": null, "layer": "L1", "scope": "self", "domain": [0, 10], "visibility": "self", "confidence": 0.0, "source": "canon_extract", "evidence": [], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": "missing_evidence"}'
   created_at: '2026-11-25T04:03:47+00:00'
+- script_id: O19
+  character_id: o19_r02
+  key: skill_set.observation
+  extraction_version: 2
+  data_json: '{"key": "skill_set.observation", "value": null, "layer": "L1", "scope": "self", "domain": [0, 10], "visibility": "self", "confidence": 0.0, "source": "canon_extract", "evidence": [], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": "missing_evidence"}'
+  created_at: '2026-11-29T06:28:05+00:00'
 - script_id: O19
   character_id: o19_r02
   key: skill_set.reasoning
@@ -368,10 +465,28 @@ persona_l1:
   created_at: '2026-11-25T04:03:47+00:00'
 - script_id: O19
   character_id: o19_r02
+  key: skill_set.reasoning
+  extraction_version: 2
+  data_json: '{"key": "skill_set.reasoning", "value": null, "layer": "L1", "scope": "self", "domain": [0, 10], "visibility": "self", "confidence": 0.0, "source": "canon_extract", "evidence": [], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": "missing_evidence"}'
+  created_at: '2026-11-29T06:28:05+00:00'
+- script_id: O19
+  character_id: o19_r02
+  key: speaking_style
+  extraction_version: 2
+  data_json: '{"key": "speaking_style", "value": "「我是 外勤·俞 P5，理直气壮「我那天跑客户了，补张签到就行」。」", "layer": "L1", "scope": "self", "domain": null, "visibility": "self", "confidence": 1.0, "source": "script_text", "evidence": [{"source_id": "txt_characters[o19_r02].speaking_style", "quote": "「我是 外勤·俞 P5，理直气壮「我那天跑客户了，补张签到就行」。」", "locator": "characters[o19_r02].speaking_style", "weight": 1.0}], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": null}'
+  created_at: '2026-11-29T06:28:05+00:00'
+- script_id: O19
+  character_id: o19_r02
   key: values.honesty
   extraction_version: 1
   data_json: '{"key": "values.honesty", "value": null, "layer": "L1", "scope": "self", "domain": [0, 1], "visibility": "self", "confidence": 0.0, "source": "canon_extract", "evidence": [], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": "missing_evidence"}'
   created_at: '2026-11-25T04:03:47+00:00'
+- script_id: O19
+  character_id: o19_r02
+  key: values.honesty
+  extraction_version: 2
+  data_json: '{"key": "values.honesty", "value": null, "layer": "L1", "scope": "self", "domain": [0, 1], "visibility": "self", "confidence": 0.0, "source": "canon_extract", "evidence": [], "updated_at_round": 0, "updated_by": "pipeline:v1", "locked": true, "extraction_version": 1, "reason": "missing_evidence"}'
+  created_at: '2026-11-29T06:28:05+00:00'
 registry: null
 skeletons: []
 script_events: []

@@ -225,5 +225,44 @@ class TestScriptRepo(unittest.TestCase):
         self.assertIsNotNone(row)
 
 
+class TestLatestOnlyExport(unittest.TestCase):
+    def test_latest_persona_rows_drops_superseded_values(self):
+        rows = [
+            {"character_id": "c1", "key": "OCEAN.C", "extraction_version": 2,
+             "data_json": '{"value": 0.9, "updated_by": "pipeline:persona_cast"}'},
+            {"character_id": "c1", "key": "OCEAN.C", "extraction_version": 4,
+             "data_json": '{"value": null}'},
+            {"character_id": "c1", "key": "personality", "extraction_version": 1,
+             "data_json": '{"value": "old"}'},
+        ]
+        kept = scriptrepo.latest_persona_rows(rows)
+        self.assertEqual(len(kept), 2)
+        ocean = next(r for r in kept if r["key"] == "OCEAN.C")
+        self.assertEqual(ocean["extraction_version"], 4)
+        self.assertNotIn("persona_cast", ocean["data_json"])
+
+    def test_export_latest_only_writes_clean_yaml(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        conn, session = make_session_db(Path(tmp.name) / "e.db")
+        self.addCleanup(conn.close)
+        sid = session["script_id"]
+        env = scriptrepo.envelope(conn, sid)
+        env["persona_l1"] = [
+            {"character_id": "lin_wanqiu", "key": "OCEAN.C",
+             "extraction_version": 1, "data_json": '{"value": 0.9, "updated_by": "pipeline:persona_cast"}'},
+            {"character_id": "lin_wanqiu", "key": "OCEAN.C",
+             "extraction_version": 2, "data_json": '{"value": null}'},
+        ]
+        scriptstore.write_script(scriptrepo.root(conn), env)
+        out = Path(tmp.name) / "out"
+        out.mkdir()
+        path = scriptrepo.export_to(conn, sid, out_dir=out, latest_only=True)
+        written = scriptstore.read_script(Path(path))
+        self.assertEqual(len(written["persona_l1"]), 1)
+        self.assertEqual(written["persona_l1"][0]["extraction_version"], 2)
+        self.assertNotIn("persona_cast", written["persona_l1"][0]["data_json"])
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -79,9 +79,33 @@ def import_from(conn, envelope_doc, write_db=True):
     }
 
 
-def export_to(conn, script_id, out_dir=None):
-    """Write one script's envelope to YAML; return its path."""
+def latest_persona_rows(rows):
+    """Keep only the highest extraction_version per character/key.
+
+    The DB is append-only for audit; a distribution envelope does not need the
+    superseded versions, and re-importing stale rows could resurrect a value
+    that was later corrected (e.g. C01 v2's archetype-cast text slots).
+    """
+    best = {}
+    for row in rows or []:
+        key = (row.get("character_id"), row.get("key"))
+        version = int(row.get("extraction_version") or 0)
+        if key not in best or version > int(best[key].get("extraction_version") or 0):
+            best[key] = row
+    return list(best.values())
+
+
+def export_to(conn, script_id, out_dir=None, latest_only=False):
+    """Write one script's envelope to YAML; return its path.
+
+    ``latest_only`` drops superseded persona_l1 versions so a distribution
+    copy cannot re-import a corrected value.  Defaults to False to preserve
+    the full audit trail in the canonical repository.
+    """
     env = envelope(conn, script_id)
+    if latest_only:
+        env = dict(env)
+        env["persona_l1"] = latest_persona_rows(env.get("persona_l1") or [])
     target = Path(out_dir) if out_dir else root(conn)
     path, _digest = scriptstore.write_script(target, env)
     return str(path)

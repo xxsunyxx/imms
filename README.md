@@ -228,7 +228,7 @@ uv run imms --db imms.db persona-evidence --script-id C01 --file evidence.json  
 uv run imms --db imms.db persona-restore --script-id C01                              # 重建纯证据赋予层（修复旧 cast 污染）
 ```
 
-`assemble` 用 session_id 作确定性 seed 自动生成「哪个席位借哪张卡」的映射并存到 session；`persona_blend.compose` 在开本时按 70/30 加权（吸附五档锚点）合成，轨迹存 GM 侧审计字段，不进 prompt。席位姓名始终是剧本角色名，卡的来源身份不进角色卡。`persona-evidence` 让 agent 从剧本原文提出带引文的锚点证据，引擎校验引文必须逐字命中该角色字段后才写 L1；引文对不上、键或锚点越界一律拒绝。详见 `docs/NORMALIZATION.md`。
+`assemble` 用 session_id 作确定性 seed 自动生成「哪个席位借哪张卡」的映射并存到 session；`persona_blend.compose` 在开本时按 70/30 加权（吸附五档锚点）合成数值，文本槽把两侧 verbatim 拼接去重（剧本在前、卡的习惯用语在后），轨迹存 GM 侧审计字段，不进 prompt。席位姓名始终是剧本角色名，卡的来源身份不进角色卡。`persona-evidence` 让 agent 从剧本原文提出带引文的锚点证据，引擎校验引文必须逐字命中该角色字段后才写 L1；引文对不上、键或锚点越界一律拒绝。详见 `docs/NORMALIZATION.md`。
 
 ## 文档
 

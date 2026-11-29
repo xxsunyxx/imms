@@ -149,6 +149,27 @@ class TestPersonaBlend(unittest.TestCase):
         persona_blend.compose(self.conn, self.session)
         self.assertEqual(db.latest_version(self.conn, self.sid), before)
 
+    def test_text_slots_compose_verbatim_without_inventing_words(self):
+        self._import_base()
+        seats = list(persona_cast._seat_ids(scriptrepo.get(self.conn, self.sid)))
+        # Give the assignment layer a text slot the card also carries.
+        doc = {"personas": [{"character_id": seats[0], "attributes": [
+            {"key": "speech.habit_phrases", "value": ["我说到做到。", "计划如期进行。"],
+             "source": "script_text", "extraction_version": 1},
+        ]}]}
+        db.save_persona_l1(self.conn, self.sid, doc)
+        self.session["persona_cast"] = {seats[0]: "arch_03"}
+        views, trace = persona_blend.compose(self.conn, self.session)
+        detail = trace["seats"][seats[0]]["keys"]["speech.habit_phrases"]
+        self.assertEqual(detail["mode"], "composed")
+        result = views[seats[0]]["speech.habit_phrases"]
+        card_phrases = persona_blend.base_library(self.conn)["arch_03"]["speech.habit_phrases"]
+        # Script text leads, card habits follow, duplicate dropped exactly once.
+        self.assertTrue(result.startswith("我说到做到。"))
+        self.assertEqual(result.count("计划如期进行。"), 1)
+        for phrase in card_phrases:
+            self.assertIn(phrase, result)
+
     def test_card_name_never_enters_view(self):
         self._import_base()
         seats = list(persona_cast._seat_ids(scriptrepo.get(self.conn, self.sid)))

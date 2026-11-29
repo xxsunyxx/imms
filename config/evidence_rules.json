@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "description": "Deterministic, auditable mapping from verbatim script phrases to the five behavioural anchors. Every rule cites an anchor description in anchors.json; no phrase is paraphrased or generated. A key needs at least two verbatim quotes before normalize will emit a value.",
+  "locators": ["role", "public_identity", "stance", "goals", "intro"],
+  "rules": [
+    {"key": "OCEAN.C", "raw_e": 0.9, "pattern": "誓死|绝不|一定要|必须|查个水落石出|收齐|按期|兑现|说到做到|负责到底|追查到底|查清|盯到底", "rationale": "C0.9 记账式核对、零失约：明确承诺或追查到底"},
+    {"key": "OCEAN.C", "raw_e": 0.7, "pattern": "坚持|交差|计划|准备|先听|安排", "rationale": "C0.7 事前列计划并跟进"},
+    {"key": "OCEAN.C", "raw_e": 0.3, "pattern": "拖|随口|敷衍|草草|得过且过|能拖就拖", "rationale": "C0.3 偶有计划，常拖延"},
+    {"key": "OCEAN.C", "raw_e": 0.1, "pattern": "摸鱼|准点下班|不想干|随便吧|混日子", "rationale": "C0.1 无计划、随口承诺"},
+
+    {"key": "OCEAN.E", "raw_e": 0.7, "pattern": "主动|组织|牵头|号召|主持|召集|张罗|结盟|拉拢|主导", "rationale": "E0.7 主动组织讨论"},
+    {"key": "OCEAN.E", "raw_e": 0.3, "pattern": "独处|回避|沉默|不说话|不愿露面|躲着|闷头", "rationale": "E0.3 熟人前才话多，回避主动发言"},
+
+    {"key": "OCEAN.A", "raw_e": 0.7, "pattern": "替.{0,8}扛|让步|调解|迁就|成全|顾全|不拒绝|维护.{0,8}公正|温和表态", "rationale": "A0.7 愿让步、能调解"},
+    {"key": "OCEAN.A", "raw_e": 0.3, "pattern": "挑衅|揪出|藐视|撕破脸|怼|杠上|不肯退让|义愤填膺", "rationale": "A0.3 合作但明显护短，立场尖锐"},
+    {"key": "OCEAN.A", "raw_e": 0.1, "pattern": "处处挑衅|拒绝协作|绝不退让", "rationale": "A0.1 处处挑衅、拒绝协作"},
+
+    {"key": "OCEAN.N", "raw_e": 0.7, "pattern": "易怒|爆发|翻脸|坐立不安|暴怒|慌了", "rationale": "N0.7 易被刺激，反应明显"},
+    {"key": "OCEAN.N", "raw_e": 0.3, "pattern": "紧张|慌|焦虑", "rationale": "N0.3 压力下有紧张反应"},
+    {"key": "OCEAN.N", "raw_e": 0.1, "pattern": "冷静|沉稳|从容|淡定|不慌|按兵不动|不动声色", "rationale": "N0.1 小事不慌（反向锚点，取低档）"},
+
+    {"key": "OCEAN.O", "raw_e": 0.7, "pattern": "联想|假设|推演|设问|新解|设想|刨根问底|好奇", "rationale": "O0.7 主动联想、好设问"},
+    {"key": "OCEAN.O", "raw_e": 0.3, "pattern": "只谈眼前|务实|不看虚", "rationale": "O0.3 极少联想，聚焦实务"},
+
+    {"key": "values.honesty", "raw_e": 0.9, "pattern": "如实|坦白|实话实说|不撒谎|凭良心|还.{0,6}清白", "rationale": "values0.9 稳定一致的诚实"},
+    {"key": "values.honesty", "raw_e": 0.1, "pattern": "隐瞒|撒谎|说谎|掩盖|偷偷|装作", "rationale": "values0.1 直接利益冲突时反悔、隐瞒"}
+  ]
+}
