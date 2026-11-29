@@ -532,3 +532,10 @@
 - CLI 接入 `engine manifest` / `engine query`（`--as` / `--views` / `--all` / `--session` / `--seat` / `--script` / `--since-round`）；文档 `docs/ENGINE_CLI.md`，README 增节与索引。
 - 新增 `tests/test_engine.py` 14 项；全量 358 unittest 通过。
 - 踩坑：`db.state_snapshot` 不存在（应用 `journal.state_snapshot`）；roster 席位键是 `participants[].id` 而非 `seat_id`；`timeline.update_session`/`script_locks.audit`/`scoring.settle`/`frame.build_guide` 名为查询实为写入，facade 一律只读已落 state。
+
+## 2026-11-29 · #144 guides 措辞库接入 engine 查询面
+
+- 盘点里最后一个未接线引擎：`guides` YAML 库此前只被 `core prompt --guide-purpose` 调用，runtime 走 `performance_guide`，等于静默旁路。
+- `engine.py` 新增 `guides` 只读视图（全角色可读，不需 session），按 purpose/tag 过滤；只回 `id/purpose/text/weight/tags`，不回 `source/version/tags_json`；空库明确标 `no_guides_imported`。
+- CLI `engine query` 增加 `--purpose` / `--tag` 透传；docs/ENGINE_CLI.md 与 README 同步可见性矩阵和示例。
+- 新增 2 项测试（全角色可读+过滤+字段白名单、空库缺口）；全量 360 unittest 通过。

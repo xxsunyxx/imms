@@ -17,6 +17,7 @@ Invariants:
 from . import db as db_mod
 from . import degradation as degradation_mod
 from . import frame as frame_mod
+from . import guides as guides_mod
 from . import infoguard as infoguard_mod
 from . import journal as journal_mod
 from . import oracle as oracle_mod
@@ -72,6 +73,10 @@ VIEWS = {
     "script": {
         "roles": ("gm", "qc"), "session": False,
         "summary": "剧本质检三合一（可解性 / 作者准入 / 质量分层）；含剧透，仅质检角色。",
+    },
+    "guides": {
+        "roles": ROLES, "session": False,
+        "summary": "措辞指引库（只改怎么说，不含事实/数值）；支持 purpose/tag 过滤。",
     },
     "gaps": {
         "roles": ROLES, "session": False,
@@ -293,6 +298,27 @@ def _view_script(conn, ctx, script=None, **_):
     })
 
 
+def _view_guides(conn, ctx, purpose=None, tag=None, **_):
+    """Wording-only rules. Import-time validation already rejects fact ids and
+    assignments; return only the fields an agent can safely quote."""
+    rows = guides_mod.list_guides(conn, purpose=purpose, tag=tag)
+    rules = [
+        {
+            "id": r.get("guide_id"),
+            "purpose": r.get("purpose"),
+            "text": r.get("text"),
+            "weight": r.get("weight"),
+            "tags": r.get("tags") or [],
+        }
+        for r in rows
+    ]
+    return _wrap(
+        ctx.get("round", 0),
+        {"rules": rules},
+        [] if rules else ["no_guides_imported"],
+    )
+
+
 def _view_gaps(conn, ctx, role="gm", script=None, **_):
     """Where the evidence is missing -- the point of this view is to say so."""
     state_gaps = {}
@@ -336,6 +362,7 @@ _DISPATCH = {
     "frame": _view_frame,
     "scope": _view_scope,
     "script": _view_script,
+    "guides": _view_guides,
     "gaps": _view_gaps,
 }
 
@@ -344,7 +371,8 @@ def _reject(reason):
     return {"round": None, "data": None, "gaps": [reason]}
 
 
-def query(conn, role, views, session_id=None, seat=None, script=None, since_round=None):
+def query(conn, role, views, session_id=None, seat=None, script=None,
+          since_round=None, purpose=None, tag=None):
     """Batch-fetch views for one role.  Returns data, rejections and gaps."""
     role, role_seat = parse_role(role)
     names = []
@@ -384,8 +412,8 @@ def query(conn, role, views, session_id=None, seat=None, script=None, since_roun
             rejected[name] = "session_required"
             continue
         result = _DISPATCH[name](
-            conn, ctx or {}, role=role, role_seat=role_seat,
-            seat=seat, script=script,
+            conn, ctx, role=role, role_seat=role_seat,
+            seat=seat, script=script, purpose=purpose, tag=tag,
         )
         if since_round is not None:
             seen = result.get("round")

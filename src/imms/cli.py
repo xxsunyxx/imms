@@ -472,6 +472,10 @@ def build_parser():
     eng_q.add_argument("--script", default=None, help="QC: script id override")
     eng_q.add_argument("--since-round", type=int, default=None,
                        help="Skip views whose round is older than this")
+    eng_q.add_argument("--purpose", default=None,
+                       help="guides view: filter by purpose")
+    eng_q.add_argument("--tag", default=None,
+                       help="guides view: filter by tag")
     return p
 
 
@@ -1100,6 +1104,7 @@ def main(argv=None):
                     conn, args.as_role, names, session_id=args.session,
                     seat=args.seat, script=args.script,
                     since_round=args.since_round,
+                    purpose=args.purpose, tag=args.tag,
                 ))
         return 0
     except ValueError as exc:

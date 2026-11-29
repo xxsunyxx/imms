@@ -7,7 +7,7 @@ from contextlib import redirect_stdout
 from io import StringIO
 
 from _fixture import make_session_db
-from imms import cli, db, engine, frame, journal
+from imms import cli, db, engine, frame, guides, journal
 
 
 class TestEngineFacade(unittest.TestCase):
@@ -30,8 +30,8 @@ class TestEngineFacade(unittest.TestCase):
         seat = {v["name"] for v in engine.manifest("seat:" + self.killer)["views"]}
         qc = {v["name"] for v in engine.manifest("qc")["views"]}
         self.assertEqual(gm, set(engine.VIEWS))
-        self.assertEqual(seat, {"faction", "frame", "scope", "gaps"})
-        self.assertEqual(qc, {"script", "gaps"})
+        self.assertEqual(seat, {"faction", "frame", "scope", "guides", "gaps"})
+        self.assertEqual(qc, {"script", "guides", "gaps"})
         self.assertNotIn("situation", seat)
         self.assertNotIn("frame", qc)
 
@@ -154,6 +154,39 @@ class TestEngineFacade(unittest.TestCase):
         visible = journal.visible_events(self.conn, self.sid, self.killer)
         self.assertFalse(any(e["act_type"] == "engine_query" for e in visible))
 
+    def test_guides_view_is_wording_only_and_filterable(self):
+        imported = guides.import_guides(self.conn)
+        self.assertTrue(imported["imported"])
+        all_view = engine.query(
+            self.conn, "seat:" + self.killer, ["guides"],
+        )["views"]["guides"]
+        self.assertTrue(all_view["data"]["rules"])
+        self.assertEqual(all_view["gaps"], [])
+        rule = all_view["data"]["rules"][0]
+        self.assertEqual(set(rule), {"id", "purpose", "text", "weight", "tags"})
+        self.assertNotIn("tags_json", rule)
+        self.assertNotIn("source", rule)
+        self.assertNotRegex(json.dumps(rule, ensure_ascii=False), r"\b(?:f|clue|ev)_[\w-]+")
+
+        toned = engine.query(
+            self.conn, "gm", ["guides"], purpose="tone",
+        )["views"]["guides"]["data"]["rules"]
+        self.assertTrue(toned)
+        self.assertTrue(all(r["purpose"] == "tone" for r in toned))
+        tagged = engine.query(
+            self.conn, "gm", ["guides"], tag="本格",
+        )["views"]["guides"]["data"]["rules"]
+        self.assertTrue(tagged)
+        self.assertTrue(all("本格" in r["tags"] for r in tagged))
+
+    def test_guides_view_reports_empty_library_as_gap(self):
+        view = engine.query(self.conn, "gm", ["guides"])["views"]["guides"]
+        self.assertEqual(view["data"]["rules"], [])
+        self.assertEqual(view["gaps"], ["no_guides_imported"])
+        self.assertIn("no_guides_imported", engine.query(
+            self.conn, "gm", ["guides"], session_id=self.sid,
+        )["gaps"])
+
     def test_qc_gap_view_can_target_a_script_without_session(self):
         report = engine.query(
             self.conn, "qc", ["gaps"], script=self.session["script_id"],
@@ -196,9 +229,10 @@ class TestEngineCli(unittest.TestCase):
             "engine", "query", "--as", "qc", "--all",
         ])
         self.assertEqual(code, 0)
-        self.assertEqual(set(payload["views"]), {"script", "gaps"})
+        self.assertEqual(set(payload["views"]), {"script", "guides", "gaps"})
         self.assertEqual(payload["rejected"], {})
         self.assertEqual(payload["views"]["script"]["gaps"], ["script_required"])
+        self.assertEqual(payload["views"]["guides"]["gaps"], ["no_guides_imported"])
 
 
 if __name__ == "__main__":

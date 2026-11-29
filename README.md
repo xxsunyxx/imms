@@ -157,7 +157,7 @@ uv run imms --db imms.db vote config --session snow-night-villa-s001
 
 ## Agent 可调用的 Engine CLI
 
-引擎分两种注入方式：每轮必用的（情绪、谎言、记忆召回、风格、栽赃指引、真相尾部段）在进程内直接装配进 prompt；不适合塞 prompt 的（局势、时间线、结局判据、硬锁、阵营、质检、退化巡检、复盘）走统一的只读 CLI 查询面。`engine manifest --as <role>` 按角色过滤后的清单可以直接贴进 agent prompt，`engine query --as <role> --views a,b --session <sid>` 一次批量拉取数据。`gm` / `seat:<id>` / `qc` / `debrief` 四档角色视图，越权返回 `role_not_allowed`；席位视图经 InfoGuard 清洗，真凶栽赃指引只对真凶本人开放。缺证据一律标 `gaps`，不猜值。详见 `docs/ENGINE_CLI.md`。
+引擎分两种注入方式：每轮必用的（情绪、谎言、记忆召回、风格、栽赃指引、真相尾部段）在进程内直接装配进 prompt；不适合塞 prompt 的（局势、时间线、结局判据、硬锁、阵营、质检、退化巡检、复盘、措辞指引库）走统一的只读 CLI 查询面。`engine manifest --as <role>` 按角色过滤后的清单可以直接贴进 agent prompt，`engine query --as <role> --views a,b --session <sid>` 一次批量拉取数据。`gm` / `seat:<id>` / `qc` / `debrief` 四档角色视图，越权返回 `role_not_allowed`；席位视图经 InfoGuard 清洗，真凶栽赃指引只对真凶本人开放。缺证据一律标 `gaps`，不猜值。详见 `docs/ENGINE_CLI.md`。
 
 ```bash
 uv run imms engine manifest --as gm
