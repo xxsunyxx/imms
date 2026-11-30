@@ -11,7 +11,7 @@ It never calls an LLM: the replay is an audit artefact, so the debrief must be
 stable, length-bounded and impossible to drift into invented facts.
 """
 
-from . import gm_direction
+from . import gm_direction, truth_chain
 
 # The recap keeps every structural beat (signal, branch, timeline, questions,
 # closing); length is bounded per line by _clean, not by dropping the ending.
@@ -51,7 +51,64 @@ def _victim(onto, names):
     return "死者"
 
 
-def debrief(conn, session_id, onto, result, seat_names=None):
+def _is_puzzle_case(onto):
+    """Non-murder scripts need an answer chain, not a murder method recap."""
+    evaluation = (onto or {}).get("evaluation") or {}
+    if "has_murder" in evaluation:
+        return not bool(evaluation["has_murder"])
+    if evaluation.get("role_kind") == "core_truth_bearer":
+        return True
+    ids = {f.get("id") for f in (onto or {}).get("facts", [])
+           if isinstance(f, dict)}
+    return not bool({"t_method", "t_bottle", "t_time", "t_access", "t_source"} & ids)
+
+
+def _debrief_puzzle(onto, names, result, chain):
+    """Answer the script's public question from its own ending and clue cards."""
+    winner_id = result.get("winner")
+    winner = names.get(winner_id, winner_id) or "无人"
+    solved = bool(result.get("solved"))
+    lines = ["## 主持复盘（DM 讲述）", ""]
+    lines.append("故事到这里先停一下。把手里的角色放下，我们用主持人的视角把这一晚重新走一遍。")
+    lines.append("")
+    lines.append(f"桌上最后把票投向了{winner}。" +
+                 ("这一次，方向是对的。" if solved else "这一次，大家被带偏了一步。"))
+    lines.append("")
+    question = chain.get("question")
+    if question:
+        lines.append(f"**今晚要回答的是：{question}。**")
+        lines.append("")
+    beats = chain.get("beats") or []
+    if beats:
+        lines.append("**故事真正的经过：**")
+        lines.extend(f"- {beat}" for beat in beats)
+        lines.append("")
+    clues = chain.get("clues") or []
+    if clues:
+        lines.append("**桌上的线索卡，各自说了什么：**")
+        for item in clues:
+            suffix = ("（涉及" + "、".join(item["labels"]) + "）"
+                      if item.get("labels") else "")
+            lines.append(f"- {item['text']}{suffix}")
+        lines.append("")
+    if chain.get("ending"):
+        lines.append(f"**结局：**{chain['ending']}")
+        lines.append("")
+    if chain.get("branch"):
+        lines.append(f"**另一条分支：**{chain['branch']}")
+        lines.append("")
+    if not beats and not clues and not chain.get("ending"):
+        lines.append("剧本没有给出可复述的结局文本，这里不做补写。")
+        lines.append("")
+    lines.append("**留给桌上的两个问题：**")
+    lines.append("一、公开背景里哪一处，最早把范围缩小到了在座的人？")
+    lines.append("二、当有人把话题引向别处时，谁最怕某一条记录被翻出来？")
+    lines.append("")
+    lines.append("今晚到这里。谁的说法留下了破绽，各位自己回想一下，比我说出来更有意思。")
+    return lines
+
+
+def debrief(conn, session_id, onto, result, seat_names=None, char_names=None):
     """Build the host's spoken debrief lines for a finished session."""
     from . import db
     names = _names(onto)
@@ -59,6 +116,12 @@ def debrief(conn, session_id, onto, result, seat_names=None):
         # Winner is a seat id; culprit/victim are character ids.  Keep both
         # maps so neither resolves to an internal ai:/human: identifier.
         names.update(seat_names)
+    if char_names:
+        names.update(char_names)
+    if _is_puzzle_case(onto):
+        return _debrief_puzzle(
+            onto, names, result,
+            truth_chain.answer_chain(onto, seat_names or {}, char_names or {}))
     facts = _facts(onto)
     culprit = _culprit(onto, names)
     victim = _victim(onto, names)

@@ -661,3 +661,12 @@
 - `stage_gate`：deflect 从单一短句改为四条按 seat/round 确定性挑选的自然拒答；`public_cast` 去掉"我是 X，"造成的公开人设重复前缀。
 - 换本实测：`C:/temp/imms_c18_probe/`（C18《重名登记处》，4 AI 六轮）。GM 借陆衔舟（arch_02）口吻；8 条 GM 全 `narrated`；开场 seq=2 < 首轮设场 seq=3 < 首位发言 seq=6；叙述平均 329 字、发言平均 54 字；投票 3:1 solved=True，报告无"指控"。仍存问题见该目录 `06_PROBLEMS_FOUND.md`。
 - 测试：新增原型卡口吻、篇幅下限、长发言不截断等测试；全量 **453 unittest 通过**。
+
+## 2026-11-30（G41：投票后给出完整答案链）
+- 用户指出：C18 六轮对话与投票之后，公开问题「谁在冒名、名字为何值钱」仍没有完整逻辑闭环——只看到 winner，看不到答案与推理。
+- 根因：答案本来就完整写在剧本 `endings[0]` 与四条 `clues` 里，但 `gm_debrief` 是按凶案本写的（找 `t_method`/`t_time`/`t_access`/`motive_*`/`timeline_true`），C18 这些字段全空 → 只输出「剧本未给出明确手法」等空话，且用「死者/动手/手法」错语域。
+- 新增 `src/imms/truth_chain.py`：只读抽取公开问题、结局 beats、线索卡及其涉及角色；不调 LLM、不编造；缺结局文本时显式留空，由复盘说明「不做补写」。
+- `gm_debrief`：按 `evaluation.has_murder` 分流；非凶案本渲染答案链（经过→线索→结局→分支→两个回看问题），凶案本保留旧逻辑；winner 用角色姓名，消掉 `human:` 内部 id；`replay` 传入 char_names。
+- 换本实测 `C:/temp/imms_c18_probe/`：重跑后 105 事件、8 条 GM 全 narrated，报告追加「主持复盘（答案链）」段，含 3 段经过 + 4 张线索卡 + 结局/分支；无内部 id 泄漏；报告无「指控」。
+- 测试：新增 `tests/test_truth_chain.py` 6 项；全量 **459 unittest 通过**（G40 为 453）。
+- 待用户确认的语义张力：投票 winner=甲、solved=True（剧本 evaluation 把甲标为真相 bearer），而答案链里设局者是丁、冒名本质是四人共用马甲。是否调整投票判定口径本次未动。

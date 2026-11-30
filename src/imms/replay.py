@@ -651,7 +651,7 @@ def build_replay(conn, session_id):
     ]
     lines += _transcript_section(conn, session_id, session_doc, names, result)
     lines.append("")
-    lines += gm_debrief.debrief(conn, session_id, onto, result, names)
+    lines += gm_debrief.debrief(conn, session_id, onto, result, names, char_names)
     lines.append("> 以下为审计与指标明细（真相、内心、数值、风格账本）。")
     lines.append("")
     lines += _truth_section(onto, session_doc, result, names)
