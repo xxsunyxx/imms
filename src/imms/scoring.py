@@ -515,6 +515,7 @@ def evaluate(conn, session_id):
     return {
         "session_id": session_id,
         "ending": ending, "goals": goals, "scores": scores,
+        "is_puzzle_case": gm_direction.is_puzzle_case(onto),
         "basis": {
             "required_fact_ids": sorted(required),
             "public_fact_ids": sorted(public),
@@ -575,8 +576,12 @@ def render(report):
     for warning in ending["warnings"]:
         lines.append(f"- 条件告警：{warning}")
     strategy = report["goals"]["culprit_strategy"]
+    # A non-murder script still carries a killer_id as its core truth bearer;
+    # calling it a culprit in the settlement section contradicts the rest of
+    # the debrief (gm_debrief / replay already say "核心真相承载者").
+    label = "核心真相承载者" if report.get("is_puzzle_case") else "真凶"
     lines.append(
-        f"- 真凶行为记录：{strategy['culprit'] or '未登记'}；"
+        f"- {label}行为记录：{strategy['culprit'] or '未登记'}；"
         f"回避 {strategy['deflects']}、指控 {strategy['accusations']}、"
         f"谎言 {strategy['lies']}、栽赃票 {strategy['framing_ballots']}"
     )

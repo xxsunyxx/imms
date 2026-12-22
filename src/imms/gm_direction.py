@@ -15,6 +15,8 @@ number.  It is behavioural wording derived from script text, never a new fact.
 
 import re
 
+from . import story_acts
+
 _FACT_PREFIX_RE = re.compile(r"^(?:f|clue|ev|t|p|c)_[A-Za-z0-9_-]+\s*[:：]?\s*")
 _ASSIGN_RE = re.compile(r"[A-Za-z_][\w.]*\s*=\s*[\w.-]+")
 _REVEALED_ID_RE = re.compile(r"^(?:f|clue|ev|t|p|c)_[A-Za-z0-9_-]+")
@@ -249,6 +251,18 @@ def hidden_truth_terms(onto, revealed_clue_ids=()):
             public_words.add(text)
             public_words.update(re.findall(
                 r"[A-Za-z0-9]+|[\u4e00-\u9fff]{2,8}", text))
+    # Act objectives are public GM cues: "# 本轮要推进的事" explicitly asks
+    # the host to narrate them.  A private keyword that survives safe_text is
+    # part of that cue, so banning it makes the GM fail for following its own
+    # prompt (T15 act one: "逼写" is a two-character private keyword that
+    # safe_text keeps -- it only trims keywords of three characters or more).
+    # Whitelist the de-revealed clause as a whole; genuinely revealing words
+    # are removed by safe_text and therefore stay forbidden.
+    hidden_act_terms = story_acts.hidden_terms(onto)
+    for act in story_acts.acts(onto):
+        safe = str(story_acts.safe_text(act.get("text"), hidden_act_terms) or "").strip()
+        if safe:
+            public_words.add(safe)
     terms = []
     for fid, fact in facts.items():
         if fid in revealed_facts or fact.get("visibility") != "private":

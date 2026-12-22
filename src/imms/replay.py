@@ -614,7 +614,7 @@ def _frame_section(conn, session_id, names, onto=None):
         e for e in journal.audit_events(conn, session_id, act_type="frame_guidance")
     ]
     if onto is not None and gm_direction.is_puzzle_case(onto):
-        return ["## 14. 真凶栽赃推演（主持审计）", "",
+        return ["## 14. 栽赃推演（主持审计）", "",
                 "本本为非凶案，未生成栽赃推演。"]
     lines = ["## 14. 真凶栽赃推演（主持审计）", ""]
     if not rows:

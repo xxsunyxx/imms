@@ -4,6 +4,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
+import yaml
+
 from _fixture import ROOT, make_session_db
 from imms import db, replay, retro, runtime, scoring
 
@@ -134,6 +136,7 @@ class TestScoring(unittest.TestCase):
         self.assertIn("结局与个人目标结算", text)
         self.assertIn("F27", text)
         self.assertIn("玩家六维评分", text)
+        self.assertIn("is_puzzle_case", report)
 
         replay_text = replay.build_replay(self.conn, self.sid)
         self.assertIn("## 11. 结局与个人目标结算", replay_text)
@@ -145,6 +148,25 @@ class TestScoring(unittest.TestCase):
             db.get_game_state(self.conn, self.sid, "result", {}),
             retro._human_seats(self.session),
         )["score"])
+
+    def test_puzzle_frame_section_drops_culprit_word(self):
+        path = ROOT / "scripts" / "T15.yaml"
+        onto = yaml.safe_load(path.read_text(encoding="utf-8"))["ontology"]
+        section = "\n".join(replay._frame_section(self.conn, self.sid, {}, onto))
+        self.assertIn("## 14. 栽赃推演（主持审计）", section)
+        self.assertNotIn("真凶栽赃推演", section)
+        self.assertIn("未生成栽赃推演", section)
+
+    def test_settlement_label_follows_case_kind(self):
+        report = scoring.evaluate(self.conn, self.sid)
+        report["is_puzzle_case"] = True
+        text = scoring.render(report)
+        self.assertIn("核心真相承载者行为记录", text)
+        self.assertNotIn("真凶行为记录", text)
+        report["is_puzzle_case"] = False
+        text = scoring.render(report)
+        self.assertIn("真凶行为记录", text)
+        self.assertNotIn("核心真相承载者行为记录", text)
 
 
 if __name__ == "__main__":

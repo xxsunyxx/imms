@@ -396,6 +396,18 @@ class TestDirectionAndNames(unittest.TestCase):
         revealed = gm_direction.hidden_truth_terms(onto, ["c_report"])
         self.assertNotIn("过敏", revealed)  # t_method revealed by c_report
 
+    def test_act_focus_words_are_not_forbidden_terms(self):
+        from imms import gm_direction
+        path = Path(__file__).resolve().parents[1] / "scripts" / "T15.yaml"
+        onto = yaml.safe_load(path.read_text(encoding="utf-8"))["ontology"]
+        terms = gm_direction.hidden_truth_terms(onto, [])
+        # "逼写" repeats private-fact wording, but it survives safe_text in
+        # act one's public objective -- the GM prompt explicitly asks for it.
+        self.assertNotIn("逼写", terms)
+        self.assertNotIn("逼写谋财", terms)
+        # Genuinely revealing wording is still forbidden.
+        self.assertIn("我早看出墨不对", terms)
+
     def test_public_character_names_are_not_forbidden_terms(self):
         from imms import gm_direction
         path = Path(__file__).resolve().parents[1] / "scripts" / "O01.yaml"
