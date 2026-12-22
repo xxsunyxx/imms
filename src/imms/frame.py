@@ -12,7 +12,7 @@ the GM/self audit view.
 
 import re
 
-from . import db, infoguard, journal, prompt_engine
+from . import db, gm_direction, infoguard, journal, prompt_engine
 
 WEIGHTS = {
     "contradiction": 0.40,
@@ -36,6 +36,10 @@ def killer_id(onto):
 
 
 def killer_seat(session_doc, onto):
+    # Non-murder scripts carry a truth bearer, not a framing killer; there is
+    # no accusation game to guide, so never inject a killer-only frame block.
+    if gm_direction.is_puzzle_case(onto):
+        return None
     kid = killer_id(onto)
     if not kid:
         return None

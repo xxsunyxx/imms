@@ -342,6 +342,51 @@ class TestDirectionAndNames(unittest.TestCase):
         self.assertIn("暗线", zheng)
         self.assertNotIn("真凶", zheng)
 
+    def _puzzle_onto(self):
+        """A non-murder script that still carries a truth-bearing killer_id."""
+        return {
+            "script_id": "puzzle", "title": "枯井",
+            "evaluation": {"has_murder": False, "killer_id": "r1",
+                           "role_kind": "core_truth_bearer"},
+            "characters": [
+                {"id": "r1", "name": "禄嫂", "goals": ["起出井底木匣"],
+                 "known_fact_ids": ["f_s1"]},
+                {"id": "r2", "name": "篾叔", "goals": ["守住旧事"],
+                 "known_fact_ids": []},
+            ],
+            "facts": [
+                {"id": "f_s1", "visibility": "private", "content": "旧匣沉井"},
+                {"id": "f_pub", "visibility": "public", "content": "旱塬枯井"},
+            ],
+        }
+
+    def test_puzzle_case_skips_all_murder_only_direction(self):
+        from imms import frame, gm_direction
+        onto = self._puzzle_onto()
+        self.assertTrue(gm_direction.is_puzzle_case(onto))
+        brief = "\n".join(gm_direction.truth_brief(onto))
+        self.assertNotIn("真凶是", brief)
+        self.assertNotIn("死者是", brief)
+        self.assertIn("核心真相承载者", brief)
+        dirs = gm_direction.private_directions(onto)
+        bearer = "\n".join(dirs.get("r1", []))
+        self.assertNotIn("心衰", bearer)
+        self.assertNotIn("监控或门禁", bearer)
+        self.assertNotIn("搅浑水", bearer)
+        self.assertNotIn("挡箭牌", bearer)
+        self.assertIn("起出井底木匣", bearer)
+        session = {"participants": [
+            {"id": "ai:r1", "script_character_id": "r1", "kind": "ai_character"},
+            {"id": "ai:r2", "script_character_id": "r2", "kind": "ai_character"},
+        ]}
+        self.assertIsNone(frame.killer_seat(session, onto))
+
+    def test_murder_case_keeps_killer_direction(self):
+        from imms import gm_direction
+        onto, _ = self._midnight()
+        self.assertFalse(gm_direction.is_puzzle_case(onto))
+        self.assertIn("真凶是", "\n".join(gm_direction.truth_brief(onto)))
+
     def test_hidden_terms_skip_public_and_revealed_wording(self):
         from imms import gm_direction
         onto, _ = self._midnight()

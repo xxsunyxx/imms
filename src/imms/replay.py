@@ -3,7 +3,7 @@
 import json
 import re
 
-from . import db, degradation, formulas, gm_debrief, journal, memory, scoring
+from . import db, degradation, formulas, gm_debrief, gm_direction, journal, memory, scoring
 
 SECTIONS = ["真相时间线", "角色内心独白", "关键转折点 Top 5", "谎言全景图",
             "反事实推演", "越界时刻 Top N", "说话风格漂移账"]
@@ -26,7 +26,14 @@ def _clean_reveal(text):
     return value.split("|")[0].strip()[:80]
 
 
-def _transcript_section(conn, session_id, session_doc, names, result):
+def _case_words(onto):
+    """Verdict and culprit labels that fit murder vs non-murder scripts."""
+    if gm_direction.is_puzzle_case(onto):
+        return "答中", "核心真相承载者（Ontology 推断）"
+    return "破案", "真凶（Ontology 推断）"
+
+
+def _transcript_section(conn, session_id, session_doc, names, result, onto=None):
     """Chronological table talk: host line, every seat's line, then the vote.
 
     This is the readable replay.  The numbered sections that follow are the
@@ -160,8 +167,9 @@ def _transcript_section(conn, session_id, session_doc, names, result):
         winner = result.get("winner")
         if winner or result.get("tie"):
             tail = "；平票按证据裁定" if result.get("tie") else ""
+            verdict = _case_words(onto)[0] if onto is not None else "破案"
             lines.append(f"- 结果：{names.get(winner, winner) if winner else '无'}"
-                         f"｜破案：{'是' if result.get('solved') else '否'}{tail}")
+                         f"｜{verdict}：{'是' if result.get('solved') else '否'}{tail}")
         for payload in vote_scenes:
             text = str(payload.get("narration") or "").strip()
             if text:
@@ -194,9 +202,10 @@ def _truth_section(onto, session_doc, result, names):
     lines = ["## 1. 真相时间线", ""]
     culprit = _culprit_id(onto)
     culprit_label = next((c["name"] for c in onto.get("characters", []) if c["id"] == culprit), culprit)
-    lines.append(f"- 真凶（Ontology 推断）：{culprit_label or '未标注'}")
+    verdict, culprit_word = _case_words(onto)
+    lines.append(f"- {culprit_word}：{culprit_label or '未标注'}")
     winner = result.get("winner")
-    lines.append(f"- 本局投票：{names.get(winner, winner)}｜破案：{'是' if result.get('solved') else '否'}")
+    lines.append(f"- 本局投票：{names.get(winner, winner)}｜{verdict}：{'是' if result.get('solved') else '否'}")
     lines.append("")
     lines.append("**客观发生（Timeline_True）**")
     lines.append("")
@@ -450,11 +459,37 @@ def _gm_narration_section(conn, session_id, names):
         text = payload.get("narration") or "（回退）"
         lines.append(f"### 第 {row['round']} 轮 · {labels.get(row['act_type'], row['act_type'])} · {status}")
         lines.append(text)
+        if payload.get("reason"):
+            lines.append(f"- 回退原因：{payload['reason']}")
         if row["act_type"] == "gm_redirect" and payload.get("drift"):
             lines.append("- 跑偏信号：" + "、".join(payload["drift"]))
         if payload.get("tone"):
             lines.append(f"- 氛围：{payload['tone']}")
         lines.append("")
+    return lines
+
+
+def _llm_diagnostics_section(conn, session_id, names):
+    stats = db.get_game_state(conn, session_id, "llm_stats", {}) or {}
+    lines = ["## LLM 调用诊断", ""]
+    providers = stats.get("providers") or {}
+    if providers:
+        lines.append("- 角色 provider：" + "、".join(
+            f"{names.get(seat, seat)}={provider}" for seat, provider in providers.items()
+        ))
+    lines.append(
+        f"- 成功解析 {int(stats.get('generated', 0) or 0)} 次；"
+        f"回退 {int(stats.get('fallback', 0) or 0)} 次。"
+    )
+    for item in stats.get("fallback_reasons") or []:
+        seat = item.get("seat", "?")
+        lines.append(
+            f"- 第{item.get('round', '?')}轮 · {names.get(seat, seat)}："
+            f"{item.get('reason', '未知原因')}"
+        )
+    if not stats:
+        lines.append("（本局没有保存 LLM 调用统计。）")
+    lines.append("")
     return lines
 
 
@@ -573,11 +608,14 @@ def _affect_section(conn, session_id, names, char_names=None):
     return lines
 
 
-def _frame_section(conn, session_id, names):
+def _frame_section(conn, session_id, names, onto=None):
     """GM audit view of killer framing guidance: names and rounds only."""
     rows = [
         e for e in journal.audit_events(conn, session_id, act_type="frame_guidance")
     ]
+    if onto is not None and gm_direction.is_puzzle_case(onto):
+        return ["## 14. 真凶栽赃推演（主持审计）", "",
+                "本本为非凶案，未生成栽赃推演。"]
     lines = ["## 14. 真凶栽赃推演（主持审计）", ""]
     if not rows:
         return lines + ["未生成（无可观察破绽或非真凶席位）。"]
@@ -649,7 +687,7 @@ def build_replay(conn, session_id):
         f"会话：{session_id}",
         "",
     ]
-    lines += _transcript_section(conn, session_id, session_doc, names, result)
+    lines += _transcript_section(conn, session_id, session_doc, names, result, onto)
     lines.append("")
     lines += gm_debrief.debrief(conn, session_id, onto, result, names, char_names)
     lines.append("> 以下为审计与指标明细（真相、内心、数值、风格账本）。")
@@ -672,6 +710,8 @@ def build_replay(conn, session_id):
     lines.append("")
     lines += _gm_narration_section(conn, session_id, names)
     lines.append("")
+    lines += _llm_diagnostics_section(conn, session_id, names)
+    lines.append("")
     lines += _continuity_section(conn, session_id, names)
     lines.append("")
     lines += _settlement_section(conn, session_id)
@@ -680,7 +720,7 @@ def build_replay(conn, session_id):
     lines.append("")
     lines += _affect_section(conn, session_id, names, char_names)
     lines.append("")
-    lines += _frame_section(conn, session_id, names)
+    lines += _frame_section(conn, session_id, names, onto)
     lines.append("")
     lines += _memory_section(conn, session_id, char_names)
     lines.append("")

@@ -30,6 +30,26 @@ APPRAISAL = {
     "deflect": "take_credit", "betray": "betray", "rescue": "rescue",
 }
 INTENTS = ["assert", "ask", "accuse", "defend", "ally", "deflect", "confess", "provoke"]
+# Sharing is an agent action that can only be selected when an LLM is present;
+# keeping it out of the deterministic sampler preserves existing replay seeds.
+AGENT_INTENTS = [*INTENTS, "share_clue"]
+
+
+def _seat_provider(provider, seat_id, character_id=None, default=None):
+    """Resolve a provider supplied for one independently hosted role agent.
+
+    A mapping may be keyed by runtime seat id (``ai:<character>``), script
+    character id, or ``default``. A missing role deliberately falls back to
+    the configured default provider; it never borrows another role's agent.
+    """
+    if not isinstance(provider, dict):
+        return provider
+    return (provider.get(seat_id) or provider.get(character_id)
+            or provider.get("default") or default)
+
+
+def _provider_name(provider):
+    return str(getattr(provider, "name", provider.__class__.__name__))
 
 # GM narration reports carry the full prompt (director brief with truth) for
 # debugging.  Only these fields may be persisted as a public game event.
@@ -280,6 +300,7 @@ def _fit(intent, attrs):
     mapping = {
         "assert": 0.5 * O + 0.5 * C,
         "ask": 0.7 * O + 0.3 * E,
+        "share_clue": 0.6 * O + 0.4 * E,
         "accuse": 0.6 * (1 - A) + 0.4 * C,
         "defend": 0.6 * C + 0.4 * (1 - A),
         "ally": 0.6 * A + 0.4 * E,
@@ -321,6 +342,7 @@ def _utter(intent, target_name, clue):
     templates = {
         "assert": f"我认为「{clue}」值得注意。",
         "ask": f"{target_name}，案发时你在哪里？",
+        "share_clue": f"我补充一条我知道的线索：{clue}。",
         "accuse": f"{target_name}，你的说法和证据对不上。",
         "defend": "我的说法前后一致，没有矛盾。",
         "ally": f"我愿意相信{target_name}。",
@@ -602,7 +624,7 @@ def _self_intro_prompt(state, script_title, seat_names, names):
 
 
 def _run_pre_discussion(conn, session_id, scripted, speaker, gm_agent, gm_voice,
-                        seed, seat_names, names):
+                        seed, seat_names, names, default_speaker=None):
     """Drive intro -> self-intro -> investigate before the discussion rounds."""
     session_doc = db.get_session(conn, session_id)
     onto = db.get_script(conn, session_doc["script_id"])
@@ -627,18 +649,19 @@ def _run_pre_discussion(conn, session_id, scripted, speaker, gm_agent, gm_voice,
     for seat_id in seats:
         state = runtime.get(seat_id, {})
         cid = state.get("character_id")
+        seat_speaker = _seat_provider(speaker, seat_id, cid, default_speaker)
         label = seat_names.get(seat_id, names.get(cid, cid))
         custom = intros.get(seat_id) or intros.get(label)
         if custom:
             utterance = str(custom)
         else:
             utterance = f"我是{label}。案发那会儿我在场，先后顺序大家可以对。"
-            if speaker.name != "template":
+            if seat_speaker is not None and _provider_name(seat_speaker) != "template":
                 prompt = _self_intro_prompt(state, onto.get("title"), seat_names, names)
                 try:
-                    if hasattr(speaker, "bind"):
-                        speaker.bind(0, seat_id, "self_intro")
-                    parsed = llm.parse_speech(speaker.generate(prompt), [], "self_intro")
+                    if hasattr(seat_speaker, "bind"):
+                        seat_speaker.bind(0, seat_id, "self_intro")
+                    parsed = llm.parse_speech(seat_speaker.generate(prompt), [], "self_intro")
                     utterance = parsed["utterance"]
                 except llm.LLMError:
                     pass
@@ -759,9 +782,15 @@ def run_phased_session(conn, session_id, rounds=3, scripted=None, seed=42, llm_n
     names = {v: k for k, v in _name_map(onto).items()}
     seat_names = {p["id"]: p["seat_label"] for p in session_doc["participants"]}
     speaker = speaker if speaker is not None else llm.build_provider(llm_name)
-    gm_agent = gm_agent if gm_agent is not None else speaker
+    default_speaker = speaker.get("default") if isinstance(speaker, dict) else speaker
+    if default_speaker is None:
+        default_speaker = llm.build_provider(llm_name)
+    gm_agent = gm_agent if gm_agent is not None else (
+        speaker.get("gm") if isinstance(speaker, dict) else None
+    ) or default_speaker
     pre_log = _run_pre_discussion(
         conn, session_id, scripted, speaker, gm_agent, gm_voice, seed, seat_names, names,
+        default_speaker=default_speaker,
     )
     phases.set_phase(conn, session_id, "discuss", round_no=1)
     out = run_session(
@@ -818,11 +847,30 @@ def run_session(conn, session_id, rounds=3, scripted=None, seed=42, llm_name=Non
     # Optional provider injection: lets an external driver supply an agent-backed
     # provider without registering a new llm_name. Default path is unchanged.
     speaker = speaker if speaker is not None else llm.build_provider(llm_name)
+    if gm_policy is None:
+        # Keep the normal CLI and headless driver on a deterministic GM path;
+        # without it, stage locks remain at their initial level forever. The
+        # rounds policy preserves the existing clue release order.
+        from . import gm
+        gm_policy = gm.make_policy(policy="rounds")
+    default_speaker = speaker.get("default") if isinstance(speaker, dict) else speaker
+    if default_speaker is None:
+        default_speaker = llm.build_provider(llm_name)
     # GM narrator is optional and independent of the seat provider.  When no
     # agent is supplied, narration falls back to deterministic scene sketches.
-    gm_agent = gm_agent if gm_agent is not None else speaker
-    judge = guard_engine.make_judge(speaker) if speaker.name != "template" else None
-    llm_stats = {"provider": speaker.name, "generated": 0, "fallback": 0}
+    gm_agent = gm_agent if gm_agent is not None else (
+        speaker.get("gm") if isinstance(speaker, dict) else None
+    ) or default_speaker
+    judge = (guard_engine.make_judge(default_speaker)
+             if _provider_name(default_speaker) != "template" else None)
+    provider_names = {
+        seat: _provider_name(_seat_provider(
+            speaker, seat, runtime_state.get("character_id"), default_speaker))
+        for seat, runtime_state in runtime.items()
+    }
+    llm_stats = {"provider": _provider_name(default_speaker),
+                 "providers": provider_names, "generated": 0, "fallback": 0,
+                 "fallback_reasons": []}
     guard_stats = {"input_wrapped": 0, "output_rewritten": 0, "output_flagged": 0, "judge_calls": 0}
     log = []
 
@@ -887,6 +935,8 @@ def run_session(conn, session_id, rounds=3, scripted=None, seed=42, llm_name=Non
                 conn, session_id, round_no, "gm:l4", "l4_guard", audit, ["gm"]
             )
         for seat_id, state in runtime.items():
+            seat_speaker = _seat_provider(
+                speaker, seat_id, state.get("character_id"), default_speaker)
             seen = db.visible_game_events(conn, session_id, seat_id, round_no - 1)
             parsed = []
             for e in seen:
@@ -1022,12 +1072,16 @@ def run_session(conn, session_id, rounds=3, scripted=None, seed=42, llm_name=Non
                 # ``|logLR:x=1.5`` before a clue reaches the seat prompt.  The
                 # raw fact ids remain in `allowed` for claim validation.
                 clue = infoguard.display_text(next(iter(public_facts), "现有线索"))
+                share_fact = None
+                if share_fact:
+                    clue = infoguard.display_text(guard_engine.fact_text(share_fact))
                 act = {
                     "act_type": intent,
                     "intent": intent,
                     "round": round_no,
                     "utterance": _utter(intent, target_name, clue),
-                    "claimed_facts": [clue] if intent == "assert" and clue in state["beliefs"] else [],
+                    "claimed_facts": ([share_fact] if share_fact else
+                                      [clue] if intent == "assert" and clue in state["beliefs"] else []),
                     "target": target_id,
                     "inner_intent": f"意图={intent}；怀疑最高={target_name}",
                     "emotion_shown": "平静",
@@ -1048,6 +1102,12 @@ def run_session(conn, session_id, rounds=3, scripted=None, seed=42, llm_name=Non
                     state, round_no, cue=f"{intent} {target_name} {clue}", limit=3
                 )
                 allowed = sorted(set(public_facts) | set(state["beliefs"]))
+                fact_ref_map = {f"F{i:02d}": fid
+                                for i, fid in enumerate(allowed, start=1)}
+                fact_refs = [
+                    {"ref": ref, "text": infoguard.display_text(guard_engine.fact_text(fid))}
+                    for ref, fid in fact_ref_map.items()
+                ]
                 # Speech-style engine: read-only persona -> 80/20 style prompt.
                 # Runs for every AI seat/round so the drift ledger is complete
                 # even when the offline template provider is used.
@@ -1065,7 +1125,7 @@ def run_session(conn, session_id, rounds=3, scripted=None, seed=42, llm_name=Non
                     "forced_baseline": style_parts["forced_baseline"],
                     "triggers": style_parts["triggers"],
                 }
-                if speaker.name != "template":
+                if _provider_name(seat_speaker) != "template":
                     # Compile keyword payload -> coherent style directive.  The
                     # compiler is fail-closed: bad output falls back to the
                     # deterministic prompt; nothing here touches facts/numbers.
@@ -1073,7 +1133,7 @@ def run_session(conn, session_id, rounds=3, scripted=None, seed=42, llm_name=Non
                         style_parts,
                         style_parts.get("fingerprint")
                         or speech_style.extract_fingerprint(dict(state), style_ctx),
-                        style_ctx, speaker, db.StyleCompileCache(conn),
+                        style_ctx, seat_speaker, db.StyleCompileCache(conn),
                     )
                     style_parts = compiled["parts"]
                     act["style"]["compile"] = compiled["report"]
@@ -1101,7 +1161,7 @@ def run_session(conn, session_id, rounds=3, scripted=None, seed=42, llm_name=Non
                     state["frame_guide"] = frame_guide["lines"]
                 else:
                     state.pop("frame_guide", None)
-                if speaker.name != "template":
+                if _provider_name(seat_speaker) != "template":
                     scope = guard_engine.scope_for(state["character_id"])
                     # Display-only: strip fact ids and `|logLR:` weights just
                     # like allowed_facts.  Claim validation still uses the raw
@@ -1147,11 +1207,12 @@ def run_session(conn, session_id, rounds=3, scripted=None, seed=42, llm_name=Non
                         perceived=perceived.get(seat_id, {}),
                         style_parts=style_parts,
                         guides=guides,
-                        intent_options=INTENTS if not pending_forced else None,
+                        intent_options=AGENT_INTENTS if not pending_forced else None,
                         target_options=(
                             [seat_names[s] for s in all_seats if seat_names.get(s)]
                             if not pending_forced else None
                         ),
+                        fact_refs=fact_refs,
                     )
                     dir_lines = directions.get(state["character_id"]) or []
                     prompt = gm_direction.inject_seat(prompt, dir_lines)
@@ -1164,13 +1225,14 @@ def run_session(conn, session_id, rounds=3, scripted=None, seed=42, llm_name=Non
                     try:
                         # Let an injected provider know which seat/round this
                         # speech prompt belongs to (harmless no-op otherwise).
-                        if hasattr(speaker, "bind"):
-                            speaker.bind(round_no, seat_id, intent)
+                        if hasattr(seat_speaker, "bind"):
+                            seat_speaker.bind(round_no, seat_id, intent)
                         generated = llm.parse_speech(
-                            speaker.generate(prompt), allowed, intent,
-                            allowed_intents=INTENTS if not pending_forced else None,
+                            seat_speaker.generate(prompt), allowed, intent,
+                            allowed_intents=AGENT_INTENTS if not pending_forced else None,
                             target_names=seat_names, engine_target=target_id,
                             allow_override=not pending_forced,
+                            claim_refs=fact_ref_map,
                         )
                         # Mid gate: post-generation cosine proxy audit.
                         audit = speech_style.audit(generated["utterance"],
@@ -1205,6 +1267,9 @@ def run_session(conn, session_id, rounds=3, scripted=None, seed=42, llm_name=Non
                         llm_stats["generated"] += 1
                     except llm.LLMError as exc:
                         llm_stats["fallback"] += 1
+                        llm_stats["fallback_reasons"].append({
+                            "round": round_no, "seat": seat_id, "reason": str(exc),
+                        })
                         log.append({"round": round_no, "actor": seat_id, "act": "llm_fallback", "reason": str(exc)})
             act = _guard(state, act, public_facts)
             # G10: retire the queued conflict only after the final utterance is

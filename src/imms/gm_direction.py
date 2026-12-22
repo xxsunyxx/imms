@@ -68,6 +68,25 @@ def killer_id(onto):
     return kid if kid in _chars(onto) else None
 
 
+def is_puzzle_case(onto):
+    """True when the script is not a murder case.
+
+    Such scripts still carry a ``killer_id`` as the core truth bearer, but
+    there is no victim, murder method or framing game.  Every murder-only
+    direction (conceal the method, blame a rival, frame the killer voice)
+    must be skipped for them.  Single source of truth for both the GM
+    director and the replay/debrief renderer.
+    """
+    evaluation = (onto or {}).get("evaluation") or {}
+    if "has_murder" in evaluation:
+        return not bool(evaluation["has_murder"])
+    if evaluation.get("role_kind") == "core_truth_bearer":
+        return True
+    ids = {f.get("id") for f in (onto or {}).get("facts", [])
+           if isinstance(f, dict)}
+    return not bool({"t_method", "t_bottle", "t_time", "t_access", "t_source"} & ids)
+
+
 def truth_brief(onto):
     """GM-only description of the whole story.  Never render this publicly."""
     chars, facts = _chars(onto), _facts(onto)
@@ -77,7 +96,10 @@ def truth_brief(onto):
         return out
     victim = next((c for c in chars.values() if c.get("is_victim")), None)
     victim_name = _name(victim) if victim else "死者"
-    out.append(f"- 真凶是 {_name(chars[kid])}；死者是 {victim_name}。")
+    if is_puzzle_case(onto):
+        out.append(f"- 本案的核心真相承载者是 {_name(chars[kid])}；本子不设凶案。")
+    else:
+        out.append(f"- 真凶是 {_name(chars[kid])}；死者是 {victim_name}。")
     for fid in ("t_method", "t_time", "t_access", "t_source", "t_bottle"):
         fact = facts.get(fid)
         if fact and fact.get("visibility") == "private":
@@ -140,7 +162,7 @@ def private_directions(onto):
             text = _clean(goal)
             if text:
                 lines.append(f"- 目标：{text}")
-        if cid == kid:
+        if cid == kid and not is_puzzle_case(onto):
             lines.append("- 策略：首要是不被发现；把意外或心衰维持为默认解释，别主动给出手法、时间与入口。")
             lines.append("- 策略：谁提监控或门禁，就把话头引到线上故障与日志校验；答得越像流程越安全。")
             lines.append("- 策略：兜不住时搅浑水，把已有私怨的人推到台前；这是策略，不是你可以凭空声称的事实。")
@@ -149,7 +171,7 @@ def private_directions(onto):
                 lines.append(
                     f"- 暗线：你和{_name(chars[other])}的把柄可能被同一份材料牵出来；"
                     "彼此都不愿它被摆上桌。")
-        if cid == kid:
+        if cid == kid and not is_puzzle_case(onto):
             for other, other_char in chars.items():
                 if other in (cid,) or other_char.get("is_victim"):
                     continue
