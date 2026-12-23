@@ -768,7 +768,7 @@ def _ensure_opening(conn, session_id, first_round, gm_agent, seat_names, seed=42
 
 def run_phased_session(conn, session_id, rounds=3, scripted=None, seed=42, llm_name=None,
                        start_round=None, gm_policy=None, speaker=None, gm_agent=None,
-                       gm_voice=None):
+                       gm_voice=None, ai_human=False):
     """Full 剧本杀 flow: intro -> self-intro -> investigate -> discuss -> vote -> reveal.
 
     The pre-discussion phases are new; discussion/voting reuse the unchanged
@@ -797,6 +797,7 @@ def run_phased_session(conn, session_id, rounds=3, scripted=None, seed=42, llm_n
         conn, session_id, rounds=rounds, scripted=scripted, seed=seed,
         llm_name=None, start_round=start_round if start_round is not None else 1,
         gm_policy=gm_policy, speaker=speaker, gm_agent=gm_agent, gm_voice=gm_voice,
+        ai_human=ai_human,
     )
     out["log"] = pre_log + out["log"]
     out["phases"] = phases.phase_log(conn, session_id)
