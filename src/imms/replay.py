@@ -3,7 +3,7 @@
 import json
 import re
 
-from . import db, degradation, formulas, gm_debrief, gm_direction, journal, memory, scoring
+from . import db, degradation, evidence_chain, formulas, gm_debrief, gm_direction, journal, memory, scoring
 
 SECTIONS = ["真相时间线", "角色内心独白", "关键转折点 Top 5", "谎言全景图",
             "反事实推演", "越界时刻 Top N", "说话风格漂移账"]
@@ -170,6 +170,12 @@ def _transcript_section(conn, session_id, session_doc, names, result, onto=None)
             verdict = _case_words(onto)[0] if onto is not None else "破案"
             lines.append(f"- 结果：{names.get(winner, winner) if winner else '无'}"
                          f"｜{verdict}：{'是' if result.get('solved') else '否'}{tail}")
+        if result.get("tie") and onto is not None:
+            weight_lines = evidence_chain.tie_weight_lines(conn, session_id, onto)
+            if weight_lines:
+                lines.append("- 平票证据权重：")
+                for line in weight_lines:
+                    lines.append(f"  {line.lstrip('- ')}")
         for payload in vote_scenes:
             text = str(payload.get("narration") or "").strip()
             if text:

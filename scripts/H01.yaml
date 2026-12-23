@@ -92,7 +92,11 @@ ontology:
     visibility: truth
     core: true
     keywords: []
-  timeline_true: []
+  timeline_true:
+  - 桂姨怕配夭亡女让镇上笑她「手艺不灵」，把活着的阿禾八字换进沈家合婚帖，凑一门「体面新妇」。
+  - 阿禾早察觉自己的生辰被挪用，趁夜来灵堂，想取回并烧掉那张帖。
+  - 阿禾先掐烛造鬼说，再取帖；供桌下留半张残帖，桌面留半枚胭脂指印。
+  - 桂姨鞋底带进祠堂香灰，亦曾到灵堂一带；与阿禾进出的先后，剧本未交代。
   characters:
   - id: h01_r01
     name: 冥婚·桂姨
@@ -159,6 +163,11 @@ ontology:
     reveals_fact_ids:
     - f_h01_truth
     visibility: finder
+    attribution:
+      found_by: 有人从供桌下摸出半张撕剩的庚帖，断口还新，上面留着「坤造」与半个生辰干支。
+      proves: 残帖留着「坤造」与半个生辰干支，可供人当众与工钱簿上的生辰逐字比对。
+      not_proves: 只有半张帖，单凭它不能证明是谁撕的，也不能证明谁取走了整张帖。
+      weight: circumstantial
     source_images:
     - 线索卡.png
   - id: h01_c02
@@ -170,6 +179,11 @@ ontology:
     reveals_fact_ids:
     - f_h01_s02
     visibility: finder
+    attribution:
+      found_by: 工钱簿被翻到记着生辰和胭脂领用日期的那一页，有人当众念了出来。
+      proves: 阿禾的生辰八字与胭脂领用日期记在簿上，胭脂色与灵堂指印一致。
+      not_proves: 只能证明阿禾领过同色胭脂、可能到过供桌，不能证明她取走或撕走庚帖。
+      weight: circumstantial
     source_images:
     - 线索卡.png
   - id: h01_c03
@@ -181,6 +195,11 @@ ontology:
     reveals_fact_ids:
     - f_h01_s01
     visibility: finder
+    attribution:
+      found_by: 桂姨木匣里翻出一张被明矾水刷过的旧帖，透光看见被刮去的原配「亡女」姓名。
+      proves: 原配亡女的姓名被刮去，旧帖又出自桂姨木匣，直接指向换进活人八字这一手。
+      not_proves: 旧帖本身不说明夜里是谁掐灭红烛、谁撕走半张帖。
+      weight: direct
     source_images:
     - 线索卡.png
   - id: h01_c04
@@ -192,6 +211,11 @@ ontology:
     reveals_fact_ids:
     - f_h01_s01
     visibility: finder
+    attribution:
+      found_by: 有人凑近烛台，看见烛芯是指头掐灭的焦痕，旁边还带着桂姨鞋底的祠堂香灰。
+      proves: 红烛不是风吹灭的，是有人伸手掐灭；桂姨鞋底带进了祠堂香灰。
+      not_proves: 香灰只能证明桂姨到过灵堂一带，不能证明她就是掐烛的人；焦痕与香灰的先后，单凭物证分不开。
+      weight: ambiguous
     source_images:
     - 线索卡.png
   clue_fact_map:

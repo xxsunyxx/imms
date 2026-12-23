@@ -19,7 +19,12 @@ from . import story_acts
 
 _FACT_PREFIX_RE = re.compile(r"^(?:f|clue|ev|t|p|c)_[A-Za-z0-9_-]+\s*[:：]?\s*")
 _ASSIGN_RE = re.compile(r"[A-Za-z_][\w.]*\s*=\s*[\w.-]+")
-_REVEALED_ID_RE = re.compile(r"^(?:f|clue|ev|t|p|c)_[A-Za-z0-9_-]+")
+# Boxed scripts prefix clue ids with the script code (``h01_c01``,
+# ``t15_c02``), while legacy fixtures use ``c_report`` / ``f_...``.
+# Both forms must normalise, or revealed clues never reach the GM's case brief.
+_REVEALED_ID_RE = re.compile(
+    r"^(?:(?:f|clue|ev|t|p|c)_[A-Za-z0-9_-]+|[a-z][a-z0-9]*_c\d+[A-Za-z0-9_-]*)"
+)
 
 
 def revealed_ids(values):

@@ -23,7 +23,7 @@ import json
 import re
 from pathlib import Path
 
-from . import gm_direction, story_acts
+from . import evidence_chain, gm_direction, story_acts
 
 DEFAULT_LEXICON = Path(__file__).resolve().parents[2] / "config" / "gm_narration_lexicon.json"
 
@@ -596,6 +596,12 @@ def build_narration_prompt(conn, session_id, round_no, round_total=None, lex=Non
     steer = drift_guidance(drift, names, lib)
     steer_block = (["", "# 本轮拉回指引（写进叙述里，不单独输出）", *steer]
                    if steer else [])
+    imagery = evidence_chain.imagery_guide(conn, session_id, round_no, lib)
+    dramaturgy = evidence_chain.dramaturgy_lines(
+        conn, session_id, _script_for_session(conn, session_id),
+        max(0, int(round_no) - 1))
+    dramaturgy_block = (["", "# 上轮刚摆上桌的线索（写成动作与即时反应）", *dramaturgy]
+                        if dramaturgy else [])
     arc = public_history(conn, session_id, round_no, names)
     focus = round_focus(conn, session_id, prior_round, names) if prior_round else []
     cast = public_cast(conn, session_id, names)
@@ -627,9 +633,11 @@ def build_narration_prompt(conn, session_id, round_no, round_total=None, lex=Non
         "# 像真人讲故事的技法（这是重点，不是可选项）",
         *[f"- {c}" for c in craft],
         *[f"- {c}" for c in story],
+        *[f"- {c}" for c in imagery],
         *case_block,
         *goal_block,
         *objective_block,
+        *dramaturgy_block,
         "",
         "# 故事前情（已公开，你可用来渲染气氛与串起故事线）",
         *arc,
@@ -827,6 +835,11 @@ def build_vote_prompt(conn, session_id, phase, result=None, seat_names=None, lex
     goal_lines.append("- 讲的时候把这些化进现场气氛，不要念「目的」「目标」「第几幕」这类字段词；")
     goal_lines.append("- 这一票是把说法收到那个问题上，不是定罪，也不叫指控。")
     goal_block = ["", "# 投票要回答的事（只供理解，讲出来要像人话）", *goal_lines]
+    weight_lines = (evidence_chain.tie_weight_lines(
+        conn, session_id, _script_for_session(conn, session_id))
+        if phase == "tie" else [])
+    weight_block = (["", "# 证据分量对照（只供你讲清分量，不报票数与赢家）", *weight_lines]
+                    if weight_lines else [])
     focus = round_focus(conn, session_id, last_round, names)
     cast = public_cast(conn, session_id, names)
     cast_block = (["", "# 场上人物（公开人设，仅供你把握说话与节奏）", *cast]
@@ -865,6 +878,7 @@ def build_vote_prompt(conn, session_id, phase, result=None, seat_names=None, lex
         *arc,
         *goal_block,
         *case_block,
+        *weight_block,
         "",
         "# 场上投票情况",
         *voter_lines,

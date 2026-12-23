@@ -4,7 +4,7 @@ import json
 import random
 import re
 
-from . import aftermath, breakout, contradiction, db, director, emotion, events, faction, facets, formulas, frame, gm_direction, gm_narrator, infoguard, investigation, ips, journal, l4, lie, llm, longterm, memory, performance_guide, phases, persona_blend, scoring, script_locks, speech_style, stage_gate, style_compiler, timeline, variables, vote
+from . import aftermath, breakout, contradiction, db, director, emotion, events, evidence_chain, faction, facets, formulas, frame, gm_direction, gm_narrator, infoguard, investigation, ips, journal, l4, lie, llm, longterm, memory, performance_guide, phases, persona_blend, scoring, script_locks, speech_style, stage_gate, style_compiler, timeline, variables, vote
 
 # F06: trust is asymmetric -- bad news lands harder and recovery is slower.
 # lambda multiplies (before - baseline), so a larger lambda amplifies the
@@ -1199,6 +1199,12 @@ def run_session(conn, session_id, rounds=3, scripted=None, seed=42, llm_name=Non
                         guides.append(
                             f"本轮桌上该推进：{objective['objective']}；"
                             "只顺着自己的角色去说，不照念主持词。")
+                    # Evidence attribution + anti-repetition: wording-only
+                    # guides, never new facts or numbers.
+                    guides += evidence_chain.clue_reaction_guide(
+                        conn, session_id, onto, round_no)
+                    guides += evidence_chain.speech_continuity_guide(
+                        conn, session_id, seat_id, round_no, seat_names)
                     act["performance_guides"] = guides
                     prompt = llm.build_prompt(
                         state, intent, target_name, clue, round_no,
